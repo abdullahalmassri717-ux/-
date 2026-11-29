@@ -133,6 +133,11 @@ jobs:
             [ -n "$anon" ] && break
           done
           [ -n "$anon" ] || { echo "::error::public key not found"; exit 1; }
+          # The demo numbers were removed from the test-number list on 2026-11-26. Asking for a code
+          # for a number that is not a test number sends a REAL SMS, so stop unless it is still listed.
+          n=$(docker run --rm -e PGPASSWORD postgres:17 psql "host=$DB_HOST port=5432 user=postgres.$PROJECT_REF dbname=postgres sslmode=require" -Atc \
+            "select count(*) from auth.users where phone = '970599990001'")
+          [ "$n" = 1 ] || { echo "::error::demo number 0599990001 no longer exists; not sending a code (it would be a real SMS)"; exit 1; }
           curl -sS -o /dev/null -w 'otp HTTP %{http_code}\n' -X POST "$SUPA/auth/v1/otp" -H "apikey: $anon" \
             -H 'content-type: application/json' --data '{"phone":"+970599990001"}'
           code=$(curl -sS -o /tmp/v.json -w '%{http_code}' -X POST "$SUPA/auth/v1/verify" -H "apikey: $anon" \
