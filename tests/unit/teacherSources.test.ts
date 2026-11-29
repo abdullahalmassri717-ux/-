@@ -1,0 +1,80 @@
+// «تدريب الذكاء على مصادري»: the teacher's sources reach the writer and the checker,
+// only for the lessons they belong to, and Office files are read as text.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { generateQuestions, sourcesFor, type LessonContext, type TeacherSourceContext } from '../../supabase/functions/_shared/aiTools/tools.ts';
+import type { ToolModel, ToolModelConfig } from '../../supabase/functions/_shared/aiTools/model.ts';
+import { looksReadable, officeXmlText } from '../../src/lib/sourceText.ts';
+
+const lesson = (i: number): LessonContext => ({ id: `00000000-0000-4000-8000-00000000000${i}`, title: `درس ${i}`, unit: 'و', content: '', outcomes: ['ن'], terms: [], symbols: [] });
+const source = (id: string, lessonIds: string[], content: string): TeacherSourceContext => ({ id, title: `مصدر ${id}`, kind: 'exam', lessonIds, content });
+
+test('sourcesFor keeps whole-subject sources and those linked to the batch lessons', () => {
+  const all = [source('a', [], 'عام'), source('b', [lesson(1).id], 'درس1'), source('c', [lesson(2).id], 'درس2')];
+  assert.deepEqual(sourcesFor(all, [lesson(1)]).map((s) => s.id), ['a', 'b']);
+  assert.deepEqual(sourcesFor(undefined, [lesson(1)]), []);
+});
+
+test('sources are given to the writer and to the curriculum check', async () => {
+  const seen: { system: string; text: string }[] = [];
+  const model: ToolModel = {
+    async json(req) {
+      const text = (req.content[0] as { text: string }).text;
+      seen.push({ system: req.system, text });
+      if (req.system.includes('مراجع مناهج')) {
+        return { data: { results: [{ index: 0, inside_lessons: true, lesson_id: '', outcome: 'ن', reason: '' }] } as never, usage: { model: 'm', inputTokens: 1, outputTokens: 1, costUsd: 0 } };
+      }
+      return {
+        data: { questions: [{ lesson_id: lesson(1).id, outcome: 'ن', text: 'What is a noun?', type: 'short_answer', max_score: 2, model_answer: 'A word', criteria: [{ description: 'م', points: 2 }], answer_lines: 2 }] } as never,
+        usage: { model: 'm', inputTokens: 1, outputTokens: 1, costUsd: 0 },
+      };
+    },
+    async chat() {
+      throw new Error('unused');
+    },
+  };
+  const config = { mainModel: 'cheap', checkModel: 'cheap', fastModel: 'cheap', strongModel: '' } as ToolModelConfig;
+  const r = await generateQuestions(model, config, {
+    lessons: [lesson(1)], count: 1, difficulty: 'medium', purpose: 'exam', subjectName: 'English', gradeName: 'ص', numerals: 'arabic',
+    sources: [source('a', [], 'TEACHER-WORKSHEET-TEXT'), source('x', [lesson(9).id], 'OTHER-LESSON-TEXT')],
+  });
+  assert.equal(r.data.questions.length, 1);
+  const writer = seen.find((s) => !s.system.includes('مراجع مناهج'))!;
+  const checker = seen.find((s) => s.system.includes('مراجع مناهج'))!;
+  assert.ok(writer.text.includes('TEACHER-WORKSHEET-TEXT'));
+  assert.ok(!writer.text.includes('OTHER-LESSON-TEXT'));
+  assert.ok(checker.text.includes('TEACHER-WORKSHEET-TEXT'));
+});
+
+test('no sources: the prompt has no sources section', async () => {
+  let prompt = '';
+  const model: ToolModel = {
+    async json(req) {
+      const text = (req.content[0] as { text: string }).text;
+      if (req.system.includes('مراجع مناهج')) return { data: { results: [] } as never, usage: { model: 'm', inputTokens: 1, outputTokens: 1, costUsd: 0 } };
+      prompt = text;
+      return { data: { questions: [] } as never, usage: { model: 'm', inputTokens: 1, outputTokens: 1, costUsd: 0 } };
+    },
+    async chat() {
+      throw new Error('unused');
+    },
+  };
+  await generateQuestions(model, { mainModel: 'c', checkModel: 'c', fastModel: 'c', strongModel: '' }, {
+    lessons: [lesson(1)], count: 1, difficulty: 'easy', purpose: 'exam', subjectName: 'ر', gradeName: 'ص', numerals: 'arabic',
+  });
+  assert.ok(!prompt.includes('teacher_source'));
+});
+
+test('Word and PowerPoint XML become paragraphs of text', () => {
+  const docx = '<w:body><w:p><w:r><w:t>Unit 1:</w:t></w:r><w:r><w:t xml:space="preserve"> Grammar &amp; nouns</w:t></w:r></w:p><w:p><w:r><w:t>السؤال الأول</w:t></w:r></w:p><w:p></w:p></w:body>';
+  assert.equal(officeXmlText(docx, 'w'), 'Unit 1: Grammar & nouns\nالسؤال الأول');
+  const pptx = '<p:sp><a:p><a:r><a:t>Slide title</a:t></a:r></a:p><a:p><a:r><a:t>نقطة</a:t></a:r><a:br/><a:r><a:t>ثانية</a:t></a:r></a:p></p:sp>';
+  assert.equal(officeXmlText(pptx, 'a'), 'Slide title\nنقطة\nثانية');
+});
+
+test('garbled or empty PDF text is sent to AI reading', () => {
+  assert.equal(looksReadable('الدرس الأول: الأعداد الطبيعية وخصائصها، والجمع والطرح في مجموعة الأعداد الطبيعية مع أمثلة محلولة.'), true);
+  assert.equal(looksReadable(''), false);
+  assert.equal(looksReadable('ﺍﻟﺪﺭﺱ ﺍﻷﻭﻝ ﺍﻷﻋﺪﺍﺩ ﺍﻟﻄﺒﻴﻌﻴﺔ ﻭﺧﺼﺎﺋﺼﻬﺎ ﻭﺍﻟﺠﻤﻊ ﻭﺍﻟﻄﺮﺡ ﻓﻲ ﻣﺠﻤﻮﻋﺔ ﺍﻷﻋﺪﺍﺩ ﺍﻟﻄﺒﻴﻌﻴﺔ ﻣﻊ ﺃﻣﺜﻠﺔ'), false);
+  assert.equal(looksReadable('\u0001\u0002\u0003'.repeat(40)), false);
+});

@@ -14,9 +14,11 @@ import {
   generateQuestions,
   mapStudentColumns,
   parentReply,
+  readSource,
   studyPlan,
   suggestRubric,
   type LessonContext,
+  type TeacherSourceContext,
 } from '../_shared/aiTools/tools.ts';
 
 type Body = Record<string, unknown>;
@@ -58,6 +60,30 @@ async function loadLessons(db: SupabaseClient, lessonIds: string[], subjectId: s
         symbols: terms.filter((t) => t.kind === 'symbol').map((t) => t.text),
       };
     });
+}
+
+/**
+ * The teacher's own sources for this subject. Read with the teacher's
+ * permissions, so only their own sources can ever be used. The total is kept
+ * within a fixed budget so a big library doesn't blow up the cost.
+ */
+async function loadSources(db: SupabaseClient, orgId: string, sourceIds: string[], subjectId: string, lessonIds: string[]): Promise<TeacherSourceContext[]> {
+  if (!sourceIds.length) return [];
+  const { data, error } = await db
+    .from('teacher_sources')
+    .select('id, title, kind, lesson_ids, content')
+    .eq('organization_id', orgId)
+    .eq('subject_id', subjectId)
+    .in('id', sourceIds);
+  if (error) throw new ToolError(error.message, 'تعذّر قراءة مصادرك.', 500);
+  const wanted = new Set(lessonIds);
+  const rows = ((data ?? []) as { id: string; title: string; kind: string; lesson_ids: string[] | null; content: string }[])
+    .map((r) => ({ id: r.id, title: r.title, kind: r.kind, lessonIds: (r.lesson_ids ?? []).filter((id) => wanted.has(id)), linked: (r.lesson_ids ?? []).length, content: r.content }))
+    // Linked to other lessons only: not for this exam.
+    .filter((r) => !r.linked || r.lessonIds.length)
+    .slice(0, 8);
+  const per = Math.max(3000, Math.floor(24000 / Math.max(1, rows.length)));
+  return rows.map(({ linked: _linked, ...r }) => ({ ...r, content: r.content.slice(0, per) }));
 }
 
 async function subjectInfo(db: SupabaseClient, subjectId: string) {
@@ -150,8 +176,10 @@ Deno.serve(async (req) => {
           const lessons = await loadLessons(db, ids(body.lessonIds), subjectId);
           if (!lessons.length) return json({ error: 'اختر درساً واحداً على الأقل من المادة.' }, 400);
           const difficulty = (['easy', 'medium', 'hard'] as const).find((d) => d === body.difficulty) ?? 'medium';
+          const sources = await loadSources(db, orgId, ids(body.sourceIds, 20), subjectId, lessons.map((l) => l.id));
           const run = () => generateQuestions(model, config, {
             lessons,
+            sources,
             count: Number(body.count) || 5,
             difficulty,
             purpose: body.purpose === 'remedial' ? 'remedial' : 'exam',
@@ -233,6 +261,19 @@ Deno.serve(async (req) => {
           days: Number(body.days) || 7,
           ...info,
         });
+        await log(result.usage);
+        return json(result.data);
+      }
+
+      case 'read_source': {
+        // Photos or scanned pages of a teacher's source: copy their text.
+        const raw = Array.isArray(body.pages) ? body.pages.slice(0, 6) : [];
+        const pages = raw
+          .map((p) => p as { data?: unknown; mediaType?: unknown })
+          .filter((p) => typeof p.data === 'string' && p.data.length < 7_000_000 && ['image/jpeg', 'image/png', 'image/webp'].includes(String(p.mediaType)))
+          .map((p) => ({ type: 'image' as const, data: p.data as string, mediaType: p.mediaType as 'image/jpeg' }));
+        if (!pages.length) return json({ error: 'أرفق صورة واحدة على الأقل.' }, 400);
+        const result = await readSource(model, config, { pages });
         await log(result.usage);
         return json(result.data);
       }

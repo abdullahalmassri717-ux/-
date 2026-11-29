@@ -1,0 +1,54 @@
+import { test, expect } from '@playwright/test';
+import { fileURLToPath } from 'node:url';
+import { expectNoHorizontalScroll, watchErrors } from './helpers';
+
+const fixture = (name: string) => fileURLToPath(new URL(`./fixtures/${name}`, import.meta.url));
+
+// «تدريب الذكاء على مصادري»: the teacher adds a Word file and a pasted note,
+// edits one, and sees them offered on the exam generator.
+test('teacher adds sources and they show on exam generation', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/app/ai-tools/my-files');
+  await expect(page.getByRole('heading', { name: 'تدريب الذكاء على مصادري' })).toBeVisible();
+
+  await expect(page.getByRole('button', { name: 'أضف أول مصدر' })).toBeVisible();
+  // Word file: read in the browser, text shown for review before saving.
+  await page.getByRole('button', { name: 'إضافة مصدر' }).first().click();
+  await page.locator('input[type=file]').setInputFiles(fixture('worksheet.docx'));
+  await expect(page.locator('textarea')).toHaveValue(/Write the past form of: go, eat, play\./);
+  await expect(page.locator('textarea')).toHaveValue(/ورقة عمل الأستاذ/);
+  await expect(page.locator('input[placeholder="مثال: ملخص الوحدة الأولى"]')).toHaveValue('worksheet');
+  await page.getByRole('button', { name: 'ورقة عمل' }).click();
+  await page.getByRole('button', { name: 'حفظ المصدر' }).click();
+  await expect(page.getByRole('heading', { name: 'worksheet' })).toBeVisible();
+
+  // Pasted text.
+  await page.getByRole('button', { name: 'إضافة مصدر' }).first().click();
+  await page.getByRole('button', { name: 'كتابة أو لصق نص' }).click();
+  await page.locator('input[placeholder="مثال: ملخص الوحدة الأولى"]').fill('ملاحظاتي على الوحدة');
+  await page.locator('textarea').fill('أركّز في امتحاناتي على أسئلة التطبيق والمسائل الحياتية.');
+  await page.getByRole('button', { name: 'حفظ المصدر' }).click();
+  await expect(page.getByRole('heading', { name: 'ملاحظاتي على الوحدة' })).toBeVisible();
+  await expectNoHorizontalScroll(page);
+  await page.screenshot({ path: `test-results/teacher-sources-${test.info().project.name}.png`, fullPage: true });
+
+  // Photos go to the AI reader (demo answer) and come back as editable text.
+  await page.getByRole('button', { name: 'إضافة مصدر' }).first().click();
+  await page.locator('input[type=file]').setInputFiles(fixture('two-pages.pdf'));
+  await expect(page.locator('textarea')).toHaveValue(/نص تجريبي/, { timeout: 20000 });
+  await page.getByRole('button', { name: 'إلغاء' }).click();
+
+  // Delete takes two taps.
+  const card = page.locator('div.rounded-2xl', { has: page.getByRole('heading', { name: 'ملاحظاتي على الوحدة' }) }).last();
+  await card.getByTitle('حذف').click();
+  await card.getByRole('button', { name: 'تأكيد الحذف' }).click();
+  await expect(page.getByRole('heading', { name: 'ملاحظاتي على الوحدة' })).toHaveCount(0);
+
+  // The exam generator lists the remaining source (same page session: demo data lives in memory).
+  await page.getByRole('button', { name: 'توليد امتحان بالاعتماد عليها' }).click();
+  await expect(page).toHaveURL(/generate-exam/);
+  await expect(page.getByText('مصادرك التي يعتمد عليها الذكاء')).toBeVisible();
+  await expect(page.getByText('worksheet', { exact: true })).toBeVisible();
+  await expectNoHorizontalScroll(page);
+  expect(errors).toEqual([]);
+});

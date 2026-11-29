@@ -86,6 +86,14 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
     setSelectedLessons(recent);
   }, [taughtQ.data, allLessons, preselectedLessonIds]);
 
+  // The teacher's own sources («تدريب الذكاء على مصادري») that fit the chosen lessons.
+  const sourcesQ = useLoad((st) => (subjectId ? st.listSources(subjectId) : Promise.resolve([])), [subjectId]);
+  const [skipSources, setSkipSources] = useState<string[]>([]);
+  const fittingSources = (sourcesQ.data ?? []).filter(
+    (s) => s.useInGeneration && (!s.lessonIds.length || s.lessonIds.some((id) => selectedLessons.includes(id))),
+  );
+  const usedSourceIds = fittingSources.filter((s) => !skipSources.includes(s.id)).map((s) => s.id);
+
   const [sourceMode, setSourceMode] = useState<'bank_first' | 'new_ai' | 'mixed'>('mixed');
   const [qCount, setQCount] = useState(5);
   // The exam's total mark, chosen before generating: question marks and grading criteria are built on it.
@@ -209,6 +217,7 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
           avoid: [...existing, ...fromBank.map((q) => q.text)],
           // Their share of the exam mark; the whole list is fitted to the exact total below.
           totalScore: Math.max(remaining / 2, Math.round(((totalMark * remaining) / (items.length + qCount)) * 2) / 2),
+          sourceIds: usedSourceIds,
         },
         { screen: 'generate_exam', groupId: group.id, examTotal, lessons: selectedLessons, difficulty, bank: fromBank, keep: items },
       );
@@ -512,6 +521,38 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
                   );
                 })}
               </div>
+            )}
+          </div>
+
+          <div className="bg-indigo-50/60 border border-indigo-100 rounded-xl p-3 text-xs space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-bold text-indigo-900 flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>مصادرك التي يعتمد عليها الذكاء</span>
+              </span>
+              <button type="button" onClick={() => onNavigate('C_FILES')} className="text-indigo-700 font-bold hover:underline cursor-pointer">
+                {fittingSources.length ? 'إدارة مصادري' : 'أضف مصادرك'}
+              </button>
+            </div>
+            {fittingSources.length ? (
+              <div className="space-y-1.5">
+                {fittingSources.map((src) => (
+                  <label key={src.id} className="flex items-start gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={!skipSources.includes(src.id)}
+                      onChange={() => setSkipSources((prev) => (prev.includes(src.id) ? prev.filter((x) => x !== src.id) : [...prev, src.id]))}
+                      className="mt-0.5 accent-[#1E3A5F] shrink-0"
+                    />
+                    <span className="text-slate-800 break-words min-w-0">{src.title}</span>
+                  </label>
+                ))}
+                {usedSourceIds.length > 8 && <p className="text-[11px] text-amber-800">يعتمد الذكاء على أول 8 مصادر فقط في كل توليد.</p>}
+              </div>
+            ) : (
+              <p className="text-slate-600 leading-relaxed">
+                {sourcesQ.loading ? 'جاري التحميل...' : 'لا توجد مصادر لك لهذه الدروس. أضف ملخصاتك وامتحاناتك السابقة ليتعلم الذكاء أسلوبك.'}
+              </p>
             )}
           </div>
 
