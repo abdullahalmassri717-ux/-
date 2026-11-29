@@ -46,7 +46,6 @@ jobs:
       ORG: de300000-0000-4000-8000-0000000000a0
       PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       PHONE: ${{ inputs.phone || '0592810385' }}
-      OWNER_PHONE: '970592810385'
       LINK_CODE: ${{ inputs.link_code || '' }}
       SEND: ${{ (inputs.send == 'yes' || contains(github.event.head_commit.message, '[send-sms]')) && 'yes' || 'no' }}
     steps:
@@ -65,13 +64,15 @@ jobs:
           done
           echo "::error::Could not connect to the database."; exit 1
 
-      # The demo numbers were removed before launch (2026-11-26). The sample school is owned by the
-      # owner's own account for this run: a short sign-in session is made in the database, swapped for a
-      # normal token at /auth/v1/token, and deleted again at the end. No SMS login code is sent.
-      - name: Sign in as the owner (temporary session)
+      # Demo school owner 0599990003: a Supabase test number with a fixed code, so no SMS for this login.
+      # The demo numbers were removed before launch (2026-11-26), so this sign-in may fail. Then the
+      # report and its exams are still built (owned by the owner's account, which is taken out of the
+      # sample school at the end), but paper photos and the SMS are skipped.
+      - name: Sign in as the demo school owner
+        id: signin
+        continue-on-error: true
         run: |
           set -euo pipefail
-          db() { docker run --rm -e PGPASSWORD postgres:17 psql "host=$DB_HOST port=5432 user=postgres.$PROJECT_REF dbname=postgres sslmode=require" -Atc "$1"; }
           curl -fsS "$SITE/" -o /tmp/index.html
           anon=""
           for f in $(grep -oE '/assets/[^"]+\.js' /tmp/index.html | sort -u); do
@@ -79,24 +80,23 @@ jobs:
             [ -n "$anon" ] && break
           done
           [ -n "$anon" ] || { echo "::error::public key not found"; exit 1; }
-          uid=$(db "select id from auth.users where phone = '$OWNER_PHONE' limit 1")
-          [ -n "$uid" ] || { echo "::error::owner account not found"; exit 1; }
-          sid=$(cat /proc/sys/kernel/random/uuid); rt=$(openssl rand -base64 32 | tr -dc 'A-Za-z0-9' | head -c 12)
-          echo "::add-mask::$rt"
-          db "insert into auth.sessions (id, user_id, created_at, updated_at, aal, user_agent) values ('$sid', '$uid', now(), now(), 'aal1', 'sample-report');
-              insert into auth.refresh_tokens (instance_id, token, user_id, revoked, created_at, updated_at, session_id)
-              values ('00000000-0000-0000-0000-000000000000', '$rt', '$uid', false, now(), now(), '$sid');" >/dev/null
-          { echo "TMP_SESSION=$sid"; echo "DEMO_UID=$uid"; } >> "$GITHUB_ENV"
-          code=$(curl -sS -o /tmp/v.json -w '%{http_code}' -X POST "$SUPA/auth/v1/token?grant_type=refresh_token" -H "apikey: $anon" \
-            -H 'content-type: application/json' --data "{\"refresh_token\":\"$rt\"}")
-          echo "token HTTP $code"; [ "$code" = 200 ] || { head -c 300 /tmp/v.json; exit 1; }
-          tok=$(jq -r .access_token /tmp/v.json); rm -f /tmp/v.json
+          curl -sS -o /dev/null -w 'otp HTTP %{http_code}\n' -X POST "$SUPA/auth/v1/otp" -H "apikey: $anon" \
+            -H 'content-type: application/json' --data '{"phone":"+970599990003"}'
+          code=$(curl -sS -o /tmp/v.json -w '%{http_code}' -X POST "$SUPA/auth/v1/verify" -H "apikey: $anon" \
+            -H 'content-type: application/json' --data '{"phone":"+970599990003","token":"123456","type":"sms"}')
+          echo "verify HTTP $code"; [ "$code" = 200 ] || { head -c 300 /tmp/v.json; exit 1; }
+          tok=$(jq -r .access_token /tmp/v.json); uid=$(jq -r .user.id /tmp/v.json); rm -f /tmp/v.json
           echo "::add-mask::$tok"
           { echo "ANON=$anon"; echo "USER_TOKEN=$tok"; echo "DEMO_UID=$uid"; } >> "$GITHUB_ENV"
 
       - name: Build the sample report
         run: |
           set -euo pipefail
+          if [ -z "${DEMO_UID:-}" ]; then
+            DEMO_UID=$(docker run --rm -e PGPASSWORD postgres:17 psql "host=$DB_HOST port=5432 user=postgres.$PROJECT_REF dbname=postgres sslmode=require" \
+              -Atc "select id from auth.users where phone = '970592810385' limit 1")
+            { echo "DEMO_UID=$DEMO_UID"; echo "OWNER_FALLBACK=1"; } >> "$GITHUB_ENV"
+          fi
           num=$(printf %s "$PHONE" | tr -cd '0-9' | sed -E 's/^(00)?(97[02])?0?(5[0-9]{8})$/\3/')
           [[ "$num" =~ ^5[0-9]{8}$ ]] || { echo "::error::bad phone"; exit 1; }
           docker run --rm -e PGPASSWORD -v "$PWD/scripts/sample-report:/s" postgres:17 \
@@ -110,6 +110,7 @@ jobs:
           echo "REPORT_LINK=$SITE/r/${line##* }" >> "$GITHUB_ENV"
 
       - name: Draw the papers and store them privately
+        if: env.USER_TOKEN != ''
         run: |
           set -euo pipefail
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i --silent playwright@1.49.1
@@ -141,7 +142,7 @@ jobs:
             || head -c 500 /tmp/p.json
 
       - name: Send this one report by SMS
-        if: env.SEND == 'yes'
+        if: env.SEND == 'yes' && env.USER_TOKEN != ''
         run: |
           set -euo pipefail
           db() { docker run --rm -e PGPASSWORD postgres:17 psql "host=$DB_HOST port=5432 user=postgres.$PROJECT_REF dbname=postgres sslmode=require" -Atc "$1"; }
@@ -158,12 +159,9 @@ jobs:
           echo "pause now: $(db "select value::text from public.platform_settings where key = 'reports_paused'")"
           echo "report status: $(db "select status::text || ' ' || coalesce(error, '') from public.reports where id = '$REPORT_ID'")"
 
-      - name: End the temporary session and leave the sample school
-        if: always() && env.TMP_SESSION != ''
+      - name: Take the owner out of the sample school
+        if: always() && env.OWNER_FALLBACK == '1'
         run: |
-          db() { docker run --rm -e PGPASSWORD postgres:17 psql "host=$DB_HOST port=5432 user=postgres.$PROJECT_REF dbname=postgres sslmode=require" -Atc "$1"; }
-          # Every session this workflow made (tagged), plus one left by a failed run on 2026-11-29.
-          db "delete from auth.refresh_tokens where session_id in (select id from auth.sessions where user_agent = 'sample-report' or id = '3961c485-1a95-456b-b148-87a891173421')" >/dev/null
-          db "delete from auth.sessions where user_agent = 'sample-report' or id = '3961c485-1a95-456b-b148-87a891173421'" >/dev/null
-          [ -n "${DEMO_UID:-}" ] && db "delete from public.memberships where organization_id = '$ORG' and user_id = '$DEMO_UID'" >/dev/null
-          echo "Temporary session removed; the owner's account is not a member of the sample school."
+          docker run --rm -e PGPASSWORD postgres:17 psql "host=$DB_HOST port=5432 user=postgres.$PROJECT_REF dbname=postgres sslmode=require" -Atc \
+            "delete from public.memberships where organization_id = '$ORG' and user_id = '$DEMO_UID'" >/dev/null
+          echo "done"
