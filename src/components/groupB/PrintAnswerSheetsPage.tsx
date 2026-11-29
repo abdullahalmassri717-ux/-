@@ -120,7 +120,7 @@ const QuestionBlock: React.FC<{
       <span className="min-w-0 break-words">السؤال {ORDINALS[index] ?? index + 1}{q.lesson ? ` (${q.lesson})` : ''}</span>
       <span className="font-mono text-slate-500 tabular-nums shrink-0">[ {q.maxScore} ]</span>
     </div>
-    {q.text && <p className="text-xs text-slate-900 leading-relaxed whitespace-pre-wrap break-words">{q.text}</p>}
+    {q.text && <p dir="auto" className="text-xs text-slate-900 leading-relaxed whitespace-pre-wrap break-words">{q.text}</p>}
     <AnswerSpace lines={lines} style={style} />
   </div>
 );

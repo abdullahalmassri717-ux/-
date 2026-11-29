@@ -3,6 +3,11 @@ import { BookOpen, FileSpreadsheet, Plus, ChevronDown, ChevronLeft, Edit3, Trash
 import { ScreenId } from '../../types';
 import { curriculumAdminApi, type CCurriculum, type CLesson, type Level } from '../../data/curriculumAdmin';
 import { notify } from '../../lib/notify';
+
+/** Languages a subject can be taught in (same codes as the server's subjectLanguage.ts). */
+const SUBJECT_LANGUAGES: Record<string, string> = {
+  ar: 'العربية', en: 'الإنجليزية', fr: 'الفرنسية', he: 'العبرية', de: 'الألمانية', es: 'الإسبانية', tr: 'التركية',
+};
 import { CurriculumImportPanel } from './CurriculumImportPanel';
 
 interface CurriculumManagementPageProps {
@@ -210,6 +215,24 @@ export const CurriculumManagementPage: React.FC<CurriculumManagementPageProps> =
             >
               أرقام المادة: {subject.numerals === 'latin' ? 'إنجليزية 123' : 'عربية ١٢٣'} (تغيير)
             </button>
+          )}
+          {subject && (
+            <label
+              title="الذكاء الاصطناعي يكتب الأسئلة والإجابات وملاحظات الطالب بهذه اللغة، كما في كتاب المادة"
+              className="px-3 py-1.5 rounded-lg font-bold border bg-violet-50 text-violet-800 border-violet-200 flex items-center gap-1"
+            >
+              لغة المادة:
+              <select
+                disabled={busy}
+                value={subject.language}
+                onChange={(e) => run(() => api.setSubjectLanguage(subject.id, e.target.value))}
+                className="bg-transparent font-bold outline-none"
+              >
+                {Object.entries(SUBJECT_LANGUAGES).map(([code, name]) => (
+                  <option key={code} value={code}>{name}</option>
+                ))}
+              </select>
+            </label>
           )}
         </div>
       )}

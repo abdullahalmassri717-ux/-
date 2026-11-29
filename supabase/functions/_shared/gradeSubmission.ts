@@ -4,6 +4,7 @@
 //
 // `admin` must be a Supabase client created with the service_role key. It is
 // only ever created inside Edge Functions (never in the browser).
+import { asLanguage } from './subjectLanguage.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { BILLING_LOCK_MESSAGE, billingLock } from './billingLock.ts';
 import { papersExhausted, trialQuota } from './trialQuota.ts';
@@ -71,7 +72,7 @@ export async function gradeSubmission(
 
   const { data: sub, error: subError } = await admin
     .from('submissions')
-    .select('id, organization_id, assessment_id, student_id, status, assessments(title, group_id, auto_send_reports, status, subjects(name, numerals))')
+    .select('id, organization_id, assessment_id, student_id, status, assessments(title, group_id, auto_send_reports, status, subjects(name, numerals, language))')
     .eq('id', submissionId)
     .maybeSingle();
   if (subError || !sub) return { ok: false, status: 'failed', error: 'لم نجد هذه الورقة.' };
@@ -94,7 +95,7 @@ export async function gradeSubmission(
       if (!count) return { ok: false, status: 'uploaded', error: trialMessage };
     }
   }
-  type S = { name: string; numerals: string | null };
+  type S = { name: string; numerals: string | null; language: string | null };
   type A = { title: string; group_id: string; auto_send_reports: boolean; status: string; subjects: S | S[] | null };
   const assessment = (Array.isArray(sub.assessments) ? sub.assessments[0] : sub.assessments) as A | null;
   const subject = Array.isArray(assessment?.subjects) ? assessment?.subjects[0] : assessment?.subjects;
@@ -157,8 +158,9 @@ export async function gradeSubmission(
     const exam: ExamToGrade = {
       title: assessment?.title ?? '',
       subject: subjectName ?? '',
-      feedbackLanguage: 'ar',
-      numerals: subject?.numerals === 'latin' ? 'latin' : 'arabic',
+      // The student's note is in the subject's language (English for English…); reasons for the teacher stay Arabic.
+      feedbackLanguage: asLanguage(subject?.language),
+      numerals: subject?.numerals === 'latin' || asLanguage(subject?.language) !== 'ar' ? 'latin' : 'arabic',
       classRoster: roster.length ? roster.map((r) => r.name) : undefined,
       questions: qs.map((q) => ({
         questionNumber: q.number,

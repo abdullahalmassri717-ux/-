@@ -45,10 +45,47 @@ test('runs batches in parallel and keeps the total mark', async () => {
   };
   const config = { mainModel: 'cheap', checkModel: 'cheap', fastModel: 'cheap', strongModel: '' } as ToolModelConfig;
   const r = await generateQuestions(model, config, {
-    lessons: [1, 2, 3].map(lesson), count: 12, difficulty: 'medium', purpose: 'exam', subjectName: 'ر', gradeName: 'ص', numerals: 'arabic', totalScore: 30,
+    lessons: [1, 2, 3].map(lesson), count: 12, difficulty: 'medium', purpose: 'exam', subjectName: 'ر', gradeName: 'ص', numerals: 'arabic', language: 'ar', totalScore: 30,
   });
   assert.equal(r.data.questions.length, 12);
   assert.equal(r.data.questions.reduce((s, q) => s + q.maxScore, 0), 30);
   assert.ok(peak >= 3, `batches should overlap (peak ${peak})`);
   assert.equal(calls, 6);
+});
+
+test('an English subject asks for English questions, an Arabic one for Arabic', async () => {
+  const seen: { system: string; text: string }[] = [];
+  const model: ToolModel = {
+    async json(req) {
+      const text = (req.content[0] as { text: string }).text;
+      seen.push({ system: req.system, text });
+      if (req.system.includes('مراجع مناهج')) {
+        return { data: { results: [{ index: 0, inside_lessons: true, lesson_id: '', outcome: 'o', reason: '' }] } as never, usage: { model: 'm', inputTokens: 1, outputTokens: 1, costUsd: 0 } };
+      }
+      return {
+        data: { questions: [{ lesson_id: lesson(1).id, outcome: 'o', text: 'Write a sentence about a cat.', type: 'short_answer', max_score: 2, model_answer: 'The cat is big.', criteria: [], answer_lines: 2 }] } as never,
+        usage: { model: 'm', inputTokens: 1, outputTokens: 1, costUsd: 0 },
+      };
+    },
+    async chat() {
+      throw new Error('unused');
+    },
+  };
+  const config = { mainModel: 'cheap', checkModel: 'cheap', fastModel: 'cheap', strongModel: '' } as ToolModelConfig;
+  const en = await generateQuestions(model, config, {
+    lessons: [lesson(1)], count: 1, difficulty: 'easy', purpose: 'exam', subjectName: 'English', gradeName: '5', numerals: 'latin', language: 'en',
+  });
+  assert.match(seen[0].system, /in English/);
+  assert.match(seen[0].text, /باللغة الإنجليزية فقط/);
+  assert.doesNotMatch(seen[0].text, /مع بقاء الكلام بالعربية/);
+  // A missing rubric gets a default criterion in the subject's language, and Latin letters stay Latin.
+  assert.equal(en.data.questions[0].criteria[0].description, 'Complete correct answer');
+  assert.equal(en.data.questions[0].modelAnswer, 'The cat is big.');
+
+  seen.length = 0;
+  await generateQuestions(model, config, {
+    lessons: [lesson(1)], count: 1, difficulty: 'easy', purpose: 'exam', subjectName: 'ر', gradeName: 'ص', numerals: 'arabic', language: 'ar',
+  });
+  assert.match(seen[0].text, /بالعربية الفصحى/);
+  assert.match(seen[0].text, /انقلها كما وردت في محتوى الدروس/);
 });

@@ -226,10 +226,10 @@ export const RemedialExercisesTool: React.FC<RemedialExercisesToolProps> = ({ on
             {exercises.map((q, i) => (
               <div key={i} className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs break-inside-avoid">
                 <span className="font-bold text-slate-900">تمرين {i + 1}</span>
-                <p className="text-slate-800 text-[13px] whitespace-pre-wrap">{q.text}</p>
+                <p dir="auto" className="text-slate-800 text-[13px] whitespace-pre-wrap">{q.text}</p>
                 <details>
                   <summary className="font-bold text-slate-600 cursor-pointer">مفتاح الحل</summary>
-                  <p className="mt-1 p-2 bg-white border border-slate-200 rounded-lg text-slate-600 whitespace-pre-wrap">{q.modelAnswer}</p>
+                  <p dir="auto" className="mt-1 p-2 bg-white border border-slate-200 rounded-lg text-slate-600 whitespace-pre-wrap">{q.modelAnswer}</p>
                 </details>
               </div>
             ))}

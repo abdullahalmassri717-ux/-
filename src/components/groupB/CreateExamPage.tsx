@@ -659,6 +659,7 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
                   <label className="block text-slate-700 font-bold mb-1">نص السؤال</label>
                   <input
                     type="text"
+                    dir="auto"
                     value={q.text}
                     onChange={(e) => updateQ(q.id, { text: e.target.value })}
                     placeholder="اكتب نص السؤال كما في الورقة"
@@ -683,6 +684,7 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
                 <label className="block text-slate-700 font-bold mb-1">الإجابة النموذجية الكاملة</label>
                 <textarea
                   rows={2}
+                  dir="auto"
                   value={q.modelAnswer}
                   onChange={(e) => updateQ(q.id, { modelAnswer: e.target.value })}
                   placeholder="الحل الكامل الذي يقارن به التصحيح"
