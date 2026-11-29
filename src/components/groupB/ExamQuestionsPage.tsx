@@ -174,7 +174,7 @@ export const ExamQuestionsPage: React.FC<ExamQuestionsPageProps> = ({ onNavigate
                       <span className="w-6 h-6 rounded-full bg-[#1E3A5F] text-white flex items-center justify-center font-bold text-xs font-mono shrink-0">
                         {q.questionNumber}
                       </span>
-                      <p className="text-sm font-bold text-slate-900 whitespace-pre-wrap break-words min-w-0">{q.text}</p>
+                      <p dir="auto" className="text-sm font-bold text-slate-900 whitespace-pre-wrap break-words min-w-0">{q.text}</p>
                     </div>
                     <span className="text-xs bg-blue-50 text-[#1E3A5F] font-bold px-2 py-0.5 rounded-full shrink-0 font-mono tabular-nums">
                       {q.maxScore} درجة
@@ -187,7 +187,7 @@ export const ExamQuestionsPage: React.FC<ExamQuestionsPageProps> = ({ onNavigate
                   {q.modelAnswer && (
                     <div className="bg-[#F7F8FA] border border-slate-200 rounded-xl p-3 text-xs">
                       <span className="block font-bold text-slate-700 mb-1">الإجابة النموذجية</span>
-                      <p className="text-slate-800 whitespace-pre-wrap break-words">{q.modelAnswer}</p>
+                      <p dir="auto" className="text-slate-800 whitespace-pre-wrap break-words">{q.modelAnswer}</p>
                     </div>
                   )}
                   {q.criteria.length > 0 && (
@@ -254,6 +254,7 @@ export const ExamQuestionsPage: React.FC<ExamQuestionsPageProps> = ({ onNavigate
                   <label className="block text-slate-700 font-bold mb-1">نص السؤال</label>
                   <textarea
                     rows={2}
+                    dir="auto"
                     value={q.text}
                     onChange={(e) => update(q.key, { text: e.target.value })}
                     placeholder="اكتب نص السؤال كما في الورقة"
@@ -305,6 +306,7 @@ export const ExamQuestionsPage: React.FC<ExamQuestionsPageProps> = ({ onNavigate
                   <label className="block text-slate-700 font-bold mb-1">الإجابة النموذجية</label>
                   <textarea
                     rows={3}
+                    dir="auto"
                     value={q.modelAnswer}
                     onChange={(e) => update(q.key, { modelAnswer: e.target.value })}
                     placeholder="الحل الكامل الذي يقارن به التصحيح"

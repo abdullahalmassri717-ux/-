@@ -35,7 +35,7 @@ test('sources are given to the writer and to the curriculum check', async () => 
   };
   const config = { mainModel: 'cheap', checkModel: 'cheap', fastModel: 'cheap', strongModel: '' } as ToolModelConfig;
   const r = await generateQuestions(model, config, {
-    lessons: [lesson(1)], count: 1, difficulty: 'medium', purpose: 'exam', subjectName: 'English', gradeName: 'ص', numerals: 'arabic',
+    lessons: [lesson(1)], count: 1, difficulty: 'medium', purpose: 'exam', subjectName: 'English', gradeName: 'ص', numerals: 'arabic', language: 'en',
     sources: [source('a', [], 'TEACHER-WORKSHEET-TEXT'), source('x', [lesson(9).id], 'OTHER-LESSON-TEXT')],
   });
   assert.equal(r.data.questions.length, 1);
@@ -60,7 +60,7 @@ test('no sources: the prompt has no sources section', async () => {
     },
   };
   await generateQuestions(model, { mainModel: 'c', checkModel: 'c', fastModel: 'c', strongModel: '' }, {
-    lessons: [lesson(1)], count: 1, difficulty: 'easy', purpose: 'exam', subjectName: 'ر', gradeName: 'ص', numerals: 'arabic',
+    lessons: [lesson(1)], count: 1, difficulty: 'easy', purpose: 'exam', subjectName: 'ر', gradeName: 'ص', numerals: 'arabic', language: 'en',
   });
   assert.ok(!prompt.includes('teacher_source'));
 });

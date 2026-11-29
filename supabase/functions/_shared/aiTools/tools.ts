@@ -5,6 +5,7 @@ import { z } from 'zod';
 import type { ChatTurn, ContentPart, ToolModel, ToolModelConfig, Usage } from './model.ts';
 import { applyNumerals, numeralsInstruction, type Numerals } from '../numerals.ts';
 import { fitToTotal } from './scores.ts';
+import { fullAnswerCriterion, languageInstruction, type SubjectLanguage } from '../subjectLanguage.ts';
 
 export interface LessonContext {
   id: string;
@@ -121,8 +122,8 @@ export const ANSWER_LINES_RULE = `- answer_lines: عدد الأسطر التي �
   قدّره من نموذج الإجابة: أسطر الإجابة الكاملة بخط طالب مع هامش بسيط، وللمسائل أضف أسطراً لكتابة الخطوات والتعويض.
   الاختيار من متعدد يكفيه سطر واحد لكتابة رمز الإجابة. لا تقل عن 1 ولا تزد عن 30.`;
 
-const GENERATE_SYSTEM = `أنت مساعد مدرّس خبير في كتابة أسئلة الامتحانات للمدارس العربية.
-اكتب الأسئلة بالعربية الفصحى البسيطة المناسبة لعمر الطلاب، وبنفس مصطلحات ورموز الدروس المعطاة.
+const GENERATE_SYSTEM = `أنت مساعد مدرّس خبير في كتابة أسئلة الامتحانات للمدارس، حسب المنهج المعطى.
+اكتب الأسئلة باللغة المحددة في الطلب (لغة كتاب المادة)، وبنفس مصطلحات ورموز وقوانين الدروس المعطاة كما وردت فيها.
 القواعد:
 - كل سؤال يقيس ناتج تعلّم واحداً على الأقل من الدروس المعطاة فقط. لا تستخدم أي معلومة خارجها.
 - lesson_id يجب أن يكون أحد معرّفات الدروس المعطاة حرفياً، وoutcome نص ناتج التعلّم الذي يقيسه السؤال.
@@ -136,13 +137,13 @@ const CHECK_SYSTEM = `أنت مراجع مناهج دقيق. تتأكد أن ك�
 أرجع نتيجة لكل سؤال برقمه (index يبدأ من 0)، مع lesson_id الأقرب ونص الناتج الذي يقيسه وسبب مختصر بالعربية.`;
 
 /** Spreads rounding so criteria always add up to the question's score. */
-function normalizeQuestion(q: z.infer<typeof QuestionSchema>, lessonIds: Set<string>): DraftQuestion | null {
+function normalizeQuestion(q: z.infer<typeof QuestionSchema>, lessonIds: Set<string>, language: SubjectLanguage = 'ar'): DraftQuestion | null {
   const lines = Number.isFinite(q.answer_lines) ? Math.round(q.answer_lines) : 0;
   const text = q.text.trim();
   if (!text) return null;
   const maxScore = Math.min(Math.max(Math.round(q.max_score * 2) / 2, 1), 100);
   let criteria = q.criteria.filter((c) => c.description.trim() && c.points > 0);
-  if (!criteria.length) criteria = [{ description: 'الإجابة الصحيحة الكاملة', points: maxScore }];
+  if (!criteria.length) criteria = [{ description: fullAnswerCriterion(language), points: maxScore }];
   const total = criteria.reduce((s, c) => s + c.points, 0);
   const scaled = criteria.map((c) => ({ description: c.description.trim(), points: Math.round(((c.points / total) * maxScore) * 2) / 2 }));
   const diff = maxScore - scaled.reduce((s, c) => s + c.points, 0);
@@ -178,6 +179,8 @@ export interface GenerateOptions {
   gradeName: string;
   /** How the subject's textbook writes numbers and symbols. */
   numerals: Numerals;
+  /** The language the subject is taught in (subjects.language), e.g. 'ar', 'en'. */
+  language: SubjectLanguage;
   /** Extra instructions typed by the teacher (style, question types…). */
   note?: string;
   /** Questions to avoid repeating (e.g. already in the exam). */
@@ -237,7 +240,8 @@ export async function generateQuestions(
       `الدروس المسموح بها:\n${renderLessons(lessons)}`,
       sourcesFor(o.sources, lessons).length ? `${SOURCES_RULE}\n\n${renderSources(sourcesFor(o.sources, lessons))}` : '',
       `المطلوب: ${n} أسئلة ${level}. ${purpose}`,
-      numeralsInstruction(o.numerals),
+      languageInstruction(o.language),
+      numeralsInstruction(o.numerals, o.language),
       share
         ? `علامة الأسئلة كلها معاً: ${share} درجة بالضبط. وزّعها على الأسئلة حسب صعوبة كل سؤال وطول حله (الأسئلة القصيرة درجات أقل، والمسائل والأسئلة المقالية درجات أكثر)، واستخدم أعداداً صحيحة أو أنصاف درجات فقط. ثم اكتب معايير تصحيح كل سؤال بحيث يساوي مجموع نقاطها درجة السؤال، وكل معيار جزء واضح من الحل يستحق نقاطه.`
         : '',
@@ -255,10 +259,10 @@ export async function generateQuestions(
     const share = o.totalScore ? Math.round(((o.totalScore * n) / count) * 2) / 2 : undefined;
     const prompt = promptFor(n, lessons, share);
     const sources = sourcesFor(o.sources, lessons);
-    const first = await writeAndCheck(model, config, config.mainModel, prompt, lessons, lessonIds, o.numerals, sources);
+    const first = await writeAndCheck(model, config, config.mainModel, prompt, lessons, lessonIds, o.numerals, o.language, sources);
     const strong = config.strongModel;
     if (first.data.questions.length * 2 >= n || !strong || strong === config.mainModel) return first;
-    const second = await writeAndCheck(model, config, strong, prompt, lessons, lessonIds, o.numerals, sources);
+    const second = await writeAndCheck(model, config, strong, prompt, lessons, lessonIds, o.numerals, o.language, sources);
     const usage = [...first.usage, ...second.usage];
     return second.data.questions.length >= first.data.questions.length ? { ...second, usage } : { ...first, usage };
   };
@@ -285,18 +289,19 @@ async function writeAndCheck(
   lessons: LessonContext[],
   lessonIds: Set<string>,
   numerals: Numerals,
+  language: SubjectLanguage,
   sources: TeacherSourceContext[] = [],
 ): Promise<ToolResult<{ questions: DraftQuestion[]; rejected: { text: string; reason: string }[] }>> {
   const o = { lessons };
   const gen = await model.json({
     model: writer,
     effort: 'medium',
-    system: GENERATE_SYSTEM,
+    system: `${GENERATE_SYSTEM}\n${languageInstruction(language)}`,
     content: [{ type: 'text', text: prompt }],
     schema: GenerateSchema,
   });
   const drafts = gen.data.questions
-    .map((q) => normalizeQuestion(q, lessonIds))
+    .map((q) => normalizeQuestion(q, lessonIds, language))
     .filter((q): q is DraftQuestion => !!q)
     .map((q) => questionInNumerals(q, numerals));
   if (!drafts.length) return { data: { questions: [], rejected: [] }, usage: [gen.usage] };
@@ -357,7 +362,7 @@ const ExtractSchema = z.object({
 export async function extractExam(
   model: ToolModel,
   config: ToolModelConfig,
-  o: { pages: Extract<ContentPart, { type: 'image' }>[]; lessons: LessonContext[]; numerals: Numerals },
+  o: { pages: Extract<ContentPart, { type: 'image' }>[]; lessons: LessonContext[]; numerals: Numerals; language: SubjectLanguage },
 ): Promise<ToolResult<{ questions: DraftQuestion[]; readable: boolean }>> {
   const lessonIds = new Set(o.lessons.map((l) => l.id));
   const list = o.lessons.map((l) => `- ${l.id}: ${l.title}${l.outcomes.length ? ` (${l.outcomes.slice(0, 4).join('؛ ')})` : ''}`).join('\n');
@@ -365,12 +370,13 @@ export async function extractExam(
     model: m,
     effort: 'medium',
     system: `أنت تقرأ صور ورقة امتحان مطبوعة أو مكتوبة بخط اليد وتحوّلها لأسئلة منفصلة.
-انسخ نص كل سؤال كما هو (صحّح الأخطاء الإملائية الواضحة فقط)، واقترح درجة ونموذج إجابة ومعايير تصحيح مجموعها يساوي الدرجة.
+انسخ نص كل سؤال كما هو وبلغته الأصلية دون ترجمة (صحّح الأخطاء الإملائية الواضحة فقط)، واقترح درجة ونموذج إجابة ومعايير تصحيح مجموعها يساوي الدرجة، بلغة المادة.
 إذا ذُكرت الدرجة على الورقة فاستخدمها.
 اختر lesson_id من قائمة الدروس إن كان السؤال يناسب أحدها، وإلا اكتب "none".
 إذا كانت الصور غير مقروءة اجعل readable = false.
 ${ANSWER_LINES_RULE}
-${numeralsInstruction(o.numerals)}`,
+${languageInstruction(o.language)}
+${numeralsInstruction(o.numerals, o.language)}`,
     content: [
       ...o.pages,
       { type: 'text', text: `دروس المادة:\n${list || 'لا توجد دروس مدخلة.'}\n\nاستخرج كل أسئلة هذه الورقة بالترتيب.` },
@@ -386,7 +392,7 @@ ${numeralsInstruction(o.numerals)}`,
   }
   const questions = res.data.questions
     .sort((a, b) => a.number - b.number)
-    .map((q) => normalizeQuestion({ ...q }, lessonIds))
+    .map((q) => normalizeQuestion({ ...q }, lessonIds, o.language))
     .filter((q): q is DraftQuestion => !!q)
     .map((q) => questionInNumerals(q, o.numerals));
   return { data: { questions, readable: res.data.readable }, usage };
@@ -408,7 +414,7 @@ export interface StudyPlan {
 export async function studyPlan(
   model: ToolModel,
   config: ToolModelConfig,
-  o: { lessons: (LessonContext & { mastery: number | null })[]; days: number; subjectName: string; gradeName: string; numerals: Numerals },
+  o: { lessons: (LessonContext & { mastery: number | null })[]; days: number; subjectName: string; gradeName: string; numerals: Numerals; language: SubjectLanguage },
 ): Promise<ToolResult<StudyPlan>> {
   const days = Math.min(Math.max(Math.round(o.days), 1), 30);
   const ids = new Set(o.lessons.map((l) => l.id));
@@ -417,8 +423,8 @@ export async function studyPlan(
     effort: 'low',
     system: `أنت مرشد دراسي. اكتب خطة مذاكرة قصيرة وواقعية لطالب مدرسة، بالعربية البسيطة وموجّهة للطالب مباشرة.
 ركّز على الدروس الأضعف أولاً (نسبة الإتقان الأقل)، ولا تتجاوز ساعة في اليوم، واجعل آخر يوم مراجعة شاملة.
-بطاقات المراجعة: سؤال قصير في الوجه وجوابه في الخلف، من نواتج ومصطلحات الدروس فقط.
-${numeralsInstruction(o.numerals)}`,
+بطاقات المراجعة: سؤال قصير في الوجه وجوابه في الخلف، من نواتج ومصطلحات الدروس فقط${o.language === 'ar' ? '' : '، وتُكتب البطاقات بلغة كتاب المادة لا بالعربية (المهام والنصيحة تبقى بالعربية البسيطة)'}.
+${numeralsInstruction(o.numerals, o.language)}`,
     content: [
       {
         type: 'text',
@@ -505,7 +511,7 @@ const RubricSchema = z.object({
 export async function suggestRubric(
   model: ToolModel,
   config: ToolModelConfig,
-  o: { text: string; maxScore: number; lesson: LessonContext | null; subjectName: string; gradeName: string; numerals: Numerals },
+  o: { text: string; maxScore: number; lesson: LessonContext | null; subjectName: string; gradeName: string; numerals: Numerals; language: SubjectLanguage },
 ): Promise<ToolResult<{ modelAnswer: string; criteria: { description: string; points: number }[]; answerLines: number }>> {
   const res = await model.json({
     model: config.mainModel,
@@ -514,7 +520,8 @@ export async function suggestRubric(
 كل معيار شيء يمكن رؤيته على ورقة الطالب (خطوة، قانون، ناتج). من 2 إلى 5 معايير، ومجموع نقاطها يساوي درجة السؤال بالضبط.
 استخدم مصطلحات الدرس إن وُجد.
 ${ANSWER_LINES_RULE}
-${numeralsInstruction(o.numerals)}`,
+${languageInstruction(o.language)}
+${numeralsInstruction(o.numerals, o.language)}`,
     content: [
       {
         type: 'text',
@@ -526,6 +533,7 @@ ${numeralsInstruction(o.numerals)}`,
   const q = normalizeQuestion(
     { lesson_id: '', outcome: '', text: o.text, type: 'problem_solving', max_score: o.maxScore, model_answer: res.data.model_answer, criteria: res.data.criteria, answer_lines: res.data.answer_lines },
     new Set(),
+    o.language,
   );
   const styled = q ? questionInNumerals(q, o.numerals) : null;
   return { data: { modelAnswer: styled?.modelAnswer ?? '', criteria: styled?.criteria ?? [], answerLines: styled?.answerLines ?? 0 }, usage: [res.usage] };

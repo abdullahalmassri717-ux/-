@@ -674,12 +674,12 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
                 </div>
               )}
 
-              <p className="text-sm font-bold text-slate-900 leading-relaxed bg-slate-50/50 p-3.5 rounded-xl border border-slate-100 whitespace-pre-wrap">{q.text}</p>
+              <p dir="auto" className="text-sm font-bold text-slate-900 leading-relaxed bg-slate-50/50 p-3.5 rounded-xl border border-slate-100 whitespace-pre-wrap">{q.text}</p>
 
               {q.modelAnswer && (
                 <details className="text-xs">
                   <summary className="font-bold text-slate-700 cursor-pointer">نموذج الإجابة</summary>
-                  <p className="mt-2 text-slate-600 leading-relaxed whitespace-pre-wrap">{q.modelAnswer}</p>
+                  <p dir="auto" className="mt-2 text-slate-600 leading-relaxed whitespace-pre-wrap">{q.modelAnswer}</p>
                 </details>
               )}
 
