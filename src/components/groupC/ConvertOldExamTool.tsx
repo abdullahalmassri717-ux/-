@@ -192,7 +192,7 @@ export const ConvertOldExamTool: React.FC<ConvertOldExamToolProps> = ({ onNaviga
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
-              <textarea value={q.text} onChange={(e) => update(q.key, { text: e.target.value })} rows={3} className="w-full p-2.5 border border-slate-200 rounded-xl text-sm font-bold text-slate-900" />
+              <textarea dir="auto" value={q.text} onChange={(e) => update(q.key, { text: e.target.value })} rows={3} className="w-full p-2.5 border border-slate-200 rounded-xl text-sm font-bold text-slate-900" />
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={q.lessonId ?? ''}
@@ -211,7 +211,7 @@ export const ConvertOldExamTool: React.FC<ConvertOldExamToolProps> = ({ onNaviga
               </div>
               <details>
                 <summary className="font-bold text-slate-600 cursor-pointer">نموذج الإجابة والمعايير</summary>
-                {q.modelAnswer && <p className="mt-2 text-slate-600 whitespace-pre-wrap">{q.modelAnswer}</p>}
+                {q.modelAnswer && <p dir="auto" className="mt-2 text-slate-600 whitespace-pre-wrap">{q.modelAnswer}</p>}
                 <ul className="mt-2 list-disc list-inside text-slate-600">
                   {q.criteria.map((c, j) => (
                     <li key={j}>

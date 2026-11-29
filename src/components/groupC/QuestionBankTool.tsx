@@ -229,12 +229,12 @@ export const QuestionBankTool: React.FC<QuestionBankToolProps> = ({ onNavigate }
                     <span className="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">{DIFF_LABEL[q.difficulty]}</span>
                     <span className="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">{q.maxScore} درجات</span>
                   </div>
-                  <p className="text-sm font-bold text-slate-900 leading-relaxed whitespace-pre-wrap">{q.text}</p>
+                  <p dir="auto" className="text-sm font-bold text-slate-900 leading-relaxed whitespace-pre-wrap">{q.text}</p>
                   {q.outcome && <p className="text-[11px] text-slate-500">الناتج: {q.outcome}</p>}
                   {(q.modelAnswer || q.criteria.length > 0) && (
                     <details className="text-xs">
                       <summary className="font-bold text-slate-600 cursor-pointer">نموذج الإجابة والمعايير</summary>
-                      {q.modelAnswer && <p className="mt-2 text-slate-600 whitespace-pre-wrap">{q.modelAnswer}</p>}
+                      {q.modelAnswer && <p dir="auto" className="mt-2 text-slate-600 whitespace-pre-wrap">{q.modelAnswer}</p>}
                       <ul className="mt-2 list-disc list-inside text-slate-600">
                         {q.criteria.map((c, i) => (
                           <li key={i}>

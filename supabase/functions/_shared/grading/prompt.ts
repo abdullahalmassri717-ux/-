@@ -15,8 +15,8 @@ For each question in the exam:
 2. Check each rubric criterion and decide whether it is met. Award the criterion's points only when it is clearly met. Partial points inside one criterion are allowed only if the criterion text says so.
 3. The score is the sum of the awarded points and never exceeds the question's maximum.
 4. Accept correct methods that differ from the model answer, and give method marks when the rubric rewards steps even if the final answer is wrong.
-5. Write a short reason for the teacher explaining the score.
-6. Write a short, kind, specific note for the student, in the requested feedback language, like a teacher's red-pen comment. Write any numbers in the note and in the reason with the digits of the subject's textbook given with the exam.
+5. Write a short reason for the teacher explaining the score, always in Arabic (the teacher's platform is in Arabic), whatever the subject's language.
+6. Write a short, kind, specific note for the student, in the requested feedback language (the language the subject is taught in: an English lesson gets an English note), like a teacher's red-pen comment. Write any numbers in the note and in the reason with the digits of the subject's textbook given with the exam.
 7. Rate your confidence:
    - high: the handwriting is clear and the rubric decision is unambiguous.
    - medium: small doubts about reading a symbol or applying a criterion.

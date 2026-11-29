@@ -8,6 +8,7 @@ import { BILLING_LOCK_MESSAGE, billingLock } from '../_shared/billingLock.ts';
 import { aiExhausted, countAiRequest, FREE_TRIAL_TASKS, trialQuota } from '../_shared/trialQuota.ts';
 import { ClaudeToolModel, EscalatingToolModel, ToolError, toolConfigFromEnv, type Usage } from '../_shared/aiTools/model.ts';
 import { asNumerals } from '../_shared/numerals.ts';
+import { asLanguage } from '../_shared/subjectLanguage.ts';
 import {
   assistantChat,
   extractExam,
@@ -61,12 +62,15 @@ async function loadLessons(db: SupabaseClient, lessonIds: string[], subjectId: s
 }
 
 async function subjectInfo(db: SupabaseClient, subjectId: string) {
-  const { data } = await db.from('subjects').select('name, numerals, grades(name)').eq('id', subjectId).maybeSingle();
+  const { data } = await db.from('subjects').select('name, numerals, language, grades(name)').eq('id', subjectId).maybeSingle();
   if (!data) throw new ToolError('Subject not visible', 'المادة غير متاحة.', 404);
-  const row = data as { name: string; numerals: string | null; grades: { name: string } | { name: string }[] | null };
+  const row = data as { name: string; numerals: string | null; language: string | null; grades: { name: string } | { name: string }[] | null };
   const grade = Array.isArray(row.grades) ? row.grades[0] : row.grades;
   // Arabic or Western digits, as in the subject's textbook (set per subject by the platform admin).
-  return { subjectName: row.name, gradeName: grade?.name ?? '', numerals: asNumerals(row.numerals) };
+  // Taught in Arabic, English, French… as in the textbook (also set per subject).
+  const language = asLanguage(row.language);
+  // A subject taught in a Latin-script language never gets Arabic digits or letters.
+  return { subjectName: row.name, gradeName: grade?.name ?? '', numerals: language === 'ar' ? asNumerals(row.numerals) : ('latin' as const), language };
 }
 
 Deno.serve(async (req) => {
@@ -217,7 +221,7 @@ Deno.serve(async (req) => {
           if (!pages.length) return json({ error: 'أرفق صورة واحدة على الأقل للورقة.' }, 400);
           const { data: list } = await db.from('lessons').select('id, units!inner(subject_id)').eq('units.subject_id', subjectId).limit(200);
           const lessons = await loadLessons(db, ((list ?? []) as { id: string }[]).map((l) => l.id), subjectId);
-          const result = await extractExam(model, config, { pages, lessons: lessons.map((l) => ({ ...l, content: '' })), numerals: info.numerals });
+          const result = await extractExam(model, config, { pages, lessons: lessons.map((l) => ({ ...l, content: '' })), numerals: info.numerals, language: info.language });
           await log(result.usage);
           return json(result.data);
         }

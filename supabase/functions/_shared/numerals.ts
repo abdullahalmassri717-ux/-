@@ -20,11 +20,18 @@ const AR = '٠١٢٣٤٥٦٧٨٩';
 const FA = '۰۱۲۳۴۵۶۷۸۹';
 const VARS: Record<string, string> = { x: 'س', y: 'ص', z: 'ع', a: 'أ', b: 'ب', c: 'ج' };
 
-/** One instruction for the model, in Arabic, matching the subject's textbook. */
-export function numeralsInstruction(n: Numerals): string {
-  return n === 'latin'
-    ? 'الأرقام والرموز: اكتب كل الأرقام بالأرقام الإنجليزية (0 1 2 3 4 5 6 7 8 9) والرموز والوحدات والمعادلات بالحروف اللاتينية (مثل x وm/s وH2O)، كما في كتاب هذه المادة، مع بقاء الكلام بالعربية.'
-    : 'الأرقام والرموز: اكتب كل الأرقام بالأرقام العربية (٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩) لا الإنجليزية، والرموز والمتغيرات بالحروف العربية كما في كتاب هذه المادة (س، ص، ع، أ/ب، ق(س)، جا، جتا، لو)، ولا تستخدم x أو y أو a/b أبداً. الصيغ الكيميائية مثل H2O تبقى كما هي.';
+/**
+ * One instruction for the model, in Arabic, matching the subject's textbook:
+ * digits, then symbols and formulas copied from the lessons themselves, since
+ * the same science uses Arabic symbols in one grade and Latin ones in another.
+ */
+export function numeralsInstruction(n: Numerals, language = 'ar'): string {
+  const digits =
+    n === 'latin'
+      ? `الأرقام والرموز: اكتب كل الأرقام بالأرقام الإنجليزية (0 1 2 3 4 5 6 7 8 9) والرموز والوحدات والمعادلات بالحروف اللاتينية (مثل x وm/s وH2O)، كما في كتاب هذه المادة${language === 'ar' ? '، مع بقاء الكلام بالعربية' : ''}.`
+      : 'الأرقام والرموز: اكتب كل الأرقام بالأرقام العربية (٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩) لا الإنجليزية، والرموز والمتغيرات بالحروف العربية كما في كتاب هذه المادة (س، ص، ع، أ/ب، ق(س)، جا، جتا، لو)، ولا تستخدم x أو y أو a/b أبداً. الصيغ الكيميائية مثل H2O تبقى كما هي.';
+  return `${digits}
+القوانين والرموز: انقلها كما وردت في محتوى الدروس المعطاة لهذا الصف حرفياً (نفس الحروف ونفس الوحدات ونفس طريقة الكتابة)، ولا تستبدلها برموز مرحلة أخرى. محتوى الدروس مستخرج آلياً من الكتاب وقد تكون أرقامه مكتوبة بشكل مختلف، فاتبع قاعدة الأرقام أعلاه.`;
 }
 
 /**
