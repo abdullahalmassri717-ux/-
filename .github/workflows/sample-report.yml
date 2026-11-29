@@ -83,7 +83,7 @@ jobs:
           [ -n "$uid" ] || { echo "::error::owner account not found"; exit 1; }
           sid=$(cat /proc/sys/kernel/random/uuid); rt=$(openssl rand -base64 32 | tr -dc 'A-Za-z0-9' | head -c 12)
           echo "::add-mask::$rt"
-          db "insert into auth.sessions (id, user_id, created_at, updated_at, aal) values ('$sid', '$uid', now(), now(), 'aal1');
+          db "insert into auth.sessions (id, user_id, created_at, updated_at, aal, user_agent) values ('$sid', '$uid', now(), now(), 'aal1', 'sample-report');
               insert into auth.refresh_tokens (instance_id, token, user_id, revoked, created_at, updated_at, session_id)
               values ('00000000-0000-0000-0000-000000000000', '$rt', '$uid', false, now(), now(), '$sid');" >/dev/null
           { echo "TMP_SESSION=$sid"; echo "DEMO_UID=$uid"; } >> "$GITHUB_ENV"
@@ -162,7 +162,8 @@ jobs:
         if: always() && env.TMP_SESSION != ''
         run: |
           db() { docker run --rm -e PGPASSWORD postgres:17 psql "host=$DB_HOST port=5432 user=postgres.$PROJECT_REF dbname=postgres sslmode=require" -Atc "$1"; }
-          db "delete from auth.refresh_tokens where session_id = '$TMP_SESSION'" >/dev/null
-          db "delete from auth.sessions where id = '$TMP_SESSION'" >/dev/null
+          # Every session this workflow made (tagged), plus one left by a failed run on 2026-11-29.
+          db "delete from auth.refresh_tokens where session_id in (select id from auth.sessions where user_agent = 'sample-report' or id = '3961c485-1a95-456b-b148-87a891173421')" >/dev/null
+          db "delete from auth.sessions where user_agent = 'sample-report' or id = '3961c485-1a95-456b-b148-87a891173421'" >/dev/null
           [ -n "${DEMO_UID:-}" ] && db "delete from public.memberships where organization_id = '$ORG' and user_id = '$DEMO_UID'" >/dev/null
           echo "Temporary session removed; the owner's account is not a member of the sample school."
