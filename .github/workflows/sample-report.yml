@@ -24,19 +24,49 @@ on:
         description: 'optional: keep an old link alive, e.g. 03aa381c4177'
         required: false
         default: ''
+      step:
+        description: 'run (default) or prepare (prints a public key to encrypt a Supabase access token)'
+        required: false
+        default: 'run'
+      prepare_run_id:
+        description: 'with ciphertext: run id of the prepare run'
+        required: false
+        default: ''
+      ciphertext:
+        description: 'optional: Supabase access token encrypted with the prepare key (base64, RSA-OAEP-SHA256); enables photos + SMS without demo numbers'
+        required: false
+        default: ''
   push:
     branches: ['claude/**']
     paths: ['.github/workflows/sample-report.yml', 'scripts/sample-report/**']
 
 permissions:
   contents: read
+  actions: write
 
 concurrency:
   group: sample-report
   cancel-in-progress: false
 
 jobs:
+  prepare:
+    if: inputs.step == 'prepare'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Make key pair
+        run: |
+          mkdir -p ~/tokkey && cd ~/tokkey
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out priv.pem 2>/dev/null
+          openssl pkey -in priv.pem -pubout -out pub.pem
+          echo "PUBLIC KEY (safe to share):"; cat pub.pem
+      - name: Keep private half
+        uses: actions/cache/save@v4
+        with:
+          path: ~/tokkey/priv.pem
+          key: sample-keypair-${{ github.run_id }}
+
   report:
+    if: inputs.step != 'prepare'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -70,6 +100,7 @@ jobs:
       # so the hidden demo school stays in the owner's org list), but paper photos and the SMS are skipped.
       - name: Sign in as the demo school owner
         id: signin
+        if: inputs.ciphertext == ''
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -88,6 +119,40 @@ jobs:
           tok=$(jq -r .access_token /tmp/v.json); uid=$(jq -r .user.id /tmp/v.json); rm -f /tmp/v.json
           echo "::add-mask::$tok"
           { echo "ANON=$anon"; echo "USER_TOKEN=$tok"; echo "DEMO_UID=$uid"; } >> "$GITHUB_ENV"
+
+      # With a Supabase access token: use the project's server key for this run only (never printed),
+      # instead of a demo sign-in, so photos are stored and the SMS is sent.
+      - name: Restore private half
+        if: inputs.ciphertext != ''
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/tokkey/priv.pem
+          key: sample-keypair-${{ inputs.prepare_run_id }}
+          fail-on-cache-miss: true
+      - name: Server key from the access token
+        if: inputs.ciphertext != ''
+        env:
+          CIPHERTEXT: ${{ inputs.ciphertext }}
+        run: |
+          set -euo pipefail
+          tok=$(printf %s "$CIPHERTEXT" | base64 -d | openssl pkeyutl -decrypt -inkey ~/tokkey/priv.pem \
+            -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 | tr -d '[:space:]')
+          rm -f ~/tokkey/priv.pem
+          echo "::add-mask::$tok"
+          code=$(curl -sS -o /tmp/k.json -w '%{http_code}' "https://api.supabase.com/v1/projects/$PROJECT_REF/api-keys?reveal=true" -H "Authorization: Bearer $tok")
+          echo "api-keys HTTP $code"; [ "$code" = 200 ] || { head -c 200 /tmp/k.json; exit 1; }
+          svc=$(jq -r '[.[] | select(.name == "service_role")][0].api_key // empty' /tmp/k.json)
+          anon=$(jq -r '[.[] | select(.name == "anon")][0].api_key // empty' /tmp/k.json)
+          rm -f /tmp/k.json
+          [ -n "$svc" ] && [ -n "$anon" ] || { echo "::error::keys not found"; exit 1; }
+          echo "::add-mask::$svc"
+          { echo "ANON=$anon"; echo "USER_TOKEN=$svc"; } >> "$GITHUB_ENV"
+          echo "Server key ready for this run."
+      - name: Clean up key cache
+        if: always() && inputs.prepare_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh cache delete "sample-keypair-${{ inputs.prepare_run_id }}" --repo "$GITHUB_REPOSITORY" || true
 
       - name: Build the sample report
         run: |
