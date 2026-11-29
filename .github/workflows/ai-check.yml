@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'full = try every tool; diag = only print recent AI runs and errors; gen = time a big exam generation'
+        description: 'full = try every tool; diag = only print recent AI runs and errors; gen = time a big exam generation; sources = teacher sources (AI training) end to end'
         required: false
         default: full
       prepare_run_id:
@@ -133,6 +133,11 @@ jobs:
             [ -n "$anon" ] && break
           done
           [ -n "$anon" ] || { echo "::error::public key not found"; exit 1; }
+          # The demo numbers were removed from the test-number list on 2026-11-26. Asking for a code
+          # for a number that is not a test number sends a REAL SMS, so stop unless it is still listed.
+          n=$(docker run --rm -e PGPASSWORD postgres:17 psql "host=$DB_HOST port=5432 user=postgres.$PROJECT_REF dbname=postgres sslmode=require" -Atc \
+            "select count(*) from auth.users where phone = '970599990001'")
+          [ "$n" = 1 ] || { echo "::error::demo number 0599990001 no longer exists; not sending a code (it would be a real SMS)"; exit 1; }
           curl -sS -o /dev/null -w 'otp HTTP %{http_code}\n' -X POST "$SUPA/auth/v1/otp" -H "apikey: $anon" \
             -H 'content-type: application/json' --data '{"phone":"+970599990001"}'
           code=$(curl -sS -o /tmp/v.json -w '%{http_code}' -X POST "$SUPA/auth/v1/verify" -H "apikey: $anon" \
@@ -200,6 +205,35 @@ jobs:
             echo "### $n questions: HTTP $code in $(( $(date +%s) - t0 ))s"; head -c 400 /tmp/r.json; echo; echo
           done
           db "select created_at, ok, model, input_tokens, output_tokens from public.ai_tool_runs where task = 'generate_questions' order by created_at desc limit 8"
+
+      - name: Teacher sources (تدريب الذكاء على مصادري)
+        if: inputs.mode == 'sources'
+        run: |
+          set -uo pipefail
+          rest() { curl -sS "$@" -H "apikey: $ANON" -H "Authorization: Bearer $USER_TOKEN" -H 'content-type: application/json'; }
+          echo "### save a source as the teacher (RLS)"
+          rest -o /tmp/s.json -w 'insert HTTP %{http_code}\n' -X POST "$SUPA/rest/v1/teacher_sources" -H 'Prefer: return=representation' \
+            --data "{\"organization_id\":\"$ORG\",\"subject_id\":\"$SUBJ\",\"title\":\"فحص المصادر (يُحذف)\",\"kind\":\"worksheet\",\"content\":\"ورقة عمل الأستاذ. أسلوبي في الامتحانات: أبدأ نص كل سؤال بعبارة «يا بطل،» وأجعل المسائل عن سوق مدينة غزة وأسعار البرتقال.\"}"
+          src=$(jq -r '.[0].id // empty' /tmp/s.json); [ -n "$src" ] || { cat /tmp/s.json; exit 1; }
+          echo "SRC=$src" >> "$GITHUB_ENV"
+          rest "$SUPA/rest/v1/teacher_sources?select=id,title,user_id" | head -c 300; echo
+          echo "### generate 3 questions using the source"
+          t0=$(date +%s)
+          code=$(rest -o /tmp/r.json -w '%{http_code}' --max-time 150 -X POST "$SUPA/functions/v1/ai-tools" \
+            --data "{\"task\":\"generate_questions\",\"organizationId\":\"$ORG\",\"subjectId\":\"$SUBJ\",\"groupId\":\"$GRP\",\"lessonIds\":[\"$LESSON\"],\"count\":3,\"difficulty\":\"easy\",\"sourceIds\":[\"$src\"],\"totalScore\":6}")
+          echo "HTTP $code in $(( $(date +%s) - t0 ))s"
+          jq -r '.questions[]?.text, "rejected: \(.rejected | length)"' /tmp/r.json || head -c 600 /tmp/r.json
+          n=$(jq '[.questions[]?.text | select(test("يا بطل"))] | length' /tmp/r.json)
+          total=$(jq '.questions | length' /tmp/r.json)
+          echo "questions following the teacher's style: $n of $total"
+          [ "$code" = 200 ] && [ "$n" -ge 1 ] && echo "sources generation OK ($n/$total in teacher style)" >> /tmp/summary.txt || echo "sources generation FAILED" >> /tmp/summary.txt
+          echo "### read a photographed page (read_source)"
+          img=$(base64 -w0 scripts/ai-check/paper.png)
+          code=$(rest -o /tmp/r2.json -w '%{http_code}' --max-time 150 -X POST "$SUPA/functions/v1/ai-tools" \
+            --data @- <<<"{\"task\":\"read_source\",\"organizationId\":\"$ORG\",\"pages\":[{\"data\":\"$img\",\"mediaType\":\"image/png\"}]}")
+          echo "HTTP $code"; head -c 600 /tmp/r2.json; echo
+          [ "$code" = 200 ] && echo "read_source OK" >> /tmp/summary.txt || echo "read_source FAILED ($code)" >> /tmp/summary.txt
+          rest -o /dev/null -w 'delete HTTP %{http_code}\n' -X DELETE "$SUPA/rest/v1/teacher_sources?id=eq.$src"
 
       - name: Try every AI tool
         if: inputs.mode == 'full'
@@ -272,4 +306,5 @@ jobs:
           fi
           [ -n "${ASM:-}" ] && db "delete from public.assessments where id = '$ASM'" || true
           [ -n "${TEMP_GRP:-}" ] && db "delete from public.groups where id = '$TEMP_GRP'" || true
+          [ -n "${SRC:-}" ] && db "delete from public.teacher_sources where id = '$SRC'" || true
           echo "== Summary =="; cat /tmp/summary.txt 2>/dev/null || true

@@ -24,10 +24,10 @@ export const AIToolsHubPage: React.FC<AIToolsHubPageProps> = ({ onNavigate, onOp
   const tools = [
     {
       id: 'C_FILES' as ScreenId,
-      title: 'ملفاتي (المراجع وأوراق العمل)',
-      desc: 'ارفع ملخصاتك وأسئلتك الخاصة واربطها بدروس المنهاج ليعتمد عليها الذكاء الاصطناعي في التوليد والتصحيح.',
-      phase: 'soon',
-      badge: 'قريباً',
+      title: 'تدريب الذكاء على مصادري',
+      desc: 'ارفع ملخصاتك وأوراق عملك وامتحاناتك السابقة (PDF أو Word أو صور) واربطها بالدروس، ليعتمد عليها الذكاء الاصطناعي عند توليد امتحاناتك.',
+      phase: 'available',
+      badge: 'متاح الآن',
       icon: FileText,
     },
     {

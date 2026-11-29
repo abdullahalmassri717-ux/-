@@ -53,7 +53,31 @@ export interface GenerateInput {
   avoid?: string[];
   /** The marks the generated questions must add up to. */
   totalScore?: number;
+  /** The teacher's own sources to use («تدريب الذكاء على مصادري»). */
+  sourceIds?: string[];
 }
+
+export type SourceKind = 'summary' | 'worksheet' | 'notes' | 'exam' | 'other';
+
+/** A teacher's own material for the AI, kept as text (the original file is not stored). */
+export interface TeacherSource {
+  id: string;
+  subjectId: string;
+  /** Empty = the whole subject. */
+  lessonIds: string[];
+  title: string;
+  kind: SourceKind;
+  origin: 'typed' | 'file' | 'ai_read';
+  fileName: string | null;
+  content: string;
+  useInGeneration: boolean;
+  createdAt: string;
+}
+
+export type SourceInput = Omit<TeacherSource, 'id' | 'createdAt'>;
+
+/** Longest text kept for one source (the database refuses more). */
+export const SOURCE_MAX_CHARS = 60000;
 
 export interface StudyPlan {
   days: { day: number; lessonId: string | null; task: string; minutes: number }[];
@@ -85,6 +109,12 @@ export interface AiStore {
   aiAssistant(turns: { role: 'user' | 'assistant'; text: string }[]): Promise<string>;
   /** What each column of a student list holds. Rows must already be masked (sampleForAi). */
   aiMapStudentColumns(rows: string[][]): Promise<{ headerRow: number; roles: string[] }>;
+  /** Reads the text of photographed or scanned pages (up to 6 per call). */
+  aiReadSource(pages: PaperPage[]): Promise<{ text: string; readable: boolean }>;
+  /** This teacher's own sources (only theirs, never a colleague's). */
+  listSources(subjectId?: string | null): Promise<TeacherSource[]>;
+  saveSource(input: SourceInput, id?: string): Promise<TeacherSource>;
+  deleteSource(id: string): Promise<void>;
   listBank(subjectId: string | null): Promise<BankQuestion[]>;
   addBankQuestions(items: NewBankQuestion[]): Promise<number>;
   deleteBankQuestion(id: string): Promise<void>;
@@ -170,6 +200,43 @@ export function createSupabaseAi(db: SupabaseClient, orgId: string): AiStore {
     aiExtractExam: (subjectId, pages) =>
       call('extract_exam', { subjectId, pages: pages.map((p) => ({ data: p.base64, mediaType: p.mediaType })) }),
     aiSuggestRubric: (input) => call('suggest_rubric', { ...input }),
+    aiReadSource: (pages) => call('read_source', { pages: pages.map((p) => ({ data: p.base64, mediaType: p.mediaType })) }),
+
+    async listSources(subjectId) {
+      let q = db
+        .from('teacher_sources')
+        .select(SOURCE_COLUMNS)
+        .eq('organization_id', orgId)
+        .order('created_at', { ascending: false })
+        .limit(200);
+      if (subjectId) q = q.eq('subject_id', subjectId);
+      const { data, error } = await q;
+      if (error) fail(error, 'تعذّر تحميل مصادرك.');
+      return ((data ?? []) as SourceRow[]).map(sourceFromRow);
+    },
+
+    async saveSource(input, id) {
+      const row = {
+        subject_id: input.subjectId,
+        lesson_ids: input.lessonIds,
+        title: input.title.trim().slice(0, 200),
+        kind: input.kind,
+        origin: input.origin,
+        file_name: input.fileName?.slice(0, 200) || null,
+        content: input.content.trim().slice(0, SOURCE_MAX_CHARS),
+        use_in_generation: input.useInGeneration,
+      };
+      const res = id
+        ? await db.from('teacher_sources').update(row).eq('id', id).select(SOURCE_COLUMNS).single()
+        : await db.from('teacher_sources').insert({ ...row, organization_id: orgId }).select(SOURCE_COLUMNS).single();
+      if (res.error || !res.data) fail(res.error, 'تعذّر حفظ المصدر.');
+      return sourceFromRow(res.data as SourceRow);
+    },
+
+    async deleteSource(id) {
+      const { error } = await db.from('teacher_sources').delete().eq('id', id);
+      if (error) fail(error, 'تعذّر حذف المصدر.');
+    },
     aiStudyPlan: (subjectId, lessons, days) => call('study_plan', { subjectId, lessons, days }),
     aiParentReply: (input) => call('parent_reply', { ...input }),
     aiMapStudentColumns: (rows) => call('map_student_columns', { rows }),
@@ -273,6 +340,24 @@ export function createSupabaseAi(db: SupabaseClient, orgId: string): AiStore {
   };
 }
 
+const SOURCE_COLUMNS = 'id, subject_id, lesson_ids, title, kind, origin, file_name, content, use_in_generation, created_at';
+type SourceRow = {
+  id: string; subject_id: string; lesson_ids: string[] | null; title: string; kind: SourceKind; origin: TeacherSource['origin'];
+  file_name: string | null; content: string; use_in_generation: boolean; created_at: string;
+};
+const sourceFromRow = (r: SourceRow): TeacherSource => ({
+  id: r.id,
+  subjectId: r.subject_id,
+  lessonIds: r.lesson_ids ?? [],
+  title: r.title,
+  kind: r.kind,
+  origin: r.origin,
+  fileName: r.file_name,
+  content: r.content,
+  useInGeneration: r.use_in_generation,
+  createdAt: r.created_at,
+});
+
 // ----------------------------------------------------------------- demo
 
 const wait = <T,>(v: T, ms = 900) => new Promise<T>((r) => setTimeout(() => r(v), ms));
@@ -318,8 +403,24 @@ function sampleQuestion(lesson: { id: string; title: string; outcomes: string[] 
 export function createDemoAi(): AiStore {
   const lessons = demoLessons();
   const bank: BankQuestion[] = [];
+  const sources: TeacherSource[] = [];
   let seq = 0;
   return {
+    aiReadSource: () =>
+      wait({ text: '(نص تجريبي) في النسخة الحقيقية يقرأ الذكاء الاصطناعي نص الصور هنا، وتستطيع تعديله قبل الحفظ.', readable: true }, 1200),
+    listSources: (subjectId) => wait(sources.filter((x) => !subjectId || x.subjectId === subjectId).map((x) => ({ ...x })), 150),
+    async saveSource(input, id) {
+      const i = id ? sources.findIndex((x) => x.id === id) : -1;
+      const item: TeacherSource = { ...input, id: id ?? `src_${Date.now().toString(36)}_${seq++}`, createdAt: i >= 0 ? sources[i].createdAt : new Date().toISOString() };
+      if (i >= 0) sources[i] = item;
+      else sources.unshift(item);
+      return wait({ ...item }, 200);
+    },
+    async deleteSource(id) {
+      const i = sources.findIndex((x) => x.id === id);
+      if (i >= 0) sources.splice(i, 1);
+      await wait(null, 100);
+    },
     aiPendingGenerate: () => null,
     aiWaitGenerate: () => Promise.reject(new AiError('لا يوجد توليد قيد التشغيل.')),
     aiClearPendingGenerate: () => undefined,

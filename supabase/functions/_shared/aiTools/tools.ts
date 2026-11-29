@@ -17,6 +17,42 @@ export interface LessonContext {
   symbols: string[];
 }
 
+/** Material a teacher added for the AI (summary, worksheet, notes, past exam), already as plain text. */
+export interface TeacherSourceContext {
+  id: string;
+  title: string;
+  kind: string;
+  /** Lessons the teacher linked it to; empty = the whole subject. */
+  lessonIds: string[];
+  content: string;
+}
+
+const SOURCE_KIND: Record<string, string> = {
+  summary: 'ملخص',
+  worksheet: 'ورقة عمل',
+  notes: 'ملاحظات تدريس',
+  exam: 'امتحان سابق',
+  other: 'مرجع',
+};
+
+function renderSources(sources: TeacherSourceContext[]): string {
+  return sources
+    .map((s) => `<teacher_source kind="${SOURCE_KIND[s.kind] ?? 'مرجع'}">\nالعنوان: ${s.title}\n${s.content}\n</teacher_source>`)
+    .join('\n\n');
+}
+
+/** The teacher's sources that belong with these lessons (linked to one of them, or to the whole subject). */
+export function sourcesFor(sources: TeacherSourceContext[] | undefined, lessons: LessonContext[]): TeacherSourceContext[] {
+  if (!sources?.length) return [];
+  const ids = new Set(lessons.map((l) => l.id));
+  return sources.filter((s) => !s.lessonIds.length || s.lessonIds.some((id) => ids.has(id)));
+}
+
+export const SOURCES_RULE = `مصادر المدرّس (داخل وسوم teacher_source) هي ما شرحه ويعتمد عليه هذا المدرّس لهذه الدروس:
+- استفد منها في المحتوى والأمثلة والمصطلحات ومستوى الصعوبة، وقلّد أسلوب أسئلتها وصياغتها إن كانت أوراق عمل أو امتحانات سابقة.
+- لا تنسخ أسئلتها حرفياً: اكتب أسئلة جديدة على نمطها.
+- يبقى كل سؤال مرتبطاً بناتج تعلّم من الدروس المعطاة.`;
+
 export type QuestionType = 'multiple_choice' | 'short_answer' | 'problem_solving' | 'essay';
 
 export interface DraftQuestion {
@@ -151,6 +187,8 @@ export interface GenerateOptions {
   avoid?: string[];
   /** The marks these questions must add up to, chosen by the teacher before generating. */
   totalScore?: number;
+  /** The teacher's own material for these lessons («تدريب الذكاء على مصادري»). */
+  sources?: TeacherSourceContext[];
 }
 
 /**
@@ -200,6 +238,7 @@ export async function generateQuestions(
     [
       `المادة: ${o.subjectName} — الصف: ${o.gradeName}`,
       `الدروس المسموح بها:\n${renderLessons(lessons)}`,
+      sourcesFor(o.sources, lessons).length ? `${SOURCES_RULE}\n\n${renderSources(sourcesFor(o.sources, lessons))}` : '',
       `المطلوب: ${n} أسئلة ${level}. ${purpose}`,
       languageInstruction(o.language),
       numeralsInstruction(o.numerals, o.language),
@@ -219,10 +258,11 @@ export async function generateQuestions(
   const runBatch = async (n: number, lessons: LessonContext[]) => {
     const share = o.totalScore ? Math.round(((o.totalScore * n) / count) * 2) / 2 : undefined;
     const prompt = promptFor(n, lessons, share);
-    const first = await writeAndCheck(model, config, config.mainModel, prompt, lessons, lessonIds, o.numerals, o.language);
+    const sources = sourcesFor(o.sources, lessons);
+    const first = await writeAndCheck(model, config, config.mainModel, prompt, lessons, lessonIds, o.numerals, o.language, sources);
     const strong = config.strongModel;
     if (first.data.questions.length * 2 >= n || !strong || strong === config.mainModel) return first;
-    const second = await writeAndCheck(model, config, strong, prompt, lessons, lessonIds, o.numerals, o.language);
+    const second = await writeAndCheck(model, config, strong, prompt, lessons, lessonIds, o.numerals, o.language, sources);
     const usage = [...first.usage, ...second.usage];
     return second.data.questions.length >= first.data.questions.length ? { ...second, usage } : { ...first, usage };
   };
@@ -250,6 +290,7 @@ async function writeAndCheck(
   lessonIds: Set<string>,
   numerals: Numerals,
   language: SubjectLanguage,
+  sources: TeacherSourceContext[] = [],
 ): Promise<ToolResult<{ questions: DraftQuestion[]; rejected: { text: string; reason: string }[] }>> {
   const o = { lessons };
   const gen = await model.json({
@@ -272,7 +313,11 @@ async function writeAndCheck(
     content: [
       {
         type: 'text',
-        text: `الدروس:\n${renderLessons(o.lessons)}\n\nالأسئلة:\n${drafts.map((q, i) => `[${i}] ${q.text}`).join('\n')}`,
+        text: `الدروس:\n${renderLessons(o.lessons)}${
+          sources.length
+            ? `\n\nمواد شرحها المدرّس لهذه الدروس (تُعدّ من محتوى الدروس، فالسؤال المبني عليها داخل الدروس ما دام يقيس ناتج تعلّم منها):\n${renderSources(sources)}`
+            : ''
+        }\n\nالأسئلة:\n${drafts.map((q, i) => `[${i}] ${q.text}`).join('\n')}`,
       },
     ],
     schema: CheckSchema,
@@ -534,4 +579,37 @@ roles: مصفوفة بطول عدد الأعمدة (${width})، دور لكل ع
   const roles = Array.from({ length: width }, (_, i) => res.data.roles[i] ?? 'ignore');
   const headerRow = res.data.header_row >= 0 && res.data.header_row <= 2 ? res.data.header_row : -1;
   return { data: { headerRow, roles }, usage: [res.usage] };
+}
+
+const ReadSourceSchema = z.object({ readable: z.boolean(), text: z.string() });
+
+/**
+ * Copies the text of photographed or scanned pages (a summary, worksheet or
+ * old exam) so the teacher can keep it as a source for the AI. Only text: no
+ * questions are made here.
+ */
+export async function readSource(
+  model: ToolModel,
+  config: ToolModelConfig,
+  o: { pages: Extract<ContentPart, { type: 'image' }>[] },
+): Promise<ToolResult<{ text: string; readable: boolean }>> {
+  const ask = (m: string) =>
+    model.json({
+      model: m,
+      effort: 'low',
+      system: `أنت تنسخ نص صفحات تعليمية مصوّرة (ملخص، ورقة عمل، امتحان، ملاحظات مدرّس) كما هو بلغته الأصلية، دون ترجمة ولا تلخيص.
+- حافظ على ترتيب الصفحات والعناوين والترقيم والأسئلة والخيارات.
+- اكتب المعادلات والرموز نصاً مفهوماً (مثل x^2 أو √).
+- صِف الرسم أو الجدول المهم بسطر قصير بين قوسين [ ].
+- إذا كانت الصور غير مقروءة اجعل readable = false.`,
+      content: [...o.pages, { type: 'text', text: 'انسخ نص هذه الصفحات بالترتيب.' }],
+      schema: ReadSourceSchema,
+    });
+  let res = await ask(config.mainModel);
+  const usage = [res.usage];
+  if ((!res.data.readable || !res.data.text.trim()) && config.strongModel && config.strongModel !== config.mainModel) {
+    res = await ask(config.strongModel);
+    usage.push(res.usage);
+  }
+  return { data: { text: res.data.text.trim(), readable: res.data.readable && !!res.data.text.trim() }, usage };
 }

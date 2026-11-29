@@ -657,4 +657,48 @@ select tests.eq((select count(*) from public.claim_pending_pushes(50) where endp
 select tests.eq((select count(*) from public.claim_pending_pushes(50)), 0::bigint, 'الإشعارات: ولا يرسل مرتين');
 rollback;
 
+-- تدريب الذكاء على مصادري: المصدر خاص بالمدرّس الذي أضافه فقط، داخل جهته
+begin;
+create or replace function tests.any_subject() returns uuid
+language sql stable security definer set search_path = '' as $$ select id from public.subjects order by id limit 1 $$;
+select tests.login('+970590000011');
+set local role authenticated;
+insert into public.teacher_sources (organization_id, subject_id, title, kind, content)
+values (tests.org('school'), tests.any_subject(), 'ملخص الوحدة', 'summary', 'نص المصدر');
+select tests.eq((select count(*) from public.teacher_sources), 1::bigint, 'المصادر: المدرّس يضيف مصدره ويراه');
+select tests.eq((select user_id from public.teacher_sources), tests.uid('+970590000011'), 'المصادر: يُسجّل باسم من أضافه');
+select tests.throws($q$insert into public.teacher_sources (organization_id, user_id, subject_id, title, content)
+  values (tests.org('school'), tests.uid('+970590000012'), tests.any_subject(), 'x', 'x')$q$, 'المصادر: لا يضيف باسم زميله');
+select tests.throws($q$insert into public.teacher_sources (organization_id, subject_id, title, content)
+  values (tests.org('individual_teacher'), tests.any_subject(), 'x', 'x')$q$, 'المصادر: لا يضيف في جهة ليس عضواً فيها');
+update public.teacher_sources set user_id = tests.uid('+970590000012'), organization_id = tests.org('individual_teacher');
+select tests.eq((select count(*) from public.teacher_sources where user_id = tests.uid('+970590000011') and organization_id = tests.org('school')), 1::bigint, 'المصادر: لا يُنقل لمدرّس أو جهة أخرى');
+reset role;
+select tests.login('+970590000012');
+set local role authenticated;
+select tests.eq((select count(*) from public.teacher_sources), 0::bigint, 'المصادر: الزميل لا يرى مصادر غيره');
+update public.teacher_sources set title = 'تغيير';
+delete from public.teacher_sources;
+reset role;
+select tests.eq((select title from public.teacher_sources), 'ملخص الوحدة', 'المصادر: الزميل لا يعدّل ولا يحذف');
+select tests.login('+970590000002');
+set local role authenticated;
+select tests.eq((select count(*) from public.teacher_sources), 0::bigint, 'المصادر: مدير المدرسة لا يرى مصادر المعلم');
+reset role;
+select tests.login('+970590000014');
+set local role authenticated;
+select tests.throws($q$insert into public.teacher_sources (organization_id, subject_id, title, content)
+  values (tests.org('school'), tests.any_subject(), 'x', 'x')$q$, 'المصادر: المعلم الموقوف لا يضيف');
+reset role;
+set local role anon;
+select tests.throws($q$select count(*) from public.teacher_sources$q$, 'المصادر: الزائر لا يقرأ شيئاً');
+reset role;
+update public.platform_settings set value = '{"max_per_teacher": 1}' where key = 'teacher_sources';
+select tests.login('+970590000011');
+set local role authenticated;
+select tests.throws($q$insert into public.teacher_sources (organization_id, subject_id, title, content)
+  values (tests.org('school'), tests.any_subject(), 'ثانٍ', 'x')$q$, 'المصادر: الحد الأقصى لكل مدرّس');
+reset role;
+rollback;
+
 \echo 'كل الفحوص نجحت ✓'
