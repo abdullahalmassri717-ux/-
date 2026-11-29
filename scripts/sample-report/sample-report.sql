@@ -6,7 +6,7 @@
 -- المتغيرات: :phone (رقم ولي الأمر +970...)، :uid (مستخدم الرقم التجريبي 0599990003، مالك الجهة).
 -- ============================================================================
 \set ON_ERROR_STOP on
-select set_config('sample.phone', :'phone', false), set_config('sample.uid', :'uid', false);
+select set_config('sample.phone', :'phone', false), set_config('sample.uid', :'uid', false), set_config('sample.code', :'code', false);
 
 do $$
 declare
@@ -104,6 +104,11 @@ begin
   from private.weekly_report_rows(o, now(), false) r
   where r.parent_phone is not null;
 end $$;
+
+-- رمز رابط ثابت (اختياري) حتى يبقى رابط قديم يعمل.
+update public.reports set share_code = current_setting('sample.code')
+ where organization_id = 'de300000-0000-4000-8000-0000000000a0' and kind = 'progress'
+   and current_setting('sample.code') ~ '^[0-9a-f]{12,16}$';
 
 -- السطر الأول: معرّف التقرير ورمز رابطه. بعده نص التقرير كما يراه ولي الأمر.
 select r.id || ' ' || r.share_code from public.reports r
