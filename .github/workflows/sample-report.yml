@@ -66,8 +66,8 @@ jobs:
 
       # Demo school owner 0599990003: a Supabase test number with a fixed code, so no SMS for this login.
       # The demo numbers were removed before launch (2026-11-26), so this sign-in may fail. Then the
-      # report and its exams are still built (owned by the owner's account, which is taken out of the
-      # sample school at the end), but paper photos and the SMS are skipped.
+      # report and its exams are still built, owned by the owner's account (an org must keep one owner,
+      # so the hidden demo school stays in the owner's org list), but paper photos and the SMS are skipped.
       - name: Sign in as the demo school owner
         id: signin
         continue-on-error: true
@@ -159,9 +159,3 @@ jobs:
           echo "pause now: $(db "select value::text from public.platform_settings where key = 'reports_paused'")"
           echo "report status: $(db "select status::text || ' ' || coalesce(error, '') from public.reports where id = '$REPORT_ID'")"
 
-      - name: Take the owner out of the sample school
-        if: always() && env.OWNER_FALLBACK == '1'
-        run: |
-          docker run --rm -e PGPASSWORD postgres:17 psql "host=$DB_HOST port=5432 user=postgres.$PROJECT_REF dbname=postgres sslmode=require" -Atc \
-            "delete from public.memberships where organization_id = '$ORG' and user_id = '$DEMO_UID'" >/dev/null
-          echo "done"
