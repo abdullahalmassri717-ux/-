@@ -81,12 +81,12 @@ jobs:
           [ -n "$anon" ] || { echo "::error::public key not found"; exit 1; }
           uid=$(db "select id from auth.users where phone = '$OWNER_PHONE' limit 1")
           [ -n "$uid" ] || { echo "::error::owner account not found"; exit 1; }
-          sid=$(cat /proc/sys/kernel/random/uuid); rt=$(openssl rand -hex 24)
+          sid=$(cat /proc/sys/kernel/random/uuid); rt=$(openssl rand -base64 32 | tr -dc 'A-Za-z0-9' | head -c 12)
           echo "::add-mask::$rt"
           db "insert into auth.sessions (id, user_id, created_at, updated_at, aal) values ('$sid', '$uid', now(), now(), 'aal1');
               insert into auth.refresh_tokens (instance_id, token, user_id, revoked, created_at, updated_at, session_id)
               values ('00000000-0000-0000-0000-000000000000', '$rt', '$uid', false, now(), now(), '$sid');" >/dev/null
-          echo "TMP_SESSION=$sid" >> "$GITHUB_ENV"
+          { echo "TMP_SESSION=$sid"; echo "DEMO_UID=$uid"; } >> "$GITHUB_ENV"
           code=$(curl -sS -o /tmp/v.json -w '%{http_code}' -X POST "$SUPA/auth/v1/token?grant_type=refresh_token" -H "apikey: $anon" \
             -H 'content-type: application/json' --data "{\"refresh_token\":\"$rt\"}")
           echo "token HTTP $code"; [ "$code" = 200 ] || { head -c 300 /tmp/v.json; exit 1; }
@@ -162,6 +162,7 @@ jobs:
         if: always() && env.TMP_SESSION != ''
         run: |
           db() { docker run --rm -e PGPASSWORD postgres:17 psql "host=$DB_HOST port=5432 user=postgres.$PROJECT_REF dbname=postgres sslmode=require" -Atc "$1"; }
-          db "delete from auth.refresh_tokens where session_id = '$TMP_SESSION'; delete from auth.sessions where id = '$TMP_SESSION';
-              delete from public.memberships where organization_id = '$ORG' and user_id = '$DEMO_UID';" >/dev/null
+          db "delete from auth.refresh_tokens where session_id = '$TMP_SESSION'" >/dev/null
+          db "delete from auth.sessions where id = '$TMP_SESSION'" >/dev/null
+          [ -n "${DEMO_UID:-}" ] && db "delete from public.memberships where organization_id = '$ORG' and user_id = '$DEMO_UID'" >/dev/null
           echo "Temporary session removed; the owner's account is not a member of the sample school."
