@@ -11,6 +11,16 @@
   }
 }
 
+/* iPhone zooms the whole page in when a text box with text smaller than 16px is
+   tapped. On iPhone/iPad only, text boxes use 16px so the page stays as it is. */
+@supports (-webkit-touch-callout: none) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
 /* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
