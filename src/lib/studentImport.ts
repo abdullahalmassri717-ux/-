@@ -78,6 +78,7 @@ const STUDENT_HEAD = /طالب|student/i;
 const SECTION_HEAD = /شعب|section|division|فصل|الفوج|فوج/i;
 const GRADE_HEAD = /صف|grade|class|مستوى|level/i;
 const STAGE_HEAD = /مرحل|stage/i;
+const OTHER_HEAD = /ملاحظ|مالحظ|note|remark|تاريخ|ميلاد|birth|date|عنوان|address|سكن|الجنس|gender|ديان|جنسي|العمر|\bage\b|بريد|email|توقيع/i;
 const ID_HEAD = /هوي|^id$|identity|رقم الطالب|رقم الجلوس|الرقم المدرسي|serial|^م$|^#$|^ت$|^الرقم$|^رقم$|^no\.?$|التسلسل|تسلسل/i;
 
 /** Splits pasted text (tab, comma or semicolon separated) into cells. */
@@ -196,6 +197,8 @@ export function guessColumns(rows: string[][]): ColumnGuess {
 
     // Serial numbers and ID numbers: not students' data we keep.
     if (h && ID_HEAD.test(h) && !PHONE_HEAD.test(h)) continue;
+    // Notes, birth date, address, gender…: not kept either.
+    if (h && OTHER_HEAD.test(h) && !PHONE_HEAD.test(h) && !NAME_HEAD.test(h)) continue;
     if (share(i, isInt) >= 0.9 && mobile < 0.6) {
       const nums = v.map((c) => Number(toLatinDigits(c)));
       const counting = nums.length >= 3 && nums.every((n, k) => k === 0 || n === nums[k - 1] + 1);
@@ -310,8 +313,11 @@ export function applyColumns(rows: string[][], map: ColumnMap): ImportedStudent[
 
   return body
     .map((r) => {
-      let grade = gradeCol === undefined ? null : gradeNumber(cell(r, gradeCol));
       let section = sectionCol === undefined ? '' : sectionOf(cell(r, sectionCol));
+      // A grade column may also hold the section ("التاسع أ", "9/2").
+      const gradeSplit = gradeCol === undefined ? null : splitCombined(cell(r, gradeCol));
+      let grade = gradeSplit ? (gradeSplit.grade ?? gradeNumber(cell(r, gradeCol))) : null;
+      if (!section && gradeSplit?.section) section = gradeSplit.section;
       // Label parts in the file's own column order, with grade and section written the same way every time.
       const parts: { col: number; text: string }[] = [];
       for (const i of classCols) {
@@ -338,7 +344,7 @@ export function applyColumns(rows: string[][], map: ColumnMap): ImportedStudent[
         section,
       };
     })
-    .filter((s) => s.name && !looksLikePhone(s.name) && !/^\d+$/.test(s.name) && !(NAME_HEAD.test(s.name) && s.name.length <= 15));
+    .filter((s) => s.name && !looksLikePhone(s.name) && !/^\d+$/.test(s.name) && !(NAME_HEAD.test(s.name) && s.name.length <= 15) && !NOT_A_NAME.test(s.name));
 }
 
 /** Guess the columns and read the students in one go. */
@@ -395,4 +401,179 @@ export function classesIn(students: ImportedStudent[]): { label: string; count: 
   const m = new Map<string, number>();
   for (const s of students) if (s.classLabel) m.set(s.classLabel, (m.get(s.classLabel) ?? 0) + 1);
   return [...m].map(([label, count]) => ({ label, count }));
+}
+
+// ---------------------------------------------------------------------------
+// Tidying a list from any file before reading it
+//
+// Lists come from Word, PDF, photos, old Excel files and ministry exports, not
+// only from a clean Excel sheet. They often have a title on top ("كشف أسماء
+// طلاب الصف التاسع أ"), the header row repeated on each page, empty columns, a
+// signature line at the bottom, or one student per line with no columns at all
+// ("1- أحمد محمد علي 0599123456"). tidyStudentRows() turns all of that into one
+// plain table that guessColumns() can read.
+
+/** Lines that are never a student: signatures, totals, page numbers. */
+const NOT_A_NAME = /توقيع|مدير|المدير|مربي|المربي|ختم|المجموع|مجموع|عدد الطلاب|العدد الكلي|إجمالي|اجمالي|صفحة\s*\d|^page\s*\d/i;
+
+/** A title line that names the class: "كشف أسماء الصف التاسع (أ)", "الصف السابع - شعبة 2", "Grade 9 B". */
+const CLASS_WORD = /صف|شعب|grade|class|section/i;
+
+/** "الصف التاسع – شعبة أ" from a title or sheet name, or null when it names no grade or section. */
+export function classLabelFrom(text: string): string | null {
+  // "9أ" → "9 أ"
+  const t = toLatinDigits(text).replace(/\s+/g, ' ').trim().replace(/(^|\s)(\d{1,2})([أ-ي])(?![\u0621-\u064A])/g, '$1$2 $3');
+  if (!t) return null;
+  // Start at the word "صف" so "الفصل الأول للصف التاسع" is not read as grade 1.
+  const from = t.search(/(ال)?صف|grade|class/i);
+  const part = from >= 0 ? t.slice(from) : t;
+  const sectionWord = part.match(/شعب[ةه]\s*[:(]?\s*(\d{1,2}|[أ-ي]|[a-z])(?![ء-ي\w])/i);
+  const split = splitCombined(part.replace(/[()[\]{}]/g, ' ').replace(/\s+/g, ' ').trim());
+  const grade = split.grade ?? gradeNumber(part);
+  const section = sectionWord?.[1] ?? split.section;
+  if (grade === null && !sectionWord) return null;
+  return [grade !== null ? gradeName(grade) : '', section ? `شعبة ${section}` : ''].filter(Boolean).join(' – ');
+}
+
+const PHONE_IN_TEXT = /\+?[\d٠-٩][\d٠-٩\s\-]{7,17}[\d٠-٩]/g;
+
+/**
+ * One student per line with no columns ("1- أحمد محمد علي 0599123456",
+ * "سارة خالد - تاسع أ - 0598223344") becomes [name, class, phone, phone].
+ */
+export function splitStudentLine(line: string): string[] {
+  let t = toLatinDigits(line).replace(/\s+/g, ' ').trim();
+  // Leading serial number: "1-", "1.", "1)", "(1)", "1 "
+  t = t.replace(/^\(?\d{1,4}\s*[-.):/\\]?\s+(?=\D)/, '').replace(/^\(?\d{1,4}[-.):/\\]\s*(?=\D)/, '');
+  const phones: string[] = [];
+  t = t.replace(PHONE_IN_TEXT, (m) => {
+    const n = m.replace(/\D/g, '').length;
+    if (n >= 9 && n <= 15) {
+      phones.push(m.trim());
+      return ' | ';
+    }
+    return m;
+  });
+  const parts = t
+    .split(/\s+[-–|/]\s+|\s*\|\s*|،|\t/)
+    .map((p) => p.trim())
+    .filter((p) => p && !/^[-–|/]+$/.test(p));
+  const name = parts.shift() ?? '';
+  return [name, parts.join(' – '), phones[0] ?? '', phones[1] ?? ''];
+}
+
+const isEmptyRow = (r: string[]) => !r.some((c) => c);
+
+/** A row that only names a class (a title): no phone, at most two cells, says "صف" or "شعبة". */
+function titleOf(r: string[]): string | null {
+  const cells = r.filter(Boolean);
+  if (!cells.length || cells.length > 2) return null;
+  const text = cells.join(' ');
+  if (!CLASS_WORD.test(text) || cells.some((c) => digitsOf(c).length >= 7)) return null;
+  return classLabelFrom(text);
+}
+
+export interface RowBlock {
+  /** Sheet name, page or table, when the file has several. */
+  name?: string;
+  rows: string[][];
+}
+
+export interface TidyResult {
+  rows: string[][];
+  /** True when the class of each student came from titles or sheet names (not a column). */
+  classFromTitles: boolean;
+}
+
+/**
+ * Joins the sheets, pages or tables of a file into one clean table: one header
+ * row at the top (when the file has one), no titles or repeated headers, no
+ * empty rows or columns. When the class is only written in titles or sheet
+ * names, it is added as a column «الصف».
+ */
+export function tidyStudentRows(blocks: RowBlock[]): TidyResult {
+  const clean = (r: string[]) => r.map((c) => String(c ?? '').replace(/\s+/g, ' ').trim());
+  let all = blocks.map((b) => ({ ...b, rows: b.rows.map(clean).filter((r) => !isEmptyRow(r)) })).filter((b) => b.rows.length);
+
+  // One student per line (Word, text, PDF lines): split each line into cells.
+  const lines = all.flatMap((b) => b.rows);
+  const singles = lines.filter((r) => r.filter(Boolean).length === 1).length;
+  if (lines.length && singles / lines.length >= 0.6) {
+    all = all.map((b) => ({
+      ...b,
+      rows: b.rows
+        .filter((r) => !(r.filter(Boolean).length === 1 && isHeaderRow(r) && !titleOf(r)))
+        .map((r) => (r.filter(Boolean).length === 1 && !titleOf(r) ? splitStudentLine(r.find(Boolean)!) : r)),
+    }));
+  }
+
+  let header: string[] | null = null;
+  const out: { row: string[]; label: string }[] = [];
+  const sheetLabels = all.length > 1;
+  for (const b of all) {
+    const defaultName = !b.name || /^(sheet|ورقة|page|صفحة|table|جدول)\s*\d*$/i.test(b.name.trim());
+    // A sheet called "9أ" or "الصف السابع" names its class; any other sheet name does when there are several sheets.
+    let label = defaultName ? '' : (classLabelFrom(b.name!) ?? (sheetLabels ? b.name!.trim() : ''));
+    const h = b.rows.slice(0, 15).findIndex(isHeaderRow);
+    b.rows.forEach((r, i) => {
+      if (i === h) {
+        if (!header) header = r;
+        return;
+      }
+      const title = titleOf(r);
+      if (title) {
+        label = title;
+        return;
+      }
+      // Rows above the header are titles and notes (school name, date…).
+      if (i < h) return;
+      // Signatures, totals, page numbers.
+      if (r.filter(Boolean).length <= 2 && NOT_A_NAME.test(r.join(' '))) return;
+      // The header repeated further down (each page of a PDF).
+      if (header && r.join('|') === header.join('|')) return;
+      if (isHeaderRow(r) && r.filter(Boolean).length >= 2) return;
+      out.push({ row: r, label });
+    });
+  }
+
+  let rows = out.map((o) => o.row);
+  if (header) rows = [header, ...rows];
+  // Drop empty columns.
+  const width = Math.max(0, ...rows.map((r) => r.length));
+  const data = header ? rows.slice(1) : rows;
+  const keep = Array.from({ length: width }, (_, i) => i).filter((i) => (data.length ? data : rows).some((r) => r[i]));
+  rows = rows.map((r) => keep.map((i) => r[i] ?? ''));
+
+  // The class only appears in titles or sheet names: add it as a column, unless the table already has one.
+  const labels = new Set(out.map((o) => o.label).filter(Boolean));
+  let classFromTitles = false;
+  if (labels.size) {
+    const roles = guessColumns(rows).map.roles;
+    const body = header ? rows.slice(1) : rows;
+    const hasClassCol = roles.some(
+      (r, i) => r === 'grade' || r === 'section' || (r === 'class' && body.some((x) => classLabelFrom(x[i] ?? ''))),
+    );
+    if (!hasClassCol) {
+      rows = rows.map((r, k) => (header && k === 0 ? [...r, 'الصف'] : [...r, out[k - (header ? 1 : 0)].label]));
+      classFromTitles = true;
+    }
+  }
+  return { rows, classFromTitles };
+}
+
+/** Same student written twice in the file (same name and class): kept once, with any phone number either row had. */
+export function dedupeStudents(list: ImportedStudent[]): { students: ImportedStudent[]; removed: number } {
+  const key = (s: ImportedStudent) =>
+    `${s.name.replace(/\s+/g, ' ').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').trim()}|${s.classLabel}`;
+  const seen = new Map<string, ImportedStudent>();
+  for (const s of list) {
+    const k = key(s);
+    const first = seen.get(k);
+    if (!first) seen.set(k, { ...s });
+    else {
+      if (!first.parentPhone) first.parentPhone = s.parentPhone;
+      if (!first.studentPhone) first.studentPhone = s.studentPhone;
+    }
+  }
+  return { students: [...seen.values()], removed: list.length - seen.size };
 }

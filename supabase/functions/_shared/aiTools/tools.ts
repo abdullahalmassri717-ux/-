@@ -801,6 +801,43 @@ roles: مصفوفة بطول عدد الأعمدة (${width})، دور لكل ع
   return { data: { headerRow, roles }, usage: [res.usage] };
 }
 
+const StudentListSchema = z.object({ readable: z.boolean(), rows: z.array(z.array(z.string())) });
+
+/**
+ * Copies a photographed or scanned list of students (a class register, a
+ * printed or handwritten list) into table rows, exactly as written. The
+ * browser then reads the rows like any Excel file, and the teacher checks the
+ * names before anything is saved.
+ */
+export async function readStudentList(
+  model: ToolModel,
+  config: ToolModelConfig,
+  o: { pages: Extract<ContentPart, { type: 'image' }>[] },
+): Promise<ToolResult<{ rows: string[][]; readable: boolean }>> {
+  const ask = (m: string) =>
+    model.json({
+      model: m,
+      effort: 'low',
+      system: `أنت تنسخ كشف أسماء طلاب مصوّراً (مطبوعاً أو بخط اليد) إلى جدول، كما هو تماماً.
+- كل سطر في الكشف = مصفوفة واحدة في rows، والخلايا بنفس ترتيب أعمدة الكشف من اليمين لليسار.
+- انسخ سطر عناوين الأعمدة كما هو (مثل: م، اسم الطالب، رقم الجوال، الصف، الشعبة) إن وُجد.
+- إذا كان أعلى الصفحة عنوان يذكر الصف أو الشعبة (مثل: كشف أسماء الصف التاسع أ) فضعه سطراً مستقلاً من خلية واحدة قبل الجدول.
+- انسخ الأسماء حرفياً بالإملاء المكتوب، ولا تصحّح ولا تترجم ولا تخترع أسماء. الخلية غير المقروءة اتركها فارغة "".
+- اكتب الأرقام بالأرقام اللاتينية 0-9، وانسخ أرقام الجوال كاملة كما هي.
+- تجاهل التواقيع والأختام والملاحظات الجانبية.
+- إذا لم تكن الصور كشف أسماء أو كانت غير مقروءة اجعل readable = false.`,
+      content: [...o.pages, { type: 'text', text: 'انسخ الكشف سطراً سطراً.' }],
+      schema: StudentListSchema,
+    });
+  // Names must be copied exactly (they are printed on papers and matched later), so the stronger model reads.
+  const res = await ask(config.strongModel || config.mainModel);
+  const rows = res.data.rows
+    .slice(0, 400)
+    .map((r) => r.slice(0, 15).map((c) => c.replace(/\s+/g, ' ').trim().slice(0, 120)))
+    .filter((r) => r.some(Boolean));
+  return { data: { rows, readable: res.data.readable && rows.length > 0 }, usage: [res.usage] };
+}
+
 const ReadSourceSchema = z.object({ readable: z.boolean(), text: z.string() });
 
 /**

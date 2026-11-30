@@ -24,7 +24,7 @@ export class SourceReadError extends Error {}
 // ------------------------------------------------------------- zip (docx/pptx)
 
 /** The files inside a .docx/.pptx (a zip), read with the browser's own decompressor. */
-async function unzip(buf: ArrayBuffer, want: (name: string) => boolean): Promise<Map<string, string>> {
+export async function unzip(buf: ArrayBuffer, want: (name: string) => boolean): Promise<Map<string, string>> {
   const bytes = new Uint8Array(buf);
   const view = new DataView(buf);
   let eocd = -1;

@@ -30,7 +30,7 @@ test('teacher scans an old exam from a PDF', async ({ page }) => {
 test('teacher imports students from an Excel file', async ({ page }) => {
   const errors = watchErrors(page);
   await open(page, '/app/groups');
-  await page.getByRole('button', { name: 'استيراد من Excel' }).click();
+  await page.getByRole('button', { name: 'استيراد قائمة طلاب' }).click();
   await page.locator('input[type=file][accept*=".xlsx"]').setInputFiles(fixture('students.xlsx'));
   await expect(page.getByText('جاهز لاستيراد 2 طالباً')).toBeVisible();
   await page.getByRole('button', { name: 'بدء الاستيراد' }).click();
@@ -41,7 +41,7 @@ test('teacher imports students from an Excel file', async ({ page }) => {
 test('an Excel file with stage and grade columns makes one group per class in one click', async ({ page }) => {
   const errors = watchErrors(page);
   await open(page, '/app/groups');
-  await page.getByRole('button', { name: 'استيراد من Excel' }).click();
+  await page.getByRole('button', { name: 'استيراد قائمة طلاب' }).click();
   await page.locator('input[type=file][accept*=".xlsx"]').setInputFiles(fixture('students-by-class.xlsx'));
   await expect(page.getByText('ملفك مقسّم على 2 صفوف')).toBeVisible();
   await page.getByRole('button', { name: 'أنشئ المجموعات واستورد 3 طالب' }).click();
@@ -53,7 +53,7 @@ test('an Excel file with stage and grade columns makes one group per class in on
 test('a grade written as a number (9) and sections 1–4 make one class per section, after a preview', async ({ page }) => {
   const errors = watchErrors(page);
   await open(page, '/school/classes');
-  await page.getByRole('button', { name: 'استيراد من Excel' }).click();
+  await page.getByRole('button', { name: 'استيراد قائمة طلاب' }).click();
   await page.locator('input[type=file][accept*=".xlsx"]').setInputFiles(fixture('students-grade-number.xlsx'));
   // The preview shows each column and the first students as they will be saved.
   await expect(page.getByLabel('محتوى العمود 2')).toHaveValue('grade');
@@ -69,7 +69,7 @@ test('a grade written as a number (9) and sections 1–4 make one class per sect
 test('a file split by class can still go into existing groups one class at a time', async ({ page }) => {
   const errors = watchErrors(page);
   await open(page, '/app/groups');
-  await page.getByRole('button', { name: 'استيراد من Excel' }).click();
+  await page.getByRole('button', { name: 'استيراد قائمة طلاب' }).click();
   await page.locator('input[type=file][accept*=".xlsx"]').setInputFiles(fixture('students-by-class.xlsx'));
   await page.getByRole('button', { name: 'أو اختر بنفسك مجموعة موجودة لكل صف' }).click();
   await expect(page.getByText('ملفك فيه 2 صفوف')).toBeVisible();
@@ -84,7 +84,7 @@ test('a file split by class can still go into existing groups one class at a tim
 test('a school imports students by class, then gives a teacher a class and subject', async ({ page }) => {
   const errors = watchErrors(page);
   await open(page, '/school/classes');
-  await page.getByRole('button', { name: 'استيراد من Excel' }).click();
+  await page.getByRole('button', { name: 'استيراد قائمة طلاب' }).click();
   await page.locator('input[type=file][accept*=".xlsx"]').setInputFiles(fixture('students-by-class.xlsx'));
   // A school picks no subject here: teachers and subjects come later.
   await expect(page.getByText('شو المواد اللي بتدرّسها')).toHaveCount(0);
@@ -108,7 +108,7 @@ test('a school imports students by class, then gives a teacher a class and subje
 test('a school gives a teacher several classes with one subject in one press', async ({ page }) => {
   const errors = watchErrors(page);
   await open(page, '/school/classes');
-  await page.getByRole('button', { name: 'استيراد من Excel' }).click();
+  await page.getByRole('button', { name: 'استيراد قائمة طلاب' }).click();
   await page.locator('input[type=file][accept*=".xlsx"]').setInputFiles(fixture('students-two-sections.xlsx'));
   await page.getByRole('button', { name: 'أنشئ المجموعات واستورد 2 طالب' }).click();
   await expect(toast(page, /أنشأنا 2 مجموعة/)).toBeVisible();
@@ -126,5 +126,46 @@ test('a school gives a teacher several classes with one subject in one press', a
   await expect(toast(page, /أسندنا 2 صفوف/)).toBeVisible();
   await expect(page.locator('label', { hasText: /^شعبة 1 – الصف السادس – / }).locator('input')).toBeChecked();
   await expect(page.locator('label', { hasText: /^شعبة 2 – الصف السادس – / }).locator('input')).toBeChecked();
+  expect(errors).toEqual([]);
+});
+
+// Student lists in any format: old Excel, Word, PDF, LibreOffice, text lines, and a photo read by the AI.
+for (const c of [
+  { file: 'students-old.xls', classes: 'صف واحد', count: 2, sample: 'نور حسام بدر' },
+  { file: 'students-list.docx', classes: '2 صفوف', count: 3, sample: 'سلمى فادي حجازي', dupes: true },
+  { file: 'students-list.pdf', classes: '2 صفوف', count: 3, sample: 'هبة ناصر الزين', dupes: true },
+  { file: 'students-lines.txt', classes: 'صف واحد', count: 2, sample: 'جنى محمود ياسين' },
+  { file: 'students-sheets.ods', classes: '2 صفوف', count: 303, sample: 'أحمد محمد علي حسن' },
+  { file: 'students-rtl.pdf', classes: 'صف واحد', count: 3, sample: 'عبد الرحمن محمد يوسف أبو شمالة', aiOffer: true },
+  { file: 'students-web-export.xls', classes: 'صف واحد', count: 3, sample: 'تسنيم أحمد خليل الحلو' },
+  { file: 'class-list-photo.jpg', classes: 'صف واحد', count: 3, sample: 'يوسف أحمد الشامي', ai: true },
+]) {
+  test(`a student list from ${c.file} is read and previewed before saving`, async ({ page }) => {
+    const errors = watchErrors(page);
+    await open(page, '/app/groups');
+    await page.getByRole('button', { name: 'استيراد قائمة طلاب' }).click();
+    await page.locator('input[type=file][accept*=".docx"]').setInputFiles(fixture(c.file));
+    await expect(page.getByText(`ملفك مقسّم على ${c.classes} (${c.count} طالب)`)).toBeVisible({ timeout: 20_000 });
+    if (c.classes === 'صف واحد') await expect(page.getByText(/^الصف /).first()).toBeVisible();
+    await expect(page.getByText(c.sample).first()).toBeVisible();
+    if (c.ai) await expect(page.getByText(/الذكاء الاصطناعي قرأ الأسماء/)).toBeVisible();
+    if (c.aiOffer) await expect(page.getByRole('button', { name: /الذكاء الاصطناعي يقرأ/ })).toBeVisible();
+    if (c.dupes) await expect(page.getByText('1 اسم مكرّر بالملف، حسبناه مرة وحدة.')).toBeVisible();
+    await expect(page.getByText('توقيع')).toHaveCount(0);
+    await expectNoHorizontalScroll(page);
+    await page.getByRole('button', { name: `أنشئ المجموعات واستورد ${c.count} طالب` }).click();
+    await expect(toast(page, new RegExp(`وأضفنا ${c.count} طالباً`))).toBeVisible({ timeout: 20_000 });
+    expect(errors).toEqual([]);
+  });
+}
+
+test('a PDF list whose letters come out wrong can be read again by the AI', async ({ page }) => {
+  const errors = watchErrors(page);
+  await open(page, '/app/groups');
+  await page.getByRole('button', { name: 'استيراد قائمة طلاب' }).click();
+  await page.locator('input[type=file][accept*=".docx"]').setInputFiles(fixture('students-rtl.pdf'));
+  await page.getByRole('button', { name: /الذكاء الاصطناعي يقرأ/ }).click();
+  await expect(page.getByText(/الذكاء الاصطناعي قرأ الأسماء/)).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText('يوسف أحمد الشامي').first()).toBeVisible();
   expect(errors).toEqual([]);
 });
