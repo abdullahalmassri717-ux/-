@@ -321,8 +321,9 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
   const studentsQ = useLoad((st) => st.listStudents());
   const exam = examQ.data && examQ.data.id === examId ? examQ.data : null;
   const students = useMemo(
-    () => (studentsQ.data ?? []).filter((s) => !!exam && s.groupIds.includes(exam.groupId)),
-    [studentsQ.data, exam?.groupId],
+    // A homework for some students only (e.g. remedial) prints just their sheets.
+    () => (studentsQ.data ?? []).filter((s) => !!exam && s.groupIds.includes(exam.groupId) && (!exam.studentIds?.length || exam.studentIds.includes(s.id))),
+    [studentsQ.data, exam],
   );
   const org = useActiveOrg();
   const groupsQ = useLoad((st) => st.listGroups());
@@ -343,7 +344,7 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
       first,
       ...siblings.map((row) => ({
         exam: { ...exam, ...row, questions: exam.questions } as AssessmentDetail,
-        students: (studentsQ.data ?? []).filter((st) => st.groupIds.includes(row.groupId)),
+        students: (studentsQ.data ?? []).filter((st) => st.groupIds.includes(row.groupId) && (!row.studentIds?.length || row.studentIds.includes(st.id))),
       })),
     ];
   }, [exam, students, siblings, allSections, studentsQ.data]);

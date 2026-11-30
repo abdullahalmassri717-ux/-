@@ -63,6 +63,8 @@ export interface AssessmentRow extends Exam {
   createdAt: string;
   /** The exam day as stored (YYYY-MM-DD), when set. */
   scheduledOn?: string | null;
+  /** Only these students of the group (e.g. a remedial homework); null/empty = the whole group. */
+  studentIds?: string[] | null;
 }
 
 export interface QuestionInput {
@@ -98,6 +100,8 @@ export interface NewAssessmentInput {
   submissionClosesAt?: string | null;
   autoSendReports: boolean;
   questions: QuestionInput[];
+  /** Only these students of the group (e.g. a remedial homework). Omit for the whole group. */
+  studentIds?: string[] | null;
 }
 
 export interface PaperPage {

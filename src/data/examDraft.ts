@@ -9,6 +9,8 @@ export interface ExamDraft {
   questions: DraftQuestion[];
   /** Other sections (same subject) that get the same exam, chosen at the start. */
   alsoGroupIds?: string[];
+  /** A homework for some students of the group only (e.g. remedial), with their names for the screen. */
+  students?: { id: string; name: string }[];
 }
 
 const KEY = 'daqa.examDraft';

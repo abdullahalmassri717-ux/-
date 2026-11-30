@@ -264,13 +264,14 @@ export function createSupabaseStore(db: SupabaseClient, orgId: string): DataStor
     submission_mode: 'link' | 'teacher_scan'; submission_code: string; submission_open: boolean;
     submission_opens_at: string | null; submission_closes_at: string | null;
     auto_send_reports: boolean; group_id: string; subject_id: string | null; created_at: string;
-    groups: { name: string; group_students: { left_at: string | null }[] } | null;
+    student_ids: string[] | null;
+    groups: { name: string; group_students: { student_id: string; left_at: string | null }[] } | null;
     subjects: { name: string } | null;
     assessment_totals: QuestionMax[] | null;
     submissions: { id: string }[];
   };
   const ASSESSMENT_COLUMNS =
-    'id, title, kind, scheduled_on, status, submission_mode, submission_code, submission_open, submission_opens_at, submission_closes_at, auto_send_reports, group_id, subject_id, created_at, groups(name, group_students(left_at)), subjects(name), assessment_totals:questions(max_score), submissions(id)';
+    'id, title, kind, scheduled_on, status, submission_mode, submission_code, submission_open, submission_opens_at, submission_closes_at, auto_send_reports, group_id, subject_id, created_at, student_ids, groups(name, group_students(student_id, left_at)), subjects(name), assessment_totals:questions(max_score), submissions(id)';
 
   function toAssessment(a: AssessmentDb): AssessmentRow {
     const totals = qTotals(a.assessment_totals);
@@ -286,7 +287,8 @@ export function createSupabaseStore(db: SupabaseClient, orgId: string): DataStor
       date: formatDate(a.scheduled_on ?? a.created_at),
       totalScore: Number(totals?.total_score ?? 0),
       uploadedCount: (a.submissions ?? []).length,
-      totalStudents: (group?.group_students ?? []).filter((g) => !g.left_at).length,
+      // A homework for some students only counts those of them still in the group.
+      totalStudents: (group?.group_students ?? []).filter((g) => !g.left_at && (!a.student_ids?.length || a.student_ids.includes(g.student_id))).length,
       status: toStatus(a.status),
       submissionMode: a.submission_mode,
       autoSendReports: a.auto_send_reports,
@@ -297,6 +299,7 @@ export function createSupabaseStore(db: SupabaseClient, orgId: string): DataStor
       submissionClosesAt: a.submission_closes_at,
       createdAt: a.created_at,
       scheduledOn: a.scheduled_on,
+      studentIds: a.student_ids?.length ? a.student_ids : null,
     };
   }
 
@@ -817,6 +820,7 @@ export function createSupabaseStore(db: SupabaseClient, orgId: string): DataStor
         submission_opens_at: input.submissionMode === 'link' ? input.submissionOpensAt ?? null : null,
         submission_closes_at: input.submissionMode === 'link' ? input.submissionClosesAt ?? null : null,
         auto_send_reports: input.autoSendReports,
+        student_ids: input.studentIds?.length ? input.studentIds : null,
         print_layout: layoutFromQuestions(input.questions),
       });
       if (error) fail(error, 'تعذّر حفظ الامتحان.');

@@ -57,7 +57,7 @@ Deno.serve(async (req) => {
     // query. Embedding organizations(...) here made every link fail.
     const { data, error } = await admin
       .from('assessments')
-      .select('id, organization_id, group_id, subject_id, title, kind, submission_open, submission_mode, submission_opens_at, submission_closes_at')
+      .select('id, organization_id, group_id, subject_id, title, kind, student_ids, submission_open, submission_mode, submission_opens_at, submission_closes_at')
       .eq('submission_code', code.toLowerCase())
       .maybeSingle();
     if (error) console.error('student-submit: assessment lookup failed', error.message);
@@ -176,14 +176,21 @@ Deno.serve(async (req) => {
         .is('group_students.left_at', null)
         .maybeSingle()
     ).data;
+  // A homework for some students only (e.g. remedial): the others are not on its list.
+  const forStudent = (x: { student_ids?: string[] | null }, id: string) => !x.student_ids?.length || x.student_ids.includes(id);
   let student = await studentIn(a.group_id);
+  let notListed = false;
+  if (student && !forStudent(a, student.id)) {
+    notListed = true;
+    student = null;
+  }
   // One link shared with several sections of the same exam: a student of another
   // section goes to their own section's copy (if its link is open).
   let target: { id: string } = a;
-  if (!student) {
+  if (!student && !notListed) {
     let q = admin
       .from('assessments')
-      .select('id, group_id, submission_open, submission_opens_at, submission_closes_at')
+      .select('id, group_id, student_ids, submission_open, submission_opens_at, submission_closes_at')
       .eq('organization_id', a.organization_id)
       .eq('title', a.title)
       .eq('kind', a.kind)
@@ -194,7 +201,7 @@ Deno.serve(async (req) => {
     for (const c of copies ?? []) {
       if (linkState(windowOf(c)) !== 'open') continue;
       const found = await studentIn(c.group_id);
-      if (found) {
+      if (found && forStudent(c, found.id)) {
         student = found;
         target = c;
         break;
@@ -202,7 +209,9 @@ Deno.serve(async (req) => {
     }
   }
 
+  // Not on this homework's list counts like a wrong code (so the limit still stops guessing).
   await admin.from('submission_link_attempts').insert({ assessment_id: a.id, client_hash: hash, succeeded: !!student });
+  if (notListed) return json({ error: `هذا ${a.kind === 'homework' ? 'الواجب' : 'الامتحان'} ليس مطلوباً منك. تأكد من الرابط مع المدرّس.` }, 403);
   if (!student) return json({ error: 'رمز الطالب غير صحيح. تأكد منه مع المدرّس.' }, 404);
 
   const decoded: { bytes: Uint8Array; ext: string; mediaType: string }[] = [];

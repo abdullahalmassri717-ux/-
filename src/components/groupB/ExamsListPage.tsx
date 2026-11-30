@@ -116,7 +116,7 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({ onNavigate }) => {
                   <div>
                     <strong className="block text-xs text-[#1E3A5F]">ولّده بالذكاء الاصطناعي</strong>
                     <span className="text-[11px] text-blue-700">
-                      توليد امتحان وزاري فوري من دروس المنهاج مع سلم التصحيح.
+                      امتحان أو واجب منزلي من دروس المنهاج مع سلم التصحيح.
                     </span>
                   </div>
                 </button>
@@ -228,7 +228,10 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({ onNavigate }) => {
               <div className="grid grid-cols-2 gap-2 text-xs text-slate-500 pt-1">
                 <div className="flex items-center gap-1.5">
                   <Users className="w-3.5 h-3.5 text-slate-400" />
-                  <span>{exam.group}</span>
+                  <span className="min-w-0 truncate">
+                    {exam.group}
+                    {exam.studentIds?.length ? ` · لـ ${exam.studentIds.length === 1 ? 'طالب واحد' : exam.studentIds.length === 2 ? 'طالبين' : `${exam.studentIds.length} طلاب`}` : ''}
+                  </span>
                 </div>
                 <div className="flex items-center gap-1.5 font-mono tabular-nums">
                   <Calendar className="w-3.5 h-3.5 text-slate-400" />

@@ -50,7 +50,7 @@ export interface GenerateInput {
   lessonIds: string[];
   count: number;
   difficulty: 'easy' | 'medium' | 'hard';
-  purpose: 'exam' | 'remedial';
+  purpose: 'exam' | 'homework' | 'remedial';
   note?: string;
   avoid?: string[];
   /** The marks the generated questions must add up to. */

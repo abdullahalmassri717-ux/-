@@ -83,6 +83,9 @@ interface CreateExamPageProps {
 
 export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) => {
   const [examType, setExamType] = useState<'exam' | 'homework'>('exam');
+  const word = examType === 'homework' ? 'الواجب' : 'الامتحان';
+  // A homework for some students of the group only (from «تمارين علاجية»).
+  const [onlyStudents, setOnlyStudents] = useState<{ id: string; name: string }[]>([]);
   const store = useData();
   const groupsQ = useLoad((st) => st.listGroups());
   const curriculaQ = useLoad((st) => st.listCurricula());
@@ -100,10 +103,15 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
   const sameSubjectGroups = groups.filter((g) => g.id !== selectedGroup && !!g.subjectId && g.subjectId === group?.subjectId);
   // Sections chosen earlier (in the AI generator) survive the first group being set from the draft.
   const draftAlso = React.useRef<{ group: string; ids: string[] } | null>(null);
+  const draftStudents = React.useRef<{ group: string; list: { id: string; name: string }[] } | null>(null);
   useEffect(() => {
     const kept = draftAlso.current;
     setAlsoGroupIds(kept && kept.group === selectedGroup ? kept.ids : []);
     if (kept && kept.group !== selectedGroup && selectedGroup) draftAlso.current = null;
+    // The chosen students belong to the draft's group only.
+    const ks = draftStudents.current;
+    setOnlyStudents(ks && ks.group === selectedGroup ? ks.list : []);
+    if (ks && ks.group !== selectedGroup && selectedGroup) draftStudents.current = null;
   }, [selectedGroup]);
   // Lessons of the group's subject, for linking each question to a lesson.
   const subjectLessons = useMemo(() => {
@@ -144,8 +152,14 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
       draftAlso.current = { group: draft.groupId ?? '', ids: draft.alsoGroupIds };
       setAlsoGroupIds(draft.alsoGroupIds);
     }
+    if (draft.students?.length) {
+      draftStudents.current = { group: draft.groupId ?? '', list: draft.students };
+      setOnlyStudents(draft.students);
+    }
     if (draft.groupId) setSelectedGroup(draft.groupId);
     setExamType(draft.kind);
+    // Homework is done at home: students send it from the link by default.
+    if (draft.kind === 'homework') setSubmissionMode('link');
     if (draft.questions.length) setQuestions(draft.questions.map((q, i) => fromDraft(q, i)));
   }, []);
 
@@ -214,7 +228,8 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
     }
     setSaving(true);
     try {
-      const targets = [selectedGroup, ...alsoGroupIds.filter((g) => sameSubjectGroups.some((x) => x.id === g))];
+      // A homework for chosen students stays in their group only.
+      const targets = onlyStudents.length ? [selectedGroup] : [selectedGroup, ...alsoGroupIds.filter((g) => sameSubjectGroups.some((x) => x.id === g))];
       // One exam per section: each has its own students, submission link and results.
       const ids: string[] = [];
       for (const groupId of targets) ids.push(await store.createAssessment({
@@ -227,6 +242,7 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
         submissionOpensAt,
         submissionClosesAt,
         autoSendReports: autoSendReports === 'auto',
+        studentIds: onlyStudents.length ? onlyStudents.map((s) => s.id) : null,
         questions: questions.map((q) => ({
           text: q.text,
           type: q.type,
@@ -242,8 +258,8 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
       const many = ids.length > 1 ? ` (لـ ${ids.length} شعب، لكل شعبة رابطها ونتائجها)` : '';
       notify(
         submissionMode === 'link'
-          ? `تم حفظ الامتحان${many}. انسخ رابط التسليم من قائمة الامتحانات.`
-          : `تم حفظ الامتحان ومعايير تصحيحه${many}. جهّز أوراق الإجابة للطباعة.`,
+          ? `تم حفظ ${word}${many}. انسخ رابط التسليم من قائمة الامتحانات وأرسله للطلاب.`
+          : `تم حفظ ${word} ومعايير تصحيحه${many}. جهّز أوراق الإجابة للطباعة.`,
       );
       onNavigate(submissionMode === 'link' ? 'B4' : 'B6');
     } catch (e) {
@@ -319,7 +335,7 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
             onClick={handleSave}
             className="disabled:opacity-60 bg-[#1E3A5F] hover:bg-[#152a45] text-white px-5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer shadow-2xs"
           >
-            {saving ? 'جاري الحفظ...' : 'حفظ الامتحان ومعايير التصحيح'}
+            {saving ? 'جاري الحفظ...' : `حفظ ${word} ومعايير التصحيح`}
           </button>
         </div>
       </div>
@@ -362,7 +378,7 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
 
       {/* Main Metadata Form */}
       <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs space-y-5">
-        <h2 className="font-bold text-[#1E3A5F] text-sm">1. البيانات الأساسية للامتحان</h2>
+        <h2 className="font-bold text-[#1E3A5F] text-sm">1. البيانات الأساسية {examType === 'homework' ? 'للواجب' : 'للامتحان'}</h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <div>
@@ -379,7 +395,11 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
               </button>
               <button
                 type="button"
-                onClick={() => setExamType('homework')}
+                onClick={() => {
+                  setExamType('homework');
+                  // Homework is usually sent from home through the student link.
+                  if (examType !== 'homework') setSubmissionMode('link');
+                }}
                 className={`flex-1 py-2 rounded-lg font-bold border transition-colors cursor-pointer ${
                   examType === 'homework' ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]' : 'bg-slate-50 text-slate-700 border-slate-200'
                 }`}
@@ -401,9 +421,22 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
                 <option key={g.id} value={g.id}>{g.name}</option>
               ))}
             </select>
-            {sameSubjectGroups.length > 0 && (
+            {onlyStudents.length > 0 && (
+              <div className="mt-2 p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg space-y-1.5 text-xs">
+                <span className="block font-bold text-emerald-900">
+                  {word} خاص بـ {onlyStudents.length === 1 ? 'طالب واحد' : onlyStudents.length === 2 ? 'طالبين' : `${onlyStudents.length} طلاب`}: {onlyStudents.map((s) => s.name).join('، ')}
+                </span>
+                <span className="block text-[11px] text-emerald-800">
+                  فقط هؤلاء يستطيعون التسليم من الرابط، وتُطبع لهم أوراقهم فقط. باقي الطلاب لا يُطلب منهم.
+                </span>
+                <button type="button" onClick={() => setOnlyStudents([])} className="text-[11px] font-bold text-slate-600 underline cursor-pointer">
+                  اجعله لكل طلاب المجموعة
+                </button>
+              </div>
+            )}
+            {sameSubjectGroups.length > 0 && !onlyStudents.length && (
               <div className="mt-2 p-2.5 bg-blue-50/60 border border-blue-200 rounded-lg space-y-1.5">
-                <span className="block text-[11px] font-bold text-slate-700">نفس الامتحان لشعب أخرى في نفس المادة:</span>
+                <span className="block text-[11px] font-bold text-slate-700">نفس {word} لشعب أخرى في نفس المادة:</span>
                 <div className="flex flex-wrap gap-x-4 gap-y-1.5">
                   {sameSubjectGroups.map((g) => {
                     const on = alsoGroupIds.includes(g.id);
@@ -429,7 +462,7 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="مثال: امتحان الشهر الأول في التفاضل"
+              placeholder={examType === 'homework' ? 'مثال: واجب درس الكسور العشرية' : 'مثال: امتحان الشهر الأول في التفاضل'}
               className="w-full p-2.5 bg-[#F7F8FA] border border-slate-300 rounded-lg font-bold text-slate-900"
             />
           </div>
@@ -499,7 +532,7 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
           {submissionMode === 'link' && (
             <div className="p-3 bg-blue-50 border border-blue-200 rounded-xl flex items-center gap-2 text-xs text-blue-900">
               <Share2 className="w-4 h-4 shrink-0" />
-              <span>بعد الحفظ يتولّد رابط تسليم خاص بهذا الامتحان، تنسخه من قائمة الامتحانات وترسله للطلاب. كل طالب يدخل رمزه الخاص (4 أرقام).</span>
+              <span>بعد الحفظ يتولّد رابط تسليم خاص بهذا {examType === 'homework' ? 'الواجب' : 'الامتحان'}، تنسخه من قائمة الامتحانات وترسله للطلاب. كل طالب يدخل رمزه الخاص (4 أرقام).</span>
             </div>
           )}
 
