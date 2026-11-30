@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 're
 import { createPortal } from 'react-dom';
 import QRCode from 'qrcode';
 import { ScreenId } from '../../types';
-import { Printer, QrCode, ArrowRight, Minus, Plus, RotateCcw, Loader2 } from 'lucide-react';
+import { Printer, QrCode, ArrowRight, Minus, Plus, RotateCcw, Loader2, FileDown, Share2 } from 'lucide-react';
 import { notify } from '../../lib/notify';
 import { useData, useLoad } from '../../data/DataContext';
 import { useSelected } from '../../data/selection';
@@ -18,6 +18,7 @@ import {
   type PageMetrics,
   type PrintLayout,
 } from '../../lib/printLayout';
+import { isAppleMobile, pagesToPdf, sharePdf } from '../../lib/pagesToPdf';
 
 interface PrintAnswerSheetsPageProps {
   onNavigate: (screen: ScreenId) => void;
@@ -317,8 +318,49 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
     return () => ro.disconnect();
   }, []);
 
+  // iPhone/iPad: the browser's print often does nothing (above all when Daqa is
+  // added to the home screen), so we make a real PDF file and open the share sheet.
+  const appleMobile = useMemo(isAppleMobile, []);
+  const portalRef = useRef<HTMLDivElement>(null);
+  const [pdfProgress, setPdfProgress] = useState<{ done: number; total: number } | null>(null);
+  const [pdfReady, setPdfReady] = useState<{ blob: Blob; name: string; pages: number } | null>(null);
+  useEffect(() => setPdfReady(null), [examId, layout, students]);
+
+  const makePdf = async () => {
+    if (!students.length) return notify('لا يوجد طلاب في مجموعة هذا الامتحان', 'warning');
+    const root = portalRef.current;
+    if (!exam || !root || pdfProgress) return;
+    if (students.some((s) => !qrs[s.id])) return notify('لحظة، رموز QR ما زالت تُجهَّز. حاول بعد ثانية.', 'info');
+    setPdfReady(null);
+    root.classList.add('pdf-render');
+    try {
+      const els = Array.from(root.querySelectorAll<HTMLElement>('.print-page'));
+      setPdfProgress({ done: 0, total: els.length });
+      const blob = await pagesToPdf(els, { marginMm: 12, onProgress: (done, total) => setPdfProgress({ done, total }) });
+      // Latin file name: some browsers drop an Arabic one and save it as «download».
+      const name = `daqa-answer-sheets-${exam.submissionCode || 'exam'}.pdf`;
+      if (appleMobile) {
+        setPdfReady({ blob, name, pages: els.length });
+      } else {
+        await sharePdf(blob, name, false);
+      }
+    } catch (e) {
+      notify(e instanceof Error ? e.message : 'تعذّر تجهيز ملف PDF.', 'warning');
+    } finally {
+      root.classList.remove('pdf-render');
+      setPdfProgress(null);
+    }
+  };
+
+  const sendPdf = async () => {
+    if (!pdfReady) return;
+    const r = await sharePdf(pdfReady.blob, pdfReady.name, true);
+    if (r === 'downloaded') notify('تم تنزيل الملف. افتحه من «التنزيلات» ثم اختر طباعة.', 'success');
+  };
+
   const printAll = () => {
     if (!students.length) return notify('لا يوجد طلاب في مجموعة هذا الامتحان', 'warning');
+    if (appleMobile) return void makePdf();
     window.print();
   };
 
@@ -350,11 +392,26 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={printAll}
-            className="bg-[#1E3A5F] hover:bg-[#152a45] text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center gap-2 shadow-2xs"
+            disabled={!!pdfProgress}
+            className="bg-[#1E3A5F] hover:bg-[#152a45] text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center gap-2 shadow-2xs disabled:opacity-60"
           >
-            <Printer className="w-4 h-4" />
-            <span>طباعة / حفظ PDF لكل الطلاب ({students.length} ورقة)</span>
+            {pdfProgress ? <Loader2 className="w-4 h-4 animate-spin" /> : <Printer className="w-4 h-4" />}
+            <span>
+              {pdfProgress
+                ? `يُجهَّز الملف… ${pdfProgress.done} / ${pdfProgress.total}`
+                : `طباعة / حفظ PDF لكل الطلاب (${students.length} ورقة)`}
+            </span>
           </button>
+          {!appleMobile && (
+            <button
+              onClick={() => void makePdf()}
+              disabled={!!pdfProgress}
+              className="bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 px-4 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center gap-2 disabled:opacity-60"
+            >
+              <FileDown className="w-4 h-4" />
+              <span>تنزيل ملف PDF</span>
+            </button>
+          )}
           <button
             onClick={() => onNavigate('B7')}
             className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer"
@@ -364,10 +421,25 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
         </div>
       </div>
 
+      {pdfReady && (
+        <div className="p-4 bg-emerald-50 border border-emerald-300 rounded-xl text-xs text-emerald-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span className="font-bold">
+            ملف PDF جاهز ({pagesWord(pdfReady.pages)}). اضغط الزر، ثم اختر «طباعة» أو «حفظ في الملفات» أو أرسله على واتساب.
+          </span>
+          <button
+            onClick={() => void sendPdf()}
+            className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl font-bold cursor-pointer flex items-center justify-center gap-2 shrink-0"
+          >
+            <Share2 className="w-4 h-4" />
+            <span>طباعة / مشاركة الملف</span>
+          </button>
+        </div>
+      )}
+
       <div className="p-4 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-950 flex items-center gap-3">
         <QrCode className="w-6 h-6 text-[#1E3A5F] shrink-0" />
         <span>
-          رمز الطالب (4 أرقام) ورمز QR مطبوعان على كل صفحة، فيتعرّف التصحيح على صاحب الورقة حتى لو انفصلت الصفحات. لحفظ ملف PDF اختر «حفظ كـ PDF» من نافذة الطباعة.
+          رمز الطالب (4 أرقام) ورمز QR مطبوعان على كل صفحة، فيتعرّف التصحيح على صاحب الورقة حتى لو انفصلت الصفحات.{!appleMobile && ' لحفظ ملف PDF اضغط «تنزيل ملف PDF».'}
         </span>
       </div>
 
@@ -526,7 +598,7 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
       {exam &&
         layout &&
         createPortal(
-          <div className="print-area print-only print-portal">
+          <div ref={portalRef} className="print-area print-only print-portal">
             {students.flatMap((st) =>
               pages.map((idx, p) => (
                 <SheetPage

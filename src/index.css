@@ -29,6 +29,8 @@
 
 /* Printing answer sheets: only the sheets are printed, one per A4 page. */
 .print-only { display: none; }
+/* While a PDF file is being made, the sheets are laid out off screen so they can be drawn. */
+.print-portal.pdf-render { display: block; position: fixed; top: 0; left: -30000px; width: max-content; pointer-events: none; }
 @media print {
   @page { size: A4; margin: 12mm; }
   body * { visibility: hidden; }
