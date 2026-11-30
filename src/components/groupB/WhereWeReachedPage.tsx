@@ -14,11 +14,12 @@ import { LessonProgressStatus, ScreenId } from '../../types';
 import { useData, useLoad, errorMessage } from '../../data/DataContext';
 import { useSelected } from '../../data/selection';
 import { notify } from '../../lib/notify';
+import type { ExamScope } from '../../data/examScope';
 
 interface WhereWeReachedPageProps {
   groupId?: string;
   onNavigate?: (screenId: ScreenId) => void;
-  onOpenExamGen?: (scope: { groupId: string; subjectId: string; lessonIds: string[] }) => void;
+  onOpenExamGen?: (scope: ExamScope) => void;
 }
 
 export default function WhereWeReachedPage({
@@ -431,6 +432,16 @@ export default function WhereWeReachedPage({
                                 امتحان لهذا الدرس
                               </button>
                             )}
+                            {onOpenExamGen && subject && (
+                              <button
+                                type="button"
+                                onClick={() => onOpenExamGen({ groupId: selectedGroupId, subjectId: subject.id, lessonIds: [lesson.id], kind: 'homework' })}
+                                className="text-xs px-2.5 py-1.5 rounded-lg bg-emerald-600/10 hover:bg-emerald-600/20 text-emerald-800 font-bold flex items-center gap-1 transition-colors"
+                              >
+                                <Sparkles className="w-3.5 h-3.5" />
+                                واجب لهذا الدرس
+                              </button>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -450,7 +461,7 @@ export default function WhereWeReachedPage({
             <Sparkles className="w-5 h-5 text-amber-300" />
           </div>
           <div>
-            <h4 className="font-bold text-sm">جاهز لتوليد اختبار أو ورقة علاجية؟</h4>
+            <h4 className="font-bold text-sm">جاهز لتوليد امتحان أو واجب؟</h4>
             <p className="text-xs text-white/80">سيقتصر النظام تلقائياً على الدروس المشروحة لضمان عدم طرح أسئلة خارج المنهاج.</p>
           </div>
         </div>
@@ -460,7 +471,7 @@ export default function WhereWeReachedPage({
               onClick={() => onNavigate('C1')}
               className="bg-white text-[#1E3A5F] font-black text-xs px-4 py-2 rounded-xl hover:bg-slate-100 transition-colors shadow-sm"
             >
-              توليد امتحان الآن (C1)
+              توليد امتحان أو واجب
             </button>
           )}
         </div>

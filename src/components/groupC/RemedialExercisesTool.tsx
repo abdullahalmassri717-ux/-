@@ -1,12 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ScreenId } from '../../types';
-import { ArrowRight, AlertTriangle, BookOpen, Sparkles, Loader2, Printer, MessageCircle, Users, User } from 'lucide-react';
+import { ArrowRight, AlertTriangle, BookOpen, Sparkles, Loader2, Printer, MessageCircle, Users, User, FilePlus2 } from 'lucide-react';
 import { useData, useLoad, errorMessage } from '../../data/DataContext';
 import type { DraftQuestion } from '../../data/ai';
 import type { DiagnosticRow, QuestionGradeRow, StudentHistory } from '../../data/types';
 import { whatsappLink } from '../../data/billing';
 import { getSelected } from '../../data/selection';
 import { notify } from '../../lib/notify';
+import { setExamDraft } from '../../data/examDraft';
 
 interface RemedialExercisesToolProps {
   onNavigate: (screen: ScreenId) => void;
@@ -77,6 +78,26 @@ export const RemedialExercisesTool: React.FC<RemedialExercisesToolProps> = ({ on
       .slice(0, 3);
   }, [scope, historyQ.data, groupRowsQ.data, lessonIdByTitle]);
 
+  // Group scope: the students below 70% in those weak lessons get the homework (or the whole group).
+  const weakStudents = useMemo(() => {
+    if (scope !== 'whole_group') return [];
+    const titles = new Set(weak.map((w) => w.title));
+    const per = new Map<string, { got: number; max: number }>();
+    for (const r of groupRowsQ.data ?? []) {
+      if (!titles.has(r.lesson)) continue;
+      const t = per.get(r.studentId) ?? { got: 0, max: 0 };
+      t.got += r.finalScore;
+      t.max += r.maxScore;
+      per.set(r.studentId, t);
+    }
+    return students
+      .map((s) => ({ s, t: per.get(s.id) }))
+      .filter((x) => x.t && x.t.max > 0 && (x.t.got / x.t.max) * 100 < 70)
+      .map((x) => ({ id: x.s.id, name: x.s.name, mastery: Math.round((x.t!.got / x.t!.max) * 100) }))
+      .sort((a, b) => a.mastery - b.mastery);
+  }, [scope, weak, groupRowsQ.data, students]);
+  const [forWhom, setForWhom] = useState<'weak' | 'all'>('weak');
+
   // The student's weakest answers on the latest paper, with the model answer and why.
   const mistakes = (mistakesQ.data ?? [])
     .filter((g) => g.finalScore !== null && g.finalScore < g.maxScore * 0.6)
@@ -92,7 +113,8 @@ export const RemedialExercisesTool: React.FC<RemedialExercisesToolProps> = ({ on
     if (!group?.subjectId || !ids.length) return notify('لا توجد دروس ضعيفة مرتبطة بالمنهج لهذا الاختيار بعد.');
     setBusy(true);
     try {
-      const r = await store.aiGenerateQuestions({ subjectId: group.subjectId, groupId: group.id, lessonIds: ids, count: 5, difficulty: 'easy', purpose: 'remedial' });
+      // Marked out of 10 like a short homework, so it can be saved, sent and graded.
+      const r = await store.aiGenerateQuestions({ subjectId: group.subjectId, groupId: group.id, lessonIds: ids, count: 5, difficulty: 'easy', purpose: 'remedial', totalScore: 10 });
       setExercises(r.questions);
       if (!r.questions.length) notify('لم تُنتج تمارين. حاول مرة أخرى.', 'warning');
     } catch (e) {
@@ -100,6 +122,30 @@ export const RemedialExercisesTool: React.FC<RemedialExercisesToolProps> = ({ on
     } finally {
       setBusy(false);
     }
+  };
+
+  // Saves the exercises as a homework with its own student link, grading and results.
+  const saveAsHomework = () => {
+    if (!group || !exercises.length) return;
+    const day = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'numeric' });
+    const list =
+      scope === 'single_student'
+        ? student
+          ? [{ id: student.id, name: student.name }]
+          : []
+        : forWhom === 'weak' && weakStudents.length
+          ? weakStudents.map(({ id, name }) => ({ id, name }))
+          : [];
+    // A distinct title, so it is never taken for the same homework of another section.
+    const who = scope === 'single_student' && student ? student.name.split(' ')[0] : group.name;
+    setExamDraft({
+      title: `واجب علاجي: ${who} (${day})`,
+      groupId: group.id,
+      kind: 'homework',
+      students: list,
+      questions: exercises,
+    });
+    onNavigate('B5');
   };
 
   const sheetText = () =>
@@ -234,6 +280,49 @@ export const RemedialExercisesTool: React.FC<RemedialExercisesToolProps> = ({ on
               </div>
             ))}
           </div>
+          {scope === 'whole_group' && (
+            <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-2 text-xs print:hidden">
+              <span className="block font-bold text-slate-800">الواجب العلاجي لمن؟</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {[
+                  {
+                    id: 'weak' as const,
+                    label: weakStudents.length ? `الطلاب الضعاف فقط (${weakStudents.length})` : 'الطلاب الضعاف فقط',
+                    hint: weakStudents.length ? weakStudents.map((w) => `${w.name.split(' ')[0]} ${w.mastery}%`).join('، ') : 'لا يوجد طالب تحت 70% في هذه الدروس',
+                  },
+                  { id: 'all' as const, label: 'كل طلاب المجموعة', hint: group?.name ?? '' },
+                ].map((o) => (
+                  <button
+                    key={o.id}
+                    type="button"
+                    disabled={o.id === 'weak' && !weakStudents.length}
+                    onClick={() => setForWhom(o.id)}
+                    className={`p-2.5 rounded-xl border-2 text-right cursor-pointer disabled:opacity-50 min-w-0 ${
+                      (forWhom === o.id && (o.id === 'all' || weakStudents.length)) || (o.id === 'all' && !weakStudents.length) ? 'border-[#1E3A5F] bg-[#E8F0F8]/60' : 'border-slate-200 bg-white'
+                    }`}
+                  >
+                    <span className="block font-black text-slate-900">{o.label}</span>
+                    <span className="block text-[11px] text-slate-500 break-words">{o.hint}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          <button
+            onClick={saveAsHomework}
+            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 cursor-pointer print:hidden"
+          >
+            <FilePlus2 className="w-4 h-4" />
+            <span>
+              احفظه واجباً علاجياً
+              {scope === 'single_student' && student
+                ? ` لـ ${student.name.split(' ')[0]}`
+                : forWhom === 'weak' && weakStudents.length
+                  ? ` لـ ${weakStudents.length === 2 ? 'طالبين' : `${weakStudents.length} طلاب`}`
+                  : ' للمجموعة'}
+              {' '}(رابط تسليم وتصحيح تلقائي)
+            </span>
+          </button>
           <div className="flex flex-wrap gap-2 text-xs print:hidden">
             <button onClick={() => window.print()} className="bg-white border border-slate-300 px-4 py-2 rounded-xl font-bold flex items-center gap-1 cursor-pointer">
               <Printer className="w-4 h-4" />

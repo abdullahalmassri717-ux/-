@@ -6,6 +6,8 @@ export interface ExamScope {
   groupId: string;
   subjectId: string;
   lessonIds: string[];
+  /** «واجب لهذا الدرس» opens the generator on homework. */
+  kind?: 'exam' | 'homework';
 }
 
 const KEY = 'daqa.examScope';

@@ -45,6 +45,10 @@ const SOURCE_LABEL: Record<BankQuestion['source'], string> = {
 export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, preselectedLessonIds: preselectedProp, scope }) => {
   const preselectedLessonIds = scope?.lessonIds ?? preselectedProp;
   const store = useData();
+  // Exam or homework: the same generator, worded and planned for each.
+  const [kind, setKind] = useState<'exam' | 'homework'>(scope?.kind ?? 'exam');
+  const hw = kind === 'homework';
+  const word = hw ? 'الواجب' : 'الامتحان';
   const groupsQ = useLoad((st) => st.listGroups());
   const curriculaQ = useLoad((st) => st.listCurricula());
   const groups = groupsQ.data ?? [];
@@ -139,10 +143,11 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
   // Coming back picks it up and shows its questions.
   useEffect(() => {
     const pending = store.aiPendingGenerate();
-    const ctx = pending?.context as { screen?: string; groupId?: string; alsoGroupIds?: string[]; examTotal?: string; lessons?: string[]; difficulty?: 'easy' | 'medium' | 'hard'; bank?: Item[]; keep?: Item[] } | undefined;
+    const ctx = pending?.context as { screen?: string; kind?: 'exam' | 'homework'; groupId?: string; alsoGroupIds?: string[]; examTotal?: string; lessons?: string[]; difficulty?: 'easy' | 'medium' | 'hard'; bank?: Item[]; keep?: Item[] } | undefined;
     if (!pending || ctx?.screen !== 'generate_exam') return;
     if (scope && ctx.groupId && scope.groupId !== ctx.groupId) return;
     resumed.current = true;
+    if (ctx.kind) setKind(ctx.kind);
     if (ctx.alsoGroupIds?.length) {
       keepAlso.current = { group: ctx.groupId ?? '', ids: ctx.alsoGroupIds };
       setAlsoGroupIds(ctx.alsoGroupIds);
@@ -193,7 +198,7 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
   const handleGenerate = async () => {
     if (!group || !subjectId) return notify('اختر مجموعة مرتبطة بمادة أولاً');
     if (!selectedLessons.length) return notify('اختر درساً واحداً على الأقل');
-    if (!totalOk) return notify('اكتب علامة الامتحان أولاً (مثلاً 20)');
+    if (!totalOk) return notify(`اكتب علامة ${word} أولاً (مثلاً ${hw ? 10 : 20})`);
     if (totalMark * 2 < items.length + qCount) return notify(`علامة ${totalMark} قليلة على ${items.length + qCount} سؤال. زِد العلامة أو قلّل الأسئلة.`);
     setIsGenerating(true);
     setRejected([]);
@@ -231,18 +236,18 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
           lessonIds: selectedLessons,
           count: remaining,
           difficulty,
-          purpose: 'exam',
+          purpose: kind,
           note,
           avoid: [...existing, ...fromBank.map((q) => q.text)],
           // Their share of the exam mark; the whole list is fitted to the exact total below.
           totalScore: Math.max(remaining / 2, Math.round(((totalMark * remaining) / (items.length + qCount)) * 2) / 2),
           sourceIds: usedSourceIds,
         },
-        { screen: 'generate_exam', groupId: group.id, alsoGroupIds, examTotal, lessons: selectedLessons, difficulty, bank: fromBank, keep: items },
+        { screen: 'generate_exam', kind, groupId: group.id, alsoGroupIds, examTotal, lessons: selectedLessons, difficulty, bank: fromBank, keep: items },
       );
       if (!mounted.current) {
         // The teacher left: keep the result for when they come back.
-        notify('جهزت أسئلة الامتحان. افتح «توليد امتحان بالذكاء الاصطناعي» لتراها.', 'success');
+        notify(`جهزت أسئلة ${word}. افتح «توليد امتحان أو واجب» لتراها.`, 'success');
         return;
       }
       store.aiClearPendingGenerate();
@@ -274,10 +279,16 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
     if (!items.length) return notify('ولّد الأسئلة أولاً');
     setExamDraft({
       // A paper is named like a school exam, never after a lesson.
-      title: subject ? (scope && visibleLessons.length === 1 ? `اختبار قصير في ${subject.subject}` : `امتحان ${subject.subject}`) : '',
+      title: subject
+        ? hw
+          ? `واجب ${subject.subject}`
+          : scope && visibleLessons.length === 1
+            ? `اختبار قصير في ${subject.subject}`
+            : `امتحان ${subject.subject}`
+        : '',
       groupId: group?.id ?? null,
       alsoGroupIds: alsoGroupIds.filter((id) => sameSubjectGroups.some((g) => g.id === id)),
-      kind: 'exam',
+      kind,
       questions: items.map(({ lessonId, outcome, text, type, maxScore, modelAnswer, criteria, answerLines, section }) => ({ lessonId, outcome, text, type, maxScore, modelAnswer, criteria, answerLines, section })),
     });
     onNavigate('B5');
@@ -298,7 +309,7 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
           </button>
           <h1 className="text-2xl font-black text-[#1E3A5F] flex items-center gap-2">
             <Sparkles className="w-6 h-6 text-indigo-600" />
-            <span>توليد امتحان مضبوط بالمنهاج</span>
+            <span>{hw ? 'توليد واجب منزلي من المنهاج' : 'توليد امتحان مضبوط بالمنهاج'}</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1">
             أسئلة من الدروس التي شرحتها فقط، مع نموذج إجابة ومعايير تصحيح، وفحص ثانٍ يتأكد أن كل سؤال يقيس ناتج تعلّم منها.
@@ -327,9 +338,30 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
         </div>
       </div>
 
+      <div className="bg-white border border-slate-200 rounded-2xl p-3 text-xs space-y-2">
+        <span className="block font-bold text-slate-800">ماذا تريد أن تولّد؟</span>
+        <div className="grid grid-cols-2 gap-2">
+          {[
+            { id: 'exam' as const, label: 'امتحان', hint: 'ورقة امتحان مدرسية' },
+            { id: 'homework' as const, label: 'واجب منزلي', hint: 'تمارين يحلها الطالب في البيت ويرسلها' },
+          ].map((o) => (
+            <button
+              key={o.id}
+              type="button"
+              onClick={() => setKind(o.id)}
+              aria-pressed={kind === o.id}
+              className={`p-2.5 rounded-xl border-2 text-right cursor-pointer ${kind === o.id ? 'border-[#1E3A5F] bg-[#E8F0F8]/60' : 'border-slate-200 bg-white'}`}
+            >
+              <span className="block font-black text-slate-900">{kind === o.id ? '✓ ' : ''}{o.label}</span>
+              <span className="block text-[11px] text-slate-500">{o.hint}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
       {sameSubjectGroups.length > 0 && (
         <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-2 text-xs">
-          <span className="block font-bold text-slate-800">نفس الامتحان لشعب أخرى في نفس المادة (اختياري):</span>
+          <span className="block font-bold text-slate-800">نفس {hw ? 'الواجب' : 'الامتحان'} لشعب أخرى في نفس المادة (اختياري):</span>
           <div className="flex flex-wrap gap-2">
             {sameSubjectGroups.map((g) => {
               const on = alsoGroupIds.includes(g.id);
@@ -351,15 +383,15 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
           </div>
           <p className="text-[11px] text-slate-500">
             {alsoGroupIds.length
-              ? `الامتحان سيُحفظ لـ ${alsoGroupIds.length + 1} شعب، ولكل شعبة رابطها ونتائجها. الدروس المقترحة حسب «وين وصلنا» للشعبة الأولى (${group?.name ?? ''})، وتقدر تختار غيرها.`
-              : 'اختر الشعب التي ستقدّم نفس الامتحان، فيُحفظ لكل شعبة مع رابطها ونتائجها.'}
+              ? `${word} سيُحفظ لـ ${alsoGroupIds.length + 1} شعب، ولكل شعبة رابطها ونتائجها. الدروس المقترحة حسب «وين وصلنا» للشعبة الأولى (${group?.name ?? ''})، وتقدر تختار غيرها.`
+              : `اختر الشعب التي ستقدّم نفس ${word}، فيُحفظ لكل شعبة مع رابطها ونتائجها.`}
           </p>
         </div>
       )}
 
       {scope && (
         <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-xs text-blue-900 leading-relaxed">
-          <strong className="block font-bold mb-1">امتحان لهذا الدرس فقط</strong>
+          <strong className="block font-bold mb-1">{hw ? 'واجب' : 'امتحان'} لهذا الدرس فقط</strong>
           الأسئلة ستكون من {visibleLessons.length === 1 ? `درس «${visibleLessons[0].title}»` : 'الدروس المختارة'} فقط
           {subject ? `، مادة ${subject.subject}` : ''}
           {group ? `، للمجموعة: ${group.name}` : ''}.
@@ -420,7 +452,7 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <label className="space-y-1">
-              <span className="font-bold text-slate-700 block">علامة الامتحان</span>
+              <span className="font-bold text-slate-700 block">علامة {word}</span>
               <input
                 type="number"
                 inputMode="decimal"
@@ -434,7 +466,7 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
                   // Questions already on the screen follow the new total right away.
                   if (t > 0 && t <= 1000 && t * 2 >= items.length) setItems((prev) => fitToTotal(prev, t));
                 }}
-                placeholder="مثلاً 20"
+                placeholder={hw ? 'مثلاً 10' : 'مثلاً 20'}
                 className={`w-full p-2 border rounded-lg ${examTotal && !totalOk ? 'border-red-400' : 'border-slate-300'}`}
               />
             </label>
@@ -506,7 +538,7 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
             </div>
             {selectedLessons.length > 40 && (
               <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2 mb-2">
-                اخترت {selectedLessons.length} درساً. الحد الأقصى 40 درساً في الامتحان الواحد، فقلّل الاختيار قليلاً.
+                اخترت {selectedLessons.length} درساً. الحد الأقصى 40 درساً في {hw ? 'الواجب' : 'الامتحان'} الواحد، فقلّل الاختيار قليلاً.
               </p>
             )}
             {!visibleLessons.length && scope ? (
@@ -613,7 +645,7 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
 
           {!totalOk && (
             <p className="text-[11px] text-slate-500 text-center -mb-2">
-              اكتب علامة الامتحان أولاً، وعليها يوزّع الذكاء الاصطناعي درجات الأسئلة ومعايير التصحيح.
+              اكتب علامة {word} أولاً، وعليها يوزّع الذكاء الاصطناعي درجات الأسئلة ومعايير التصحيح.
             </p>
           )}
           <button
@@ -675,7 +707,7 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
                 className="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer"
               >
                 <FilePlus2 className="w-4 h-4" />
-                <span>أنشئ الامتحان من هذه الأسئلة</span>
+                <span>{hw ? 'أنشئ الواجب من هذه الأسئلة' : 'أنشئ الامتحان من هذه الأسئلة'}</span>
               </button>
             </div>
           </div>
@@ -761,7 +793,7 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
             </div>
           ))}
           <p className="text-[11px] text-slate-500 text-center">
-            إذا حذفت سؤالاً أو غيّرت علامة الامتحان، تتوزع العلامة على الأسئلة الباقية تلقائياً. يمكنك تعديل أي سؤال أو درجة في الخطوة التالية قبل الحفظ.
+            إذا حذفت سؤالاً أو غيّرت علامة {word}، تتوزع العلامة على الأسئلة الباقية تلقائياً. يمكنك تعديل أي سؤال أو درجة في الخطوة التالية قبل الحفظ.
           </p>
         </div>
       )}

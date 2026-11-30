@@ -137,9 +137,9 @@ export const ANSWER_LINES_RULE = `- answer_lines: عدد الأسطر التي �
 /** The kinds of main questions, explained for the model. */
 const KINDS_HELP = SECTION_KINDS.map((k) => `- ${k}: ${KIND_GUIDE[k]}`).join('\n');
 
-const GENERATE_SYSTEM = `أنت مساعد مدرّس خبير في كتابة أسئلة الامتحانات للمدارس، حسب المنهج المعطى.
+const GENERATE_SYSTEM = `أنت مساعد مدرّس خبير في كتابة أسئلة الامتحانات والواجبات للمدارس، حسب المنهج المعطى.
 اكتب الأسئلة باللغة المحددة في الطلب (لغة كتاب المادة)، وبنفس مصطلحات ورموز وقوانين الدروس المعطاة كما وردت فيها.
-الورقة تُطبع كامتحان مدرسي حقيقي: الأسئلة مقسّمة إلى أسئلة رئيسية (السؤال الأول، الثاني…) لكل منها تعليمات ثابتة (مثل «اختر رمز الإجابة الصحيحة فيما يأتي»، «علّل ما يأتي»)، وتحتها بنود مرقّمة. أنت تكتب البنود فقط، والمنصة تكتب التعليمات والترقيم:
+الورقة تُطبع كامتحان (أو ورقة واجب) مدرسي حقيقي: الأسئلة مقسّمة إلى أسئلة رئيسية (السؤال الأول، الثاني…) لكل منها تعليمات ثابتة (مثل «اختر رمز الإجابة الصحيحة فيما يأتي»، «علّل ما يأتي»)، وتحتها بنود مرقّمة. أنت تكتب البنود فقط، والمنصة تكتب التعليمات والترقيم:
 - section نوع السؤال الرئيسي الذي يتبع له البند، من هذه الأنواع:
 ${KINDS_HELP}
 - text نص البند وحده بصياغة أسئلة الكتاب المدرسي وتمارينه ونهايات وحداته: لا تكتب فيه رقماً ولا «السؤال الأول» ولا تعليمات القسم ولا اسم الدرس ولا الدرجة.
@@ -201,11 +201,21 @@ function questionInNumerals(q: DraftQuestion, n: Numerals): DraftQuestion {
   };
 }
 
+export type GeneratePurpose = 'exam' | 'homework' | 'remedial';
+
+/** The line that tells the planner what kind of paper this is. */
+function planPurposeLine(purpose: GeneratePurpose): string {
+  if (purpose === 'remedial') return ' هذه تمارين علاجية لطالب ضعيف.';
+  if (purpose === 'homework') return ' هذه ورقة واجب منزلي (تدريب على الدروس، لا امتحان): أسئلة رئيسية أقل (2 إلى 4) وبنود تطبيقية على نمط تمارين الكتاب.';
+  return '';
+}
+
 export interface GenerateOptions {
   lessons: LessonContext[];
   count: number;
   difficulty: 'easy' | 'medium' | 'hard';
-  purpose: 'exam' | 'remedial';
+  /** exam: a school exam paper; homework: practice to solve at home; remedial: easy steps for weak students. */
+  purpose: GeneratePurpose;
   subjectName: string;
   gradeName: string;
   /** How the subject's textbook writes numbers and symbols. */
@@ -359,7 +369,7 @@ async function planExam(model: ToolModel, config: ToolModelConfig, o: GenerateOp
           type: 'text',
           text: [
             `المادة: ${o.subjectName} — الصف: ${o.gradeName} — لغة المادة: ${o.language}`,
-            `عدد البنود المطلوب: ${count}. الصعوبة: ${o.difficulty}.${o.purpose === 'remedial' ? ' هذه تمارين علاجية لطالب ضعيف.' : ''}`,
+            `عدد البنود المطلوب: ${count}. الصعوبة: ${o.difficulty}.${planPurposeLine(o.purpose)}`,
             `الدروس:\n${lessons}`,
             o.note?.trim() ? `ملاحظات المدرّس: ${o.note.trim()}` : '',
           ]
@@ -448,8 +458,10 @@ export async function generateQuestions(
   const level = { easy: 'سهلة', medium: 'متوسطة', hard: 'صعبة (تحتاج تفكيراً أعلى)' }[o.difficulty];
   const purpose =
     o.purpose === 'remedial'
-      ? 'هذه تمارين علاجية لطالب ضعيف في هذه الدروس: ابدأ بالأسهل وتدرّج، واجعل نموذج الإجابة يشرح الخطوات بوضوح ليتعلم منه الطالب.'
-      : 'هذه أسئلة امتحان ورقي يصحّحه الذكاء الاصطناعي ثم المدرّس.';
+      ? 'هذه تمارين علاجية لطالب ضعيف في هذه الدروس: ابدأ بالأسهل وتدرّج، واجعل نموذج الإجابة يشرح الخطوات بوضوح ليتعلم منه الطالب. يحلها الطالب على الورق في البيت ويصوّرها ويرسلها، فيصحّحها الذكاء الاصطناعي ثم المدرّس.'
+      : o.purpose === 'homework'
+        ? 'هذه أسئلة واجب منزلي ورقي يحله الطالب في البيت بعد شرح الدروس، ثم يصوّره ويرسله فيصحّحه الذكاء الاصطناعي ثم المدرّس. اجعلها تدريباً وتطبيقاً على ما شُرح، على نمط «تدرّب» و«أسئلة الدرس» وتمارين الكتاب، متدرجة من الأسهل، وبدون أسئلة تعجيزية.'
+        : 'هذه أسئلة امتحان ورقي يصحّحه الذكاء الاصطناعي ثم المدرّس.';
   const promptFor = (n: number, lessons: LessonContext[], kinds: SectionKind[], share?: number) =>
     [
       `المادة: ${o.subjectName} — الصف: ${o.gradeName}`,

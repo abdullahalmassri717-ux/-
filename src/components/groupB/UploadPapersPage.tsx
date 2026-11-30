@@ -63,8 +63,12 @@ export const UploadPapersPage: React.FC<UploadPapersPageProps> = ({ onNavigate }
   const studentsQ = useLoad((st) => st.listStudents());
   const submissions = subsQ.data ?? [];
   const groupStudents = useMemo(
-    () => (studentsQ.data ?? []).filter((s) => !!selectedExam && s.groupIds.includes(selectedExam.groupId)),
-    [studentsQ.data, selectedExam?.groupId],
+    // A homework for some students only (e.g. remedial) lists just them.
+    () =>
+      (studentsQ.data ?? []).filter(
+        (s) => !!selectedExam && s.groupIds.includes(selectedExam.groupId) && (!selectedExam.studentIds?.length || selectedExam.studentIds.includes(s.id)),
+      ),
+    [studentsQ.data, selectedExam],
   );
 
   // Refresh while the server is grading.

@@ -319,3 +319,35 @@ function lightPng(width: number, height: number): Buffer {
     chunk('IEND', Buffer.alloc(0)),
   ]);
 }
+
+test.describe('homework', () => {
+  test('AI generator makes a homework that is sent by the student link', async ({ page }) => {
+    const errors = watchErrors(page);
+    await open(page, '/app/ai-tools/generate-exam');
+    await page.getByRole('button', { name: /واجب منزلي/ }).click();
+    await expect(page.getByRole('heading', { name: 'توليد واجب منزلي من المنهاج' })).toBeVisible();
+    await page.getByPlaceholder('مثلاً 10').fill('10');
+    await page.getByRole('button', { name: /ولّد الأسئلة/ }).click();
+    await page.getByRole('button', { name: 'أنشئ الواجب من هذه الأسئلة' }).click();
+    await expect(page).toHaveURL(/\/app\/assignments\/new$/);
+    await expect(page.locator('input[type=text]').first()).toHaveValue(/^واجب /);
+    await expect(page.locator('input[name=subMode]').nth(1)).toBeChecked();
+    await page.getByRole('button', { name: 'حفظ الواجب ومعايير التصحيح' }).click();
+    await expect(toast(page, /تم حفظ الواجب/)).toBeVisible();
+    await expectNoHorizontalScroll(page);
+    expect(errors).toEqual([]);
+  });
+
+  test('remedial exercises become a homework for the weak students only', async ({ page }) => {
+    const errors = watchErrors(page);
+    await open(page, '/app/ai-tools/remedial');
+    await page.getByRole('button', { name: 'المجموعة كلها' }).click();
+    await page.getByRole('button', { name: /ولّد 5 تمارين/ }).click();
+    await page.getByRole('button', { name: /احفظه واجباً علاجياً/ }).click();
+    await expect(page).toHaveURL(/\/app\/assignments\/new$/);
+    await expect(page.getByText(/الواجب خاص بـ/)).toBeVisible();
+    await expect(page.locator('input[type=text]').first()).toHaveValue(/^واجب علاجي/);
+    await expectNoHorizontalScroll(page);
+    expect(errors).toEqual([]);
+  });
+});
