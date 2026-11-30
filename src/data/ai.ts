@@ -108,7 +108,10 @@ export interface AiStore {
   aiSuggestRubric(input: { subjectId: string; lessonId: string | null; text: string; maxScore: number }): Promise<{ modelAnswer: string; criteria: { description: string; points: number }[]; answerLines?: number }>;
   aiStudyPlan(subjectId: string, lessons: { id: string; mastery: number | null }[], days: number): Promise<StudyPlan>;
   aiParentReply(input: { message: string; studentFirstName: string; facts: string[] }): Promise<{ reply: string; needsTeacher: boolean }>;
-  aiAssistant(turns: { role: 'user' | 'assistant'; text: string }[]): Promise<string>;
+  aiAssistant(
+    turns: { role: 'user' | 'assistant'; text: string }[],
+    context?: { area: 'teacher' | 'school' | 'admin'; screen?: string },
+  ): Promise<string>;
   /** What each column of a student list holds. Rows must already be masked (sampleForAi). */
   aiMapStudentColumns(rows: string[][]): Promise<{ headerRow: number; roles: string[] }>;
   /** Reads the text of photographed or scanned pages (up to 6 per call). */
@@ -242,8 +245,8 @@ export function createSupabaseAi(db: SupabaseClient, orgId: string): AiStore {
     aiStudyPlan: (subjectId, lessons, days) => call('study_plan', { subjectId, lessons, days }),
     aiParentReply: (input) => call('parent_reply', { ...input }),
     aiMapStudentColumns: (rows) => call('map_student_columns', { rows }),
-    async aiAssistant(turns) {
-      const r = await call<{ reply: string }>('assistant', { turns });
+    async aiAssistant(turns, context) {
+      const r = await call<{ reply: string }>('assistant', { turns, area: context?.area, screen: context?.screen });
       return r.reply;
     },
 
@@ -491,7 +494,7 @@ export function createDemoAi(): AiStore {
     async aiAssistant(turns) {
       const last = turns[turns.length - 1]?.text ?? '';
       return wait(
-        `(رد تجريبي) سؤالك: «${last.slice(0, 80)}». في النسخة الحقيقية يجيب المساعد بالذكاء الاصطناعي من الخادم بعد تفعيل مفتاح الذكاء الاصطناعي.`,
+        `(رد تجريبي) سؤالك: «${last.slice(0, 80)}». في النسخة الحقيقية يجيب دليل المنصة ويعطيك روابط مثل [رفع وتصوير الأوراق](#B7).`,
       );
     },
     listBank: (subjectId) => wait(bank.filter((q) => !subjectId || q.subjectId === subjectId).map((q) => ({ ...q })), 150),

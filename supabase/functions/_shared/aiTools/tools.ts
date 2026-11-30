@@ -7,6 +7,7 @@ import { applyNumerals, numeralsInstruction, type Numerals } from '../numerals.t
 import { fitCriteria, fitToTotal } from './scores.ts';
 import { fullAnswerCriterion, languageInstruction, type SubjectLanguage } from '../subjectLanguage.ts';
 import { KIND_GUIDE, SECTION_KINDS, isSectionKind, kindOrder, sectionText, type SectionKind } from '../examSections.ts';
+import { assistantSystemPrompt, type GuideArea } from '../platformGuide.ts';
 
 export interface LessonContext {
   id: string;
@@ -705,15 +706,10 @@ export async function parentReply(
   return { data: { reply: res.data.reply.trim(), needsTeacher: res.data.needs_teacher }, usage: [res.usage] };
 }
 
-const ASSISTANT_SYSTEM = `أنت «مساعد دقة»، مساعد ذكي داخل منصة دقة لتصحيح الامتحانات الورقية بالذكاء الاصطناعي.
-تساعد المدرّس في: صياغة أسئلة ومعايير تصحيح، أفكار لشرح الدروس، رسائل لأولياء الأمور، وطريقة استخدام المنصة.
-عن المنصة: المدرّس ينشئ مجموعات وطلاباً، يحدد الدروس المشروحة في «وين وصلنا»، ينشئ امتحاناً بأسئلة ومعايير، يصوّر الأوراق أو يرسل للطلاب رابط تسليم، الذكاء الاصطناعي يقترح الدرجات والمدرّس يراجع ويعتمد، ثم تُرسل التقارير على واتساب.
-أجب بالعربية البسيطة وباختصار. لا تطلب ولا تخزّن بيانات شخصية عن الطلاب.`;
-
 export async function assistantChat(
   model: ToolModel,
   config: ToolModelConfig,
-  o: { turns: ChatTurn[] },
+  o: { turns: ChatTurn[]; area?: GuideArea; screen?: string },
 ): Promise<ToolResult<{ reply: string }>> {
   const turns = o.turns
     .filter((t) => t.text.trim())
@@ -721,7 +717,7 @@ export async function assistantChat(
     .map((t) => ({ role: t.role, text: t.text.slice(0, 4000) }));
   while (turns.length && turns[0].role !== 'user') turns.shift();
   if (!turns.length) return { data: { reply: '' }, usage: [] };
-  const res = await model.chat({ model: config.mainModel, effort: 'low', system: ASSISTANT_SYSTEM, turns });
+  const res = await model.chat({ model: config.mainModel, effort: 'low', system: assistantSystemPrompt(o.area ?? 'teacher', o.screen), turns });
   return { data: { reply: res.text }, usage: [res.usage] };
 }
 

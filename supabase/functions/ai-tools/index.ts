@@ -312,7 +312,9 @@ Deno.serve(async (req) => {
           .map((t) => t as { role?: unknown; text?: unknown })
           .filter((t) => (t.role === 'user' || t.role === 'assistant') && typeof t.text === 'string')
           .map((t) => ({ role: t.role as 'user' | 'assistant', text: t.text as string }));
-        const result = await assistantChat(model, config, { turns });
+        const area = body.area === 'school' || body.area === 'admin' ? body.area : 'teacher';
+        const screen = typeof body.screen === 'string' ? body.screen.slice(0, 20) : undefined;
+        const result = await assistantChat(model, config, { turns, area, screen });
         await log(result.usage);
         return json(result.data);
       }
