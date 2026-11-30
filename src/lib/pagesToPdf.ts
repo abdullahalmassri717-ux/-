@@ -117,7 +117,7 @@ async function elementToJpeg(el: HTMLElement, css: string, scale: number): Promi
   ctx.fillStyle = '#fff';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-  const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/jpeg', 0.82));
+  const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/jpeg', 0.78));
   canvas.width = canvas.height = 0; // free memory early (iPhone)
   if (!blob) throw new Error('تعذّر رسم الصفحة');
   return { bytes: new Uint8Array(await blob.arrayBuffer()), w: Math.round(w * scale), h: Math.round(h * scale) };
@@ -195,7 +195,7 @@ export async function pagesToPdf(
   opts: { marginMm: number; scale?: number; onProgress?: (done: number, total: number) => void },
 ): Promise<Blob> {
   const css = await collectCss();
-  const scale = opts.scale ?? 2;
+  const scale = opts.scale ?? 1.6;
   const out: { bytes: Uint8Array; w: number; h: number }[] = [];
   // Warm-up draw: Safari may skip fonts on the very first SVG image.
   if (elements[0]) await elementToJpeg(elements[0], css, 0.25).catch(() => undefined);
@@ -207,23 +207,37 @@ export async function pagesToPdf(
   return jpegsToPdf(out, opts.marginMm);
 }
 
+/** Can this browser hand a PDF file to the phone's share sheet? */
+export function canSharePdf(): boolean {
+  if (typeof navigator === 'undefined' || typeof File === 'undefined') return false;
+  const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
+  try {
+    return !!nav.share && !!nav.canShare?.({ files: [new File([new Uint8Array(1)], 'x.pdf', { type: 'application/pdf' })] });
+  } catch {
+    return false;
+  }
+}
+
 /**
- * Gives the PDF to the user: the share sheet where it exists (iPhone: Print,
- * Save to Files, WhatsApp…), otherwise a normal download.
- * Must be called straight from a tap, because the share sheet needs one.
+ * Opens the share sheet with the PDF (iPhone: Print, Save to Files, WhatsApp…).
+ * Must be called straight from a tap. Never opens a new page: on iPhone a
+ * file link opened from the home-screen app leaves the user on a blank screen.
  */
-export async function sharePdf(blob: Blob, fileName: string, useShareSheet: boolean): Promise<'shared' | 'downloaded' | 'cancelled'> {
+export async function sharePdf(blob: Blob, fileName: string): Promise<'shared' | 'cancelled' | { error: string }> {
   const file = new File([blob], fileName, { type: 'application/pdf' });
   const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
-  if (useShareSheet && nav.share && nav.canShare?.({ files: [file] })) {
-    try {
-      await nav.share({ files: [file], title: fileName });
-      return 'shared';
-    } catch (e) {
-      if (e instanceof DOMException && e.name === 'AbortError') return 'cancelled';
-      // Fall through to a download.
-    }
+  if (!nav.share || !nav.canShare?.({ files: [file] })) return { error: 'unsupported' };
+  try {
+    await nav.share({ files: [file] });
+    return 'shared';
+  } catch (e) {
+    if (e instanceof DOMException && e.name === 'AbortError') return 'cancelled';
+    return { error: e instanceof Error ? `${e.name}: ${e.message}` : String(e) };
   }
+}
+
+/** Normal file download (computers and Android). Not for iPhone, see sharePdf. */
+export function downloadPdf(blob: Blob, fileName: string): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -232,5 +246,4 @@ export async function sharePdf(blob: Blob, fileName: string, useShareSheet: bool
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
-  return 'downloaded';
 }

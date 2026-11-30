@@ -18,7 +18,7 @@ import {
   type PageMetrics,
   type PrintLayout,
 } from '../../lib/printLayout';
-import { isAppleMobile, pagesToPdf, sharePdf } from '../../lib/pagesToPdf';
+import { canSharePdf, downloadPdf, isAppleMobile, pagesToPdf, sharePdf } from '../../lib/pagesToPdf';
 
 interface PrintAnswerSheetsPageProps {
   onNavigate: (screen: ScreenId) => void;
@@ -342,7 +342,7 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
       if (appleMobile) {
         setPdfReady({ blob, name, pages: els.length });
       } else {
-        await sharePdf(blob, name, false);
+        downloadPdf(blob, name);
       }
     } catch (e) {
       notify(e instanceof Error ? e.message : 'تعذّر تجهيز ملف PDF.', 'warning');
@@ -354,13 +354,19 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
 
   const sendPdf = async () => {
     if (!pdfReady) return;
-    const r = await sharePdf(pdfReady.blob, pdfReady.name, true);
-    if (r === 'downloaded') notify('تم تنزيل الملف. افتحه من «التنزيلات» ثم اختر طباعة.', 'success');
+    const r = await sharePdf(pdfReady.blob, pdfReady.name);
+    if (typeof r === 'object') {
+      notify(
+        `تعذّر فتح قائمة المشاركة على هذا الجهاز (${r.error}). افتح dequa.study من متصفح سفاري نفسه، أو من كمبيوتر، واطبع من هناك.`,
+        'warning',
+      );
+    }
   };
 
   const printAll = () => {
     if (!students.length) return notify('لا يوجد طلاب في مجموعة هذا الامتحان', 'warning');
-    if (appleMobile) return void makePdf();
+    // iPhone without a share sheet for files: the browser's own print is the only way left.
+    if (appleMobile && canSharePdf()) return void makePdf();
     window.print();
   };
 
