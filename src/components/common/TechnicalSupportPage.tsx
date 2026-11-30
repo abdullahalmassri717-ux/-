@@ -39,13 +39,13 @@ export const TechnicalSupportPage: React.FC<TechnicalSupportPageProps> = ({
 
   const loadTickets = useCallback(async (selectId?: string) => {
     try {
-      const list = await supportApi().listTickets();
+      const list = await supportApi().listTickets({ organizationId: activeEntity?.id ?? null });
       setTickets(list);
-      if (selectId) setSelectedTicket(list.find((t) => t.id === selectId) ?? null);
+      setSelectedTicket(selectId ? list.find((t) => t.id === selectId) ?? null : null);
     } catch (e) {
       notify(errorMessage(e, 'تعذّر تحميل التذاكر.'));
     }
-  }, []);
+  }, [activeEntity?.id]);
   useEffect(() => {
     loadTickets();
   }, [loadTickets]);

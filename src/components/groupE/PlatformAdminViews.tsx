@@ -469,7 +469,7 @@ const OrgCostTable: React.FC<{ rows: OrgGradingCost[]; rate: number; days: numbe
 
 // ---------------------------------------------------------------- Support
 const SupportTab: React.FC = () => {
-  const tickets = useAsync(() => supportApi().listTickets());
+  const tickets = useAsync(() => supportApi().listTickets('admin'));
   const [filter, setFilter] = useState<'all' | 'open' | 'in_progress' | 'resolved'>('open');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [reply, setReply] = useState('');
