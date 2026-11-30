@@ -114,6 +114,8 @@ export interface AiStore {
   ): Promise<string>;
   /** What each column of a student list holds. Rows must already be masked (sampleForAi). */
   aiMapStudentColumns(rows: string[][]): Promise<{ headerRow: number; roles: string[] }>;
+  /** Copies a photographed or scanned class list into table rows (up to 3 pages per call). */
+  aiReadStudentList(pages: PaperPage[]): Promise<{ rows: string[][]; readable: boolean }>;
   /** Reads the text of photographed or scanned pages (up to 6 per call). */
   aiReadSource(pages: PaperPage[]): Promise<{ text: string; readable: boolean }>;
   /** This teacher's own sources (only theirs, never a colleague's). */
@@ -245,6 +247,7 @@ export function createSupabaseAi(db: SupabaseClient, orgId: string): AiStore {
     aiStudyPlan: (subjectId, lessons, days) => call('study_plan', { subjectId, lessons, days }),
     aiParentReply: (input) => call('parent_reply', { ...input }),
     aiMapStudentColumns: (rows) => call('map_student_columns', { rows }),
+    aiReadStudentList: (pages) => call('read_student_list', { pages: pages.map((p) => ({ data: p.base64, mediaType: p.mediaType })) }),
     async aiAssistant(turns, context) {
       const r = await call<{ reply: string }>('assistant', { turns, area: context?.area, screen: context?.screen });
       return r.reply;
@@ -491,6 +494,21 @@ export function createDemoAi(): AiStore {
     },
     // Demo: no AI. An empty answer makes the screen keep its own reading of the columns.
     aiMapStudentColumns: () => wait({ headerRow: -1, roles: [] }, 400),
+    // Demo: a photographed list always "reads" as this sample class.
+    aiReadStudentList: () =>
+      wait(
+        {
+          readable: true,
+          rows: [
+            ['كشف أسماء طلاب الصف السابع أ'],
+            ['م', 'اسم الطالب', 'جوال ولي الأمر'],
+            ['1', 'يوسف أحمد الشامي', '0599100201'],
+            ['2', 'مريم خالد عابد', '0599100202'],
+            ['3', 'عمر سليم حمدان', ''],
+          ],
+        },
+        900,
+      ),
     async aiAssistant(turns) {
       const last = turns[turns.length - 1]?.text ?? '';
       return wait(

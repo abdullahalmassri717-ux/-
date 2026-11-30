@@ -16,6 +16,7 @@ import {
   mapStudentColumns,
   parentReply,
   readSource,
+  readStudentList,
   studyPlan,
   suggestRubric,
   type LessonContext,
@@ -292,6 +293,19 @@ Deno.serve(async (req) => {
           studentFirstName: str(body.studentFirstName, 40).split(' ')[0] || 'الطالب',
           facts: Array.isArray(body.facts) ? body.facts.map((f) => str(f, 300)).filter(Boolean).slice(0, 10) : [],
         });
+        await log(result.usage);
+        return json(result.data);
+      }
+
+      case 'read_student_list': {
+        // A photo or scan of the class list: names are copied by the AI and checked by the teacher.
+        const raw = Array.isArray(body.pages) ? body.pages.slice(0, 3) : [];
+        const pages = raw
+          .map((p) => p as { data?: unknown; mediaType?: unknown })
+          .filter((p) => typeof p.data === 'string' && p.data.length < 7_000_000 && ['image/jpeg', 'image/png', 'image/webp'].includes(String(p.mediaType)))
+          .map((p) => ({ type: 'image' as const, data: p.data as string, mediaType: p.mediaType as 'image/jpeg' }));
+        if (!pages.length) return json({ error: 'أرفق صورة الكشف.' }, 400);
+        const result = await readStudentList(model, config, { pages });
         await log(result.usage);
         return json(result.data);
       }

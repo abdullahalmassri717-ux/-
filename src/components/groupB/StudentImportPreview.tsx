@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { COLUMN_ROLES, type ColumnMap, type ColumnRole, type ImportedStudent } from '../../lib/studentImport';
 
@@ -22,6 +23,7 @@ export default function StudentImportPreview({
   onChange: (map: ColumnMap) => void;
   onAskAi: () => void;
 }) {
+  const [showAll, setShowAll] = useState(false);
   const width = map.roles.length;
   const header = map.headerRow >= 0 ? rows[map.headerRow] ?? [] : [];
   const firstData = rows.slice(map.headerRow + 1);
@@ -79,8 +81,8 @@ export default function StudentImportPreview({
       {students.length > 0 ? (
         <>
           <p className="font-bold text-slate-800 pt-1">أول الطلاب مثل ما رح ينحفظوا ({students.length} طالب):</p>
-          <ul className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
-            {students.slice(0, 4).map((s, k) => (
+          <ul className={`bg-white border border-slate-200 rounded-lg divide-y divide-slate-100 ${showAll ? 'max-h-72 overflow-y-auto' : ''}`}>
+            {students.slice(0, showAll ? students.length : 4).map((s, k) => (
               <li key={k} className="p-2 flex items-center justify-between gap-2">
                 <span className="min-w-0">
                   <span className="block font-bold text-slate-800 truncate">{s.name}</span>
@@ -90,6 +92,11 @@ export default function StudentImportPreview({
               </li>
             ))}
           </ul>
+          {students.length > 4 && (
+            <button type="button" onClick={() => setShowAll(!showAll)} className="text-[11px] text-[#1E3A5F] underline cursor-pointer">
+              {showAll ? 'إخفاء القائمة' : `عرض كل الأسماء (${students.length})`}
+            </button>
+          )}
           {(noPhone > 0 || noClass > 0) && (
             <p className="text-[11px] text-amber-800 leading-relaxed">
               {noPhone > 0 && `${noPhone} طالب بدون رقم جوال. `}

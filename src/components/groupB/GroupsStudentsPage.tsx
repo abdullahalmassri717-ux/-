@@ -22,12 +22,15 @@ import {
   PauseCircle,
   CheckSquare,
   Settings2,
+  Sparkles,
   X
 } from 'lucide-react';
 import { notify } from '../../lib/notify';
 import { getSelected, setSelected } from '../../data/selection';
-import { rowsFromFile } from '../../data/curriculumImport';
-import { applyColumns, classesIn, gradeNumber, guessColumns, sampleForAi, textToRows, validColumnMap, type ColumnMap } from '../../lib/studentImport';
+import { applyColumns, classesIn, dedupeStudents, gradeNumber, guessColumns, sampleForAi, textToRows, tidyStudentRows, validColumnMap, type ColumnMap, type RowBlock } from '../../lib/studentImport';
+import { readStudentListFile, STUDENT_FILE_ACCEPT, StudentFileError } from '../../lib/studentListFile';
+import { filesToPageImages, isPdf, pdfErrorText } from '../../lib/pdfPages';
+import { prepareImageForGrading } from '../../lib/imageResize';
 import StudentImportPreview, { type AiReadState } from './StudentImportPreview';
 import { AddGroupModal } from './AddGroupModal';
 
@@ -47,6 +50,9 @@ const nameKey = (name: string) =>
     .replace(/ى/g, 'ي');
 
 const STUDENTS_PAGE = 100;
+// A photographed class list: at most this many pages per file, read a couple at a time.
+const LIST_AI_MAX_PAGES = 8;
+const LIST_AI_BATCH = 2;
 
 export const GroupsStudentsPage: React.FC<GroupsStudentsPageProps> = ({
   onNavigate,
@@ -89,6 +95,9 @@ export const GroupsStudentsPage: React.FC<GroupsStudentsPageProps> = ({
   const [importManual, setImportManual] = useState(false);
   // Rows straight from an uploaded file (a paste is split from the text box instead).
   const [importFileRows, setImportFileRows] = useState<string[][] | null>(null);
+  // Where the rows came from (shown above the preview), and progress while a file or photo is being read.
+  const [importSource, setImportSource] = useState<{ file: File; fileName: string; format: string; byAi: boolean; classFromTitles: boolean; garbled: boolean } | null>(null);
+  const [importBusy, setImportBusy] = useState<string | null>(null);
   // The column map from the AI or from the teacher's own changes, over our own guess.
   const [importMap, setImportMap] = useState<ColumnMap | null>(null);
   const [aiRead, setAiRead] = useState<AiReadState>('idle');
@@ -199,6 +208,8 @@ export const GroupsStudentsPage: React.FC<GroupsStudentsPageProps> = ({
     setImportGroupId(defaultGroupId);
     setImportText('');
     setImportFileRows(null);
+    setImportSource(null);
+    setImportBusy(null);
     setImportMap(null);
     setAiRead('idle');
     setImportClass('');
@@ -372,7 +383,9 @@ export const GroupsStudentsPage: React.FC<GroupsStudentsPageProps> = ({
   const importTable = useMemo(() => importFileRows ?? textToRows(importText), [importFileRows, importText]);
   const importGuess = useMemo(() => guessColumns(importTable), [importTable]);
   const columnMap = importMap ?? importGuess.map;
-  const parsedImport = useMemo(() => applyColumns(importTable, columnMap), [importTable, columnMap]);
+  // The same student written twice in the file is imported once.
+  const dedupedImport = useMemo(() => dedupeStudents(applyColumns(importTable, columnMap)), [importTable, columnMap]);
+  const parsedImport = dedupedImport.students;
   // When our own reading is not sure (no header, unclear columns), the AI reads the
   // first rows (names and numbers hidden) and says what each column is.
   const askAiForColumns = async (table = importTable) => {
@@ -497,7 +510,7 @@ export const GroupsStudentsPage: React.FC<GroupsStudentsPageProps> = ({
       return;
     }
     if (!importRows.length) {
-      notify('ارفع ملف Excel أو الصق أسماء الطلاب أولاً');
+      notify('ارفع ملف الكشف أو الصق أسماء الطلاب أولاً');
       return;
     }
     setSaving(true);
@@ -530,15 +543,59 @@ export const GroupsStudentsPage: React.FC<GroupsStudentsPageProps> = ({
     }
   };
 
-  const handleImportFile = async (file: File | undefined) => {
-    if (!file) return;
+  /** Photos or a scanned PDF of the list: the AI copies the rows, a couple of pages per request. */
+  const readListWithAi = async (file: File): Promise<RowBlock[]> => {
+    setImportBusy('نجهّز الصور...');
+    const r = await filesToPageImages([file], LIST_AI_MAX_PAGES);
+    if (r.truncated) notify(`بنقرأ أول ${LIST_AI_MAX_PAGES} صفحات بس. إذا الكشف أطول، ارفع الباقي بعدها.`, 'warning');
+    if (!r.images.length) throw new StudentFileError('ما لقينا صفحات أو صور نقرأها.');
+    const pages = await Promise.all(r.images.map((f) => prepareImageForGrading(f)));
+    const blocks: RowBlock[] = [];
+    let unreadable = 0;
+    for (let i = 0; i < pages.length; i += LIST_AI_BATCH) {
+      setImportBusy(
+        pages.length > LIST_AI_BATCH
+          ? `الذكاء الاصطناعي عم يقرأ الأسماء (صفحة ${i + 1} من ${pages.length})...`
+          : 'الذكاء الاصطناعي عم يقرأ الأسماء من الصورة...',
+      );
+      const res = await store.aiReadStudentList(pages.slice(i, i + LIST_AI_BATCH));
+      if (res.readable && res.rows.length) blocks.push({ rows: res.rows });
+      else unreadable++;
+    }
+    if (!blocks.length) throw new StudentFileError('ما قدرنا نقرأ أسماء من الصورة. صوّر الكشف بوضوح ومن فوق، بإضاءة كويسة، وجرّب مرة ثانية.');
+    if (unreadable) notify('في صفحة ما انقرت بوضوح. راجع الأسماء وكمّل الناقص بإيدك.', 'warning');
+    return blocks;
+  };
+
+  // `withAi`: read a PDF's pages as pictures, when its text came out wrong.
+  const handleImportFile = async (file: File | undefined, withAi = false) => {
+    if (!file || importBusy) return;
+    setImportBusy('نقرأ الملف...');
     try {
-      // Excel (.xlsx) or CSV: turn the rows back into the same tab-separated text as a paste.
-      const rows = (await rowsFromFile(file)).filter((r) => r.some((c) => c.trim()));
-      setImportText(rows.map((r) => r.join('\t')).join('\n'));
-      setImportFileRows(rows);
+      const content = withAi ? ({ kind: 'scan', file, format: 'PDF' } as const) : await readStudentListFile(file);
+      const byAi = content.kind === 'scan';
+      const blocks = content.kind === 'rows' ? content.blocks : await readListWithAi(content.file);
+      const tidy = tidyStudentRows(blocks);
+      if (!tidy.rows.length) throw new StudentFileError('الملف ما فيه أسماء طلاب. تأكد إنه الكشف الصحيح.');
+      // Shown in the text box too, so a teacher can fix a name by hand before saving.
+      setImportText(tidy.rows.map((r) => r.join('\t')).join('\n'));
+      setImportFileRows(tidy.rows);
+      setImportSource({
+        file,
+        fileName: file.name,
+        format: content.format,
+        byAi,
+        classFromTitles: tidy.classFromTitles,
+        garbled: content.kind === 'rows' && !!content.garbled,
+      });
     } catch (e) {
-      notify(errorMessage(e, 'تعذّرت قراءة الملف. احفظه بصيغة ‎.xlsx‎ أو CSV وجرّب مرة ثانية.'));
+      notify(
+        e instanceof StudentFileError
+          ? e.message
+          : pdfErrorText(e, errorMessage(e, 'تعذّرت قراءة الملف. جرّب تحفظه Excel أو PDF، أو صوّر الكشف وارفع الصورة.')),
+      );
+    } finally {
+      setImportBusy(null);
     }
   };
 
@@ -557,7 +614,7 @@ export const GroupsStudentsPage: React.FC<GroupsStudentsPageProps> = ({
             className="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <FileSpreadsheet className="w-4 h-4 text-emerald-600" />
-            <span>استيراد من Excel</span>
+            <span>استيراد قائمة طلاب</span>
           </button>
 
           <button
@@ -1462,15 +1519,51 @@ export const GroupsStudentsPage: React.FC<GroupsStudentsPageProps> = ({
           <div className="bg-white rounded-2xl max-w-md w-full p-6 text-right space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
             <h3 className="font-bold text-base text-[#1E3A5F] flex items-center gap-2">
               <FileSpreadsheet className="w-5 h-5 text-emerald-600" />
-              <span>استيراد قائمة الطلاب من Excel</span>
+              <span>استيراد قائمة الطلاب</span>
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              ارفع ملف Excel فيه أسماء الطلاب، أو انسخ الأعمدة من Excel والصقها هنا. نعرف عمود الاسم وعمود الرقم تلقائياً مهما كان ترتيب الأعمدة.
+              ارفع كشف الأسماء بأي شكل: Excel (جديد أو قديم)، Google Sheets، Word، PDF، CSV، أو صورة للكشف الورقي. بنعرف عمود الاسم والجوال والصف لحالنا مهما كان الترتيب، وبتشوف كل شي قبل الحفظ.
             </p>
-            <label className="block border-2 border-dashed border-emerald-300 rounded-xl p-3 text-center bg-emerald-50 cursor-pointer text-xs text-emerald-800 font-bold">
-              <input type="file" accept=".csv,.txt,.xlsx,.xls" className="hidden" onChange={(e) => { void handleImportFile(e.target.files?.[0]); e.target.value = ''; }} />
-              اضغط لاختيار ملف Excel أو CSV
+            <label
+              className={`block border-2 border-dashed border-emerald-300 rounded-xl p-3 text-center bg-emerald-50 text-xs text-emerald-800 font-bold ${importBusy ? 'opacity-70 pointer-events-none' : 'cursor-pointer'}`}
+            >
+              <input
+                type="file"
+                accept={STUDENT_FILE_ACCEPT}
+                disabled={!!importBusy}
+                className="hidden"
+                onChange={(e) => {
+                  void handleImportFile(e.target.files?.[0]);
+                  e.target.value = '';
+                }}
+              />
+              {importBusy ?? 'اضغط لاختيار ملف أو تصوير الكشف'}
+              {!importBusy && <span className="block text-[11px] font-normal text-emerald-700/80 mt-0.5">Excel · Word · PDF · CSV · صورة</span>}
             </label>
+            {importSource && !importBusy && (
+              <div className={`text-[11px] leading-relaxed rounded-lg p-2 border ${importSource.byAi ? 'bg-violet-50 border-violet-200 text-violet-900' : 'bg-slate-50 border-slate-200 text-slate-600'}`}>
+                <p>
+                  {importSource.byAi
+                    ? `✨ الذكاء الاصطناعي قرأ الأسماء من «${importSource.fileName}». ممكن يغلط بحرف، فراجع الأسماء تحت قبل الحفظ، وصحّح أي اسم بمربع النص.`
+                    : `قرأنا «${importSource.fileName}» (${importSource.format}).`}
+                </p>
+                {importSource.classFromTitles && <p>أخذنا الصف والشعبة من عنوان كل صفحة أو اسم كل ورقة بالملف.</p>}
+                {dedupedImport.removed > 0 && <p>{dedupedImport.removed} اسم مكرّر بالملف، حسبناه مرة وحدة.</p>}
+                {!importSource.byAi && isPdf(importSource.file) && (
+                  <div className={`mt-1.5 ${importSource.garbled ? 'bg-amber-50 border border-amber-200 rounded-lg p-2 text-amber-900' : ''}`}>
+                    {importSource.garbled && <p className="mb-1">خط ملف الـPDF هذا بيلخبط بعض الحروف (مثل «لا»)، فممكن تطلع بعض الأسماء غلط.</p>}
+                    <button
+                      type="button"
+                      onClick={() => void handleImportFile(importSource.file, true)}
+                      className="inline-flex items-center gap-1 font-bold text-violet-700 underline cursor-pointer"
+                    >
+                      <Sparkles className="w-3.5 h-3.5" />
+                      {importSource.garbled ? 'خلّي الذكاء الاصطناعي يقرأ الكشف من الصفحات' : 'الأسماء مش مزبوطة؟ خلّي الذكاء الاصطناعي يقرأها'}
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
             <textarea
               value={importText}
               onChange={(e) => {
