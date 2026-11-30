@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { VoiceInputButton } from './common/VoiceInputButton';
+import { AutoGrowTextarea } from './common/AutoGrowTextarea';
 import { ScreenId } from '../types';
 import { useData, errorMessage } from '../data/DataContext';
 import { roleForPath } from '../routes';
@@ -92,7 +93,7 @@ export const AIAssistantDrawer: React.FC<AIAssistantDrawerProps> = ({ isOpen, on
 
   const [messages, setMessages] = useState<ChatMessage[]>([{ id: 'm1', sender: 'ai', text: WELCOME }]);
   const [input, setInput] = useState('');
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -211,15 +212,15 @@ export const AIAssistantDrawer: React.FC<AIAssistantDrawerProps> = ({ isOpen, on
                 e.preventDefault();
                 handleSend();
               }}
-              className="flex items-center gap-2"
+              className="flex items-end gap-2"
             >
-              <input
+              <AutoGrowTextarea
                 ref={inputRef}
-                type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
+                onEnter={() => handleSend()}
                 placeholder="اسأل عن أي شيء في المنصة..."
-                className="flex-1 min-w-0 px-3 py-2 bg-[#F7F8FA] border border-slate-300 rounded-lg text-xs focus:outline-hidden focus:border-[#1E3A5F] transition-colors"
+                className="flex-1 min-w-0 px-3 py-2 bg-[#F7F8FA] border border-slate-300 rounded-lg text-xs leading-relaxed focus:outline-hidden focus:border-[#1E3A5F] transition-colors"
                 disabled={isLoading}
               />
               <VoiceInputButton value={input} onChange={setInput} disabled={isLoading} fallbackFocus={inputRef} />
