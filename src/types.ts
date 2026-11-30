@@ -225,6 +225,8 @@ export interface QuestionRubric {
     description: string;
     points: number;
   }[];
+  /** The main question it belongs to on the paper (instruction + optional passage). '' = stands alone. */
+  section?: string;
 }
 
 export interface GradingItem {

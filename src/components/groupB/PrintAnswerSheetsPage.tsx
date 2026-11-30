@@ -4,7 +4,7 @@ import QRCode from 'qrcode';
 import { ScreenId } from '../../types';
 import { Printer, QrCode, ArrowRight, Minus, Plus, RotateCcw, Loader2, FileDown, Share2 } from 'lucide-react';
 import { notify } from '../../lib/notify';
-import { useData, useLoad } from '../../data/DataContext';
+import { useActiveOrg, useData, useLoad } from '../../data/DataContext';
 import { useSelected } from '../../data/selection';
 import type { AssessmentDetail, StudentRow } from '../../data/types';
 import {
@@ -19,12 +19,13 @@ import {
   type PrintLayout,
 } from '../../lib/printLayout';
 import { isAppleMobile, pagesToPdf, sharePdf } from '../../lib/pagesToPdf';
+import { groupSections, marksWord, paperPositions, splitChoices, type MainQuestion } from '../../../supabase/functions/_shared/examSections.ts';
+import { HEADER_DURATION_MAX, HEADER_TOP_MAX } from '../../lib/printLayout';
 
 interface PrintAnswerSheetsPageProps {
   onNavigate: (screen: ScreenId) => void;
 }
 
-const ORDINALS = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر'];
 const TYPE_NAMES: Record<string, string> = {
   multiple_choice: 'اختيار من متعدد',
   short_answer: 'إجابة قصيرة',
@@ -40,7 +41,45 @@ const LINE_MM = 8;
 const GAP_MM = 3;
 const SAFETY_MM = 3;
 
-const INSTRUCTIONS = 'أجب في المساحة المخصصة لكل سؤال. اكتب بقلم أزرق أو أسود بخط واضح. لا تكتب فوق رمز QR ولا تطوِ الورقة.';
+const INSTRUCTIONS = 'أجب في المساحة المخصصة تحت كل سؤال، بقلم أزرق أو أسود وبخط واضح. لا تكتب فوق رمز QR.';
+
+type Q = AssessmentDetail['questions'][number];
+
+/** What the paper shows above the questions: who set it and for whom. */
+export interface PaperInfo {
+  top: string;
+  grade: string;
+  duration: string;
+  mainCount: number;
+}
+
+/** One printed item: its main question's heading when it is the first item, and the closing line after the last one. */
+interface ItemPlace {
+  head: MainQuestion<Q> | null;
+  branch: number | null;
+  /** Show the item's own mark (its main question's items are not all equal). */
+  ownMark: boolean;
+  english: boolean;
+  last: boolean;
+}
+
+function placesOf(questions: Q[]): ItemPlace[] {
+  const out: ItemPlace[] = new Array(questions.length);
+  const groups = groupSections(questions);
+  groups.forEach((m, gi) => {
+    const unequal = m.items.some((it) => it.q.maxScore !== m.items[0].q.maxScore);
+    m.items.forEach((it, k) => {
+      out[it.at] = {
+        head: k === 0 ? m : null,
+        branch: m.items.length > 1 ? it.branch : null,
+        ownMark: unequal,
+        english: m.english,
+        last: gi === groups.length - 1 && k === m.items.length - 1,
+      };
+    });
+  });
+  return out;
+}
 
 const pagesWord = (n: number) => (n === 1 ? 'صفحة واحدة' : n === 2 ? 'صفحتان' : n <= 10 ? `${n} صفحات` : `${n} صفحة`);
 
@@ -55,23 +94,45 @@ const IdBox: React.FC<{ qr: string; code: string; small?: boolean }> = ({ qr, co
   </div>
 );
 
-const FirstHeader: React.FC<{ exam: AssessmentDetail; name: string; code: string; qr: string }> = ({ exam, name, code, qr }) => (
-  <div className="pb-3 space-y-3">
-    <div className="flex items-start justify-between gap-3 border-b-2 border-slate-900 pb-3">
-      <div className="space-y-1 min-w-0">
-        <span className="font-black text-lg text-slate-900 block break-words">{exam.title}</span>
-        <p className="text-xs text-slate-600 font-bold break-words">
-          {exam.subject && <>المادة: <strong>{exam.subject}</strong> · </>}المجموعة: <strong>{exam.group}</strong> · العلامة: ____ / {exam.totalScore}
-        </p>
-        <p className="text-xs text-slate-800 pt-1 break-words">
-          الطالب: <strong className="text-sm text-[#1E3A5F]">{name}</strong>
-        </p>
+const Cell: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
+  <div className="px-1.5 py-1 min-w-0 border-l border-slate-500 last:border-l-0">
+    <span className="text-slate-600">{label}: </span>
+    <strong className="text-slate-900 break-words">{children}</strong>
+  </div>
+);
+
+const FirstHeader: React.FC<{ exam: AssessmentDetail; info: PaperInfo; pages: number; name: string; code: string; qr: string }> = ({ exam, info, pages, name, code, qr }) => (
+  <div className="pb-3 space-y-2">
+    <div className="flex items-start justify-between gap-3">
+      <div className="flex-1 min-w-0 text-[11px] font-bold text-slate-900 leading-snug whitespace-pre-line break-words">{info.top}</div>
+      <div className="flex-1 min-w-0 text-center space-y-0.5 pt-1">
+        <span className="font-black text-base text-slate-900 block break-words leading-snug">{exam.title}</span>
+        {exam.subject && !exam.title.includes(exam.subject) && <span className="text-xs font-bold text-slate-700 block">مادة {exam.subject}</span>}
       </div>
-      <IdBox qr={qr} code={code} />
+      <div className="flex-1 min-w-0 flex justify-end">
+        <IdBox qr={qr} code={code} />
+      </div>
     </div>
-    <div className="p-2 bg-slate-50 border border-slate-200 rounded text-[11px] text-slate-600">
-      <strong className="text-slate-800">تعليمات: </strong>
-      {INSTRUCTIONS}
+    <div className="grid grid-cols-4 border border-slate-600 rounded text-[11px] text-center">
+      <Cell label="الصف">{info.grade || '..........'}</Cell>
+      <Cell label="الزمن">{info.duration || '..........'}</Cell>
+      <Cell label="التاريخ">{exam.date || '..../..../........'}</Cell>
+      <Cell label="مجموع العلامات">{exam.totalScore}</Cell>
+    </div>
+    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-slate-800">
+      <span className="min-w-0 break-words">
+        اسم الطالب: <strong className="text-sm text-[#1E3A5F]">{name}</strong>
+      </span>
+      <span>
+        الشعبة: <strong>{exam.group}</strong>
+      </span>
+      <span>
+        العلامة: <strong>______ / {exam.totalScore}</strong>
+      </span>
+    </div>
+    <div className="p-1.5 border border-slate-300 rounded text-[11px] text-slate-700 leading-relaxed">
+      <strong className="text-slate-900">ملاحظة: </strong>
+      أجب عن جميع الأسئلة، وعددها ({info.mainCount})، علماً بأن عدد صفحات الامتحان ({pages}). {INSTRUCTIONS}
     </div>
   </div>
 );
@@ -110,25 +171,62 @@ const AnswerSpace: React.FC<{ lines: number; style: PrintLayout['style'] }> = ({
 };
 
 const QuestionBlock: React.FC<{
-  q: AssessmentDetail['questions'][number];
-  index: number;
+  q: Q;
+  place: ItemPlace;
   lines: number;
   style: PrintLayout['style'];
   first: boolean;
-}> = ({ q, index, lines, style, first }) => (
-  <div className="border border-slate-300 rounded-lg p-2.5 space-y-1.5" style={{ marginTop: first ? 0 : `${GAP_MM}mm` }}>
-    <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-800 border-b border-slate-200 pb-1">
-      <span className="min-w-0 break-words">السؤال {ORDINALS[index] ?? index + 1}{q.lesson ? ` (${q.lesson})` : ''}</span>
-      <span className="font-mono text-slate-500 tabular-nums shrink-0">[ {q.maxScore} ]</span>
+}> = ({ q, place, lines, style, first }) => {
+  const { stem, choices } = q.type === 'multiple_choice' ? splitChoices(q.text) : { stem: q.text, choices: [] as string[] };
+  const longest = choices.reduce((n, c) => Math.max(n, c.length), 0);
+  const cols = longest <= 22 ? 'grid-cols-4' : longest <= 48 ? 'grid-cols-2' : 'grid-cols-1';
+  const head = place.head;
+  const marks = (n: number) => marksWord(n, place.english);
+  return (
+    <div dir={place.english ? 'ltr' : undefined} className={place.english ? 'text-left' : ''} style={{ marginTop: first ? 0 : `${GAP_MM}mm` }}>
+      {head && (
+        <div className="space-y-1.5 mb-1.5" style={{ paddingTop: first ? 0 : '2mm' }}>
+          <div className="flex items-start justify-between gap-2 text-[13px] text-slate-900">
+            <span className="min-w-0 break-words leading-snug">
+              <strong className="font-black underline underline-offset-4">{head.label}:</strong>
+              {head.heading && <span className="font-bold"> {head.heading}</span>}
+            </span>
+            <span className="text-xs font-bold shrink-0 whitespace-nowrap">({marks(head.total)})</span>
+          </div>
+          {head.passage && (
+            <div dir="auto" className="border border-slate-500 rounded p-2 text-xs text-slate-900 leading-relaxed whitespace-pre-wrap break-words">
+              {head.passage}
+            </div>
+          )}
+        </div>
+      )}
+      <div className={`flex items-start gap-1.5 text-xs text-slate-900 ${place.branch !== null ? 'ps-2' : ''}`}>
+        {place.branch !== null && <span className="font-bold shrink-0 tabular-nums leading-relaxed">{place.branch}.</span>}
+        <div className="flex-1 min-w-0 space-y-1">
+          {stem && <p dir="auto" className="leading-relaxed whitespace-pre-wrap break-words">{stem}</p>}
+          {choices.length > 0 && (
+            <div dir="auto" className={`grid ${cols} gap-x-4 gap-y-0.5 leading-relaxed`}>
+              {choices.map((c, i) => (
+                <span key={i} className="break-words">{c}</span>
+              ))}
+            </div>
+          )}
+          <AnswerSpace lines={lines} style={style} />
+        </div>
+        {place.ownMark && <span className="text-[10px] font-bold text-slate-600 shrink-0 whitespace-nowrap">({marks(q.maxScore)})</span>}
+      </div>
+      {place.last && (
+        <p className="text-center text-xs font-bold text-slate-800 pt-4" dir="rtl">انتهت الأسئلة، مع تمنياتنا لكم بالتوفيق والنجاح</p>
+      )}
     </div>
-    {q.text && <p dir="auto" className="text-xs text-slate-900 leading-relaxed whitespace-pre-wrap break-words">{q.text}</p>}
-    <AnswerSpace lines={lines} style={style} />
-  </div>
-);
+  );
+};
 
 /** One printed page of one student's paper (the 186 × 273 mm printable area). */
 const SheetPage: React.FC<{
   exam: AssessmentDetail;
+  info: PaperInfo;
+  places: ItemPlace[];
   student: StudentRow;
   qr: string;
   layout: PrintLayout;
@@ -137,16 +235,16 @@ const SheetPage: React.FC<{
   page: number;
   pages: number;
   className?: string;
-}> = ({ exam, student, qr, layout, lines, questions, page, pages, className = '' }) => (
+}> = ({ exam, info, places, student, qr, layout, lines, questions, page, pages, className = '' }) => (
   <div className={`bg-white text-right font-sans flex flex-col ${className}`} style={{ width: `${PAGE_W}mm`, height: `${PAGE_H}mm` }}>
     {page === 1 ? (
-      <FirstHeader exam={exam} name={student.name} code={student.studentCode} qr={qr} />
+      <FirstHeader exam={exam} info={info} pages={pages} name={student.name} code={student.studentCode} qr={qr} />
     ) : (
       <NextHeader exam={exam} name={student.name} code={student.studentCode} qr={qr} />
     )}
     <div>
       {questions.map((i, k) => (
-        <QuestionBlock key={exam.questions[i].id} q={exam.questions[i]} index={i} lines={lines[i]} style={layout.style} first={k === 0} />
+        <QuestionBlock key={exam.questions[i].id} q={exam.questions[i]} place={places[i]} lines={lines[i]} style={layout.style} first={k === 0} />
       ))}
     </div>
     <div className="flex-1" />
@@ -155,7 +253,7 @@ const SheetPage: React.FC<{
 );
 
 /** Renders the parts off screen at print size and reports their heights in px. */
-const Measurer: React.FC<{ exam: AssessmentDetail; longestName: string; onMeasure: (m: PageMetrics) => void }> = ({ exam, longestName, onMeasure }) => {
+const Measurer: React.FC<{ exam: AssessmentDetail; info: PaperInfo; places: ItemPlace[]; longestName: string; onMeasure: (m: PageMetrics) => void }> = ({ exam, info, places, longestName, onMeasure }) => {
   const root = useRef<HTMLDivElement>(null);
   const [fontsTick, setFontsTick] = useState(0);
   useEffect(() => {
@@ -180,17 +278,17 @@ const Measurer: React.FC<{ exam: AssessmentDetail; longestName: string; onMeasur
       line: LINE_MM * mm,
       questions,
     });
-  }, [exam, longestName, fontsTick, onMeasure]);
+  }, [exam, info, places, longestName, fontsTick, onMeasure]);
   return (
     <div aria-hidden className="print:hidden" style={{ position: 'fixed', top: 0, right: 0, width: 0, height: 0, overflow: 'hidden', visibility: 'hidden' }}>
       <div ref={root} className="bg-white text-right font-sans" style={{ width: `${PAGE_W}mm` }}>
         <div data-m="probe" style={{ height: '100mm' }} />
-        <div data-m="first"><FirstHeader exam={exam} name={longestName} code="0000" qr="" /></div>
+        <div data-m="first"><FirstHeader exam={exam} info={info} pages={9} name={longestName} code="0000" qr="" /></div>
         <div data-m="next"><NextHeader exam={exam} name={longestName} code="0000" qr="" /></div>
         <div data-m="foot"><Footer exam={exam} code="0000" page={1} pages={1} /></div>
         {exam.questions.map((q, i) => (
           <div data-m="q" key={q.id}>
-            <QuestionBlock q={q} index={i} lines={0} style="lines" first />
+            <QuestionBlock q={q} place={places[i]} lines={0} style="lines" first />
           </div>
         ))}
       </div>
@@ -225,6 +323,8 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
     () => (studentsQ.data ?? []).filter((s) => !!exam && s.groupIds.includes(exam.groupId)),
     [studentsQ.data, exam?.groupId],
   );
+  const org = useActiveOrg();
+  const groupsQ = useLoad((st) => st.listGroups());
   const [selectedId, setSelectedId] = useState('');
   const selectedStudent = students.find((s) => s.id === selectedId) ?? students[0];
   const [qrs, setQrs] = useState<Record<string, string>>({});
@@ -275,6 +375,19 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
   const onMeasure = React.useCallback((m: PageMetrics) => {
     setMetrics((old) => (old && JSON.stringify(old) === JSON.stringify(m) ? old : m));
   }, []);
+
+  // How the paper is organised: main questions with numbered items.
+  const places = useMemo(() => (exam ? placesOf(exam.questions) : []), [exam]);
+  const positions = useMemo(() => (exam ? paperPositions(exam.questions) : []), [exam]);
+  const info = useMemo<PaperInfo>(
+    () => ({
+      top: layout?.header.top.trim() || org.name,
+      duration: layout?.header.duration.trim() ?? '',
+      grade: (groupsQ.data ?? []).find((g) => g.id === exam?.groupId)?.gradeName ?? '',
+      mainCount: exam ? groupSections(exam.questions).length : 0,
+    }),
+    [layout?.header.top, layout?.header.duration, org.name, groupsQ.data, exam],
+  );
 
   const lines = useMemo(() => (exam && layout ? exam.questions.map((q) => linesFor(layout, q)) : []), [exam, layout]);
   const pages = useMemo(
@@ -505,6 +618,31 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
             </p>
           </div>
 
+          <div className="grid sm:grid-cols-[1fr_12rem] gap-3">
+            <label className="space-y-1 block min-w-0">
+              <span className="font-bold text-slate-800 block">ترويسة الورقة (أعلى اليمين)</span>
+              <textarea
+                value={layout.header.top}
+                maxLength={HEADER_TOP_MAX}
+                rows={3}
+                placeholder={org.name}
+                onChange={(e) => change({ ...layout, header: { ...layout.header, top: e.target.value } })}
+                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs leading-relaxed"
+              />
+              <span className="text-slate-500 block">مثلاً اسم المدرسة أو المركز، والمديرية، والعام الدراسي. كل سطر في سطر.</span>
+            </label>
+            <label className="space-y-1 block min-w-0">
+              <span className="font-bold text-slate-800 block">زمن الامتحان</span>
+              <input
+                value={layout.header.duration}
+                maxLength={HEADER_DURATION_MAX}
+                placeholder="مثلاً: ساعة واحدة"
+                onChange={(e) => change({ ...layout, header: { ...layout.header, duration: e.target.value } })}
+                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs"
+              />
+            </label>
+          </div>
+
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-bold text-slate-800">شكل مساحة الإجابة:</span>
             {(['lines', 'box'] as const).map((s) => (
@@ -526,7 +664,7 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
               {exam.questions.map((q, i) => (
                 <li key={q.id} className="flex items-center justify-between gap-2 p-2">
                   <div className="min-w-0">
-                    <span className="font-bold text-slate-800">السؤال {ORDINALS[i] ?? i + 1}</span>
+                    <span className="font-bold text-slate-800">{positions[i]}</span>
                     <span className="text-slate-500"> · {TYPE_NAMES[q.type] ?? ''}</span>
                     {q.text && <span className="block text-[11px] text-slate-500 truncate">{q.text}</span>}
                   </div>
@@ -578,6 +716,8 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
               <ScaledPage width={previewWidth}>
                 <SheetPage
                   exam={exam}
+                  info={info}
+                  places={places}
                   student={selectedStudent}
                   qr={qrs[selectedStudent.id] ?? ''}
                   layout={layout}
@@ -591,7 +731,7 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
           ))}
       </div>
 
-      {exam && <Measurer exam={exam} longestName={longestName} onMeasure={onMeasure} />}
+      {exam && <Measurer exam={exam} info={info} places={places} longestName={longestName} onMeasure={onMeasure} />}
 
       {/* Every student's pages, shown only when printing. Rendered at the end of
           <body> so each page starts on a fresh sheet of paper. */}
@@ -604,6 +744,8 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
                 <SheetPage
                   key={`${st.id}-${p}`}
                   exam={exam}
+                  info={info}
+                  places={places}
                   student={st}
                   qr={qrs[st.id] ?? ''}
                   layout={layout}

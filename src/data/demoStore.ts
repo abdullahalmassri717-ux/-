@@ -439,6 +439,7 @@ export function createDemoStore(): DataStore {
         questions: input.questions.map((q, i) => ({
           id: newId('q'),
           questionNumber: i + 1,
+          section: q.section?.trim() ?? '',
           text: q.text,
           type: q.type,
           maxScore: q.maxScore,
@@ -474,6 +475,7 @@ export function createDemoStore(): DataStore {
         a.questions = questions.map((q, i) => ({
           id: q.id ?? newId('q'),
           questionNumber: i + 1,
+          section: q.section?.trim() ?? '',
           text: q.text.trim() || `السؤال ${i + 1}`,
           type: q.type,
           maxScore: q.maxScore,

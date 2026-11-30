@@ -7,6 +7,7 @@ import type { DraftQuestion as AiDraft } from '../../data/ai';
 import { prepareImageForGrading, type PreparedImage } from '../../lib/imageResize';
 import { filesToPageImages, pdfErrorText, PAGE_FILE_ACCEPT } from '../../lib/pdfPages';
 import { estimateLines, MAX_LINES } from '../../lib/printLayout';
+import { paperPositions } from '../../../supabase/functions/_shared/examSections.ts';
 import { ClosePicker, defaultClosePreset, fromLocalInput, resolveClose, toLocalInput, type ClosePreset } from './SubmissionTime';
 
 /** answerLines: null = estimate from the model answer until the AI or the teacher sets it. */
@@ -54,6 +55,7 @@ const fromDraft = (q: AiDraft, i: number): DraftQuestion => ({
   answerLines: typeof q.answerLines === 'number' && q.answerLines > 0 ? q.answerLines : null,
   modelAnswer: q.modelAnswer,
   criteria: q.criteria.length ? q.criteria : [{ description: '', points: q.maxScore }],
+  section: q.section ?? '',
 });
 import {
   ArrowRight,
@@ -112,6 +114,7 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
   const [opensAtInput, setOpensAtInput] = useState('');
   const effectiveClosePreset = closePreset ?? defaultClosePreset(examType);
   const [questions, setQuestions] = useState<DraftQuestion[]>(() => [blankQuestion(1)]);
+  const positions = useMemo(() => paperPositions(questions.map((q) => ({ section: q.section, maxScore: Number(q.maxScore) || 0 }))), [questions]);
   const totalScore = questions.reduce((n, q) => n + (Number(q.maxScore) || 0), 0);
   const updateQ = (id: string, patch: Partial<DraftQuestion>) =>
     setQuestions((prev) => prev.map((item) => (item.id === id ? { ...item, ...patch } : item)));
@@ -220,6 +223,7 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
           maxScore: Number(q.maxScore),
           modelAnswer: q.modelAnswer,
           lessonId: q.lessonId,
+          section: q.section ?? '',
           answerLines: q.answerLines ?? estimateLines(q),
           criteria: q.criteria.map((c) => ({ description: c.description, points: Number(c.points) || 0 })),
         })),
@@ -603,6 +607,10 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
           </button>
         </div>
 
+        <p className="text-[11px] text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-2.5 leading-relaxed">
+          الأسئلة المتتالية التي لها نفس «تعليمات السؤال الرئيسي» تُطبع كسؤال واحد بفروع مرقّمة (مثل: السؤال الأول: اختر رمز الإجابة الصحيحة… ثم 1، 2، 3). اترك التعليمات فارغة ليُطبع السؤال وحده.
+        </p>
+
         <div className="space-y-4">
           {questions.map((q, idx) => (
             <div
@@ -614,7 +622,7 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
                   <span className="w-6 h-6 rounded-full bg-[#1E3A5F] text-white flex items-center justify-center font-bold text-xs font-mono">
                     {idx + 1}
                   </span>
-                  <span className="font-bold text-slate-900 text-sm">السؤال {idx + 1}</span>
+                  <span className="font-bold text-slate-900 text-sm">{positions[idx] || `السؤال ${idx + 1}`}</span>
                   <select
                     value={q.lessonId ?? ''}
                     onChange={(e) => {
@@ -653,16 +661,30 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
                 </div>
               </div>
 
+              {/* The main question it sits under on the paper */}
+              <div className="text-xs">
+                <label className="block text-slate-700 font-bold mb-1">تعليمات السؤال الرئيسي (اختياري)</label>
+                <textarea
+                  rows={(q.section ?? '').includes('\n') ? 4 : 1}
+                  dir="auto"
+                  value={q.section ?? ''}
+                  maxLength={4000}
+                  onChange={(e) => updateQ(q.id, { section: e.target.value })}
+                  placeholder="مثلاً: اختر رمز الإجابة الصحيحة فيما يأتي:"
+                  className="w-full p-2 bg-[#F7F8FA] border border-slate-300 rounded-lg"
+                />
+              </div>
+
               {/* Question Text & Max Score */}
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
                 <div className="sm:col-span-3">
                   <label className="block text-slate-700 font-bold mb-1">نص السؤال</label>
-                  <input
-                    type="text"
+                  <textarea
+                    rows={Math.min(8, Math.max(2, q.text.split('\n').length))}
                     dir="auto"
                     value={q.text}
                     onChange={(e) => updateQ(q.id, { text: e.target.value })}
-                    placeholder="اكتب نص السؤال كما في الورقة"
+                    placeholder="اكتب نص السؤال كما في الورقة (لبدائل الاختيار من متعدد: كل بديل في سطر يبدأ بـ أ) ب) ج) د))"
                     className="w-full p-2 bg-[#F7F8FA] border border-slate-300 rounded-lg font-medium"
                   />
                 </div>

@@ -759,13 +759,13 @@ export function createSupabaseStore(db: SupabaseClient, orgId: string): DataStor
     async getAssessment(id) {
       const { data, error } = await db
         .from('assessments')
-        .select(`${ASSESSMENT_COLUMNS}, questions(id, number, text, type, max_score, model_answer, lesson_id, lessons(title), rubric_criteria(description, points, sort_order))`)
+        .select(`${ASSESSMENT_COLUMNS}, questions(id, number, section, text, type, max_score, model_answer, lesson_id, lessons(title), rubric_criteria(description, points, sort_order))`)
         .eq('id', id)
         .maybeSingle();
       if (error) fail(error, 'تعذّر تحميل الامتحان.');
       if (!data) return null;
       type Q = {
-        id: string; number: number; text: string; type: AssessmentDetail['questions'][number]['type']; max_score: number;
+        id: string; number: number; section: string | null; text: string; type: AssessmentDetail['questions'][number]['type']; max_score: number;
         model_answer: string | null; lesson_id: string | null; lessons: { title: string } | null;
         rubric_criteria: { description: string; points: number; sort_order: number }[];
       };
@@ -777,6 +777,7 @@ export function createSupabaseStore(db: SupabaseClient, orgId: string): DataStor
           .map((q) => ({
             id: q.id,
             questionNumber: q.number,
+            section: q.section ?? '',
             text: q.text,
             type: q.type,
             maxScore: Number(q.max_score),
@@ -822,6 +823,7 @@ export function createSupabaseStore(db: SupabaseClient, orgId: string): DataStor
         id: crypto.randomUUID(),
         assessment_id: id,
         number: idx + 1,
+        section: q.section?.trim() || null,
         text: q.text.trim() || `السؤال ${idx + 1}`,
         type: q.type,
         max_score: q.maxScore,
@@ -870,6 +872,7 @@ export function createSupabaseStore(db: SupabaseClient, orgId: string): DataStor
         id: q.id && known.has(q.id) ? q.id : crypto.randomUUID(),
         assessment_id: id,
         number: idx + 1,
+        section: q.section?.trim() || null,
         text: q.text.trim() || `السؤال ${idx + 1}`,
         type: q.type,
         max_score: q.maxScore,

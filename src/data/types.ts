@@ -72,6 +72,8 @@ export interface QuestionInput {
   criteria: { description: string; points: number }[];
   /** Handwritten answer lines on the printed sheet (saved in the exam's print layout). */
   answerLines?: number;
+  /** The main question it belongs to on the paper (instruction + optional passage). '' = stands alone. */
+  section?: string;
 }
 
 export interface AssessmentQuestion extends QuestionRubric {

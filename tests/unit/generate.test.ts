@@ -50,7 +50,8 @@ test('runs batches in parallel and keeps the total mark', async () => {
   assert.equal(r.data.questions.length, 12);
   assert.equal(r.data.questions.reduce((s, q) => s + q.maxScore, 0), 30);
   assert.ok(peak >= 3, `batches should overlap (peak ${peak})`);
-  assert.equal(calls, 6);
+  // One quick call plans the paper, then 3 batches × (write + check).
+  assert.equal(calls, 7);
 });
 
 test('an English subject asks for English questions, an Arabic one for Arabic', async () => {
