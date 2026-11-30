@@ -57,7 +57,7 @@ export const AIToolsHubPage: React.FC<AIToolsHubPageProps> = ({ onNavigate, onOp
     {
       id: 'C4' as ScreenId,
       title: 'المساعد الذكي',
-      desc: 'اسأله عن صياغة الأسئلة والمعايير وأفكار الشرح والرسائل وطريقة استخدام المنصة.',
+      desc: 'دليلك داخل المنصة: اسأله أين تجد أي ميزة وكيف تستخدمها، ويعطيك رابطاً يفتح الشاشة مباشرة.',
       phase: 'available',
       badge: 'متاح الآن',
       icon: Bot,
