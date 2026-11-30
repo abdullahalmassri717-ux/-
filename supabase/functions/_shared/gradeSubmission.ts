@@ -73,7 +73,7 @@ export async function gradeSubmission(
 
   const { data: sub, error: subError } = await admin
     .from('submissions')
-    .select('id, organization_id, assessment_id, student_id, status, assessments(title, group_id, auto_send_reports, status, subjects(name, numerals, language))')
+    .select('id, organization_id, assessment_id, student_id, status, assessments(title, kind, subject_id, group_id, auto_send_reports, status, subjects(name, numerals, language))')
     .eq('id', submissionId)
     .maybeSingle();
   if (subError || !sub) return { ok: false, status: 'failed', error: 'لم نجد هذه الورقة.' };
@@ -97,7 +97,7 @@ export async function gradeSubmission(
     }
   }
   type S = { name: string; numerals: string | null; language: string | null };
-  type A = { title: string; group_id: string; auto_send_reports: boolean; status: string; subjects: S | S[] | null };
+  type A = { title: string; kind: string; subject_id: string | null; group_id: string; auto_send_reports: boolean; status: string; subjects: S | S[] | null };
   const assessment = (Array.isArray(sub.assessments) ? sub.assessments[0] : sub.assessments) as A | null;
   const subject = Array.isArray(assessment?.subjects) ? assessment?.subjects[0] : assessment?.subjects;
   const subjectName = subject?.name;
@@ -128,18 +128,38 @@ export async function gradeSubmission(
 
     // The class list lets the AI tell whose paper it is from a handwritten name,
     // so young pupils don't need a printed sheet with a code.
-    let roster: { id: string; name: string }[] = [];
+    // The same exam in other sections (same title, kind and subject): their
+    // papers are often printed and uploaded together, so a paper uploaded here
+    // may belong to a student of another section and is moved to that copy.
+    let siblings: { id: string; group_id: string; status: string }[] = [];
+    if (!sub.student_id && assessment) {
+      let q = admin
+        .from('assessments')
+        .select('id, group_id, status')
+        .eq('organization_id', orgId)
+        .eq('title', assessment.title)
+        .eq('kind', assessment.kind)
+        .neq('id', sub.assessment_id);
+      q = assessment.subject_id ? q.eq('subject_id', assessment.subject_id) : q.is('subject_id', null);
+      const { data: sib } = await q;
+      siblings = (sib ?? []) as typeof siblings;
+    }
+    let roster: { id: string; name: string; groupId: string }[] = [];
     if (!sub.student_id && assessment?.group_id) {
+      const groupIds = [assessment.group_id, ...siblings.map((x) => x.group_id)];
       const { data: members } = await admin
         .from('group_students')
-        .select('students(id, full_name, status)')
-        .eq('group_id', assessment.group_id)
+        .select('group_id, students(id, full_name, status)')
+        .in('group_id', groupIds)
         .is('left_at', null);
-      type M = { students: { id: string; full_name: string; status: string } | { id: string; full_name: string; status: string }[] | null };
+      type St = { id: string; full_name: string; status: string };
+      type M = { group_id: string; students: St | St[] | null };
       roster = ((members ?? []) as unknown as M[])
-        .map((m) => (Array.isArray(m.students) ? m.students[0] : m.students))
-        .filter((st): st is { id: string; full_name: string; status: string } => !!st && st.status === 'active')
-        .map((st) => ({ id: st.id, name: st.full_name }));
+        .map((m) => ({ groupId: m.group_id, st: Array.isArray(m.students) ? m.students[0] : m.students }))
+        .filter((x): x is { groupId: string; st: St } => !!x.st && x.st.status === 'active')
+        // This section's students first, so the class list the AI sees starts with them.
+        .sort((a, b) => (a.groupId === assessment.group_id ? 0 : 1) - (b.groupId === assessment.group_id ? 0 : 1))
+        .map((x) => ({ id: x.st.id, name: x.st.full_name, groupId: x.groupId }));
     }
 
     type Q = {
@@ -163,7 +183,7 @@ export async function gradeSubmission(
       // The student's note is in the subject's language (English for English…); reasons for the teacher stay Arabic.
       feedbackLanguage: asLanguage(subject?.language),
       numerals: subject?.numerals === 'latin' || asLanguage(subject?.language) !== 'ar' ? 'latin' : 'arabic',
-      classRoster: roster.length ? roster.map((r) => r.name) : undefined,
+      classRoster: roster.length ? [...new Set(roster.map((r) => r.name))] : undefined,
       questions: qs.map((q, i) => ({
         questionNumber: q.number,
         section: q.section ?? undefined,
@@ -214,22 +234,50 @@ export async function gradeSubmission(
       const hits = roster.filter((r) => normalizeName(r.name) === wanted);
       if (hits.length === 1) candidate = hits[0].id;
     }
+    // Which copy of the exam the paper belongs to: this section's, or another
+    // section's when the student is only in that one.
+    let targetAssessment = sub.assessment_id as string;
+    let questionIdByNumber = new Map(qs.map((q) => [q.number, q.id]));
+    if (!studentId && candidate && assessment && siblings.length) {
+      const inThis = roster.some((r) => r.id === candidate && r.groupId === assessment.group_id);
+      const other = inThis ? null : siblings.find((x) => roster.some((r) => r.id === candidate && r.groupId === x.group_id));
+      if (other) {
+        const { data: otherQs } = await admin.from('questions').select('id, number').eq('assessment_id', other.id);
+        const map = new Map(((otherQs ?? []) as { id: string; number: number }[]).map((q) => [q.number, q.id]));
+        // Only when the copy still has the same questions.
+        if (map.size === qs.length && qs.every((q) => map.has(q.number))) {
+          targetAssessment = other.id;
+          questionIdByNumber = map;
+        }
+      }
+    }
     if (!studentId && candidate) {
       const { data: clash } = await admin
         .from('submissions')
         .select('id')
-        .eq('assessment_id', sub.assessment_id)
+        .eq('assessment_id', targetAssessment)
         .eq('student_id', candidate)
         .maybeSingle();
       if (!clash) studentId = candidate;
+      else targetAssessment = sub.assessment_id as string;
     }
+    if (targetAssessment !== sub.assessment_id) {
+      if (!studentId) {
+        targetAssessment = sub.assessment_id as string;
+        questionIdByNumber = new Map(qs.map((q) => [q.number, q.id]));
+      } else {
+        await admin.from('question_grades').delete().eq('submission_id', submissionId);
+        await admin.from('submissions').update({ assessment_id: targetAssessment }).eq('id', submissionId);
+      }
+    }
+    const moved = targetAssessment !== sub.assessment_id;
 
     // Keep what the teacher already reviewed; replace the rest with the new AI answer.
     const { data: existing } = await admin
       .from('question_grades')
       .select('id, question_id, reviewed_at')
       .eq('submission_id', submissionId);
-    const reviewed = new Map((existing ?? []).filter((g) => g.reviewed_at).map((g) => [g.question_id as string, g.id as string]));
+    const reviewed = new Map((existing ?? []).filter((g) => g.reviewed_at && !moved).map((g) => [g.question_id as string, g.id as string]));
     const unreviewedIds = (existing ?? []).filter((g) => !g.reviewed_at).map((g) => g.id as string);
     if (unreviewedIds.length) await admin.from('question_grades').delete().in('id', unreviewedIds);
 
@@ -250,11 +298,12 @@ export async function gradeSubmission(
         ai_model: r.model ?? result.model,
         graded_at: now,
       };
-      const reviewedId = reviewed.get(q.id);
+      const questionId = questionIdByNumber.get(q.number) ?? q.id;
+      const reviewedId = reviewed.get(questionId);
       if (reviewedId) {
         await admin.from('question_grades').update(ai).eq('id', reviewedId);
       } else {
-        inserts.push({ submission_id: submissionId, organization_id: orgId, question_id: q.id, teacher_note: r.feedbackForStudent || null, ...ai });
+        inserts.push({ submission_id: submissionId, organization_id: orgId, question_id: questionId, teacher_note: r.feedbackForStudent || null, ...ai });
       }
     }
     if (inserts.length) {
@@ -269,8 +318,9 @@ export async function gradeSubmission(
       .from('submissions')
       .update({ status, student_id: studentId, graded_at: now })
       .eq('id', submissionId);
-    if (assessment && ['draft', 'awaiting_papers', 'grading'].includes(assessment.status)) {
-      await admin.from('assessments').update({ status: 'needs_review' }).eq('id', sub.assessment_id);
+    const targetStatus = moved ? siblings.find((x) => x.id === targetAssessment)?.status : assessment?.status;
+    if (targetStatus && ['draft', 'awaiting_papers', 'grading'].includes(targetStatus)) {
+      await admin.from('assessments').update({ status: 'needs_review' }).eq('id', targetAssessment);
     }
     await finish('succeeded', {
       model: result.model,

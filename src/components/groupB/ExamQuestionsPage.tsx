@@ -50,6 +50,13 @@ export const ExamQuestionsPage: React.FC<ExamQuestionsPageProps> = ({ onNavigate
   const examQ = useLoad((st) => (examId ? st.getAssessment(examId) : Promise.resolve(null)), [examId]);
   const curriculaQ = useLoad((st) => st.listCurricula());
   const exam = examQ.data ?? null;
+  // The same exam in other sections: edits can be applied to their copies too.
+  const examsQ = useLoad((st) => st.listAssessments());
+  const siblings = useMemo(
+    () => (exam ? (examsQ.data ?? []).filter((e) => e.id !== exam.id && e.title === exam.title && e.type === exam.type && e.subjectId === exam.subjectId) : []),
+    [examsQ.data, exam],
+  );
+  const [applyAll, setApplyAll] = useState(true);
   const [draft, setDraft] = useState<EditQuestion[] | null>(null);
   const positions = useMemo(() => paperPositions((draft ?? []).map((q) => ({ section: q.section, maxScore: Number(q.maxScore) || 0 }))), [draft]);
   const [saving, setSaving] = useState(false);
@@ -88,11 +95,27 @@ export const ExamQuestionsPage: React.FC<ExamQuestionsPageProps> = ({ onNavigate
     }
     setSaving(true);
     try {
-      await store.saveAssessmentQuestions(
-        exam.id,
-        draft.map(({ key: _key, ...q }) => ({ ...q, maxScore: Number(q.maxScore) })),
-      );
-      notify('تم حفظ أسئلة الامتحان.', 'success');
+      const list = draft.map(({ key: _key, ...q }) => ({ ...q, maxScore: Number(q.maxScore) }));
+      await store.saveAssessmentQuestions(exam.id, list);
+      // Each copy keeps its own question rows (and the grades on them): a question
+      // is matched by its place in the original exam.
+      let copies = 0;
+      if (applyAll && siblings.length) {
+        const at = new Map(exam.questions.map((q, i) => [q.id, i]));
+        for (const sib of siblings) {
+          const other = await store.getAssessment(sib.id);
+          if (!other) continue;
+          await store.saveAssessmentQuestions(
+            sib.id,
+            list.map((q) => {
+              const i = q.id ? at.get(q.id) : undefined;
+              return { ...q, id: i !== undefined ? other.questions[i]?.id : undefined };
+            }),
+          );
+          copies++;
+        }
+      }
+      notify(copies ? `تم حفظ الأسئلة في هذه الشعبة و${copies === 1 ? 'شعبة أخرى' : `${copies} شعب أخرى`}.` : 'تم حفظ أسئلة الامتحان.', 'success');
       setDraft(null);
       examQ.reload();
     } catch (e) {
@@ -387,6 +410,16 @@ export const ExamQuestionsPage: React.FC<ExamQuestionsPageProps> = ({ onNavigate
             <Plus className="w-4 h-4" />
             <span>إضافة سؤال</span>
           </button>
+
+          {siblings.length > 0 && (
+            <label className="flex items-start gap-2 p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-950 cursor-pointer">
+              <input type="checkbox" className="mt-0.5" checked={applyAll} onChange={(e) => setApplyAll(e.target.checked)} />
+              <span>
+                <strong className="block">طبّق التعديل على نفس الامتحان في كل الشعب ({siblings.length + 1})</strong>
+                {siblings.map((x) => x.group).join('، ')}
+              </span>
+            </label>
+          )}
 
           {/* Save bar */}
           <div className="sticky bottom-2 bg-white border border-slate-200 rounded-2xl p-3 shadow-lg flex items-center justify-between gap-2">

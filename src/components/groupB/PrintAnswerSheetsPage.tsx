@@ -314,7 +314,7 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
   const store = useData();
   const [savedExamId, setSavedExamId] = useSelected('exam');
   const examsQ = useLoad((st) => st.listAssessments());
-  const exams = examsQ.data ?? [];
+  const exams = useMemo(() => examsQ.data ?? [], [examsQ.data]);
   const examId = exams.some((e) => e.id === savedExamId) ? savedExamId! : exams[0]?.id ?? '';
   const examQ = useLoad((st) => (examId ? st.getAssessment(examId) : Promise.resolve(null)), [examId]);
   const layoutQ = useLoad((st) => (examId ? st.getPrintLayout(examId) : Promise.resolve(normalizePrintLayout(null))), [examId]);
@@ -327,6 +327,28 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
   const org = useActiveOrg();
   const groupsQ = useLoad((st) => st.listGroups());
   const [selectedId, setSelectedId] = useState('');
+
+  // The same exam in other sections (added from here or ticked when it was made):
+  // their papers can be printed together, each with its own section, link code and QR.
+  const siblings = useMemo(
+    () => (exam ? exams.filter((e) => e.id !== exam.id && e.title === exam.title && e.type === exam.type && e.subjectId === exam.subjectId) : []),
+    [exams, exam],
+  );
+  const [allSections, setAllSections] = useState(true);
+  const units = useMemo(() => {
+    if (!exam) return [];
+    const first = { exam, students };
+    if (!allSections) return [first];
+    return [
+      first,
+      ...siblings.map((row) => ({
+        exam: { ...exam, ...row, questions: exam.questions } as AssessmentDetail,
+        students: (studentsQ.data ?? []).filter((st) => st.groupIds.includes(row.groupId)),
+      })),
+    ];
+  }, [exam, students, siblings, allSections, studentsQ.data]);
+  const printList = useMemo(() => units.flatMap((u) => u.students.map((st) => ({ exam: u.exam, student: st }))), [units]);
+  const qrKey = (code: string, studentCode: string) => `${code}:${studentCode}`;
 
   // Same exam for more sections (same subject), if the teacher forgot them when creating it.
   const otherGroups = useMemo(
@@ -384,18 +406,23 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
 
   // QR holds only the exam link code and the student's 4-digit code (no names).
   useEffect(() => {
-    if (!exam) return;
     let alive = true;
     Promise.all(
-      students.map(async (s) => [s.id, await QRCode.toDataURL(`daqa:${exam.submissionCode}:${s.studentCode}`, { margin: 0, width: 160 })] as const),
+      printList.map(async ({ exam: ex, student: s }) => {
+        const key = qrKey(ex.submissionCode, s.studentCode);
+        return [key, await QRCode.toDataURL(`daqa:${ex.submissionCode}:${s.studentCode}`, { margin: 0, width: 160 })] as const;
+      }),
     ).then((pairs) => alive && setQrs(Object.fromEntries(pairs)));
     return () => {
       alive = false;
     };
-  }, [exam, students]);
+  }, [printList]);
 
   // Page metrics are measured with the longest name, so every student's paper splits the same way.
-  const longestName = useMemo(() => students.reduce((a, s) => (s.name.length > a.length ? s.name : a), 'اسم الطالب'), [students]);
+  const longestName = useMemo(
+    () => [...students, ...printList.map((x) => x.student)].reduce((a, s) => (s.name.length > a.length ? s.name : a), 'اسم الطالب'),
+    [students, printList],
+  );
   const [metrics, setMetrics] = useState<PageMetrics | null>(null);
   const onMeasure = React.useCallback((m: PageMetrics) => {
     setMetrics((old) => (old && JSON.stringify(old) === JSON.stringify(m) ? old : m));
@@ -404,11 +431,12 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
   // How the paper is organised: main questions with numbered items.
   const places = useMemo(() => (exam ? placesOf(exam.questions) : []), [exam]);
   const positions = useMemo(() => (exam ? paperPositions(exam.questions) : []), [exam]);
+  const gradeOf = (groupId?: string) => (groupsQ.data ?? []).find((g) => g.id === groupId)?.gradeName ?? '';
   const info = useMemo<PaperInfo>(
     () => ({
       top: layout?.header.top.trim() || org.name,
       duration: layout?.header.duration.trim() ?? '',
-      grade: (groupsQ.data ?? []).find((g) => g.id === exam?.groupId)?.gradeName ?? '',
+      grade: gradeOf(exam?.groupId),
       mainCount: exam ? groupSections(exam.questions).length : 0,
     }),
     [layout?.header.top, layout?.header.duration, org.name, groupsQ.data, exam],
@@ -462,13 +490,13 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
   const portalRef = useRef<HTMLDivElement>(null);
   const [pdfProgress, setPdfProgress] = useState<{ done: number; total: number } | null>(null);
   const [pdfReady, setPdfReady] = useState<{ blob: Blob; name: string; pages: number } | null>(null);
-  useEffect(() => setPdfReady(null), [examId, layout, students]);
+  useEffect(() => setPdfReady(null), [examId, layout, printList]);
 
   const makePdf = async () => {
-    if (!students.length) return notify('لا يوجد طلاب في مجموعة هذا الامتحان', 'warning');
+    if (!printList.length) return notify('لا يوجد طلاب في مجموعة هذا الامتحان', 'warning');
     const root = portalRef.current;
     if (!exam || !root || pdfProgress) return;
-    if (students.some((s) => !qrs[s.id])) return notify('لحظة، رموز QR ما زالت تُجهَّز. حاول بعد ثانية.', 'info');
+    if (printList.some((x) => !qrs[qrKey(x.exam.submissionCode, x.student.studentCode)])) return notify('لحظة، رموز QR ما زالت تُجهَّز. حاول بعد ثانية.', 'info');
     setPdfReady(null);
     root.classList.add('pdf-render');
     try {
@@ -497,7 +525,7 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
   };
 
   const printAll = () => {
-    if (!students.length) return notify('لا يوجد طلاب في مجموعة هذا الامتحان', 'warning');
+    if (!printList.length) return notify('لا يوجد طلاب في مجموعة هذا الامتحان', 'warning');
     if (appleMobile) return void makePdf();
     window.print();
   };
@@ -537,7 +565,7 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
             <span>
               {pdfProgress
                 ? `يُجهَّز الملف… ${pdfProgress.done} / ${pdfProgress.total}`
-                : `طباعة / حفظ PDF لكل الطلاب (${students.length} ورقة)`}
+                : `طباعة / حفظ PDF لكل الطلاب (${printList.length} ورقة${units.length > 1 ? ` · ${units.length} شعب` : ''})`}
             </span>
           </button>
           {!appleMobile && (
@@ -603,6 +631,16 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
           ))}
         </select>
       </div>
+
+      {exam && siblings.length > 0 && (
+        <label className="flex items-start gap-2 p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-950 cursor-pointer">
+          <input type="checkbox" className="mt-0.5" checked={allSections} onChange={(e) => setAllSections(e.target.checked)} />
+          <span>
+            <strong className="block">اطبع أوراق كل الشعب معاً ({siblings.length + 1} شعب)</strong>
+            {[exam.group, ...siblings.map((x) => x.group)].join('، ')}. كل ورقة عليها اسم شعبتها ورمزها، وتُرتَّب شعبة بعد شعبة.
+          </span>
+        </label>
+      )}
 
       {exam && otherGroups.length > 0 && (
         <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-2 text-xs">
@@ -784,7 +822,7 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
                   info={info}
                   places={places}
                   student={selectedStudent}
-                  qr={qrs[selectedStudent.id] ?? ''}
+                  qr={qrs[qrKey(exam.submissionCode, selectedStudent.studentCode)] ?? ''}
                   layout={layout}
                   lines={lines}
                   questions={idx}
@@ -804,15 +842,15 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
         layout &&
         createPortal(
           <div ref={portalRef} className="print-area print-only print-portal">
-            {students.flatMap((st) =>
+            {printList.flatMap(({ exam: ex, student: st }) =>
               pages.map((idx, p) => (
                 <SheetPage
-                  key={`${st.id}-${p}`}
-                  exam={exam}
-                  info={info}
+                  key={`${ex.id}-${st.id}-${p}`}
+                  exam={ex}
+                  info={ex.groupId === exam.groupId ? info : { ...info, grade: gradeOf(ex.groupId) || info.grade }}
                   places={places}
                   student={st}
-                  qr={qrs[st.id] ?? ''}
+                  qr={qrs[qrKey(ex.submissionCode, st.studentCode)] ?? ''}
                   layout={layout}
                   lines={lines}
                   questions={idx}

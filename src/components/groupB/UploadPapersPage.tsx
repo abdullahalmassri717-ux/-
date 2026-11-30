@@ -56,6 +56,9 @@ export const UploadPapersPage: React.FC<UploadPapersPageProps> = ({ onNavigate }
   const exams = examsQ.data ?? [];
   const selectedExamId = exams.some((e) => e.id === savedExamId) ? savedExamId! : exams[0]?.id ?? '';
   const selectedExam = exams.find((e) => e.id === selectedExamId);
+  const sameExamSections = selectedExam
+    ? exams.filter((e) => e.id !== selectedExam.id && e.title === selectedExam.title && e.type === selectedExam.type && e.subjectId === selectedExam.subjectId)
+    : [];
   const subsQ = useLoad((st) => (selectedExamId ? st.listSubmissions(selectedExamId) : Promise.resolve([] as SubmissionRow[])), [selectedExamId]);
   const studentsQ = useLoad((st) => st.listStudents());
   const submissions = subsQ.data ?? [];
@@ -260,6 +263,11 @@ export const UploadPapersPage: React.FC<UploadPapersPageProps> = ({ onNavigate }
             الأوراق المرفوعة: <strong>{submissions.length}</strong> من {groupStudents.length}
           </div>
         </div>
+        {sameExamSections.length > 0 && (
+          <p className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-950 leading-relaxed">
+            هذا الامتحان موجود أيضاً في: {sameExamSections.map((x) => x.group).join('، ')}. ارفع أوراق كل الشعب هنا مرة واحدة: ورقة كل طالب تنتقل تلقائياً لامتحان شعبته بعد قراءة رمزه أو اسمه.
+          </p>
+        )}
 
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-2 border-t border-slate-100">
           <div className="flex items-center gap-2 min-w-0 flex-1">
