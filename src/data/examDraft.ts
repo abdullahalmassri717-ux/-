@@ -7,6 +7,8 @@ export interface ExamDraft {
   groupId: string | null;
   kind: 'exam' | 'homework';
   questions: DraftQuestion[];
+  /** Other sections (same subject) that get the same exam, chosen at the start. */
+  alsoGroupIds?: string[];
 }
 
 const KEY = 'daqa.examDraft';

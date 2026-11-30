@@ -52,6 +52,16 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
     if (!groupId && groups.length) setGroupId(groups[0].id);
   }, [groups, groupId]);
   const group = groups.find((g) => g.id === groupId);
+  // More sections of the same subject that get the same exam (e.g. 7A, 7B, 7C).
+  const [alsoGroupIds, setAlsoGroupIds] = useState<string[]>([]);
+  const sameSubjectGroups = groups.filter((g) => g.id !== groupId && !!g.subjectId && g.subjectId === group?.subjectId);
+  const keepAlso = useRef<{ group: string; ids: string[] } | null>(null);
+  useEffect(() => {
+    // A resumed generation brings its own sections back; otherwise a new first section starts fresh.
+    const kept = keepAlso.current;
+    setAlsoGroupIds(kept && kept.group === groupId ? kept.ids : []);
+    if (kept && kept.group !== groupId && groupId) keepAlso.current = null;
+  }, [groupId]);
   const subjectId = scope?.subjectId || group?.subjectId || '';
 
   const subject = useMemo(() => {
@@ -128,10 +138,14 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
   // Coming back picks it up and shows its questions.
   useEffect(() => {
     const pending = store.aiPendingGenerate();
-    const ctx = pending?.context as { screen?: string; groupId?: string; examTotal?: string; lessons?: string[]; difficulty?: 'easy' | 'medium' | 'hard'; bank?: Item[]; keep?: Item[] } | undefined;
+    const ctx = pending?.context as { screen?: string; groupId?: string; alsoGroupIds?: string[]; examTotal?: string; lessons?: string[]; difficulty?: 'easy' | 'medium' | 'hard'; bank?: Item[]; keep?: Item[] } | undefined;
     if (!pending || ctx?.screen !== 'generate_exam') return;
     if (scope && ctx.groupId && scope.groupId !== ctx.groupId) return;
     resumed.current = true;
+    if (ctx.alsoGroupIds?.length) {
+      keepAlso.current = { group: ctx.groupId ?? '', ids: ctx.alsoGroupIds };
+      setAlsoGroupIds(ctx.alsoGroupIds);
+    }
     if (ctx.groupId) setGroupId(ctx.groupId);
     if (ctx.examTotal) setExamTotal(ctx.examTotal);
     if (ctx.lessons?.length) setSelectedLessons(ctx.lessons);
@@ -223,7 +237,7 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
           totalScore: Math.max(remaining / 2, Math.round(((totalMark * remaining) / (items.length + qCount)) * 2) / 2),
           sourceIds: usedSourceIds,
         },
-        { screen: 'generate_exam', groupId: group.id, examTotal, lessons: selectedLessons, difficulty, bank: fromBank, keep: items },
+        { screen: 'generate_exam', groupId: group.id, alsoGroupIds, examTotal, lessons: selectedLessons, difficulty, bank: fromBank, keep: items },
       );
       if (!mounted.current) {
         // The teacher left: keep the result for when they come back.
@@ -261,6 +275,7 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
       // A paper is named like a school exam, never after a lesson.
       title: subject ? (scope && visibleLessons.length === 1 ? `اختبار قصير في ${subject.subject}` : `امتحان ${subject.subject}`) : '',
       groupId: group?.id ?? null,
+      alsoGroupIds: alsoGroupIds.filter((id) => sameSubjectGroups.some((g) => g.id === id)),
       kind: 'exam',
       questions: items.map(({ lessonId, outcome, text, type, maxScore, modelAnswer, criteria, answerLines, section }) => ({ lessonId, outcome, text, type, maxScore, modelAnswer, criteria, answerLines, section })),
     });
@@ -310,6 +325,36 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
           )}
         </div>
       </div>
+
+      {sameSubjectGroups.length > 0 && (
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-2 text-xs">
+          <span className="block font-bold text-slate-800">نفس الامتحان لشعب أخرى في نفس المادة (اختياري):</span>
+          <div className="flex flex-wrap gap-2">
+            {sameSubjectGroups.map((g) => {
+              const on = alsoGroupIds.includes(g.id);
+              return (
+                <label
+                  key={g.id}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border cursor-pointer font-bold ${on ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]' : 'bg-white text-slate-700 border-slate-300'}`}
+                >
+                  <input
+                    type="checkbox"
+                    className="sr-only"
+                    checked={on}
+                    onChange={() => setAlsoGroupIds((prev) => (on ? prev.filter((x) => x !== g.id) : [...prev, g.id]))}
+                  />
+                  <span>{on ? '✓ ' : ''}{g.name}</span>
+                </label>
+              );
+            })}
+          </div>
+          <p className="text-[11px] text-slate-500">
+            {alsoGroupIds.length
+              ? `الامتحان سيُحفظ لـ ${alsoGroupIds.length + 1} شعب، ولكل شعبة رابطها ونتائجها. الدروس المقترحة حسب «وين وصلنا» للشعبة الأولى (${group?.name ?? ''})، وتقدر تختار غيرها.`
+              : 'اختر الشعب التي ستقدّم نفس الامتحان، فيُحفظ لكل شعبة مع رابطها ونتائجها.'}
+          </p>
+        </div>
+      )}
 
       {scope && (
         <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-xs text-blue-900 leading-relaxed">

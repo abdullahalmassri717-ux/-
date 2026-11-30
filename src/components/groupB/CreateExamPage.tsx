@@ -98,7 +98,13 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
   // The same exam for other sections of the same subject (e.g. 7A, 7B, 7C).
   const [alsoGroupIds, setAlsoGroupIds] = useState<string[]>([]);
   const sameSubjectGroups = groups.filter((g) => g.id !== selectedGroup && !!g.subjectId && g.subjectId === group?.subjectId);
-  useEffect(() => setAlsoGroupIds([]), [selectedGroup]);
+  // Sections chosen earlier (in the AI generator) survive the first group being set from the draft.
+  const draftAlso = React.useRef<{ group: string; ids: string[] } | null>(null);
+  useEffect(() => {
+    const kept = draftAlso.current;
+    setAlsoGroupIds(kept && kept.group === selectedGroup ? kept.ids : []);
+    if (kept && kept.group !== selectedGroup && selectedGroup) draftAlso.current = null;
+  }, [selectedGroup]);
   // Lessons of the group's subject, for linking each question to a lesson.
   const subjectLessons = useMemo(() => {
     for (const c of curriculaQ.data ?? []) for (const gr of c.grades) for (const sb of gr.subjects)
@@ -134,6 +140,10 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
     const draft = takeExamDraft();
     if (!draft) return;
     if (draft.title) setTitle(draft.title);
+    if (draft.alsoGroupIds?.length) {
+      draftAlso.current = { group: draft.groupId ?? '', ids: draft.alsoGroupIds };
+      setAlsoGroupIds(draft.alsoGroupIds);
+    }
     if (draft.groupId) setSelectedGroup(draft.groupId);
     setExamType(draft.kind);
     if (draft.questions.length) setQuestions(draft.questions.map((q, i) => fromDraft(q, i)));
