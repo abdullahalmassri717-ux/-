@@ -212,8 +212,12 @@ select tests.login('+970590000012');
 select tests.eq((select count(*) from public.support_tickets), 0::bigint, 'الدعم: معلم آخر لا يرى التذكرة');
 select tests.login('+970590000099');
 select tests.eq((select count(*) from public.support_tickets), 1::bigint, 'الدعم: المدير يرى التذكرة');
-insert into public.support_messages (ticket_id, body) select id, 'جرّب مرة أخرى' from public.support_tickets;
+insert into public.support_messages (ticket_id, body, from_admin) select id, 'جرّب مرة أخرى', true from public.support_tickets;
 select tests.eq((select count(*) from public.support_messages where from_admin), 1::bigint, 'الدعم: رد المدير مُعلَّم');
+-- المدير يفتح تذكرة لنفسه من صفحة الدعم في جهته (بدون from_admin): رسالته رسالة صاحب تذكرة، لا رد دعم.
+insert into public.support_tickets (subject) values ('تذكرة من حساب المدير نفسه');
+insert into public.support_messages (ticket_id, body) select id, 'وصف المشكلة' from public.support_tickets where subject = 'تذكرة من حساب المدير نفسه';
+select tests.eq((select from_admin from public.support_messages where body = 'وصف المشكلة'), false, 'الدعم: رسالة المدير من صفحة جهته ليست رد دعم');
 rollback;
 
 -- ---------------------------------------------------------------- بنك الأسئلة وسجل أدوات الذكاء الاصطناعي
@@ -646,7 +650,7 @@ reset role;
 select tests.eq((select count(*) from public.notifications where kind = 'support_message' and user_id = 'f118abc0-6877-4745-8d29-bb9429abeaee'), 1::bigint, 'الإشعارات: رسالة الدعم تصل للمدير');
 select set_config('request.jwt.claims', json_build_object('sub', 'f118abc0-6877-4745-8d29-bb9429abeaee', 'role', 'authenticated')::text, true);
 set local role authenticated;
-insert into public.support_messages (ticket_id, body) select id, 'أهلاً، تم' from public.support_tickets where subject = 'تذكرة تجربة الإشعارات';
+insert into public.support_messages (ticket_id, body, from_admin) select id, 'أهلاً، تم', true from public.support_tickets where subject = 'تذكرة تجربة الإشعارات';
 select tests.eq((select count(*) from public.notifications where kind = 'support_message'), 1::bigint, 'الإشعارات: المدير يرى إشعاره');
 select public.mark_all_notifications_read();
 select tests.eq((select count(*) from public.notifications where read_at is null), 0::bigint, 'الإشعارات: تعليم الكل كمقروء');

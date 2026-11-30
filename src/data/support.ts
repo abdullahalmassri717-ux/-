@@ -12,10 +12,13 @@ export interface NewTicket {
   body: string;
 }
 
+/** 'admin' = every ticket (platform support inbox); otherwise only my own tickets in this organization. */
+export type TicketScope = 'admin' | { organizationId: string | null };
+
 export interface SupportApi {
-  listTickets(): Promise<SupportTicket[]>;
+  listTickets(scope: TicketScope): Promise<SupportTicket[]>;
   createTicket(input: NewTicket): Promise<string>;
-  /** asAdmin only matters in demo mode; on the server the database decides who is support. */
+  /** asAdmin = sent from the support inbox; the database still checks the sender is support staff. */
   reply(ticketId: string, body: string, asAdmin?: boolean): Promise<void>;
   setStatus(ticketId: string, status: SupportTicket['status']): Promise<void>;
 }
@@ -43,14 +46,23 @@ function realApi(): SupportApi {
     throw new SupportError(/[؀-ۿ]/.test(msg) ? msg : fallback);
   };
   return {
-    async listTickets() {
-      const { data, error } = await db
+    async listTickets(scope) {
+      let q = db
         .from('support_tickets')
         .select(
           'id, subject, category, priority, status, created_at, profiles(full_name, phone), organizations(name, kind), support_messages(id, from_admin, body, created_at, sender:profiles(full_name))',
         )
         .order('updated_at', { ascending: false })
         .limit(300);
+      if (scope !== 'admin') {
+        // Support staff may read every ticket, so "my tickets" must be filtered here,
+        // not left to the database: only mine, and only for the organization I'm in now.
+        const uid = (await db.auth.getSession()).data.session?.user.id;
+        if (!uid) return [];
+        q = q.eq('created_by', uid);
+        q = scope.organizationId ? q.eq('organization_id', scope.organizationId) : q.is('organization_id', null);
+      }
+      const { data, error } = await q;
       if (error) fail(error, 'تعذّر تحميل التذاكر.');
       type P = { full_name: string | null; phone?: string | null };
       type Row = {
@@ -64,7 +76,7 @@ function realApi(): SupportApi {
         const p = one(t.profiles);
         const o = one(t.organizations);
         const msgs = [...(t.support_messages ?? [])].sort((a, b) => a.created_at.localeCompare(b.created_at));
-        const first = msgs.find((m) => !m.from_admin);
+        const first = msgs[0];
         return {
           id: t.id,
           ticketNumber: `T-${t.id.slice(0, 6).toUpperCase()}`,
@@ -103,8 +115,8 @@ function realApi(): SupportApi {
       if (msg.error) fail(msg.error, 'تعذّر حفظ وصف المشكلة.');
       return id;
     },
-    async reply(ticketId, body) {
-      const { error } = await db.from('support_messages').insert({ ticket_id: ticketId, body: body.trim() });
+    async reply(ticketId, body, asAdmin) {
+      const { error } = await db.from('support_messages').insert({ ticket_id: ticketId, body: body.trim(), from_admin: !!asAdmin });
       if (error) fail(error, 'تعذّر إرسال الرد.');
     },
     async setStatus(ticketId, status) {
