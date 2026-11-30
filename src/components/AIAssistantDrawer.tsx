@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { VoiceInputButton } from './common/VoiceInputButton';
 import { ScreenId } from '../types';
 import { useData, errorMessage } from '../data/DataContext';
 import {
@@ -56,6 +57,7 @@ export const AIAssistantDrawer: React.FC<AIAssistantDrawerProps> = ({
   ]);
 
   const [input, setInput] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   // Suggested prompts from PDF page 10
@@ -270,6 +272,7 @@ export const AIAssistantDrawer: React.FC<AIAssistantDrawerProps> = ({
               className="flex items-center gap-2"
             >
               <input
+                ref={inputRef}
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -277,6 +280,7 @@ export const AIAssistantDrawer: React.FC<AIAssistantDrawerProps> = ({
                 className="flex-1 px-3 py-2 bg-[#F7F8FA] border border-slate-300 rounded-lg text-xs focus:outline-hidden focus:border-[#1E3A5F] transition-colors"
                 disabled={isLoading}
               />
+              <VoiceInputButton value={input} onChange={setInput} disabled={isLoading} fallbackFocus={inputRef} />
 
               <button
                 type="submit"
