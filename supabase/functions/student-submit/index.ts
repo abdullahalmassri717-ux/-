@@ -57,7 +57,7 @@ Deno.serve(async (req) => {
     // query. Embedding organizations(...) here made every link fail.
     const { data, error } = await admin
       .from('assessments')
-      .select('id, organization_id, group_id, title, kind, submission_open, submission_mode, submission_opens_at, submission_closes_at')
+      .select('id, organization_id, group_id, subject_id, title, kind, submission_open, submission_mode, submission_opens_at, submission_closes_at')
       .eq('submission_code', code.toLowerCase())
       .maybeSingle();
     if (error) console.error('student-submit: assessment lookup failed', error.message);
@@ -164,15 +164,43 @@ Deno.serve(async (req) => {
   if (pages.length > MAX_PAGES) return json({ error: `الحد الأقصى ${MAX_PAGES} صفحات.` }, 400);
 
   // The student must be active and in the exam's group.
-  const { data: student } = await admin
-    .from('students')
-    .select('id, full_name, group_students!inner(group_id, left_at)')
-    .eq('organization_id', a.organization_id)
-    .eq('student_code', studentCode)
-    .eq('status', 'active')
-    .eq('group_students.group_id', a.group_id)
-    .is('group_students.left_at', null)
-    .maybeSingle();
+  const studentIn = async (groupId: string) =>
+    (
+      await admin
+        .from('students')
+        .select('id, full_name, group_students!inner(group_id, left_at)')
+        .eq('organization_id', a.organization_id)
+        .eq('student_code', studentCode)
+        .eq('status', 'active')
+        .eq('group_students.group_id', groupId)
+        .is('group_students.left_at', null)
+        .maybeSingle()
+    ).data;
+  let student = await studentIn(a.group_id);
+  // One link shared with several sections of the same exam: a student of another
+  // section goes to their own section's copy (if its link is open).
+  let target: { id: string } = a;
+  if (!student) {
+    let q = admin
+      .from('assessments')
+      .select('id, group_id, submission_open, submission_opens_at, submission_closes_at')
+      .eq('organization_id', a.organization_id)
+      .eq('title', a.title)
+      .eq('kind', a.kind)
+      .eq('submission_mode', 'link')
+      .neq('id', a.id);
+    q = a.subject_id ? q.eq('subject_id', a.subject_id) : q.is('subject_id', null);
+    const { data: copies } = await q;
+    for (const c of copies ?? []) {
+      if (linkState(windowOf(c)) !== 'open') continue;
+      const found = await studentIn(c.group_id);
+      if (found) {
+        student = found;
+        target = c;
+        break;
+      }
+    }
+  }
 
   await admin.from('submission_link_attempts').insert({ assessment_id: a.id, client_hash: hash, succeeded: !!student });
   if (!student) return json({ error: 'رمز الطالب غير صحيح. تأكد منه مع المدرّس.' }, 404);
@@ -190,7 +218,7 @@ Deno.serve(async (req) => {
   const { data: existing } = await admin
     .from('submissions')
     .select('id, status, submitted_at, submission_pages(storage_path)')
-    .eq('assessment_id', a.id)
+    .eq('assessment_id', target.id)
     .eq('student_id', student.id)
     .maybeSingle();
   if (existing?.status === 'approved') {
@@ -210,7 +238,7 @@ Deno.serve(async (req) => {
   } else {
     const { data: created, error } = await admin
       .from('submissions')
-      .insert({ organization_id: a.organization_id, assessment_id: a.id, student_id: student.id, source: 'student_link' })
+      .insert({ organization_id: a.organization_id, assessment_id: target.id, student_id: student.id, source: 'student_link' })
       .select('id')
       .single();
     if (error || !created) return json({ error: 'تعذّر حفظ التسليم. حاول مرة أخرى.' }, 500);
@@ -219,7 +247,7 @@ Deno.serve(async (req) => {
 
   const rows: Record<string, unknown>[] = [];
   for (let i = 0; i < decoded.length; i++) {
-    const path = `${a.organization_id}/${a.id}/${submissionId}/${i + 1}-${crypto.randomUUID().slice(0, 8)}.${decoded[i].ext}`;
+    const path = `${a.organization_id}/${target.id}/${submissionId}/${i + 1}-${crypto.randomUUID().slice(0, 8)}.${decoded[i].ext}`;
     const { error } = await admin.storage
       .from('submission-pages')
       .upload(path, decoded[i].bytes, { contentType: decoded[i].mediaType, upsert: true });
