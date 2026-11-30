@@ -61,6 +61,8 @@ export interface AssessmentRow extends Exam {
   submissionOpensAt: string | null;
   submissionClosesAt: string | null;
   createdAt: string;
+  /** The exam day as stored (YYYY-MM-DD), when set. */
+  scheduledOn?: string | null;
 }
 
 export interface QuestionInput {

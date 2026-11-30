@@ -21,6 +21,7 @@ import {
 import { isAppleMobile, pagesToPdf, sharePdf } from '../../lib/pagesToPdf';
 import { groupSections, marksWord, paperPositions, splitChoices, type MainQuestion } from '../../../supabase/functions/_shared/examSections.ts';
 import { HEADER_DURATION_MAX, HEADER_TOP_MAX } from '../../lib/printLayout';
+import { copyExamToGroups } from '../../lib/copyExam';
 
 interface PrintAnswerSheetsPageProps {
   onNavigate: (screen: ScreenId) => void;
@@ -326,6 +327,30 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
   const org = useActiveOrg();
   const groupsQ = useLoad((st) => st.listGroups());
   const [selectedId, setSelectedId] = useState('');
+
+  // Same exam for more sections (same subject), if the teacher forgot them when creating it.
+  const otherGroups = useMemo(
+    () => (groupsQ.data ?? []).filter((g) => !!exam && g.id !== exam.groupId && !!g.subjectId && g.subjectId === exam.subjectId),
+    [groupsQ.data, exam],
+  );
+  const hasCopy = (groupId: string) => !!exam && exams.some((e) => e.groupId === groupId && e.title === exam.title && e.type === exam.type);
+  const [addGroups, setAddGroups] = useState<string[]>([]);
+  const [copying, setCopying] = useState(false);
+  useEffect(() => setAddGroups([]), [examId]);
+  const addToGroups = async () => {
+    if (!exam || !layout || !addGroups.length || copying) return;
+    setCopying(true);
+    try {
+      const ids = await copyExamToGroups(store, exam, layout, addGroups);
+      notify(`تمت إضافة الامتحان لـ ${ids.length === 1 ? 'شعبة واحدة' : `${ids.length} شعب`}، ولكل شعبة رابطها ونتائجها. اختر الشعبة من القائمة أعلاه لطباعة أوراقها.`, 'success');
+      setAddGroups([]);
+      examsQ.reload();
+    } catch (e) {
+      notify(e instanceof Error ? e.message : 'تعذّرت إضافة الامتحان للشعب.', 'warning');
+    } finally {
+      setCopying(false);
+    }
+  };
   const selectedStudent = students.find((s) => s.id === selectedId) ?? students[0];
   const [qrs, setQrs] = useState<Record<string, string>>({});
 
@@ -578,6 +603,46 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
           ))}
         </select>
       </div>
+
+      {exam && otherGroups.length > 0 && (
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-2 text-xs">
+          <span className="block font-bold text-slate-800">نفس الامتحان لشعب أخرى في نفس المادة:</span>
+          <div className="flex flex-wrap gap-2">
+            {otherGroups.map((g) => {
+              const done = hasCopy(g.id);
+              const on = addGroups.includes(g.id);
+              return (
+                <label
+                  key={g.id}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-bold ${
+                    done ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : on ? 'bg-[#1E3A5F] text-white border-[#1E3A5F] cursor-pointer' : 'bg-white text-slate-700 border-slate-300 cursor-pointer'
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    className="sr-only"
+                    disabled={done}
+                    checked={on}
+                    onChange={() => setAddGroups((prev) => (on ? prev.filter((x) => x !== g.id) : [...prev, g.id]))}
+                  />
+                  <span>{done ? '✓ ' : on ? '✓ ' : ''}{g.name}{done ? ' (مضاف)' : ''}</span>
+                </label>
+              );
+            })}
+          </div>
+          {addGroups.length > 0 && (
+            <button
+              onClick={() => void addToGroups()}
+              disabled={copying}
+              className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl font-bold cursor-pointer flex items-center gap-2 disabled:opacity-60"
+            >
+              {copying && <Loader2 className="w-4 h-4 animate-spin" />}
+              <span>أضف الامتحان لـ {addGroups.length === 1 ? 'شعبة واحدة' : `${addGroups.length} شعب`}</span>
+            </button>
+          )}
+          <p className="text-[11px] text-slate-500">كل شعبة تأخذ نسخة من الامتحان بنفس الأسئلة وشكل الورقة، مع رابطها ونتائجها.</p>
+        </div>
+      )}
 
       {exam && !exam.questions.length && (
         <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3">هذا الامتحان بلا أسئلة بعد، لذلك الورقة بلا مساحات إجابة.</p>

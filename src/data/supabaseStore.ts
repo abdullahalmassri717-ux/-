@@ -296,6 +296,7 @@ export function createSupabaseStore(db: SupabaseClient, orgId: string): DataStor
       submissionOpensAt: a.submission_opens_at,
       submissionClosesAt: a.submission_closes_at,
       createdAt: a.created_at,
+      scheduledOn: a.scheduled_on,
     };
   }
 
