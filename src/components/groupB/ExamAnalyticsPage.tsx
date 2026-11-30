@@ -57,10 +57,58 @@ export const ExamAnalyticsPage: React.FC<ExamAnalyticsPageProps> = ({ onNavigate
   const subsQ = useLoad((st) => (examId ? st.listSubmissions(examId) : Promise.resolve([] as SubmissionRow[])), [examId]);
   const gradesQ = useLoad((st) => (examId ? st.listAssessmentGrades(examId) : Promise.resolve([] as QuestionGradeRow[])), [examId]);
 
-  const graded = (subsQ.data ?? []).filter((s) => s.status === 'approved' || s.status === 'needs_review');
+  // The same exam in other sections (same title, kind and subject): results can be compared and combined.
+  const sections = useMemo(
+    () => (exam ? [exam, ...exams.filter((e) => e.id !== exam.id && e.title === exam.title && e.type === exam.type && e.subjectId === exam.subjectId)] : []),
+    [exams, exam],
+  );
+  const sectionKey = sections.map((x) => x.id).join(',');
+  const allQ = useLoad(
+    (st) =>
+      sections.length > 1
+        ? Promise.all(sections.map(async (x) => ({ id: x.id, group: x.group, subs: await st.listSubmissions(x.id), grades: await st.listAssessmentGrades(x.id) })))
+        : Promise.resolve([] as { id: string; group: string; subs: SubmissionRow[]; grades: QuestionGradeRow[] }[]),
+    [sectionKey],
+  );
+  const [combined, setCombined] = useState(false);
+  const useAll = combined && (allQ.data?.length ?? 0) > 1;
+  const subsData = useMemo(() => (useAll ? allQ.data!.flatMap((x) => x.subs) : subsQ.data ?? []), [useAll, allQ.data, subsQ.data]);
+  const gradesData = useMemo(() => (useAll ? allQ.data!.flatMap((x) => x.grades) : gradesQ.data ?? []), [useAll, allQ.data, gradesQ.data]);
+  const sectionOf = (assessmentId: string) => sections.find((x) => x.id === assessmentId)?.group ?? '';
+
+  // One row per section: how each did on the same exam, and per question.
+  const comparison = useMemo(() => {
+    if (!allQ.data || allQ.data.length < 2) return null;
+    const totalMark = exam?.totalScore || 0;
+    const rows = allQ.data.map((x) => {
+      const done = x.subs.filter((s) => s.status === 'approved' || s.status === 'needs_review');
+      const scores = done.map((s) => (totalMark ? (s.totalScore / totalMark) * 100 : 0));
+      const ids = new Set(done.map((s) => s.id));
+      const perQ = new Map<number, { got: number; max: number }>();
+      for (const g of x.grades) {
+        if (!ids.has(g.submissionId)) continue;
+        const t = perQ.get(g.questionNumber) ?? { got: 0, max: 0 };
+        t.got += g.finalScore ?? 0;
+        t.max += g.maxScore;
+        perQ.set(g.questionNumber, t);
+      }
+      return {
+        id: x.id,
+        group: x.group,
+        papers: done.length,
+        avg: scores.length ? Math.round((scores.reduce((n, v) => n + v, 0) / scores.length) * 10) / 10 : null,
+        pass: scores.length ? Math.round((scores.filter((v) => v >= 50).length / scores.length) * 100) : null,
+        perQ: new Map([...perQ].map(([n, t]) => [n, t.max ? Math.round((t.got / t.max) * 100) : null])),
+      };
+    });
+    const questions = [...new Set(rows.flatMap((r) => [...r.perQ.keys()]))].sort((a, b) => a - b);
+    return { rows, questions };
+  }, [allQ.data, exam?.totalScore]);
+
+  const graded = subsData.filter((s) => s.status === 'approved' || s.status === 'needs_review');
   const total = exam?.totalScore || 0;
   const pct = (s: SubmissionRow) => (total ? Math.round((s.totalScore / total) * 100) : 0);
-  const grades = gradesQ.data ?? [];
+  const grades = gradesData;
   const gradedIds = new Set(graded.map((s) => s.id));
   const usable = grades.filter((g) => gradedIds.has(g.submissionId));
   const nameOf = (subId: string) => graded.find((s) => s.id === subId)?.studentName ?? '';
@@ -84,7 +132,7 @@ export const ExamAnalyticsPage: React.FC<ExamAnalyticsPageProps> = ({ onNavigate
     });
     return { avg, best, worst, passed, buckets };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [subsQ.data, total]);
+  }, [subsData, total]);
 
   // Mastery per lesson (or per question when no lesson is linked) and the most missed criterion.
   const topics = useMemo(() => {
@@ -123,12 +171,13 @@ export const ExamAnalyticsPage: React.FC<ExamAnalyticsPageProps> = ({ onNavigate
   const exportCsv = () => {
     if (!exam) return;
     const questionNumbers = [...new Set(usable.map((g) => g.questionNumber))].sort((a, b) => a - b);
-    const rows: (string | number)[][] = [['الطالب', 'الرمز', ...questionNumbers.map((n) => `س${n}`), 'المجموع', 'من', 'الحالة']];
+    const rows: (string | number)[][] = [['الطالب', 'الرمز', ...(useAll ? ['الشعبة'] : []), ...questionNumbers.map((n) => `س${n}`), 'المجموع', 'من', 'الحالة']];
     for (const s of graded) {
       const own = usable.filter((g) => g.submissionId === s.id);
       rows.push([
         s.studentName,
         s.studentCode,
+        ...(useAll ? [sectionOf(s.assessmentId)] : []),
         ...questionNumbers.map((n) => own.find((g) => g.questionNumber === n)?.finalScore ?? ''),
         s.totalScore,
         total,
@@ -162,7 +211,17 @@ export const ExamAnalyticsPage: React.FC<ExamAnalyticsPageProps> = ({ onNavigate
               <option key={ex.id} value={ex.id}>{ex.title} · {ex.group}</option>
             ))}
           </select>
-          <p className="text-xs text-slate-500 mt-1">{graded.length} ورقة مصححة</p>
+          <p className="text-xs text-slate-500 mt-1">{graded.length} ورقة مصححة{useAll ? ` في ${sections.length} شعب` : ''}</p>
+          {sections.length > 1 && (
+            <div className="mt-2 inline-flex rounded-lg border border-slate-300 overflow-hidden text-xs font-bold">
+              <button onClick={() => setCombined(false)} className={`px-3 py-1.5 cursor-pointer ${!combined ? 'bg-[#1E3A5F] text-white' : 'bg-white text-slate-700'}`}>
+                هذه الشعبة
+              </button>
+              <button onClick={() => setCombined(true)} className={`px-3 py-1.5 cursor-pointer ${combined ? 'bg-[#1E3A5F] text-white' : 'bg-white text-slate-700'}`}>
+                كل الشعب معاً ({sections.length})
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -198,6 +257,52 @@ export const ExamAnalyticsPage: React.FC<ExamAnalyticsPageProps> = ({ onNavigate
           </button>
         </div>
       </div>
+
+      {comparison && (
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3">
+          <h3 className="font-extrabold text-[#1E3A5F] text-sm flex items-center gap-2">
+            <BarChart3 className="w-4 h-4 text-blue-600" />
+            <span>مقارنة الشعب في نفس الامتحان</span>
+          </h3>
+          <div className="overflow-x-auto -mx-1 px-1">
+            <table className="w-full text-xs text-right min-w-max">
+              <thead>
+                <tr className="text-slate-500 border-b border-slate-200">
+                  <th className="py-2 pe-3 font-bold">الشعبة</th>
+                  <th className="py-2 px-2 font-bold">أوراق مصححة</th>
+                  <th className="py-2 px-2 font-bold">المتوسط</th>
+                  <th className="py-2 px-2 font-bold">النجاح</th>
+                  {comparison.questions.map((n) => (
+                    <th key={n} className="py-2 px-2 font-bold whitespace-nowrap">س{n}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {comparison.rows.map((r) => {
+                  const best = Math.max(...comparison.rows.map((x) => x.avg ?? -1));
+                  return (
+                    <tr key={r.id} className={`border-b border-slate-100 ${r.id === examId ? 'bg-blue-50/50' : ''}`}>
+                      <td className="py-2 pe-3 font-bold text-slate-800 whitespace-nowrap">{r.group}</td>
+                      <td className="py-2 px-2 font-mono tabular-nums">{r.papers}</td>
+                      <td className={`py-2 px-2 font-mono tabular-nums font-bold ${r.avg !== null && r.avg === best ? 'text-emerald-700' : 'text-slate-800'}`}>{r.avg === null ? '—' : `${r.avg}%`}</td>
+                      <td className="py-2 px-2 font-mono tabular-nums">{r.pass === null ? '—' : `${r.pass}%`}</td>
+                      {comparison.questions.map((n) => {
+                        const v = r.perQ.get(n);
+                        return (
+                          <td key={n} className={`py-2 px-2 font-mono tabular-nums ${v === null || v === undefined ? 'text-slate-400' : v < 50 ? 'text-red-600 font-bold' : 'text-slate-700'}`}>
+                            {v === null || v === undefined ? '—' : `${v}%`}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-[11px] text-slate-500">نسبة كل سؤال = ما حصّله طلاب الشعبة من علامته. الأحمر أقل من 50%: سؤال يحتاج إعادة شرح في تلك الشعبة.</p>
+        </div>
+      )}
 
       {!stats ? (
         <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center text-sm text-slate-600">
