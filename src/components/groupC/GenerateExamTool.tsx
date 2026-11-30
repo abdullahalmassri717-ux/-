@@ -19,6 +19,7 @@ import { setExamDraft } from '../../data/examDraft';
 import type { ExamScope } from '../../data/examScope';
 import type { TaughtLessons } from '../../data/types';
 import { notify } from '../../lib/notify';
+import { VoiceInputButton } from '../common/VoiceInputButton';
 import { applyNumerals } from '../../../supabase/functions/_shared/numerals.ts';
 import { fitToTotal, sumScores } from '../../../supabase/functions/_shared/aiTools/scores.ts';
 
@@ -102,6 +103,7 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
   const totalOk = totalMark > 0 && totalMark <= 1000;
   const [difficulty, setDifficulty] = useState<'easy' | 'medium' | 'hard'>('medium');
   const [note, setNote] = useState('');
+  const noteRef = useRef<HTMLInputElement>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [items, setItems] = useState<Item[]>([]);
   const [rejected, setRejected] = useState<{ text: string; reason: string }[]>([]);
@@ -408,12 +410,16 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
             </label>
             <label className="space-y-1 col-span-2 sm:col-span-1">
               <span className="font-bold text-slate-700 block">ملاحظات (اختياري)</span>
-              <input
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                placeholder="مثلاً: سؤال اختيار من متعدد + مسألتان"
-                className="w-full p-2 border border-slate-300 rounded-lg"
-              />
+              <div className="flex items-center gap-1.5">
+                <input
+                  ref={noteRef}
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  placeholder="مثلاً: سؤال اختيار من متعدد + مسألتان"
+                  className="flex-1 min-w-0 p-2 border border-slate-300 rounded-lg"
+                />
+                <VoiceInputButton value={note} onChange={setNote} fallbackFocus={noteRef} />
+              </div>
             </label>
           </div>
 
