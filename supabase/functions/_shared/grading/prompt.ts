@@ -48,6 +48,8 @@ export function renderExam(exam: ExamToGrade): string {
   lines.push('');
   for (const q of exam.questions) {
     lines.push(`<question number="${q.questionNumber}" type="${q.type}" max_score="${q.maxScore}">`);
+    if (q.position) lines.push(`Printed on the paper as: ${q.position}`);
+    if (q.section) lines.push(`Main question instruction (shared by its items): ${q.section}`);
     lines.push(`Question: ${q.text}`);
     if (q.lesson) lines.push(`Lesson: ${q.lesson}`);
     lines.push(`Model answer: ${q.modelAnswer}`);

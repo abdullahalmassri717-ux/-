@@ -44,7 +44,9 @@ test('normalize drops bad values', () => {
     pages: null,
     style: 'lines',
     lines: { '1': 5, '2': 0, '3': 40 },
+    header: { top: '', duration: '' },
   });
+  assert.deepEqual(normalizePrintLayout({ header: { top: 'مدرسة النور\nالعام 2026', duration: 5 } }).header, { top: 'مدرسة النور\nالعام 2026', duration: '' });
 });
 
 test('estimates answer space from the model answer, not one line', async () => {

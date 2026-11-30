@@ -4,6 +4,7 @@
 //
 // `admin` must be a Supabase client created with the service_role key. It is
 // only ever created inside Edge Functions (never in the browser).
+import { paperPositions } from './examSections.ts';
 import { asLanguage } from './subjectLanguage.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { BILLING_LOCK_MESSAGE, billingLock } from './billingLock.ts';
@@ -118,7 +119,7 @@ export async function gradeSubmission(
     const [{ data: questions, error: qError }, { data: pages, error: pError }] = await Promise.all([
       admin
         .from('questions')
-        .select('id, number, text, type, max_score, model_answer, lessons(title, content), rubric_criteria(description, points, sort_order)')
+        .select('id, number, section, text, type, max_score, model_answer, lessons(title, content), rubric_criteria(description, points, sort_order)')
         .eq('assessment_id', sub.assessment_id)
         .order('number'),
       admin.from('submission_pages').select('page_number, storage_path').eq('submission_id', submissionId).order('page_number'),
@@ -142,7 +143,7 @@ export async function gradeSubmission(
     }
 
     type Q = {
-      id: string; number: number; text: string; type: ExamToGrade['questions'][number]['type']; max_score: number;
+      id: string; number: number; section: string | null; text: string; type: ExamToGrade['questions'][number]['type']; max_score: number;
       model_answer: string | null;
       lessons: { title: string; content: string | null } | { title: string; content: string | null }[] | null;
       rubric_criteria: { description: string; points: number; sort_order: number }[];
@@ -155,6 +156,7 @@ export async function gradeSubmission(
       const l = lessonOf(q);
       if (l?.title && l.content && !lessonTexts.has(l.title)) lessonTexts.set(l.title, l.content);
     }
+    const positions = paperPositions(qs.map((q) => ({ section: q.section, maxScore: Number(q.max_score) })));
     const exam: ExamToGrade = {
       title: assessment?.title ?? '',
       subject: subjectName ?? '',
@@ -162,8 +164,10 @@ export async function gradeSubmission(
       feedbackLanguage: asLanguage(subject?.language),
       numerals: subject?.numerals === 'latin' || asLanguage(subject?.language) !== 'ar' ? 'latin' : 'arabic',
       classRoster: roster.length ? roster.map((r) => r.name) : undefined,
-      questions: qs.map((q) => ({
+      questions: qs.map((q, i) => ({
         questionNumber: q.number,
+        section: q.section ?? undefined,
+        position: positions[i] || undefined,
         text: q.text,
         type: q.type,
         maxScore: Number(q.max_score),

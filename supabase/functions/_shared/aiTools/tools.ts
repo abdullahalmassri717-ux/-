@@ -4,8 +4,9 @@
 import { z } from 'zod';
 import type { ChatTurn, ContentPart, ToolModel, ToolModelConfig, Usage } from './model.ts';
 import { applyNumerals, numeralsInstruction, type Numerals } from '../numerals.ts';
-import { fitToTotal } from './scores.ts';
+import { fitCriteria, fitToTotal } from './scores.ts';
 import { fullAnswerCriterion, languageInstruction, type SubjectLanguage } from '../subjectLanguage.ts';
+import { KIND_GUIDE, SECTION_KINDS, isSectionKind, kindOrder, sectionText, type SectionKind } from '../examSections.ts';
 import { assistantSystemPrompt, type GuideArea } from '../platformGuide.ts';
 
 export interface LessonContext {
@@ -66,6 +67,14 @@ export interface DraftQuestion {
   criteria: { description: string; points: number }[];
   /** Lines of handwriting (8 mm each) the student needs on the printed sheet. */
   answerLines: number;
+  /**
+   * The main question this item belongs to on the paper: its instruction
+   * (and a reading passage on the next lines). Items with the same section
+   * print together as «السؤال الأول» with numbered items. '' = stands alone.
+   */
+  section: string;
+  /** The kind of main question (for ordering the paper); not stored. */
+  kind?: SectionKind;
 }
 
 export interface ToolResult<T> {
@@ -94,6 +103,8 @@ function renderLessons(lessons: LessonContext[]): string {
 }
 
 const QuestionSchema = z.object({
+  section: z.enum(SECTION_KINDS),
+  passage: z.string(),
   lesson_id: z.string(),
   outcome: z.string(),
   text: z.string(),
@@ -123,8 +134,16 @@ export const ANSWER_LINES_RULE = `- answer_lines: عدد الأسطر التي �
   قدّره من نموذج الإجابة: أسطر الإجابة الكاملة بخط طالب مع هامش بسيط، وللمسائل أضف أسطراً لكتابة الخطوات والتعويض.
   الاختيار من متعدد يكفيه سطر واحد لكتابة رمز الإجابة. لا تقل عن 1 ولا تزد عن 30.`;
 
+/** The kinds of main questions, explained for the model. */
+const KINDS_HELP = SECTION_KINDS.map((k) => `- ${k}: ${KIND_GUIDE[k]}`).join('\n');
+
 const GENERATE_SYSTEM = `أنت مساعد مدرّس خبير في كتابة أسئلة الامتحانات للمدارس، حسب المنهج المعطى.
 اكتب الأسئلة باللغة المحددة في الطلب (لغة كتاب المادة)، وبنفس مصطلحات ورموز وقوانين الدروس المعطاة كما وردت فيها.
+الورقة تُطبع كامتحان مدرسي حقيقي: الأسئلة مقسّمة إلى أسئلة رئيسية (السؤال الأول، الثاني…) لكل منها تعليمات ثابتة (مثل «اختر رمز الإجابة الصحيحة فيما يأتي»، «علّل ما يأتي»)، وتحتها بنود مرقّمة. أنت تكتب البنود فقط، والمنصة تكتب التعليمات والترقيم:
+- section نوع السؤال الرئيسي الذي يتبع له البند، من هذه الأنواع:
+${KINDS_HELP}
+- text نص البند وحده بصياغة أسئلة الكتاب المدرسي وتمارينه ونهايات وحداته: لا تكتب فيه رقماً ولا «السؤال الأول» ولا تعليمات القسم ولا اسم الدرس ولا الدرجة.
+- passage فارغ إلا لنوع reading.
 القواعد:
 - كل سؤال يقيس ناتج تعلّم واحداً على الأقل من الدروس المعطاة فقط. لا تستخدم أي معلومة خارجها.
 - lesson_id يجب أن يكون أحد معرّفات الدروس المعطاة حرفياً، وoutcome نص ناتج التعلّم الذي يقيسه السؤال.
@@ -138,11 +157,18 @@ const CHECK_SYSTEM = `أنت مراجع مناهج دقيق. تتأكد أن ك�
 أرجع نتيجة لكل سؤال برقمه (index يبدأ من 0)، مع lesson_id الأقرب ونص الناتج الذي يقيسه وسبب مختصر بالعربية.`;
 
 /** Spreads rounding so criteria always add up to the question's score. */
-function normalizeQuestion(q: z.infer<typeof QuestionSchema>, lessonIds: Set<string>, language: SubjectLanguage = 'ar'): DraftQuestion | null {
+function normalizeQuestion(
+  q: Omit<z.infer<typeof QuestionSchema>, 'section' | 'passage'> & { section?: string; passage?: string },
+  lessonIds: Set<string>,
+  language: SubjectLanguage = 'ar',
+): DraftQuestion | null {
   const lines = Number.isFinite(q.answer_lines) ? Math.round(q.answer_lines) : 0;
   const text = q.text.trim();
   if (!text) return null;
-  const maxScore = Math.min(Math.max(Math.round(q.max_score * 2) / 2, 1), 100);
+  const kind = isSectionKind(q.section) ? q.section : undefined;
+  // A multiple-choice section is graded as multiple choice, whatever the model said.
+  const type = kind === 'multiple_choice' ? 'multiple_choice' : kind && q.type === 'multiple_choice' ? 'short_answer' : q.type;
+  const maxScore = Math.min(Math.max(Math.round(q.max_score * 2) / 2, 0.5), 100);
   let criteria = q.criteria.filter((c) => c.description.trim() && c.points > 0);
   if (!criteria.length) criteria = [{ description: fullAnswerCriterion(language), points: maxScore }];
   const total = criteria.reduce((s, c) => s + c.points, 0);
@@ -153,11 +179,14 @@ function normalizeQuestion(q: z.infer<typeof QuestionSchema>, lessonIds: Set<str
     lessonId: lessonIds.has(q.lesson_id) ? q.lesson_id : null,
     outcome: q.outcome.trim(),
     text,
-    type: q.type,
+    type,
     maxScore: scaled.reduce((s, c) => s + c.points, 0),
     modelAnswer: q.model_answer.trim(),
     criteria: scaled,
-    answerLines: Math.min(Math.max(lines, q.type === 'multiple_choice' ? 1 : 2), 30),
+    answerLines: Math.min(Math.max(lines, type === 'multiple_choice' ? 1 : 2), 30),
+    // Extracted papers give the instruction as printed; generated ones give a kind.
+    section: kind ? sectionText(kind, language, kind === 'reading' ? q.passage : '') : (q.section ?? '').trim().slice(0, 4000),
+    kind,
   };
 }
 
@@ -166,6 +195,7 @@ function questionInNumerals(q: DraftQuestion, n: Numerals): DraftQuestion {
   return {
     ...q,
     text: applyNumerals(q.text, n),
+    section: applyNumerals(q.section, n),
     modelAnswer: applyNumerals(q.modelAnswer, n),
     criteria: q.criteria.map((c) => ({ ...c, description: applyNumerals(c.description, n) })),
   };
@@ -223,6 +253,191 @@ export function planBatches(count: number, lessons: LessonContext[]): { count: n
   return out;
 }
 
+/** The exam's main questions: which kinds, and how many items of each. */
+export type ExamPlan = { kind: SectionKind; count: number }[];
+
+const ExamPlanSchema = z.object({ sections: z.array(z.object({ kind: z.enum(SECTION_KINDS), count: z.number() })) });
+
+/** Kinds that are marked right/wrong: every item in such a main question gets the same mark. */
+const EQUAL_MARK_KINDS = new Set<SectionKind>(['multiple_choice', 'true_false', 'fill_blank', 'matching', 'define']);
+
+/** A safe plan when the planner is not used or fails: choices, then short answers. */
+export function defaultPlan(count: number): ExamPlan {
+  if (count <= 3) return [{ kind: 'short_answer', count }];
+  const mc = Math.round(count * 0.4);
+  const tf = count >= 8 ? Math.round(count * 0.2) : 0;
+  return normalizePlan(
+    [
+      { kind: 'multiple_choice', count: mc },
+      { kind: 'true_false', count: tf },
+      { kind: 'short_answer', count: count - mc - tf },
+    ],
+    count,
+  );
+}
+
+/** Makes a plan add up to `count` items, with at most 6 main questions, in the usual paper order. */
+export function normalizePlan(raw: { kind: string; count: number }[], count: number): ExamPlan {
+  const merged = new Map<SectionKind, number>();
+  for (const r of raw) {
+    if (!isSectionKind(r.kind)) continue;
+    const n = Number.isFinite(r.count) ? Math.max(0, Math.round(r.count)) : 0;
+    if (n > 0) merged.set(r.kind, (merged.get(r.kind) ?? 0) + n);
+  }
+  let list = [...merged.entries()].map(([kind, n]) => ({ kind, count: n }));
+  // Keep the biggest main questions when there are too many for the items.
+  const most = Math.min(6, count);
+  if (list.length > most) list = [...list].sort((a, b) => b.count - a.count).slice(0, most);
+  if (!list.length) return count <= 3 ? [{ kind: 'short_answer', count }] : defaultPlan(count);
+  // Scale to exactly `count` (each kind keeps at least one item), largest remainder.
+  const sum = list.reduce((s, x) => s + x.count, 0);
+  const raw2 = list.map((x) => 1 + ((x.count - 1) / Math.max(1, sum - list.length)) * (count - list.length));
+  const out = raw2.map((r) => Math.floor(r));
+  let left = count - out.reduce((s, n) => s + n, 0);
+  const byFrac = raw2.map((r, i) => [r - Math.floor(r), i] as const).sort((a, b) => b[0] - a[0]);
+  for (let k = 0; left > 0; k = (k + 1) % out.length, left--) out[byFrac[k][1]]++;
+  return list
+    .map((x, i) => ({ kind: x.kind, count: out[i] }))
+    .filter((x) => x.count > 0)
+    .sort((a, b) => kindOrder(a.kind) - kindOrder(b.kind));
+}
+
+/**
+ * Hands out the plan's items to the batches: a reading passage stays in one
+ * batch (its questions share the text); the other kinds are dealt round-robin
+ * so every batch (and so every group of lessons) gets a share of each.
+ */
+export function dealPlan(plan: ExamPlan, counts: number[]): SectionKind[][] {
+  const out: SectionKind[][] = counts.map(() => []);
+  const room = (i: number) => counts[i] - out[i].length;
+  for (const s of plan.filter((x) => x.kind === 'reading')) {
+    let left = s.count;
+    for (let i = 0; i < counts.length && left > 0; i++) {
+      while (room(i) > 0 && left > 0) {
+        out[i].push('reading');
+        left--;
+      }
+    }
+  }
+  let b = 0;
+  for (const s of plan.filter((x) => x.kind !== 'reading')) {
+    for (let n = 0; n < s.count; n++) {
+      let tries = 0;
+      while (room(b) <= 0 && tries++ < counts.length) b = (b + 1) % counts.length;
+      if (room(b) <= 0) break;
+      out[b].push(s.kind);
+      b = (b + 1) % counts.length;
+    }
+  }
+  return out;
+}
+
+const PLAN_SYSTEM = `أنت معلم خبير في إعداد امتحانات المدارس حسب المنهج. صمّم هيكل ورقة امتحان: الأسئلة الرئيسية (السؤال الأول، الثاني…) ونوع كل منها وعدد بنوده.
+القواعد:
+- اجعل الهيكل كما في امتحانات المدارس لهذه المادة وهذا الصف، وعلى نمط أسئلة الكتاب المدرسي وتمارينه وأسئلة نهاية الوحدات.
+- مجموع البنود يساوي العدد المطلوب بالضبط.
+- عادة من 2 إلى 5 أسئلة رئيسية، ولا يقل السؤال الرئيسي عن بندين إلا إذا كان العدد صغيراً.
+- اختر الأنواع التي تناسب طبيعة المادة: المواد الحسابية (رياضيات، فيزياء، كيمياء…) فيها اختيار من متعدد ومسائل تُحل بخطوات. المواد النظرية (علوم، اجتماعيات، تربية إسلامية…) فيها اختيار من متعدد وصح وخطأ ومفاهيم وتعليل وأسئلة قصيرة. اللغات فيها نص قراءة وأسئلة عليه وقواعد وكتابة.
+- استخدم reading فقط إذا كان للمادة نص أو بيانات تُقرأ ويُسأل عنها.
+- إذا طلب المدرّس في ملاحظاته أنواعاً أو توزيعاً معيناً فالتزم به حرفياً.
+الأنواع:
+${KINDS_HELP}`;
+
+/** Asks a cheap model for the exam's structure; falls back to a safe default. */
+async function planExam(model: ToolModel, config: ToolModelConfig, o: GenerateOptions, count: number): Promise<{ plan: ExamPlan; usage: Usage[] }> {
+  if (count <= 3) return { plan: [], usage: [] };
+  try {
+    const lessons = o.lessons
+      .map((l) => `- ${l.title}${l.unit ? ` (${l.unit})` : ''}${l.outcomes.length ? `: ${l.outcomes.slice(0, 3).join('؛ ')}` : ''}${l.content ? `\n  من نص الدرس: ${l.content.slice(0, 300).replace(/\s+/g, ' ')}` : ''}`)
+      .join('\n');
+    const res = await model.json({
+      model: config.checkModel,
+      effort: 'low',
+      system: PLAN_SYSTEM,
+      content: [
+        {
+          type: 'text',
+          text: [
+            `المادة: ${o.subjectName} — الصف: ${o.gradeName} — لغة المادة: ${o.language}`,
+            `عدد البنود المطلوب: ${count}. الصعوبة: ${o.difficulty}.${o.purpose === 'remedial' ? ' هذه تمارين علاجية لطالب ضعيف.' : ''}`,
+            `الدروس:\n${lessons}`,
+            o.note?.trim() ? `ملاحظات المدرّس: ${o.note.trim()}` : '',
+          ]
+            .filter(Boolean)
+            .join('\n\n'),
+        },
+      ],
+      schema: ExamPlanSchema,
+    });
+    const sections = (res.data as { sections?: { kind: string; count: number }[] }).sections;
+    return { plan: Array.isArray(sections) ? normalizePlan(sections, count) : defaultPlan(count), usage: [res.usage] };
+  } catch {
+    return { plan: defaultPlan(count), usage: [] };
+  }
+}
+
+/** «2 من نوع multiple_choice، 1 من نوع short_answer» for one batch. */
+function describeKinds(kinds: SectionKind[]): string {
+  const counts = new Map<SectionKind, number>();
+  kinds.forEach((k) => counts.set(k, (counts.get(k) ?? 0) + 1));
+  return [...counts.entries()].map(([k, n]) => `- ${n} من نوع ${k}`).join('\n');
+}
+
+/**
+ * Orders the items like a paper (main questions in the usual order, items of
+ * one main question together) and gives every item of a right/wrong main
+ * question the same mark, keeping the exam's total.
+ */
+export function shapeExam(questions: DraftQuestion[], totalScore?: number): DraftQuestion[] {
+  const first = new Map<string, number>();
+  questions.forEach((q, i) => {
+    if (!first.has(q.section)) first.set(q.section, i);
+  });
+  const sorted = questions
+    .map((q, i) => ({ q, i }))
+    .sort((a, b) => kindOrder(a.q.kind) - kindOrder(b.q.kind) || first.get(a.q.section)! - first.get(b.q.section)! || a.i - b.i)
+    .map((x) => x.q);
+  let list = totalScore ? fitToTotal(sorted, totalScore) : sorted;
+  const total = list.reduce((s, q) => s + q.maxScore, 0);
+  const equal = new Map<string, number>();
+  for (const q of list) {
+    if (!q.kind || !EQUAL_MARK_KINDS.has(q.kind) || equal.has(q.section)) continue;
+    const items = list.filter((x) => x.section === q.section);
+    const avg = items.reduce((s, x) => s + x.maxScore, 0) / items.length;
+    equal.set(q.section, Math.max(0.5, Math.round(avg * 2) / 2));
+  }
+  if (!equal.size) return list;
+  list = list.map((q) => (equal.has(q.section) && q.kind && EQUAL_MARK_KINDS.has(q.kind) ? { ...q, maxScore: equal.get(q.section)!, criteria: fitCriteria(q.criteria, equal.get(q.section)!) } : q));
+  if (!totalScore) return list;
+  // The other items absorb the difference, so the paper still adds up to the teacher's total.
+  const fixedIdx = list.map((q, i) => (q.kind && EQUAL_MARK_KINDS.has(q.kind) ? i : -1)).filter((i) => i >= 0);
+  const free = list.map((_, i) => i).filter((i) => !fixedIdx.includes(i));
+  const fixed = fixedIdx.reduce((s, i) => s + list[i].maxScore, 0);
+  const rest = total - fixed;
+  if (free.length && rest >= free.length * 0.5) {
+    const refit = fitToTotal(free.map((i) => list[i]), rest);
+    free.forEach((i, k) => (list[i] = refit[k]));
+    return list;
+  }
+  // Only right/wrong items (or no room left): share the total between the main
+  // questions, then as evenly as half-marks allow inside each one.
+  const groups = [...new Set(list.map((q) => q.section))];
+  const shares = fitToTotal(
+    groups.map((g) => ({ maxScore: list.filter((q) => q.section === g).reduce((s, q) => s + q.maxScore, 0), criteria: [] })),
+    totalScore,
+  ).map((x) => x.maxScore);
+  return groups.flatMap((g, gi) => {
+    const items = list.filter((q) => q.section === g);
+    const units = Math.max(items.length, Math.round(shares[gi] * 2));
+    const each = Math.floor(units / items.length);
+    const extra = units - each * items.length;
+    return items.map((q, k) => {
+      const m = (each + (k < extra ? 1 : 0)) / 2;
+      return { ...q, maxScore: m, criteria: fitCriteria(q.criteria, m) };
+    });
+  });
+}
+
 export async function generateQuestions(
   model: ToolModel,
   config: ToolModelConfig,
@@ -235,16 +450,20 @@ export async function generateQuestions(
     o.purpose === 'remedial'
       ? 'هذه تمارين علاجية لطالب ضعيف في هذه الدروس: ابدأ بالأسهل وتدرّج، واجعل نموذج الإجابة يشرح الخطوات بوضوح ليتعلم منه الطالب.'
       : 'هذه أسئلة امتحان ورقي يصحّحه الذكاء الاصطناعي ثم المدرّس.';
-  const promptFor = (n: number, lessons: LessonContext[], share?: number) =>
+  const promptFor = (n: number, lessons: LessonContext[], kinds: SectionKind[], share?: number) =>
     [
       `المادة: ${o.subjectName} — الصف: ${o.gradeName}`,
       `الدروس المسموح بها:\n${renderLessons(lessons)}`,
       sourcesFor(o.sources, lessons).length ? `${SOURCES_RULE}\n\n${renderSources(sourcesFor(o.sources, lessons))}` : '',
       `المطلوب: ${n} أسئلة ${level}. ${purpose}`,
+      kinds.length
+        ? `اكتب البنود بهذا التوزيع بالضبط (section لكل بند):\n${describeKinds(kinds)}`
+        : 'اختر section المناسب لكل بند كما في امتحانات المدارس لهذه المادة.',
+      'قلّد صياغة أسئلة الكتاب وتمارينه الواردة في محتوى الدروس (أفعال الأمر نفسها: اذكر، وضّح، علّل، قارن، احسب، جد، استنتج…)، ووزّعها على مستويات المعرفة والفهم والتطبيق.',
       languageInstruction(o.language),
       numeralsInstruction(o.numerals, o.language),
       share
-        ? `علامة الأسئلة كلها معاً: ${share} درجة بالضبط. وزّعها على الأسئلة حسب صعوبة كل سؤال وطول حله (الأسئلة القصيرة درجات أقل، والمسائل والأسئلة المقالية درجات أكثر)، واستخدم أعداداً صحيحة أو أنصاف درجات فقط. ثم اكتب معايير تصحيح كل سؤال بحيث يساوي مجموع نقاطها درجة السؤال، وكل معيار جزء واضح من الحل يستحق نقاطه.`
+        ? `علامة الأسئلة كلها معاً: ${share} درجة بالضبط. وزّعها على الأسئلة حسب صعوبة كل سؤال وطول حله (بنود الاختيار وصح وخطأ والفراغ علامة واحدة أو نصف علامة عادة، والمسائل والأسئلة المقالية درجات أكثر)، واستخدم أعداداً صحيحة أو أنصاف درجات فقط. ثم اكتب معايير تصحيح كل سؤال بحيث يساوي مجموع نقاطها درجة السؤال، وكل معيار جزء واضح من الحل يستحق نقاطه.`
         : '',
       lessons.length > 3 ? 'وزّع الأسئلة على كل الدروس والوحدات المذكورة بشكل متوازن، ولا تركّز على درس واحد.' : '',
       'اجعل نموذج الإجابة ومعايير التصحيح مختصرة وواضحة.',
@@ -256,9 +475,9 @@ export async function generateQuestions(
 
   // One batch: cheap model first; if fewer than half of its questions pass the
   // curriculum check, the stronger model writes that batch again.
-  const runBatch = async (n: number, lessons: LessonContext[]) => {
+  const runBatch = async (n: number, lessons: LessonContext[], kinds: SectionKind[]) => {
     const share = o.totalScore ? Math.round(((o.totalScore * n) / count) * 2) / 2 : undefined;
-    const prompt = promptFor(n, lessons, share);
+    const prompt = promptFor(n, lessons, kinds, share);
     const sources = sourcesFor(o.sources, lessons);
     const first = await writeAndCheck(model, config, config.mainModel, prompt, lessons, lessonIds, o.numerals, o.language, sources);
     const strong = config.strongModel;
@@ -268,18 +487,21 @@ export async function generateQuestions(
     return second.data.questions.length >= first.data.questions.length ? { ...second, usage } : { ...first, usage };
   };
 
-  // Big sets run as parallel batches, so a 25-question exam takes about as long as a 5-question one.
-  const settled = await Promise.allSettled(planBatches(count, o.lessons).map((b) => runBatch(b.count, b.lessons)));
+  // The paper's structure first (a quick, cheap call), then the items are written
+  // in parallel batches, so a 25-question exam takes about as long as a 5-question one.
+  const planned = await planExam(model, config, o, count);
+  const batches = planBatches(count, o.lessons);
+  const kinds = planned.plan.length ? dealPlan(planned.plan, batches.map((b) => b.count)) : batches.map(() => []);
+  const settled = await Promise.allSettled(batches.map((b, i) => runBatch(b.count, b.lessons, kinds[i])));
   const ok = settled.filter((r): r is PromiseFulfilledResult<Awaited<ReturnType<typeof runBatch>>> => r.status === 'fulfilled').map((r) => r.value);
   if (!ok.length) throw (settled[0] as PromiseRejectedResult).reason;
   const seen = new Set<string>();
   const questions = ok.flatMap((r) => r.data.questions).filter((q) => (seen.has(q.text) ? false : (seen.add(q.text), true)));
-  const merged = {
-    data: { questions, rejected: ok.flatMap((r) => r.data.rejected) },
-    usage: ok.flatMap((r) => r.usage),
-  };
   // The checker may drop some questions: the ones left still add up to the teacher's total.
-  return o.totalScore ? { ...merged, data: { ...merged.data, questions: fitToTotal(merged.data.questions, o.totalScore) } } : merged;
+  return {
+    data: { questions: shapeExam(questions, o.totalScore), rejected: ok.flatMap((r) => r.data.rejected) },
+    usage: [...planned.usage, ...ok.flatMap((r) => r.usage)],
+  };
 }
 
 async function writeAndCheck(
@@ -318,7 +540,7 @@ async function writeAndCheck(
           sources.length
             ? `\n\nمواد شرحها المدرّس لهذه الدروس (تُعدّ من محتوى الدروس، فالسؤال المبني عليها داخل الدروس ما دام يقيس ناتج تعلّم منها):\n${renderSources(sources)}`
             : ''
-        }\n\nالأسئلة:\n${drafts.map((q, i) => `[${i}] ${q.text}`).join('\n')}`,
+        }\n\nالأسئلة:\n${drafts.map((q, i) => `[${i}] ${q.section ? `(${q.section.replace(/\s+/g, ' ').slice(0, 600)}) ` : ''}${q.text.replace(/\n+/g, ' ')}`).join('\n')}`,
       },
     ],
     schema: CheckSchema,
@@ -347,6 +569,7 @@ const ExtractSchema = z.object({
   questions: z.array(
     z.object({
       number: z.number().int(),
+      section: z.string(),
       text: z.string(),
       type: z.enum(QUESTION_TYPES),
       max_score: z.number(),
@@ -373,6 +596,7 @@ export async function extractExam(
     system: `أنت تقرأ صور ورقة امتحان مطبوعة أو مكتوبة بخط اليد وتحوّلها لأسئلة منفصلة.
 انسخ نص كل سؤال كما هو وبلغته الأصلية دون ترجمة (صحّح الأخطاء الإملائية الواضحة فقط)، واقترح درجة ونموذج إجابة ومعايير تصحيح مجموعها يساوي الدرجة، بلغة المادة.
 إذا ذُكرت الدرجة على الورقة فاستخدمها.
+الامتحان عادة مقسّم إلى أسئلة رئيسية (السؤال الأول، الثاني…) لكل منها تعليمات وتحتها بنود (1، 2، أ، ب…): اجعل كل بند يُصحَّح وحده سؤالاً منفصلاً، واكتب في section تعليمات السؤال الرئيسي الذي يتبع له كما هي على الورقة (مثل «اختر رمز الإجابة الصحيحة فيما يأتي:») دون عبارة «السؤال الأول» ودون العلامة، ثم في سطر جديد نص القراءة أو الجدول المشترك إن وُجد. بنود السؤال الرئيسي الواحد لها نفس section حرفياً. اكتب section فارغاً إذا لم تكن هناك تعليمات مشتركة. في text نص البند وحده، وبدائل الاختيار من متعدد كل بديل في سطر.
 اختر lesson_id من قائمة الدروس إن كان السؤال يناسب أحدها، وإلا اكتب "none".
 إذا كانت الصور غير مقروءة اجعل readable = false.
 ${ANSWER_LINES_RULE}

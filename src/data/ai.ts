@@ -19,6 +19,8 @@ export interface DraftQuestion {
   criteria: { description: string; points: number }[];
   /** The AI's guess of the handwritten answer lines for the printed sheet. */
   answerLines?: number;
+  /** The main question it belongs to on the paper (its instruction, see examSections.ts). '' = stands alone. */
+  section?: string;
 }
 
 export type BankSource = 'teacher' | 'ai_generated' | 'old_exam' | 'ministerial' | 'past_exam';
@@ -382,24 +384,38 @@ function demoLessons() {
   return out;
 }
 
-function sampleQuestion(lesson: { id: string; title: string; outcomes: string[] }, i: number, remedial: boolean): DraftQuestion {
-  const outcome = lesson.outcomes[i % Math.max(lesson.outcomes.length, 1)] ?? `فهم درس ${lesson.title}`;
+function sampleQuestion(lesson: { id: string; title: string; outcomes: string[] }, i: number, remedial: boolean, mc = false): DraftQuestion {
+  const outcome = lesson.outcomes[i % Math.max(lesson.outcomes.length, 1)] ?? 'فهم الفكرة الرئيسية للدرس';
+  if (mc && !remedial) {
+    return {
+      lessonId: lesson.id,
+      outcome,
+      text: `أيّ العبارات الآتية تحقق: ${outcome}؟\nأ) العبارة الأولى\nب) العبارة الثانية\nج) العبارة الثالثة\nد) العبارة الرابعة`,
+      type: 'multiple_choice',
+      maxScore: 1,
+      modelAnswer: 'ب',
+      criteria: [{ description: 'اختيار البديل الصحيح (ب)', points: 1 }],
+      answerLines: 1,
+      section: 'اختر رمز الإجابة الصحيحة فيما يأتي:',
+    };
+  }
   const text = remedial
-    ? `(تمرين ${i + 1}) راجع درس «${lesson.title}»، ثم حلّ مثالاً بسيطاً يحقق: ${outcome}. اكتب خطوات الحل بالترتيب.`
-    : `سؤال نموذجي من درس «${lesson.title}»: ${outcome}. وضّح خطوات الحل كاملة.`;
+    ? `(تمرين ${i + 1}) حلّ مثالاً بسيطاً يحقق: ${outcome}. اكتب خطوات الحل بالترتيب.`
+    : `وضّح بخطوات: ${outcome}.`;
   return {
     lessonId: lesson.id,
     outcome,
     text,
     type: 'problem_solving',
     maxScore: 10,
-    modelAnswer: `(إجابة نموذجية تجريبية) يكتب الطالب القانون المناسب لدرس ${lesson.title} ثم يعوّض ويصل للناتج.`,
+    modelAnswer: '(إجابة نموذجية تجريبية) يكتب الطالب القانون أو الفكرة المناسبة ثم يعوّض ويصل للناتج.',
     criteria: [
       { description: 'كتابة القانون أو الفكرة الصحيحة', points: 3 },
       { description: 'خطوات الحل والتعويض بدقة', points: 4 },
       { description: 'الناتج النهائي الصحيح', points: 3 },
     ],
     answerLines: 7,
+    section: 'أجب عن الأسئلة الآتية:',
   };
 }
 
@@ -431,7 +447,7 @@ export function createDemoAi(): AiStore {
       const chosen = lessons.filter((l) => input.lessonIds.includes(l.id));
       const list = chosen.length ? chosen : lessons.slice(0, 1);
       const sample = Array.from({ length: Math.min(Math.max(input.count, 1), 25) }, (_, i) =>
-        sampleQuestion(list[i % list.length], Math.floor(i / list.length), input.purpose === 'remedial'),
+        sampleQuestion(list[i % list.length], Math.floor(i / list.length), input.purpose === 'remedial', i < Math.round(input.count * 0.4)),
       );
       const questions = input.totalScore ? fitToTotal(sample, input.totalScore) : sample;
       return wait({ questions, rejected: [] }, 1400);

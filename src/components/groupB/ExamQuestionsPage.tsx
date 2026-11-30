@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { paperPositions } from '../../../supabase/functions/_shared/examSections.ts';
 import { ArrowRight, Pencil, Plus, Trash2, Save, X, FileText, AlertTriangle, ChevronUp, ChevronDown } from 'lucide-react';
 import { ScreenId, QuestionRubric } from '../../types';
 import type { AssessmentDetail, QuestionInput } from '../../data/types';
@@ -28,6 +29,7 @@ const toEdit = (exam: AssessmentDetail): EditQuestion[] =>
     maxScore: q.maxScore,
     modelAnswer: q.modelAnswer,
     lessonId: q.lessonId,
+    section: q.section ?? '',
     criteria: q.criteria.length ? q.criteria.map((c) => ({ ...c })) : [{ description: '', points: q.maxScore }],
   }));
 
@@ -49,6 +51,7 @@ export const ExamQuestionsPage: React.FC<ExamQuestionsPageProps> = ({ onNavigate
   const curriculaQ = useLoad((st) => st.listCurricula());
   const exam = examQ.data ?? null;
   const [draft, setDraft] = useState<EditQuestion[] | null>(null);
+  const positions = useMemo(() => paperPositions((draft ?? []).map((q) => ({ section: q.section, maxScore: Number(q.maxScore) || 0 }))), [draft]);
   const [saving, setSaving] = useState(false);
   const [confirmLeave, setConfirmLeave] = useState(false);
   const editing = draft !== null;
@@ -230,7 +233,7 @@ export const ExamQuestionsPage: React.FC<ExamQuestionsPageProps> = ({ onNavigate
                     <span className="w-6 h-6 rounded-full bg-[#1E3A5F] text-white flex items-center justify-center font-bold text-xs font-mono">
                       {idx + 1}
                     </span>
-                    <span className="font-bold text-slate-900 text-sm">السؤال {idx + 1}</span>
+                    <span className="font-bold text-slate-900 text-sm">{positions[idx] || `السؤال ${idx + 1}`}</span>
                   </div>
                   <div className="flex items-center gap-1">
                     <button type="button" onClick={() => move(idx, -1)} disabled={idx === 0} className="p-1.5 text-slate-500 disabled:opacity-30 cursor-pointer" title="تحريك لأعلى">
@@ -251,9 +254,23 @@ export const ExamQuestionsPage: React.FC<ExamQuestionsPageProps> = ({ onNavigate
                 </div>
 
                 <div className="text-xs">
+                  <label className="block text-slate-700 font-bold mb-1">تعليمات السؤال الرئيسي (اختياري)</label>
+                  <textarea
+                    rows={(q.section ?? '').includes('\n') ? 4 : 1}
+                    dir="auto"
+                    value={q.section ?? ''}
+                    maxLength={4000}
+                    onChange={(e) => update(q.key, { section: e.target.value })}
+                    placeholder="مثلاً: اختر رمز الإجابة الصحيحة فيما يأتي:"
+                    className="w-full p-2 bg-[#F7F8FA] border border-slate-300 rounded-lg"
+                  />
+                  <span className="text-[11px] text-slate-500">الأسئلة المتتالية بنفس التعليمات تُطبع كسؤال رئيسي واحد بفروع مرقّمة.</span>
+                </div>
+
+                <div className="text-xs">
                   <label className="block text-slate-700 font-bold mb-1">نص السؤال</label>
                   <textarea
-                    rows={2}
+                    rows={Math.min(8, Math.max(2, q.text.split('\n').length))}
                     dir="auto"
                     value={q.text}
                     onChange={(e) => update(q.key, { text: e.target.value })}

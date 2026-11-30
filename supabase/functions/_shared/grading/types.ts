@@ -20,6 +20,10 @@ export interface QuestionToGrade {
   modelAnswer: string;
   criteria: RubricCriterion[];
   lesson?: string;
+  /** The main question's instruction (and shared reading passage) this item sits under on the paper. */
+  section?: string;
+  /** Where it is printed, e.g. «السؤال الثاني، البند 3». */
+  position?: string;
 }
 
 export interface ExamToGrade {

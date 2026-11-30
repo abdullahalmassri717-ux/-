@@ -11,7 +11,17 @@ export interface PrintLayout {
   style: AnswerStyle;
   /** Answer lines per question number. A missing number uses the default for its type. */
   lines: Record<string, number>;
+  /** The paper's heading: lines at the top (school, directorate…; empty = the organization's name) and the exam time. */
+  header: PaperHeader;
 }
+
+export interface PaperHeader {
+  top: string;
+  duration: string;
+}
+
+export const HEADER_TOP_MAX = 300;
+export const HEADER_DURATION_MAX = 40;
 
 export const MAX_LINES = 40;
 export const MAX_PAGES = 10;
@@ -39,7 +49,14 @@ export function normalizePrintLayout(raw: unknown): PrintLayout {
       if (/^\d{1,3}$/.test(k) && typeof v === 'number' && Number.isFinite(v)) lines[k] = Math.max(0, Math.min(MAX_LINES, Math.round(v)));
     }
   }
-  return { pages, style: r.style === 'box' ? 'box' : 'lines', lines };
+  const h = r.header && typeof r.header === 'object' ? (r.header as Record<string, unknown>) : {};
+  const text = (v: unknown, max: number) => (typeof v === 'string' ? v.slice(0, max) : '');
+  return {
+    pages,
+    style: r.style === 'box' ? 'box' : 'lines',
+    lines,
+    header: { top: text(h.top, HEADER_TOP_MAX), duration: text(h.duration, HEADER_DURATION_MAX) },
+  };
 }
 
 /**
@@ -167,5 +184,5 @@ export function layoutFromQuestions(questions: { answerLines?: number }[]): Prin
   questions.forEach((q, i) => {
     if (typeof q.answerLines === 'number' && Number.isFinite(q.answerLines)) lines[String(i + 1)] = Math.max(0, Math.min(MAX_LINES, Math.round(q.answerLines)));
   });
-  return { pages: null, style: 'lines', lines };
+  return { pages: null, style: 'lines', lines, header: { top: '', duration: '' } };
 }
