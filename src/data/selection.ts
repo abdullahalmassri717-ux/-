@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 // next screen knows what to show (and a page reload keeps it).
 
 // 'openGroup': the class whose students the students page opens on (used once).
-export type SelectionKey = 'exam' | 'submission' | 'group' | 'student' | 'openGroup';
+// 'addSource': open the «add a source» form when the sources page opens (used once).
+export type SelectionKey = 'exam' | 'submission' | 'group' | 'student' | 'openGroup' | 'addSource';
 
 const PREFIX = 'daqa.selected.';
 const listeners = new Set<() => void>();

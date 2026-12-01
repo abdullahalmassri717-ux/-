@@ -4,16 +4,17 @@ import { expectNoHorizontalScroll, watchErrors } from './helpers';
 
 const fixture = (name: string) => fileURLToPath(new URL(`./fixtures/${name}`, import.meta.url));
 
-// «تدريب الذكاء على مصادري»: the teacher adds a Word file and a pasted note,
-// edits one, and sees them offered on the exam generator.
+// «إدارة المصادر»: the home page button opens the add form, the teacher adds a
+// Word file and a pasted note, and sees them offered on the exam generator.
 test('teacher adds sources and they show on exam generation', async ({ page }) => {
   const errors = watchErrors(page);
-  await page.goto('/app/ai-tools/my-files');
-  await expect(page.getByRole('heading', { name: 'تدريب الذكاء على مصادري' })).toBeVisible();
-
-  await expect(page.getByRole('button', { name: 'أضف أول مصدر' })).toBeVisible();
+  await page.goto('/app');
+  await page.getByRole('button', { name: 'إضافة مصادر' }).click();
+  await expect(page).toHaveURL(/\/app\/sources$/);
+  await expect(page.getByRole('heading', { name: 'إدارة المصادر' })).toBeVisible();
+  // The add form is already open.
+  await expect(page.getByRole('heading', { name: 'إضافة مصدر للذكاء الاصطناعي' })).toBeVisible();
   // Word file: read in the browser, text shown for review before saving.
-  await page.getByRole('button', { name: 'إضافة مصدر' }).first().click();
   await page.locator('input[type=file]').setInputFiles(fixture('worksheet.docx'));
   await expect(page.locator('textarea')).toHaveValue(/Write the past form of: go, eat, play\./);
   await expect(page.locator('textarea')).toHaveValue(/ورقة عمل الأستاذ/);
@@ -49,6 +50,36 @@ test('teacher adds sources and they show on exam generation', async ({ page }) =
   await expect(page).toHaveURL(/generate-exam/);
   await expect(page.getByText('مصادرك التي يعتمد عليها الذكاء')).toBeVisible();
   await expect(page.getByText('worksheet', { exact: true })).toBeVisible();
+  await expectNoHorizontalScroll(page);
+  expect(errors).toEqual([]);
+});
+
+// The curriculum books the AI relies on: subjects of the teacher's groups, units,
+// lessons, and the text of a lesson.
+test('teacher browses the curriculum books', async ({ page }) => {
+  const errors = watchErrors(page);
+  // The old address still opens the page.
+  await page.goto('/app/ai-tools/my-files');
+  await expect(page.getByRole('heading', { name: 'إدارة المصادر' })).toBeVisible();
+  await page.getByRole('button', { name: /كتب المنهاج/ }).click();
+  const book = page.locator('div.rounded-2xl', { has: page.getByText(/وحدة •/) }).first();
+  await book.locator('button').first().click();
+  await book.locator('button', { hasText: '/' }).first().click();
+  await book.locator('button', { has: page.locator('span', { hasText: /نص الكتاب|العنوان والأهداف/ }) }).first().click();
+  await expect(page.getByText('نص الدرس الذي يقرؤه الذكاء الاصطناعي')).toBeVisible();
+  await expectNoHorizontalScroll(page);
+  await page.screenshot({ path: `test-results/curriculum-books-${test.info().project.name}.png`, fullPage: true });
+  await page.getByTitle('إغلاق').click();
+  expect(errors).toEqual([]);
+});
+
+// School owners see the books of their school; teachers' own sources stay private.
+test('school owner sees the curriculum books only', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/school/sources');
+  await expect(page.getByRole('heading', { name: 'إدارة المصادر' })).toBeVisible();
+  await expect(page.getByText('المصادر التي يضيفها كل معلم خاصة به وحده')).toBeVisible();
+  await expect(page.getByRole('button', { name: /مصادري/ })).toHaveCount(0);
   await expectNoHorizontalScroll(page);
   expect(errors).toEqual([]);
 });

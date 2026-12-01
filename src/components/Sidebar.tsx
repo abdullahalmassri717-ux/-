@@ -21,7 +21,8 @@ import {
   Wallet,
   X,
   Phone,
-  LayoutTemplate
+  LayoutTemplate,
+  Library
 } from 'lucide-react';
 
 export interface NavItem {
@@ -63,6 +64,7 @@ export const getRoleNavItems = (currentRole: UserRole, activeEntity?: Entity, ad
       { id: 'B10' as ScreenId, label: 'تقارير واتساب للأهالي', icon: Send },
       { id: 'B12' as ScreenId, label: 'معاينة الورقة المصححة', icon: FileCheck2 },
       { id: 'C_HUB' as ScreenId, label: 'أدوات الذكاء الاصطناعي', icon: Sparkles },
+      { id: 'C_FILES' as ScreenId, label: 'إدارة المصادر', icon: Library },
     ];
 
     // معلمو المدرسة أو المركز لا يرون إطلاقاً الاشتراك والفواتير (لا في القائمة ولا في أي مكان)
@@ -91,6 +93,7 @@ export const getRoleNavItems = (currentRole: UserRole, activeEntity?: Entity, ad
       { id: 'B2' as ScreenId, label: 'الطلاب والصفوف', icon: Users },
       { id: 'D3' as ScreenId, label: 'تقرير المدرسة', icon: BarChart3 },
       { id: 'D4' as ScreenId, label: 'مقارنة المعلمين والصفوف', icon: Users },
+      { id: 'C_FILES' as ScreenId, label: 'إدارة المصادر', icon: Library },
       { id: 'B8' as ScreenId, label: 'مراقبة جودة التصحيح', icon: CheckSquare },
       { id: 'B11' as ScreenId, label: 'عقد واشتراك المدرسة', icon: Wallet },
       { id: 'SUPPORT' as ScreenId, label: 'الدعم الفني للمدرسة', icon: Headphones },
@@ -152,7 +155,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {navItems.map((item) => {
         const Icon = item.icon;
-        const isActive = currentScreen === item.id || (item.id === 'C_HUB' && currentScreen.startsWith('C'));
+        const isActive = currentScreen === item.id || (item.id === 'C_HUB' && currentScreen.startsWith('C') && currentScreen !== 'C_FILES');
 
         return (
           <button

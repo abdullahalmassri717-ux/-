@@ -8,12 +8,12 @@ export const TEACHER_PATHS = [
   '/app/progress', '/app/diagnostics', '/app/support', '/app/ai-tools', '/app/ai-tools/generate-exam',
   '/app/ai-tools/remedial', '/app/ai-tools/question-bank', '/app/ai-tools/convert-exam',
   '/app/ai-tools/group-answers', '/app/ai-tools/study-plan', '/app/ai-tools/at-risk',
-  '/app/ai-tools/parent-replies', '/app/ai-tools/my-files',
+  '/app/ai-tools/parent-replies', '/app/sources',
 ];
 export const SCHOOL_PATHS = [
   '/school', '/school/teachers', '/school/report', '/school/compare', '/school/classes', '/school/student',
   '/school/quality', '/school/results', '/school/corrected-paper', '/school/group-answers',
-  '/school/parent-reports', '/school/billing', '/school/support',
+  '/school/parent-reports', '/school/billing', '/school/support', '/school/sources',
 ];
 export const ADMIN_PATHS = ['/admin', '/admin/billing', '/admin/quality', '/admin/curricula', '/admin/support', '/admin/landing', '/admin/team'];
 
