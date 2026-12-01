@@ -447,7 +447,12 @@ export default function App() {
       case 'C9':
         return <ParentAutoReplyTool onNavigate={handleNavigate} />;
       case 'C_FILES':
-        return <TeacherFilesSection onOpenExamGenWithFiles={() => handleNavigate('C1')} />;
+        return (
+          <TeacherFilesSection
+            onNavigate={handleNavigate}
+            schoolView={roleForPath(location.pathname) === 'school_principal'}
+          />
+        );
 
       // Group D: School Views
       case 'D1':

@@ -122,6 +122,10 @@ export interface AiStore {
   listSources(subjectId?: string | null): Promise<TeacherSource[]>;
   saveSource(input: SourceInput, id?: string): Promise<TeacherSource>;
   deleteSource(id: string): Promise<void>;
+  /** Lessons of these subjects whose textbook text is loaded (the AI reads it). */
+  lessonsWithText(subjectIds: string[]): Promise<string[]>;
+  /** The textbook text of one curriculum lesson. */
+  getLessonText(lessonId: string): Promise<string>;
   listBank(subjectId: string | null): Promise<BankQuestion[]>;
   addBankQuestions(items: NewBankQuestion[]): Promise<number>;
   deleteBankQuestion(id: string): Promise<void>;
@@ -208,6 +212,33 @@ export function createSupabaseAi(db: SupabaseClient, orgId: string): AiStore {
       call('extract_exam', { subjectId, pages: pages.map((p) => ({ data: p.base64, mediaType: p.mediaType })) }),
     aiSuggestRubric: (input) => call('suggest_rubric', { ...input }),
     aiReadSource: (pages) => call('read_source', { pages: pages.map((p) => ({ data: p.base64, mediaType: p.mediaType })) }),
+
+    async lessonsWithText(subjectIds) {
+      const ids = [...new Set(subjectIds)].filter(Boolean);
+      if (!ids.length) return [];
+      const out: string[] = [];
+      // Paged: the API returns at most 1000 rows.
+      for (let from = 0; ; from += 1000) {
+        const page = await db
+          .from('lessons')
+          .select('id, units!inner(subject_id)')
+          .in('units.subject_id', ids)
+          .not('content', 'is', null)
+          .neq('content', '')
+          .order('id')
+          .range(from, from + 999);
+        if (page.error) fail(page.error, 'تعذّر تحميل كتب المنهاج.');
+        for (const r of (page.data ?? []) as { id: string }[]) out.push(r.id);
+        if ((page.data?.length ?? 0) < 1000) break;
+      }
+      return out;
+    },
+
+    async getLessonText(lessonId) {
+      const { data, error } = await db.from('lessons').select('content').eq('id', lessonId).maybeSingle();
+      if (error) fail(error, 'تعذّر تحميل نص الدرس.');
+      return ((data as { content: string | null } | null)?.content ?? '').trim();
+    },
 
     async listSources(subjectId) {
       let q = db
@@ -430,6 +461,11 @@ export function createDemoAi(): AiStore {
   return {
     aiReadSource: () =>
       wait({ text: '(نص تجريبي) في النسخة الحقيقية يقرأ الذكاء الاصطناعي نص الصور هنا، وتستطيع تعديله قبل الحفظ.', readable: true }, 1200),
+    lessonsWithText: (subjectIds) => wait(lessons.filter((l) => subjectIds.includes(l.subjectId)).filter((_, i) => i % 3 !== 2).map((l) => l.id), 150),
+    getLessonText: (lessonId) => {
+      const l = lessons.find((x) => x.id === lessonId);
+      return wait(l ? `(نص تجريبي) في النسخة الحقيقية يظهر هنا نص درس «${l.title}» كما في كتاب المنهاج، وهو ما يقرؤه الذكاء الاصطناعي.` : '', 150);
+    },
     listSources: (subjectId) => wait(sources.filter((x) => !subjectId || x.subjectId === subjectId).map((x) => ({ ...x })), 150),
     async saveSource(input, id) {
       const i = id ? sources.findIndex((x) => x.id === id) : -1;

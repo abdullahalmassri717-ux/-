@@ -24,8 +24,8 @@ export const AIToolsHubPage: React.FC<AIToolsHubPageProps> = ({ onNavigate, onOp
   const tools = [
     {
       id: 'C_FILES' as ScreenId,
-      title: 'تدريب الذكاء على مصادري',
-      desc: 'ارفع ملخصاتك وأوراق عملك وامتحاناتك السابقة (PDF أو Word أو صور) واربطها بالدروس، ليعتمد عليها الذكاء الاصطناعي عند توليد امتحاناتك.',
+      title: 'إدارة المصادر',
+      desc: 'كتب المنهاج التي يعتمد عليها الذكاء الاصطناعي، ومصادرك الخاصة: ارفع ملخصاتك وأوراق عملك وامتحاناتك السابقة (PDF أو Word أو صور) واربطها بالدروس.',
       phase: 'available',
       badge: 'متاح الآن',
       icon: FileText,

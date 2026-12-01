@@ -19,7 +19,8 @@ import {
   Users,
   Camera,
   Wallet,
-  Target
+  Target,
+  Library
 } from 'lucide-react';
 
 interface TeacherDashboardProps {
@@ -89,6 +90,17 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigate, 
             className="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 px-3 py-2.5 rounded-xl font-bold text-xs transition-colors cursor-pointer"
           >
             + إنشاء يدوي
+          </button>
+          <button
+            onClick={() => {
+              setSelected('addSource', '1');
+              onNavigate('C_FILES');
+            }}
+            className="bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-300 px-3 py-2.5 rounded-xl font-bold text-xs transition-colors cursor-pointer flex items-center gap-1.5"
+            title="أضف ملخصاتك وأوراق عملك وامتحاناتك السابقة ليعتمد عليها الذكاء الاصطناعي"
+          >
+            <Library className="w-4 h-4" />
+            <span>إضافة مصادر</span>
           </button>
         </div>
       </div>

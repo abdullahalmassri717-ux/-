@@ -40,7 +40,7 @@ export const SCREEN_PATHS: Record<ScreenId, string> = {
   C7: '/app/ai-tools/study-plan',
   C8: '/app/ai-tools/at-risk',
   C9: '/app/ai-tools/parent-replies',
-  C_FILES: '/app/ai-tools/my-files',
+  C_FILES: '/app/sources',
 
   // School management
   D1: '/school',
@@ -78,6 +78,8 @@ export const SCHOOL_SCREEN_PATHS: Partial<Record<ScreenId, string>> = {
 const PATH_TO_SCREEN = new Map<string, ScreenId>([
   ...Object.entries(SCREEN_PATHS).map(([screen, path]) => [path, screen as ScreenId] as const),
   ...Object.entries(SCHOOL_SCREEN_PATHS).map(([screen, path]) => [path as string, screen as ScreenId] as const),
+  // Old address of «إدارة المصادر» (it was under the AI tools), kept so saved links still open it.
+  ['/app/ai-tools/my-files', 'C_FILES'],
 ]);
 
 const normalize = (pathname: string) => {
