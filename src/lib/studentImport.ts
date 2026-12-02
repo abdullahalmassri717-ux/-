@@ -72,6 +72,8 @@ export function cleanPhone(cell: string): string {
 }
 
 const NAME_HEAD = /اسم|الإسم|name/i;
+/** «اسم» as a whole word only, so names like باسم / قاسم / جاسم are not mistaken for a header. */
+const NAME_WORD = /(^|[\s_\-/:(])(و?ال|ل)?(اسم|إسم|أسم)($|[\s_\-/:)])|\bname\b/i;
 const PARENT_HEAD = /ولي|الأب|الاب|الأم|الام|الأهل|الاهل|parent|guardian|father|mother/i;
 const PHONE_HEAD = /جوال|هاتف|موبايل|واتس|تلفون|تليفون|phone|mobile|whats|tel/i;
 const STUDENT_HEAD = /طالب|student/i;
@@ -99,7 +101,7 @@ function isHeaderRow(cells: string[]): boolean {
   return cells.some(
     (c) =>
       c.length <= 30 &&
-      (NAME_HEAD.test(c) || PHONE_HEAD.test(c) || PARENT_HEAD.test(c) || CLASS_HEAD_ALONE.test(c.trim()) || /^(م|#)$/.test(c.trim())),
+      (NAME_WORD.test(c) || PHONE_HEAD.test(c) || PARENT_HEAD.test(c) || CLASS_HEAD_ALONE.test(c.trim()) || /^(م|#)$/.test(c.trim())),
   );
 }
 
@@ -344,7 +346,7 @@ export function applyColumns(rows: string[][], map: ColumnMap): ImportedStudent[
         section,
       };
     })
-    .filter((s) => s.name && !looksLikePhone(s.name) && !/^\d+$/.test(s.name) && !(NAME_HEAD.test(s.name) && s.name.length <= 15) && !NOT_A_NAME.test(s.name));
+    .filter((s) => s.name && !looksLikePhone(s.name) && !/^\d+$/.test(s.name) && !(NAME_WORD.test(s.name) && s.name.length <= 15) && !NOT_A_NAME.test(s.name));
 }
 
 /** Guess the columns and read the students in one go. */

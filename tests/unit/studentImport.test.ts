@@ -1,7 +1,7 @@
 // Student lists from any file: titles, repeated headers, one student per line, duplicates.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { applyColumns, classLabelFrom, dedupeStudents, guessColumns, splitStudentLine, tidyStudentRows } from '../../src/lib/studentImport.ts';
+import { applyColumns, classLabelFrom, parseStudentTable, dedupeStudents, guessColumns, splitStudentLine, tidyStudentRows } from '../../src/lib/studentImport.ts';
 
 const read = (blocks: Parameters<typeof tidyStudentRows>[0]) => {
   const { rows } = tidyStudentRows(blocks);
@@ -63,4 +63,13 @@ test('duplicates in the file are kept once', () => {
   ]);
   assert.equal(r.removed, 1);
   assert.equal(r.students[0].parentPhone, '0599');
+});
+
+test('names containing «اسم» (باسم، قاسم) are kept, header «اسم» is still skipped', () => {
+  const s = parseStudentTable([
+    ['اسم الطالب', 'جوال ولي الأمر'],
+    ['هديل باسم شراب', '0593362018'],
+    ['قاسم علي', '0593362019'],
+  ]);
+  assert.deepEqual(s.map((x) => x.name), ['هديل باسم شراب', 'قاسم علي']);
 });
