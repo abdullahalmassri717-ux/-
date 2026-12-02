@@ -405,6 +405,11 @@ select tests.login('+970590000001');
 set local role authenticated;
 select tests.eq((public.my_usage_quote(tests.org('individual_teacher')) ->> 'amount')::numeric > 0, true, 'إيقاف: قبل الإيقاف يوجد مبلغ');
 select public.pause_subscription(tests.org('individual_teacher'), null, null);
+-- الإيقاف يبدأ اليوم، فنرجّع بدايته لأول الشهر حتى لا تعتمد النتيجة على تاريخ تشغيل الفحص.
+reset role;
+update public.subscription_pauses set starts_on = date_trunc('month', current_date)::date
+ where organization_id = tests.org('individual_teacher');
+set local role authenticated;
 select tests.eq((public.my_subscription_pause(tests.org('individual_teacher')) ->> 'active')::boolean, true, 'إيقاف: الاشتراك موقوف الآن');
 select tests.eq((public.my_usage_quote(tests.org('individual_teacher')) ->> 'amount')::numeric, 0::numeric, 'إيقاف: أيام الإيقاف لا تُحسب');
 select tests.throws($$insert into public.submissions (organization_id, assessment_id, student_id, source, status)
