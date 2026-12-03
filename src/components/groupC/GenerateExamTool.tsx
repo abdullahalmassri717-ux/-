@@ -110,6 +110,18 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
     (s) => s.useInGeneration && (!s.lessonIds.length || s.lessonIds.some((id) => selectedLessons.includes(id))),
   );
   const usedSourceIds = fittingSources.filter((s) => !skipSources.includes(s.id)).map((s) => s.id);
+  // A whole book is saved in parts («… (جزء 2 من 5)»): shown and ticked as one line.
+  const sourceRows = useMemo(() => {
+    const rows: { key: string; title: string; ids: string[]; parts: number }[] = [];
+    for (const src of fittingSources) {
+      const m = src.title.match(/^(.*) \(جزء \d+ من (\d+)\)$/);
+      const key = m ? `${m[1]}|${m[2]}` : src.id;
+      const row = rows.find((r) => r.key === key);
+      if (row) row.ids.push(src.id);
+      else rows.push({ key, title: m ? m[1] : src.title, ids: [src.id], parts: m ? Number(m[2]) : 1 });
+    }
+    return rows;
+  }, [fittingSources]);
 
   const [sourceMode, setSourceMode] = useState<'bank_first' | 'new_ai' | 'mixed'>('mixed');
   const [qCount, setQCount] = useState(5);
@@ -623,18 +635,24 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
             </div>
             {fittingSources.length ? (
               <div className="space-y-1.5">
-                {fittingSources.map((src) => (
-                  <label key={src.id} className="flex items-start gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={!skipSources.includes(src.id)}
-                      onChange={() => setSkipSources((prev) => (prev.includes(src.id) ? prev.filter((x) => x !== src.id) : [...prev, src.id]))}
-                      className="mt-0.5 accent-[#1E3A5F] shrink-0"
-                    />
-                    <span className="text-slate-800 break-words min-w-0">{src.title}</span>
-                  </label>
-                ))}
-                {usedSourceIds.length > 8 && <p className="text-[11px] text-amber-800">يعتمد الذكاء على أول 8 مصادر فقط في كل توليد.</p>}
+                {sourceRows.map((row) => {
+                  const on = row.ids.some((x) => !skipSources.includes(x));
+                  return (
+                    <label key={row.key} className="flex items-start gap-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={on}
+                        onChange={() => setSkipSources((prev) => (on ? [...prev, ...row.ids] : prev.filter((x) => !row.ids.includes(x))))}
+                        className="mt-0.5 accent-[#1E3A5F] shrink-0"
+                      />
+                      <span className="text-slate-800 break-words min-w-0">
+                        {row.title}
+                        {row.parts > 1 && <span className="text-slate-500"> (كتاب كامل، {row.parts} أجزاء)</span>}
+                      </span>
+                    </label>
+                  );
+                })}
+                <p className="text-[11px] text-slate-500 leading-relaxed">من الكتب الطويلة يأخذ الذكاء الصفحات التي تتكلم عن الدروس المختارة.</p>
               </div>
             ) : (
               <p className="text-slate-600 leading-relaxed">

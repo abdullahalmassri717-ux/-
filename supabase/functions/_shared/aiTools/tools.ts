@@ -50,6 +50,118 @@ export function sourcesFor(sources: TeacherSourceContext[] | undefined, lessons:
   return sources.filter((s) => !s.lessonIds.length || s.lessonIds.some((id) => ids.has(id)));
 }
 
+/** Characters of the teacher's sources sent with one generation (all sources together). */
+export const SOURCES_BUDGET = 24000;
+/** A source this short is always sent whole (a summary, notes, a worksheet). */
+const SMALL_SOURCE = 3000;
+const PIECE = 1500;
+
+const STOP_WORDS = new Set(
+  'في من على إلى الى عن أن ان التي الذي الذين هذه هذا ذلك تلك مع أو او ثم كل بين عند حتى قد لا ما هو هي هم كان كانت يكون بعد قبل لكل خلال the and of to in on for with a an is are be by from as at or this that these those its into'.split(' '),
+);
+
+/** Words for matching: no diacritics, one form of alef/yaa/taa marbuta, no «ال», lower case. */
+export function matchWords(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/[\u064B-\u0652\u0640]/g, '')
+    .replace(/[إأآ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .split(/[^a-z0-9\u0621-\u064A]+/)
+    .map((w) => (w.length > 4 && w.startsWith('ال') ? w.slice(2) : w))
+    .filter((w) => w.length >= 3 && !STOP_WORDS.has(w));
+}
+
+/** Cuts a long text into pieces of about PIECE characters, at paragraph or line ends. */
+function pieces(text: string): string[] {
+  const out: string[] = [];
+  let cur = '';
+  for (const para of text.split(/\n(?=\s*\n)|\n(?=\[صفح)/)) {
+    if (cur && cur.length + para.length > PIECE) {
+      out.push(cur);
+      cur = '';
+    }
+    if (para.length > PIECE * 2) {
+      for (let i = 0; i < para.length; i += PIECE) out.push(para.slice(i, i + PIECE));
+      continue;
+    }
+    cur += (cur ? '\n' : '') + para;
+  }
+  if (cur.trim()) out.push(cur);
+  return out.filter((p) => p.trim());
+}
+
+/**
+ * The teacher's sources for these lessons, trimmed to SOURCES_BUDGET characters
+ * in total. Short sources go whole; from long ones (a whole book in parts) we
+ * take the pages that talk about these lessons: their titles, terms and outcomes.
+ */
+export function pickSourceExcerpts(
+  sources: TeacherSourceContext[] | undefined,
+  lessons: LessonContext[],
+  budget = SOURCES_BUDGET,
+): TeacherSourceContext[] {
+  const fit = sourcesFor(sources, lessons);
+  const total = fit.reduce((n, s) => n + s.content.length, 0);
+  if (total <= budget) return fit;
+
+  const weights = new Map<string, number>();
+  const add = (text: string, w: number) => {
+    for (const word of matchWords(text)) weights.set(word, Math.max(weights.get(word) ?? 0, w));
+  };
+  for (const l of lessons) {
+    l.outcomes.forEach((o) => add(o, 1));
+    [...l.terms, ...l.symbols].forEach((t) => add(t, 2));
+    add(l.title, 3);
+  }
+
+  let left = budget;
+  const chosen = new Map<string, Set<number>>();
+  const all: { src: number; i: number; text: string; score: number }[] = [];
+  const parts = fit.map((s) => pieces(s.content));
+  fit.forEach((s, si) => {
+    if (s.content.length <= SMALL_SOURCE && left >= s.content.length) {
+      chosen.set(s.id, new Set(parts[si].map((_, i) => i)));
+      left -= s.content.length;
+      return;
+    }
+    parts[si].forEach((text, i) => {
+      const seen = new Set<string>();
+      let score = 0;
+      for (const w of matchWords(text)) {
+        const wt = weights.get(w);
+        if (wt && !seen.has(w)) {
+          seen.add(w);
+          score += wt;
+        }
+      }
+      // Linked to these lessons by the teacher: every page of it is about them.
+      if (s.lessonIds.length) score += 1;
+      all.push({ src: si, i, text, score });
+    });
+  });
+  // Best pages first; with no match at all, the start of each source (round robin).
+  all.sort((a, b) => b.score - a.score || a.i - b.i || a.src - b.src);
+  for (const p of all) {
+    if (left < 200) break;
+    if (p.text.length > left) continue;
+    const id = fit[p.src].id;
+    if (!chosen.has(id)) chosen.set(id, new Set());
+    chosen.get(id)!.add(p.i);
+    left -= p.text.length;
+  }
+  return fit
+    .map((s, si) => {
+      const picked = chosen.get(s.id);
+      if (!picked?.size) return null;
+      const keep = [...picked].sort((a, b) => a - b);
+      const text = keep.map((i, k) => (k && keep[k - 1] !== i - 1 ? '…\n' : '') + parts[si][i]).join('\n');
+      return { ...s, content: text };
+    })
+    .filter((s): s is TeacherSourceContext => !!s);
+}
+
 export const SOURCES_RULE = `مصادر المدرّس (داخل وسوم teacher_source) هي ما شرحه ويعتمد عليه هذا المدرّس لهذه الدروس:
 - استفد منها في المحتوى والأمثلة والمصطلحات ومستوى الصعوبة، وقلّد أسلوب أسئلتها وصياغتها إن كانت أوراق عمل أو امتحانات سابقة.
 - لا تنسخ أسئلتها حرفياً: اكتب أسئلة جديدة على نمطها.
@@ -466,7 +578,7 @@ export async function generateQuestions(
     [
       `المادة: ${o.subjectName} — الصف: ${o.gradeName}`,
       `الدروس المسموح بها:\n${renderLessons(lessons)}`,
-      sourcesFor(o.sources, lessons).length ? `${SOURCES_RULE}\n\n${renderSources(sourcesFor(o.sources, lessons))}` : '',
+      pickSourceExcerpts(o.sources, lessons).length ? `${SOURCES_RULE}\n\n${renderSources(pickSourceExcerpts(o.sources, lessons))}` : '',
       `المطلوب: ${n} أسئلة ${level}. ${purpose}`,
       kinds.length
         ? `اكتب البنود بهذا التوزيع بالضبط (section لكل بند):\n${describeKinds(kinds)}`
@@ -490,7 +602,7 @@ export async function generateQuestions(
   const runBatch = async (n: number, lessons: LessonContext[], kinds: SectionKind[]) => {
     const share = o.totalScore ? Math.round(((o.totalScore * n) / count) * 2) / 2 : undefined;
     const prompt = promptFor(n, lessons, kinds, share);
-    const sources = sourcesFor(o.sources, lessons);
+    const sources = pickSourceExcerpts(o.sources, lessons);
     const first = await writeAndCheck(model, config, config.mainModel, prompt, lessons, lessonIds, o.numerals, o.language, sources);
     const strong = config.strongModel;
     if (first.data.questions.length * 2 >= n || !strong || strong === config.mainModel) return first;

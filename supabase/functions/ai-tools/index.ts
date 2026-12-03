@@ -82,10 +82,9 @@ async function loadSources(db: SupabaseClient, orgId: string, sourceIds: string[
   const rows = ((data ?? []) as { id: string; title: string; kind: string; lesson_ids: string[] | null; content: string }[])
     .map((r) => ({ id: r.id, title: r.title, kind: r.kind, lessonIds: (r.lesson_ids ?? []).filter((id) => wanted.has(id)), linked: (r.lesson_ids ?? []).length, content: r.content }))
     // Linked to other lessons only: not for this exam.
-    .filter((r) => !r.linked || r.lessonIds.length)
-    .slice(0, 8);
-  const per = Math.max(3000, Math.floor(24000 / Math.max(1, rows.length)));
-  return rows.map(({ linked: _linked, ...r }) => ({ ...r, content: r.content.slice(0, per) }));
+    .filter((r) => !r.linked || r.lessonIds.length);
+  // Whole: the writer takes the pages about the exam's lessons from them (pickSourceExcerpts).
+  return rows.map(({ linked: _linked, ...r }) => r);
 }
 
 async function subjectInfo(db: SupabaseClient, subjectId: string) {
@@ -181,7 +180,7 @@ Deno.serve(async (req) => {
           const lessons = await loadLessons(db, ids(body.lessonIds), subjectId);
           if (!lessons.length) return json({ error: 'اختر درساً واحداً على الأقل من المادة.' }, 400);
           const difficulty = (['easy', 'medium', 'hard'] as const).find((d) => d === body.difficulty) ?? 'medium';
-          const sources = await loadSources(db, orgId, ids(body.sourceIds, 20), subjectId, lessons.map((l) => l.id));
+          const sources = await loadSources(db, orgId, ids(body.sourceIds, 80), subjectId, lessons.map((l) => l.id));
           const run = () => generateQuestions(model, config, {
             lessons,
             sources,

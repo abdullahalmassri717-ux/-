@@ -91,6 +91,30 @@ test('teacher adds several files in one go', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+// A whole book is read to the end and saved in parts, not cut off.
+test('a long book is saved whole, in parts', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/app/sources');
+  await page.getByRole('button', { name: /مصادري/ }).click();
+  await page.getByRole('button', { name: 'إضافة مصدر' }).first().click();
+  const book = Array.from({ length: 140 }, (_, i) => `[صفحة ${i + 1}]\n${'Unit text for the whole book. '.repeat(30)}`).join('\n\n');
+  await page.locator('input[type=file]').setInputFiles({ name: 'master-book.txt', mimeType: 'text/plain', buffer: Buffer.from(book) });
+  await expect(page.getByText(/كتاب طويل: يُحفظ كاملاً في 3 أجزاء/)).toBeVisible();
+  await expectNoHorizontalScroll(page);
+  await page.getByRole('button', { name: 'حفظ 3 مصادر' }).click();
+  await expect(page.getByRole('heading', { name: 'master book (جزء 1 من 3)' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'master book (جزء 3 من 3)' })).toBeVisible();
+  // A scanned book: every page goes to the AI reader, several requests at once.
+  await page.getByRole('button', { name: 'إضافة مصدر' }).first().click();
+  await page.locator('input[type=file]').setInputFiles(fixture('scanned-14-pages.pdf'));
+  await expect(page.locator('textarea')).toHaveValue(/\[صفحة 13–14\]/, { timeout: 30000 });
+  await page.getByRole('button', { name: 'إلغاء' }).click();
+  // The exam generator shows the book as one line.
+  await page.getByRole('button', { name: 'توليد امتحان بالاعتماد عليها' }).click();
+  await expect(page.getByText('(كتاب كامل، 3 أجزاء)')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 // The curriculum books the AI relies on: subjects of the teacher's groups, units,
 // lessons, and the text of a lesson.
 test('teacher browses the curriculum books', async ({ page }) => {
