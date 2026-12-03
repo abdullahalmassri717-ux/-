@@ -141,7 +141,7 @@ Deno.serve(async (req) => {
   const { data: setting } = await admin.from('platform_settings').select('value').eq('key', 'ai_tools').maybeSingle();
   const limit = Number((setting?.value as { daily_limit_per_user?: number } | null)?.daily_limit_per_user ?? 200);
   const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
-  const { count } = await admin.from('ai_tool_runs').select('id', { count: 'exact', head: true }).eq('user_id', userId).gte('created_at', since);
+  const { count } = await admin.from('ai_tool_runs').select('id', { count: 'exact', head: true }).eq('user_id', userId).neq('task', 'read_source_job').gte('created_at', since);
   if ((count ?? 0) >= limit) return json({ error: 'وصلت للحد اليومي لاستخدام أدوات الذكاء الاصطناعي. حاول غداً.' }, 429);
 
   const config = toolConfigFromEnv(env());

@@ -109,3 +109,16 @@ test('from a whole book, the pages about the chosen lessons are sent', async () 
   // Small enough: sent whole.
   assert.deepEqual(pickSourceExcerpts([note], [l]).map((s) => s.content), ['ملاحظة قصيرة من المدرّس']);
 });
+
+test('a book read on the server is put back together in page order', async () => {
+  const { assembleChunks } = await import('../../supabase/functions/_shared/sourceParts.ts');
+  const chunks = [
+    { files: ['a'], from: 1, pages: 6 },
+    { files: ['b'], from: 7, pages: 6 },
+    { files: ['c'], from: 13, pages: 2 },
+  ];
+  const r = assembleChunks(chunks, { '2': 'آخر', '0': 'أول', '1': '' });
+  assert.equal(r.text, '[صفحة 1–6]\nأول\n\n[صفحة 13–14]\nآخر');
+  assert.equal(r.unread, 1);
+  assert.equal(assembleChunks([chunks[0]], { '0': 'وحدها' }).text, 'وحدها');
+});

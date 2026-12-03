@@ -210,33 +210,5 @@ export async function fileToText(file: File, maxPdfPages = 60): Promise<FileText
   }
 }
 
-/**
- * Cuts a long text into parts of at most `max` characters, at page markers
- * («[صفحة …]») or blank lines where possible, so a whole book is kept as
- * several sources instead of being cut off.
- */
-export function splitParts(text: string, max: number): string[] {
-  const t = text.trim();
-  if (t.length <= max) return t ? [t] : [];
-  const blocks: string[] = [];
-  for (const page of t.split(/\n(?=\[صفح)/)) {
-    if (page.length <= max) {
-      blocks.push(page);
-      continue;
-    }
-    for (const para of page.split(/\n\s*\n/)) {
-      for (let i = 0; i < para.length; i += max) blocks.push(para.slice(i, i + max));
-    }
-  }
-  const parts: string[] = [];
-  let cur = '';
-  for (const b of blocks) {
-    if (cur && cur.length + 2 + b.length > max) {
-      parts.push(cur.trim());
-      cur = '';
-    }
-    cur += (cur ? '\n\n' : '') + b;
-  }
-  if (cur.trim()) parts.push(cur.trim());
-  return parts.filter(Boolean);
-}
+
+export { splitParts } from '../../supabase/functions/_shared/sourceParts.ts';

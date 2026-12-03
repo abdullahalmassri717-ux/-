@@ -972,7 +972,7 @@ const ReadSourceSchema = z.object({ readable: z.boolean(), text: z.string() });
 export async function readSource(
   model: ToolModel,
   config: ToolModelConfig,
-  o: { pages: Extract<ContentPart, { type: 'image' }>[] },
+  o: { pages: Exclude<ContentPart, { type: 'text' }>[] },
 ): Promise<ToolResult<{ text: string; readable: boolean }>> {
   const ask = (m: string) =>
     model.json({

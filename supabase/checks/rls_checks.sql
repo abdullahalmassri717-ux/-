@@ -710,4 +710,44 @@ select tests.throws($q$insert into public.teacher_sources (organization_id, subj
 reset role;
 rollback;
 
+-- كتب تُقرأ على الخادم (source_read_jobs): المدرّس ينشئ طلبه بحالة «يُرفع» فقط،
+-- ولا يكتب النص أو الحالة، ولا يرى طلبات زملائه، والحدود تمنع الإسراف.
+begin;
+create or replace function tests.any_subject() returns uuid
+language sql stable security definer set search_path = '' as $$ select id from public.subjects order by id limit 1 $$;
+select tests.login('+970590000011');
+set local role authenticated;
+insert into public.source_read_jobs (organization_id, subject_id, title, chunks, total_pages)
+values (tests.org('school'), tests.any_subject(), 'كتاب ماستر', '[{"files":[],"from":1,"pages":6}]', 6);
+select tests.eq((select count(*) from public.source_read_jobs), 1::bigint, 'قراءة الكتب: المدرّس ينشئ طلبه ويراه');
+select tests.throws($q$insert into public.source_read_jobs (organization_id, subject_id, title, chunks, total_pages, status)
+  values (tests.org('school'), tests.any_subject(), 'x', '[{"files":[],"from":1,"pages":1}]', 1, 'done')$q$, 'قراءة الكتب: لا ينشئ طلباً منتهياً');
+select tests.throws($q$insert into public.source_read_jobs (organization_id, subject_id, title, chunks, total_pages)
+  values (tests.org('individual_teacher'), tests.any_subject(), 'x', '[{"files":[],"from":1,"pages":1}]', 1)$q$, 'قراءة الكتب: لا ينشئ في جهة ليس عضواً فيها');
+select tests.throws($q$update public.source_read_jobs set texts = '{"0":"x"}'$q$, 'قراءة الكتب: لا يكتب النص بنفسه');
+select tests.throws($q$update public.source_read_jobs set status = 'done'$q$, 'قراءة الكتب: لا يغيّر الحالة بنفسه');
+update public.source_read_jobs set chunks = '[{"files":["a"],"from":1,"pages":6}]';
+select tests.eq((select chunks->0->'files'->>0 from public.source_read_jobs), 'a', 'قراءة الكتب: يكتب أسماء ملفاته أثناء الرفع');
+select tests.throws($q$insert into public.source_read_jobs (organization_id, subject_id, title, chunks, total_pages)
+  values (tests.org('school'), tests.any_subject(), 'x', '[{"files":[],"from":1,"pages":1}]', 999)$q$, 'قراءة الكتب: 300 صفحة حداً أقصى');
+insert into public.source_read_jobs (organization_id, subject_id, title, chunks, total_pages)
+values (tests.org('school'), tests.any_subject(), 'ثانٍ', '[{"files":[],"from":1,"pages":1}]', 1),
+       (tests.org('school'), tests.any_subject(), 'ثالث', '[{"files":[],"from":1,"pages":1}]', 1);
+select tests.throws($q$insert into public.source_read_jobs (organization_id, subject_id, title, chunks, total_pages)
+  values (tests.org('school'), tests.any_subject(), 'رابع', '[{"files":[],"from":1,"pages":1}]', 1)$q$, 'قراءة الكتب: 3 كتب معاً حداً أقصى');
+reset role;
+select tests.login('+970590000012');
+set local role authenticated;
+select tests.eq((select count(*) from public.source_read_jobs), 0::bigint, 'قراءة الكتب: الزميل لا يرى طلبات غيره');
+delete from public.source_read_jobs;
+reset role;
+select tests.eq((select count(*) from public.source_read_jobs), 3::bigint, 'قراءة الكتب: الزميل لا يحذف طلبات غيره');
+select tests.login('+970590000011');
+set local role authenticated;
+select tests.throws($q$select public.save_source_read_chunk((select id from public.source_read_jobs limit 1), 0, 'x', 6)$q$, 'قراءة الكتب: حفظ النص للخادم فقط');
+delete from public.source_read_jobs;
+select tests.eq((select count(*) from public.source_read_jobs), 0::bigint, 'قراءة الكتب: المدرّس يلغي طلبه');
+reset role;
+rollback;
+
 \echo 'كل الفحوص نجحت ✓'
