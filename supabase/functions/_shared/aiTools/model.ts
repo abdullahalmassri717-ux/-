@@ -10,7 +10,9 @@ export type Effort = 'low' | 'medium' | 'high';
 
 export type ContentPart =
   | { type: 'text'; text: string }
-  | { type: 'image'; data: string; mediaType: 'image/jpeg' | 'image/png' | 'image/webp' };
+  | { type: 'image'; data: string; mediaType: 'image/jpeg' | 'image/png' | 'image/webp' }
+  /** A few pages of a PDF (base64): the model reads them as pictures and text. */
+  | { type: 'document'; data: string; mediaType: 'application/pdf' };
 
 export interface Usage {
   model: string;
@@ -179,6 +181,7 @@ export class ClaudeToolModel implements ToolModel {
 
 function toBlock(part: ContentPart): Anthropic.ContentBlockParam {
   if (part.type === 'text') return { type: 'text', text: part.text };
+  if (part.type === 'document') return { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: part.data } };
   return { type: 'image', source: { type: 'base64', media_type: part.mediaType, data: part.data } };
 }
 

@@ -17,16 +17,18 @@ import {
   CheckCircle2,
   AlertCircle,
   RotateCcw,
+  Cloud,
 } from 'lucide-react';
 import type { ScreenId } from '../../types';
 import { getSelected, setSelected } from '../../data/selection';
 import { useData, useLoad, errorMessage } from '../../data/DataContext';
-import { SOURCE_MAX_CHARS, type SourceInput, type SourceKind, type TeacherSource } from '../../data/ai';
+import { SOURCE_MAX_CHARS, type SourceInput, type SourceKind, type SourceRead, type TeacherSource } from '../../data/ai';
 import type { PaperPage } from '../../data/types';
 import { notify } from '../../lib/notify';
 import { prepareImageForGrading } from '../../lib/imageResize';
 import { openPdf, pdfErrorText, type OpenPdf } from '../../lib/pdfPages';
 import { fileToText, sourceFileKind, splitParts, SOURCE_FILE_ACCEPT, SourceReadError } from '../../lib/sourceText';
+import { partTitle } from '../../../supabase/functions/_shared/sourceParts.ts';
 
 interface TeacherFilesSectionProps {
   onNavigate: (screen: ScreenId) => void;
@@ -151,12 +153,81 @@ export const TeacherFilesSection: React.FC<TeacherFilesSectionProps> = ({ onNavi
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wantAdd, subjectsLoading]);
 
-  const onSaved = (saved: TeacherSource[], wasNew: boolean, done: boolean) => {
+  // Scanned books being read on the server: shown with their progress, checked every few seconds.
+  const [reads, setReads] = useState<SourceRead[]>([]);
+  const seenDone = useRef<Set<string> | null>(null);
+  const woke = useRef(new Map<string, number>());
+  const loadReads = useRef<() => Promise<void>>(async () => undefined);
+  loadReads.current = async () => {
+    if (schoolView) return;
+    let list: SourceRead[];
+    try {
+      list = await store.listSourceReads();
+    } catch {
+      return;
+    }
+    const first = !seenDone.current;
+    seenDone.current ??= new Set();
+    const finished = list.filter((j) => j.status === 'done' && !seenDone.current!.has(j.id));
+    finished.forEach((j) => seenDone.current!.add(j.id));
+    if (finished.length && !first) {
+      try {
+        sourcesQ.setData(await store.listSources(null));
+      } catch {
+        // the list refreshes on the next visit
+      }
+      for (const j of finished) notify(`انتهت قراءة «${j.title}» وحُفظ ضمن مصادرك.`, 'success');
+    }
+    // Nobody reading it right now (the server's run ended): wake it, at most once a minute.
+    for (const j of list.filter((x) => x.idle)) {
+      if (Date.now() - (woke.current.get(j.id) ?? 0) < 60_000) continue;
+      woke.current.set(j.id, Date.now());
+      void store.resumeSourceRead(j.id).catch(() => undefined);
+    }
+    setReads(list.filter((j) => j.status !== 'done'));
+  };
+  const reading = reads.some((j) => j.status === 'queued' || j.status === 'reading');
+  useEffect(() => {
+    void loadReads.current();
+  }, []);
+  useEffect(() => {
+    if (!reading) return;
+    const t = setInterval(() => void loadReads.current(), 5000);
+    return () => clearInterval(t);
+  }, [reading]);
+
+  const retryRead = async (j: SourceRead) => {
+    try {
+      await store.resumeSourceRead(j.id);
+      notify('رجعنا نقرأ الكتاب من حيث توقف.', 'success');
+      await loadReads.current();
+    } catch (e) {
+      notify(errorMessage(e, 'تعذّرت إعادة المحاولة.'));
+    }
+  };
+  const cancelRead = async (j: SourceRead) => {
+    try {
+      await store.cancelSourceRead(j.id);
+      setReads((prev) => prev.filter((x) => x.id !== j.id));
+    } catch (e) {
+      notify(errorMessage(e, 'تعذّر الإلغاء.'));
+    }
+  };
+
+  const onSaved = (saved: TeacherSource[], wasNew: boolean, done: boolean, started = 0) => {
     const ids = new Set(saved.map((s) => s.id));
     sourcesQ.setData((prev) => (wasNew ? [...saved, ...(prev ?? [])] : (prev ?? []).map((s) => saved.find((x) => x.id === s.id) ?? s)));
     setTab('mine');
+    if (started) void loadReads.current();
     if (!done) return;
     setEditing(null);
+    if (started) {
+      notify(
+        `${ids.size ? `حُفظ ${ids.size} مصدر، و` : ''}بدأ الخادم بقراءة ${started === 1 ? 'الكتاب المصوّر' : `${started} كتب مصوّرة`}. تقدر تطلع من المنصة، ونخبرك لما يخلص.`,
+        'success',
+      );
+      return;
+    }
     notify(
       !wasNew
         ? 'حُفظت التعديلات.'
@@ -284,6 +355,48 @@ export const TeacherFilesSection: React.FC<TeacherFilesSectionProps> = ({ onNavi
         </div>
       )}
 
+      {tab === 'mine' && reads.length > 0 && (
+        <div className="space-y-2">
+          {reads.map((j) => {
+            const pct = Math.round((j.pagesDone / Math.max(1, j.totalPages)) * 100);
+            const active = j.status === 'queued' || j.status === 'reading';
+            return (
+              <div key={j.id} className={`rounded-2xl border p-3 text-xs space-y-2 ${j.status === 'failed' || j.status === 'uploading' ? 'border-red-200 bg-red-50/60' : 'border-indigo-200 bg-indigo-50/60'}`}>
+                <div className="flex items-start gap-2">
+                  {active ? <Loader2 className="w-4 h-4 text-indigo-600 animate-spin shrink-0 mt-0.5" /> : <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />}
+                  <div className="flex-1 min-w-0">
+                    <div className="font-bold text-slate-800 break-words">{j.title}</div>
+                    <div className="text-slate-600 mt-0.5 leading-relaxed">
+                      {active
+                        ? `يقرؤه الخادم: ${j.pagesDone.toLocaleString('ar')} من ${j.totalPages.toLocaleString('ar')} صفحة. تقدر تطلع من المنصة، ونخبرك لما يخلص.`
+                        : j.status === 'uploading'
+                          ? 'انقطع رفع الملف قبل أن يكتمل. احذفه وأضف الكتاب من جديد.'
+                          : j.error || 'توقفت القراءة.'}
+                    </div>
+                  </div>
+                </div>
+                {active && (
+                  <div className="h-1.5 rounded-full bg-white overflow-hidden">
+                    <div className="h-full bg-indigo-600 transition-all" style={{ width: `${Math.max(3, pct)}%` }} />
+                  </div>
+                )}
+                <div className="flex flex-wrap gap-2 justify-end">
+                  {j.status === 'failed' && (
+                    <button onClick={() => void retryRead(j)} className="bg-white border border-red-200 text-red-700 px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 cursor-pointer">
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>إعادة المحاولة</span>
+                    </button>
+                  )}
+                  <button onClick={() => void cancelRead(j)} className="bg-white border border-slate-200 text-slate-600 px-2.5 py-1 rounded-lg font-bold cursor-pointer">
+                    {active ? 'إلغاء القراءة' : 'حذف'}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
       {loading ? (
         <div className="flex items-center justify-center gap-2 text-xs text-slate-500 py-10">
           <Loader2 className="w-4 h-4 animate-spin" />
@@ -405,7 +518,7 @@ export const TeacherFilesSection: React.FC<TeacherFilesSectionProps> = ({ onNavi
           initial={editing.form}
           subjects={subjects}
           onClose={() => setEditing(null)}
-          onSaved={(saved, done) => onSaved(saved, !editing.id, done)}
+          onSaved={(saved, done, started) => onSaved(saved, !editing.id, done, started)}
         />
       )}
       {viewLesson && (
@@ -610,7 +723,16 @@ const AI_PARALLEL = 3;
 const PART_CHARS = SOURCE_MAX_CHARS - 1000;
 
 type ReadSource = (pages: PaperPage[]) => Promise<{ text: string; readable: boolean }>;
-type ReadResult = { text: string; origin: SourceInput['origin']; notes: string[]; canAi: boolean };
+type ReadResult = {
+  text: string;
+  origin: SourceInput['origin'];
+  notes: string[];
+  canAi: boolean;
+  /** Too long to read here: the server reads it (goes on when the teacher leaves the app). */
+  server?: { pages: number };
+  /** Pages of a PDF read as text (its drawings can be read by AI later). */
+  pages?: number;
+};
 /** Pages the AI already read for a file (batch start → text), so a retry goes on from there. */
 type AiCache = Map<number, string>;
 
@@ -690,19 +812,33 @@ async function aiReadPages(read: ReadSource, files: File[], progress: (msg: stri
 }
 
 /** One source from these files: a Word/PowerPoint/PDF/text file, or several photos together. The whole file, however long. */
-async function readSourceFiles(read: ReadSource, files: File[], progress: (msg: string) => void, cache?: AiCache): Promise<ReadResult> {
-  if (files.every((f) => sourceFileKind(f) === 'image')) return aiReadPages(read, files, progress, cache);
+async function readSourceFiles(
+  read: ReadSource,
+  files: File[],
+  progress: (msg: string) => void,
+  cache?: AiCache,
+  /** A new source: more than one AI request of pages is read on the server instead. */
+  useServer = false,
+): Promise<ReadResult> {
+  const server = (pages: number): ReadResult => ({ text: '', origin: 'ai_read', notes: [], canAi: false, server: { pages } });
+  if (files.every((f) => sourceFileKind(f) === 'image')) {
+    if (useServer && files.length > AI_BATCH) return server(files.length);
+    return aiReadPages(read, files, progress, cache);
+  }
   const file = files[0];
   progress('نقرأ الملف...');
   const r = await fileToText(file, TEXT_MAX_PAGES);
   if (r.needsAi) {
-    if (sourceFileKind(file) === 'pdf') return aiReadPages(read, [file], progress, cache);
+    if (sourceFileKind(file) === 'pdf') {
+      if (useServer && (r.totalPages ?? 0) > AI_BATCH) return server(r.totalPages ?? 0);
+      return aiReadPages(read, [file], progress, cache);
+    }
     throw new SourceReadError('لم نجد نصاً في هذا الملف. احفظه PDF وارفعه من جديد.');
   }
   if (!r.text.trim()) throw new SourceReadError('الملف فارغ.');
   const notes: string[] = [];
   if (r.totalPages && r.totalPages > TEXT_MAX_PAGES) notes.push(`الملف ${r.totalPages} صفحة، قرأنا أول ${TEXT_MAX_PAGES} صفحة منه.`);
-  return { text: r.text, origin: 'file', notes, canAi: sourceFileKind(file) === 'pdf' };
+  return { text: r.text, origin: 'file', notes, canAi: sourceFileKind(file) === 'pdf', pages: r.totalPages };
 }
 
 const readErrorText = (e: unknown) => (e instanceof SourceReadError ? e.message : errorMessage(e, 'تعذّرت قراءة الملف.'));
@@ -714,7 +850,10 @@ interface BatchItem {
   files: File[];
   fileName: string;
   title: string;
-  status: 'waiting' | 'reading' | 'ready' | 'failed' | 'saved';
+  /** server = a scanned book the server reads after saving (it goes on if the teacher leaves). */
+  status: 'waiting' | 'reading' | 'ready' | 'server' | 'failed' | 'saved';
+  /** Pages of the file (for a book read on the server). */
+  pages: number;
   progress: string;
   text: string;
   origin: SourceInput['origin'];
@@ -731,7 +870,7 @@ interface BatchItem {
 let batchKey = 0;
 /** Each file is its own source; photos picked together are the pages of one source. */
 function toBatchItems(files: File[]): BatchItem[] {
-  const blank = () => ({ status: 'waiting' as const, progress: '', text: '', origin: 'file' as const, notes: [], error: '', canAi: false, open: false, cache: new Map() as AiCache, savedParts: 0 });
+  const blank = () => ({ status: 'waiting' as const, pages: 0, progress: '', text: '', origin: 'file' as const, notes: [], error: '', canAi: false, open: false, cache: new Map() as AiCache, savedParts: 0 });
   const images = files.filter((f) => sourceFileKind(f) === 'image');
   const items: BatchItem[] = files
     .filter((f) => sourceFileKind(f) !== 'image')
@@ -752,8 +891,8 @@ const SourceEditor: React.FC<{
   initial: SourceInput;
   subjects: SubjectOption[];
   onClose: () => void;
-  /** Called after each save; `done` = the form can close. */
-  onSaved: (saved: TeacherSource[], done: boolean) => void;
+  /** Called after each save; `done` = the form can close; `started` = books sent to the server to read. */
+  onSaved: (saved: TeacherSource[], done: boolean, started?: number) => void;
 }> = ({ id, initial, subjects, onClose, onSaved }) => {
   const store = useData();
   const read: ReadSource = (pages) => store.aiReadSource(pages);
@@ -763,6 +902,8 @@ const SourceEditor: React.FC<{
   const [saving, setSaving] = useState(false);
   // The last picked files, kept so a PDF whose text came out garbled can be read again by AI.
   const lastFiles = useRef<File[]>([]);
+  // Pages of the last PDF read as text (a long one is read by AI on the server).
+  const lastPages = useRef(0);
   const [canAiRead, setCanAiRead] = useState(false);
   const [showLessons, setShowLessons] = useState(initial.lessonIds.length > 0);
   // Several files picked: each one becomes its own source (same subject, type and lessons).
@@ -798,8 +939,9 @@ const SourceEditor: React.FC<{
         if (!next) break;
         patchItem(next.key, { status: 'reading', progress: 'نقرأ الملف...', error: '' });
         try {
-          const r = await readSourceFiles(read, next.files, (msg) => patchItem(next.key, { progress: msg }), next.cache);
-          patchItem(next.key, { status: 'ready', text: r.text, origin: r.origin, notes: r.notes, canAi: r.canAi, progress: '' });
+          const r = await readSourceFiles(read, next.files, (msg) => patchItem(next.key, { progress: msg }), next.cache, !id);
+          if (r.server) patchItem(next.key, { status: 'server', pages: r.server.pages, origin: 'ai_read', progress: '' });
+          else patchItem(next.key, { status: 'ready', text: r.text, origin: r.origin, notes: r.notes, canAi: r.canAi, pages: r.pages ?? 0, progress: '' });
         } catch (e) {
           patchItem(next.key, { status: 'failed', error: readErrorText(e), progress: '' });
         }
@@ -821,6 +963,8 @@ const SourceEditor: React.FC<{
 
   /** AI reading of a PDF that was read as plain text (to describe its drawings). */
   const aiReadItem = async (item: BatchItem) => {
+    // A long PDF: the server reads it after saving, so leaving the app does not stop it.
+    if (item.pages > AI_BATCH) return patchItem(item.key, { status: 'server', origin: 'ai_read', text: '', canAi: false });
     patchItem(item.key, { status: 'reading', progress: 'نجهّز الصفحات...', error: '' });
     const release = await keepScreenOn();
     try {
@@ -838,6 +982,13 @@ const SourceEditor: React.FC<{
   /** A file read alone came out longer than one source: it goes to the list, to be saved in parts. */
   const takeResult = (files: File[], r: ReadResult) => {
     r.notes.forEach((n) => notify(n, 'warning'));
+    if (r.server) {
+      const [item] = toBatchItems(files);
+      updateBatch(() => [{ ...item, title: form.title.trim() || item.title, status: 'server', pages: r.server!.pages, origin: 'ai_read' }]);
+      lastFiles.current = [];
+      return;
+    }
+    lastPages.current = r.pages ?? 0;
     if (r.text.length <= PART_CHARS) {
       set({ content: r.text, origin: r.origin });
       setCanAiRead(r.canAi);
@@ -852,7 +1003,7 @@ const SourceEditor: React.FC<{
       return;
     }
     const [item] = toBatchItems(files);
-    updateBatch(() => [{ ...item, title: form.title.trim() || item.title, status: 'ready', text: r.text, origin: r.origin, notes: r.notes, canAi: r.canAi }]);
+    updateBatch(() => [{ ...item, title: form.title.trim() || item.title, status: 'ready', text: r.text, origin: r.origin, notes: r.notes, canAi: r.canAi, pages: r.pages ?? 0 }]);
     lastFiles.current = [];
   };
 
@@ -860,6 +1011,8 @@ const SourceEditor: React.FC<{
   const readWithAi = async (files: File[]) => {
     const release = await keepScreenOn();
     try {
+      // A long PDF goes to the server (a new source); a short one is read here.
+      if (!id && lastPages.current > AI_BATCH) return takeResult(files, { text: '', origin: 'ai_read', notes: [], canAi: false, server: { pages: lastPages.current } });
       takeResult(files, await aiReadPages(read, files, setBusy));
     } catch (e) {
       notify(readErrorText(e));
@@ -878,7 +1031,7 @@ const SourceEditor: React.FC<{
       // The file already read on its own joins the list as the first source.
       if (!batchRef.current.length && lastFiles.current.length && form.content.trim() && form.origin !== 'typed') {
         const [first] = toBatchItems(lastFiles.current);
-        updateBatch(() => [{ ...first, title: form.title.trim() || first.title, status: 'ready', text: form.content, origin: form.origin, canAi: canAiRead }]);
+        updateBatch(() => [{ ...first, title: form.title.trim() || first.title, status: 'ready', text: form.content, origin: form.origin, canAi: canAiRead, pages: lastPages.current }]);
       }
       lastFiles.current = [];
       setMode('file');
@@ -891,7 +1044,7 @@ const SourceEditor: React.FC<{
     set({ fileName });
     const release = await keepScreenOn();
     try {
-      takeResult(files, await readSourceFiles(read, files, setBusy));
+      takeResult(files, await readSourceFiles(read, files, setBusy, undefined, !id));
     } catch (e) {
       notify(readErrorText(e));
     } finally {
@@ -901,19 +1054,36 @@ const SourceEditor: React.FC<{
   };
 
   const saveBatch = async () => {
-    const todo = batchRef.current.filter((b) => b.status === 'ready');
+    const todo = batchRef.current.filter((b) => b.status === 'ready' || b.status === 'server');
     if (!todo.length) return notify('لا توجد ملفات جاهزة للحفظ.');
     if (todo.some((b) => !b.title.trim())) return notify('اكتب عنواناً لكل ملف.');
     setSaving(true);
+    const release = await keepScreenOn();
     const saved: TeacherSource[] = [];
     let failed = 0;
+    let started = 0;
     for (const b of todo) {
+      if (b.status === 'server') {
+        // Upload in pieces, then the server reads it, even if the teacher leaves the app.
+        try {
+          patchItem(b.key, { progress: 'نجهّز الملف للرفع...', error: '' });
+          await store.startSourceRead({ ...form, title: b.title.trim(), fileName: b.fileName }, b.files, (done, total) =>
+            patchItem(b.key, { progress: `نرفع الملف: ${Math.round((done / Math.max(total, 1)) * 100)}٪` }),
+          );
+          started++;
+          patchItem(b.key, { status: 'saved', progress: '' });
+        } catch (err) {
+          failed++;
+          patchItem(b.key, { progress: '', error: errorMessage(err, 'تعذّر رفع الملف. تأكد من الإنترنت وجرّب مرة أخرى.') });
+        }
+        continue;
+      }
       // A whole book is saved as several sources: «العنوان (جزء 2 من 5)».
       const parts = splitParts(b.text, PART_CHARS);
       let n = b.savedParts;
       try {
         for (; n < parts.length; n++) {
-          const title = parts.length > 1 ? `${b.title.trim().slice(0, 180)} (جزء ${n + 1} من ${parts.length})` : b.title.trim();
+          const title = partTitle(b.title, n, parts.length);
           saved.push(await store.saveSource({ ...form, title, content: parts[n], origin: b.origin, fileName: b.fileName }, undefined));
         }
         patchItem(b.key, { status: 'saved', savedParts: n });
@@ -923,8 +1093,9 @@ const SourceEditor: React.FC<{
       }
     }
     setSaving(false);
+    release();
     const left = batchRef.current.filter((b) => b.status !== 'saved');
-    if (saved.length) onSaved(saved, !left.length);
+    if (saved.length || started) onSaved(saved, !left.length, started);
     if (failed) notify(`لم يُحفظ ${failed} من الملفات. اضغط «حفظ» مرة أخرى للمحاولة.`, 'warning');
     else if (left.length) notify(`حُفظ ${saved.length}. بقيت ملفات لم تُقرأ: احذفها أو أعد المحاولة.`, 'warning');
   };
@@ -948,7 +1119,7 @@ const SourceEditor: React.FC<{
 
   const pending = batch?.filter((b) => b.status !== 'saved') ?? [];
   const partsOf = (b: BatchItem) => Math.max(0, Math.ceil(b.text.length / PART_CHARS) - b.savedParts);
-  const readyCount = pending.filter((b) => b.status === 'ready').reduce((n, b) => n + Math.max(1, partsOf(b)), 0);
+  const readyCount = pending.filter((b) => b.status === 'ready' || b.status === 'server').reduce((n, b) => n + (b.status === 'server' ? 1 : Math.max(1, partsOf(b))), 0);
   const fileInput = (
     <input
       type="file"
@@ -1070,7 +1241,7 @@ const SourceEditor: React.FC<{
                   <li
                     key={b.key}
                     className={`rounded-xl border p-2.5 space-y-2 ${
-                      b.status === 'failed' ? 'border-red-200 bg-red-50/60' : b.status === 'ready' ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-slate-50'
+                      b.status === 'failed' ? 'border-red-200 bg-red-50/60' : b.status === 'ready' ? 'border-emerald-200 bg-emerald-50/40' : b.status === 'server' ? 'border-indigo-200 bg-indigo-50/50' : 'border-slate-200 bg-slate-50'
                     }`}
                   >
                     <div className="flex items-start gap-2">
@@ -1079,8 +1250,10 @@ const SourceEditor: React.FC<{
                           <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                         ) : b.status === 'failed' ? (
                           <AlertCircle className="w-4 h-4 text-red-600" />
-                        ) : b.status === 'reading' ? (
+                        ) : b.status === 'reading' || (b.status === 'server' && b.progress) ? (
                           <Loader2 className="w-4 h-4 text-indigo-600 animate-spin" />
+                        ) : b.status === 'server' ? (
+                          <Cloud className="w-4 h-4 text-indigo-600" />
                         ) : (
                           <FileText className="w-4 h-4 text-slate-400" />
                         )}
@@ -1109,6 +1282,15 @@ const SourceEditor: React.FC<{
                     </div>
                     {b.status === 'waiting' && <p className="text-[11px] text-slate-500">في الانتظار...</p>}
                     {b.status === 'reading' && <p className="text-[11px] text-indigo-700 font-bold">{b.progress}</p>}
+                    {b.status === 'server' && (
+                      <div className="space-y-1">
+                        <p className="text-[11px] text-indigo-900 leading-relaxed">
+                          كتاب مصوّر{b.pages ? ` (${b.pages.toLocaleString('ar')} صفحة)` : ''}: بعد الحفظ نرفعه ويقرؤه الخادم كاملاً. تقدر تطلع من المنصة وتقفل الجوال، ونخبرك لما يخلص.
+                        </p>
+                        {b.progress && <p className="text-[11px] text-indigo-700 font-bold">{b.progress} • لا تغلق الصفحة حتى ينتهي الرفع</p>}
+                        {b.error && <p className="text-[11px] text-red-700">{b.error}</p>}
+                      </div>
+                    )}
                     {b.status === 'failed' && (
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="text-[11px] text-red-700 leading-relaxed">{b.error}</p>
@@ -1173,7 +1355,7 @@ const SourceEditor: React.FC<{
                 <span>إضافة ملفات أو صور أخرى</span>
               </label>
               <p className="text-[11px] text-slate-500 leading-relaxed">
-                الصور التي تختارها معاً تُحفظ مصدراً واحداً (صفحات ورقة واحدة). الكتاب يُقرأ كاملاً، والطويل يُحفظ في عدة أجزاء تلقائياً. أبقِ الشاشة مفتوحة حتى تنتهي القراءة.
+                الصور التي تختارها معاً تُحفظ مصدراً واحداً (صفحات ورقة واحدة). الكتاب يُقرأ كاملاً، والطويل يُحفظ في عدة أجزاء تلقائياً. الكتب المصوّرة يقرؤها الخادم بعد الحفظ حتى لو خرجت من المنصة.
               </p>
             </div>
           ) : (

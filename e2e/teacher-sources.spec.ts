@@ -104,11 +104,16 @@ test('a long book is saved whole, in parts', async ({ page }) => {
   await page.getByRole('button', { name: 'حفظ 3 مصادر' }).click();
   await expect(page.getByRole('heading', { name: 'master book (جزء 1 من 3)' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'master book (جزء 3 من 3)' })).toBeVisible();
-  // A scanned book: every page goes to the AI reader, several requests at once.
+  // A scanned book is read on the server (it goes on if the teacher leaves the app).
   await page.getByRole('button', { name: 'إضافة مصدر' }).first().click();
   await page.locator('input[type=file]').setInputFiles(fixture('scanned-14-pages.pdf'));
-  await expect(page.locator('textarea')).toHaveValue(/\[صفحة 13–14\]/, { timeout: 30000 });
-  await page.getByRole('button', { name: 'إلغاء' }).click();
+  await expect(page.getByText(/كتاب مصوّر \((14|١٤) صفحة\): بعد الحفظ نرفعه ويقرؤه الخادم/)).toBeVisible({ timeout: 20000 });
+  await page.getByRole('button', { name: 'حفظ مصدر واحد' }).click();
+  await expect(page.getByText(/يقرؤه الخادم: .* من (14|١٤) صفحة/)).toBeVisible();
+  await expectNoHorizontalScroll(page);
+  await page.screenshot({ path: `test-results/sources-server-read-${test.info().project.name}.png`, fullPage: true });
+  await expect(page.getByRole('heading', { name: 'scanned 14 pages' })).toBeVisible({ timeout: 20000 });
+  await expect(page.getByText(/يقرؤه الخادم/)).toHaveCount(0);
   // The exam generator shows the book as one line.
   await page.getByRole('button', { name: 'توليد امتحان بالاعتماد عليها' }).click();
   await expect(page.getByText('(كتاب كامل، 3 أجزاء)')).toBeVisible();

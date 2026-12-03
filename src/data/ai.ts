@@ -78,6 +78,21 @@ export interface TeacherSource {
 
 export type SourceInput = Omit<TeacherSource, 'id' | 'createdAt'>;
 
+/** A scanned book being read on the server (goes on when the teacher leaves the app). */
+export interface SourceRead {
+  id: string;
+  subjectId: string;
+  title: string;
+  status: 'uploading' | 'queued' | 'reading' | 'done' | 'failed';
+  totalPages: number;
+  pagesDone: number;
+  error: string | null;
+  sourceIds: string[];
+  /** Nobody is reading it now (the screen may wake the server). */
+  idle: boolean;
+  updatedAt: string;
+}
+
 /** Longest text kept for one source (the database refuses more). */
 export const SOURCE_MAX_CHARS = 60000;
 
@@ -122,6 +137,21 @@ export interface AiStore {
   listSources(subjectId?: string | null): Promise<TeacherSource[]>;
   saveSource(input: SourceInput, id?: string): Promise<TeacherSource>;
   deleteSource(id: string): Promise<void>;
+  /**
+   * Uploads a scanned book (or many photos) in pieces and starts reading it on
+   * the server. `progress` gets the pieces uploaded so far.
+   */
+  startSourceRead(
+    input: Omit<SourceInput, 'content' | 'origin'>,
+    files: File[],
+    progress: (done: number, total: number) => void,
+  ): Promise<SourceRead>;
+  /** Books being read (and those finished in the last hour). */
+  listSourceReads(): Promise<SourceRead[]>;
+  /** Starts again a stopped or failed reading, from where it stopped. */
+  resumeSourceRead(id: string): Promise<void>;
+  /** Stops it and deletes the uploaded file. */
+  cancelSourceRead(id: string): Promise<void>;
   /** Lessons of these subjects whose textbook text is loaded (the AI reads it). */
   lessonsWithText(subjectIds: string[]): Promise<string[]>;
   /** The textbook text of one curriculum lesson. */
@@ -274,6 +304,126 @@ export function createSupabaseAi(db: SupabaseClient, orgId: string): AiStore {
     async deleteSource(id) {
       const { error } = await db.from('teacher_sources').delete().eq('id', id);
       if (error) fail(error, 'تعذّر حذف المصدر.');
+    },
+
+    async startSourceRead(input, files, progress) {
+      const { planBook, pieceFiles } = await import('../lib/sourceUpload');
+      const { data: auth } = await db.auth.getUser();
+      const userId = auth.user?.id;
+      if (!userId) throw new AiError('سجّل الدخول أولاً.');
+      const plan = await planBook(files);
+      const id = crypto.randomUUID();
+      const folder = `${orgId}/${userId}/${id}`;
+      const ins = await db.from('source_read_jobs').insert({
+        id,
+        organization_id: orgId,
+        subject_id: input.subjectId,
+        lesson_ids: input.lessonIds,
+        title: input.title.trim().slice(0, 200),
+        kind: input.kind,
+        file_name: input.fileName?.slice(0, 200) || null,
+        use_in_generation: input.useInGeneration,
+        chunks: plan.pieces.map((p) => ({ files: [], from: p.from, pages: p.pages.length })),
+        total_pages: plan.totalPages,
+      });
+      if (ins.error) fail(ins.error, 'تعذّر بدء قراءة الكتاب.');
+      try {
+        const paths: string[][] = plan.pieces.map(() => []);
+        let done = 0;
+        progress(0, plan.pieces.length);
+        const queue = plan.pieces.map((_, i) => i);
+        const worker = async () => {
+          for (let i = queue.shift(); i !== undefined; i = queue.shift()) {
+            const made = await pieceFiles(plan.pieces[i]);
+            for (let k = 0; k < made.length; k++) {
+              const path = `${folder}/${i}-${k}.${made[k].ext}`;
+              let tries = 0;
+              for (;;) {
+                const up = await db.storage.from('source-uploads').upload(path, made[k].blob, { contentType: made[k].blob.type, upsert: true });
+                if (!up.error) break;
+                // A weak connection: try each file a few times before giving up.
+                if (++tries >= 3) fail(up.error, 'انقطع الرفع. تأكد من الإنترنت وجرّب مرة أخرى.');
+                await sleep(1500 * tries);
+              }
+              paths[i].push(path);
+            }
+            progress(++done, plan.pieces.length);
+          }
+        };
+        await Promise.all([worker(), worker(), worker()]);
+        const upd = await db
+          .from('source_read_jobs')
+          .update({ chunks: plan.pieces.map((p, i) => ({ files: paths[i], from: p.from, pages: p.pages.length })) })
+          .eq('id', id);
+        if (upd.error) fail(upd.error, 'تعذّر بدء قراءة الكتاب.');
+      } catch (e) {
+        // Nothing half-uploaded is left behind.
+        await this.cancelSourceRead(id).catch(() => undefined);
+        throw e;
+      }
+      await this.resumeSourceRead(id);
+      const list = await this.listSourceReads();
+      return (
+        list.find((j) => j.id === id) ?? {
+          id, subjectId: input.subjectId, title: input.title, status: 'queued', totalPages: plan.totalPages, pagesDone: 0,
+          error: null, sourceIds: [], idle: false, updatedAt: new Date().toISOString(),
+        }
+      );
+    },
+
+    async listSourceReads() {
+      const since = new Date(Date.now() - 3600 * 1000).toISOString();
+      const { data, error } = await db
+        .from('source_read_jobs')
+        .select('id, subject_id, title, status, total_pages, pages_done, error, source_ids, lease_until, updated_at')
+        .eq('organization_id', orgId)
+        .or(`status.neq.done,updated_at.gt.${since}`)
+        .order('created_at', { ascending: false })
+        .limit(30);
+      if (error) fail(error, 'تعذّر تحميل الكتب قيد القراءة.');
+      return ((data ?? []) as {
+        id: string; subject_id: string; title: string; status: SourceRead['status']; total_pages: number; pages_done: number;
+        error: string | null; source_ids: string[] | null; lease_until: string | null; updated_at: string;
+      }[]).map((r) => ({
+        id: r.id,
+        subjectId: r.subject_id,
+        title: r.title,
+        status: r.status,
+        totalPages: r.total_pages,
+        pagesDone: r.pages_done,
+        error: r.error,
+        sourceIds: r.source_ids ?? [],
+        idle: (r.status === 'queued' || r.status === 'reading') && (!r.lease_until || Date.parse(r.lease_until) < Date.now()),
+        updatedAt: r.updated_at,
+      }));
+    },
+
+    async resumeSourceRead(id) {
+      const { error } = await db.functions.invoke('read-sources', { body: { jobId: id } });
+      if (error) {
+        let message = 'تعذّر بدء القراءة الآن. جرّب بعد قليل.';
+        try {
+          const body = await (error as { context?: Response }).context?.json();
+          if (body?.error) message = body.error;
+        } catch {
+          // keep the generic message
+        }
+        throw new AiError(message);
+      }
+    },
+
+    async cancelSourceRead(id) {
+      const { data } = await db.from('source_read_jobs').select('chunks').eq('id', id).maybeSingle();
+      const { data: auth } = await db.auth.getUser();
+      const folder = `${orgId}/${auth.user?.id}/${id}`;
+      const listed = await db.storage.from('source-uploads').list(folder, { limit: 1000 });
+      const names = [
+        ...((listed.data ?? []).map((f) => `${folder}/${f.name}`)),
+        ...(((data as { chunks?: { files: string[] }[] } | null)?.chunks ?? []).flatMap((c) => c.files)),
+      ];
+      if (names.length) await db.storage.from('source-uploads').remove([...new Set(names)]);
+      const { error } = await db.from('source_read_jobs').delete().eq('id', id);
+      if (error) fail(error, 'تعذّر إلغاء القراءة.');
     },
     aiStudyPlan: (subjectId, lessons, days) => call('study_plan', { subjectId, lessons, days }),
     aiParentReply: (input) => call('parent_reply', { ...input }),
@@ -457,6 +607,7 @@ export function createDemoAi(): AiStore {
   const lessons = demoLessons();
   const bank: BankQuestion[] = [];
   const sources: TeacherSource[] = [];
+  const reads: SourceRead[] = [];
   let seq = 0;
   return {
     aiReadSource: () =>
@@ -477,6 +628,39 @@ export function createDemoAi(): AiStore {
     async deleteSource(id) {
       const i = sources.findIndex((x) => x.id === id);
       if (i >= 0) sources.splice(i, 1);
+      await wait(null, 100);
+    },
+    // Demo: the "server" reads 6 pages a second and saves the book as a source.
+    async startSourceRead(input, files, progress) {
+      const { planBook } = await import('../lib/sourceUpload');
+      const plan = await planBook(files);
+      for (let i = 1; i <= plan.pieces.length; i++) {
+        await wait(null, 40);
+        progress(i, plan.pieces.length);
+      }
+      const job: SourceRead = {
+        id: `read_${Date.now().toString(36)}_${seq++}`, subjectId: input.subjectId, title: input.title, status: 'reading',
+        totalPages: plan.totalPages, pagesDone: 0, error: null, sourceIds: [], idle: false, updatedAt: new Date().toISOString(),
+      };
+      reads.unshift(job);
+      const tick = setInterval(() => {
+        if (!reads.includes(job)) return clearInterval(tick);
+        job.pagesDone = Math.min(job.totalPages, job.pagesDone + 6);
+        if (job.pagesDone < job.totalPages) return;
+        clearInterval(tick);
+        const text = Array.from({ length: plan.pieces.length }, (_, i) => `[صفحة ${i * 6 + 1}]\n(نص تجريبي) في النسخة الحقيقية يقرأ الخادم هذه الصفحات.`).join('\n\n');
+        const item: TeacherSource = { ...input, origin: 'ai_read', content: text, id: `src_${Date.now().toString(36)}_${seq++}`, createdAt: new Date().toISOString() };
+        sources.unshift(item);
+        job.status = 'done';
+        job.sourceIds = [item.id];
+      }, 1000);
+      return { ...job };
+    },
+    listSourceReads: () => wait(reads.map((j) => ({ ...j })), 100),
+    resumeSourceRead: () => wait(undefined, 100),
+    async cancelSourceRead(id) {
+      const i = reads.findIndex((x) => x.id === id);
+      if (i >= 0) reads.splice(i, 1);
       await wait(null, 100);
     },
     aiPendingGenerate: () => null,
