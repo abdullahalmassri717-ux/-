@@ -54,6 +54,43 @@ test('teacher adds sources and they show on exam generation', async ({ page }) =
   expect(errors).toEqual([]);
 });
 
+// Several files at once: each file is its own source, photos picked together are
+// one source, a bad file fails alone and can be removed, and the rest are saved.
+test('teacher adds several files in one go', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/app/sources');
+  await page.getByRole('button', { name: /مصادري/ }).click();
+  await page.getByRole('button', { name: 'إضافة مصدر' }).first().click();
+  await page.locator('input[type=file]').setInputFiles([
+    fixture('worksheet.docx'),
+    fixture('two-pages.pdf'),
+    fixture('class-list-photo.jpg'),
+    fixture('students-old.xls'),
+  ]);
+  const titles = page.locator('input[aria-label="عنوان المصدر"]');
+  await expect(titles).toHaveCount(4);
+  await expect(titles.nth(0)).toHaveValue('worksheet');
+  await expect(titles.nth(1)).toHaveValue('two pages');
+  // The old .xls fails on its own with a clear message.
+  await expect(page.getByText('هذه صيغة قديمة')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'حفظ 3 مصادر' })).toBeEnabled({ timeout: 30000 });
+  await titles.nth(0).fill('ورقة عمل الماضي');
+  // More files can be added (iPhone picks photos and files separately).
+  await page.locator('input[type=file]').setInputFiles(fixture('students-lines.txt'));
+  await expect(titles).toHaveCount(5);
+  await expect(page.getByRole('button', { name: 'حفظ 4 مصادر' })).toBeEnabled({ timeout: 30000 });
+  await page.locator('li', { hasText: 'هذه صيغة قديمة' }).getByTitle('إزالة من القائمة').click();
+  await expectNoHorizontalScroll(page);
+  await page.screenshot({ path: `test-results/sources-many-${test.info().project.name}.png`, fullPage: true });
+  await page.getByRole('button', { name: 'حفظ 4 مصادر' }).click();
+  await expect(page.getByRole('heading', { name: 'إضافة مصدر للذكاء الاصطناعي' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'ورقة عمل الماضي' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'two pages' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'students lines' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'class list photo' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 // The curriculum books the AI relies on: subjects of the teacher's groups, units,
 // lessons, and the text of a lesson.
 test('teacher browses the curriculum books', async ({ page }) => {

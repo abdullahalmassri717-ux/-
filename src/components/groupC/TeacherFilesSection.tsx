@@ -14,6 +14,9 @@ import {
   Type,
   Library,
   ChevronDown,
+  CheckCircle2,
+  AlertCircle,
+  RotateCcw,
 } from 'lucide-react';
 import type { ScreenId } from '../../types';
 import { getSelected, setSelected } from '../../data/selection';
@@ -148,11 +151,20 @@ export const TeacherFilesSection: React.FC<TeacherFilesSectionProps> = ({ onNavi
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wantAdd, subjectsLoading]);
 
-  const onSaved = (saved: TeacherSource, wasNew: boolean) => {
-    sourcesQ.setData((prev) => (wasNew ? [saved, ...(prev ?? [])] : (prev ?? []).map((s) => (s.id === saved.id ? saved : s))));
-    setEditing(null);
+  const onSaved = (saved: TeacherSource[], wasNew: boolean, done: boolean) => {
+    const ids = new Set(saved.map((s) => s.id));
+    sourcesQ.setData((prev) => (wasNew ? [...saved, ...(prev ?? [])] : (prev ?? []).map((s) => saved.find((x) => x.id === s.id) ?? s)));
     setTab('mine');
-    notify(wasNew ? 'حُفظ المصدر. سيعتمد عليه الذكاء الاصطناعي عند توليد أسئلة هذه المادة.' : 'حُفظت التعديلات.', 'success');
+    if (!done) return;
+    setEditing(null);
+    notify(
+      !wasNew
+        ? 'حُفظت التعديلات.'
+        : ids.size > 1
+          ? `حُفظت ${ids.size} مصادر. سيعتمد عليها الذكاء الاصطناعي عند توليد أسئلة هذه المادة.`
+          : 'حُفظ المصدر. سيعتمد عليه الذكاء الاصطناعي عند توليد أسئلة هذه المادة.',
+      'success',
+    );
   };
 
   const toggleUse = async (s: TeacherSource) => {
@@ -393,7 +405,7 @@ export const TeacherFilesSection: React.FC<TeacherFilesSectionProps> = ({ onNavi
           initial={editing.form}
           subjects={subjects}
           onClose={() => setEditing(null)}
-          onSaved={(saved) => onSaved(saved, !editing.id)}
+          onSaved={(saved, done) => onSaved(saved, !editing.id, done)}
         />
       )}
       {viewLesson && (
@@ -588,14 +600,103 @@ const LessonViewer: React.FC<{ subject: SubjectOption; lesson: LessonOption; has
 
 // ------------------------------------------------------------------ editor
 
+/** Most files picked in one go (each becomes its own source). */
+const MAX_BATCH_FILES = 20;
+
+type ReadSource = (pages: PaperPage[]) => Promise<{ text: string; readable: boolean }>;
+type ReadResult = { text: string; origin: SourceInput['origin']; notes: string[]; canAi: boolean };
+
+/** Photos or scanned pages: the AI copies their text (a few pages per request). */
+async function aiReadPages(read: ReadSource, files: File[], progress: (msg: string) => void): Promise<ReadResult> {
+  const notes: string[] = [];
+  progress('نجهّز الصفحات...');
+  let r: Awaited<ReturnType<typeof filesToPageImages>>;
+  try {
+    r = await filesToPageImages(files, AI_MAX_PAGES);
+  } catch (e) {
+    throw new SourceReadError(pdfErrorText(e, 'تعذّر فتح الصفحات.'));
+  }
+  if (r.truncated) notes.push(`قرأنا أول ${AI_MAX_PAGES} صفحة فقط. قسّم الملف الكبير لعدة ملفات.`);
+  if (!r.images.length) throw new SourceReadError('لم نجد صفحات أو صوراً لقراءتها.');
+  const pages: PaperPage[] = await Promise.all(r.images.map((f) => prepareImageForGrading(f)));
+  const parts: string[] = [];
+  let unreadable = 0;
+  for (let i = 0; i < pages.length; i += AI_BATCH) {
+    progress(`الذكاء الاصطناعي يقرأ الصفحات ${i + 1}–${Math.min(i + AI_BATCH, pages.length)} من ${pages.length}...`);
+    const res = await read(pages.slice(i, i + AI_BATCH));
+    if (res.readable && res.text) parts.push(res.text);
+    else unreadable++;
+  }
+  if (!parts.length) throw new SourceReadError('لم نتمكن من قراءة الصور. صوّر الورقة بوضوح ومن الأعلى.');
+  if (unreadable) notes.push('بعض الصفحات لم تُقرأ بوضوح. راجع النص وأكمله إن لزم.');
+  return { text: parts.join('\n\n').slice(0, SOURCE_MAX_CHARS), origin: 'ai_read', notes, canAi: false };
+}
+
+/** One source from these files: a Word/PowerPoint/PDF/text file, or several photos together. */
+async function readSourceFiles(read: ReadSource, files: File[], progress: (msg: string) => void): Promise<ReadResult> {
+  if (files.every((f) => sourceFileKind(f) === 'image')) return aiReadPages(read, files, progress);
+  const file = files[0];
+  progress('نقرأ الملف...');
+  const r = await fileToText(file);
+  if (r.needsAi) {
+    if (sourceFileKind(file) === 'pdf') return aiReadPages(read, [file], progress);
+    throw new SourceReadError('لم نجد نصاً في هذا الملف. احفظه PDF وارفعه من جديد.');
+  }
+  if (!r.text.trim()) throw new SourceReadError('الملف فارغ.');
+  const notes: string[] = [];
+  if (r.text.length > SOURCE_MAX_CHARS) notes.push(`الملف طويل، حفظنا أول ${SOURCE_MAX_CHARS.toLocaleString('ar')} حرف. قسّمه لعدة ملفات حسب الدروس.`);
+  if (r.totalPages && r.totalPages > 60) notes.push('قرأنا أول 60 صفحة فقط. قسّم الملف لعدة ملفات.');
+  return { text: r.text.slice(0, SOURCE_MAX_CHARS), origin: 'file', notes, canAi: sourceFileKind(file) === 'pdf' };
+}
+
+const readErrorText = (e: unknown) => (e instanceof SourceReadError ? e.message : errorMessage(e, 'تعذّرت قراءة الملف.'));
+const titleFrom = (name: string) => name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim().slice(0, 200) || 'مصدر';
+
+/** One file (or the photos picked together) on its way to becoming a source. */
+interface BatchItem {
+  key: string;
+  files: File[];
+  fileName: string;
+  title: string;
+  status: 'waiting' | 'reading' | 'ready' | 'failed' | 'saved';
+  progress: string;
+  text: string;
+  origin: SourceInput['origin'];
+  notes: string[];
+  error: string;
+  canAi: boolean;
+  open: boolean;
+}
+
+let batchKey = 0;
+/** Each file is its own source; photos picked together are the pages of one source. */
+function toBatchItems(files: File[]): BatchItem[] {
+  const blank = { status: 'waiting' as const, progress: '', text: '', origin: 'file' as const, notes: [], error: '', canAi: false, open: false };
+  const images = files.filter((f) => sourceFileKind(f) === 'image');
+  const items: BatchItem[] = files
+    .filter((f) => sourceFileKind(f) !== 'image')
+    .map((f) => ({ ...blank, key: `b${++batchKey}`, files: [f], fileName: f.name, title: titleFrom(f.name) }));
+  if (images.length)
+    items.push({
+      ...blank,
+      key: `b${++batchKey}`,
+      files: images,
+      fileName: images.length === 1 ? images[0].name : `${images.length} صور`,
+      title: images.length === 1 ? titleFrom(images[0].name) : `صور (${images.length})`,
+    });
+  return items;
+}
+
 const SourceEditor: React.FC<{
   id?: string;
   initial: SourceInput;
   subjects: SubjectOption[];
   onClose: () => void;
-  onSaved: (s: TeacherSource) => void;
+  /** Called after each save; `done` = the form can close. */
+  onSaved: (saved: TeacherSource[], done: boolean) => void;
 }> = ({ id, initial, subjects, onClose, onSaved }) => {
   const store = useData();
+  const read: ReadSource = (pages) => store.aiReadSource(pages);
   const [form, setForm] = useState<SourceInput>(initial);
   const [mode, setMode] = useState<'file' | 'text'>(id ? 'text' : 'file');
   const [busy, setBusy] = useState<string | null>(null);
@@ -604,40 +705,81 @@ const SourceEditor: React.FC<{
   const lastFiles = useRef<File[]>([]);
   const [canAiRead, setCanAiRead] = useState(false);
   const [showLessons, setShowLessons] = useState(initial.lessonIds.length > 0);
+  // Several files picked: each one becomes its own source (same subject, type and lessons).
+  const [batch, setBatch] = useState<BatchItem[] | null>(null);
+  const batchRef = useRef<BatchItem[]>([]);
+  const running = useRef(false);
   const subject = subjects.find((s) => s.id === form.subjectId);
   const set = (patch: Partial<SourceInput>) => setForm((f) => ({ ...f, ...patch }));
 
+  const batchReading = !!batch?.some((b) => b.status === 'waiting' || b.status === 'reading');
+  const locked = !!busy || saving || batchReading;
+
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && !busy && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && !locked && onClose();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [busy, onClose]);
+  }, [locked, onClose]);
 
-  const titleFrom = (name: string) => name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 200);
+  const updateBatch = (fn: (items: BatchItem[]) => BatchItem[]) => {
+    batchRef.current = fn(batchRef.current);
+    setBatch(batchRef.current.some((b) => b.status !== 'saved') ? batchRef.current : null);
+  };
+  const patchItem = (key: string, patch: Partial<BatchItem>) => updateBatch((items) => items.map((b) => (b.key === key ? { ...b, ...patch } : b)));
 
-  /** Photos or scanned pages: the AI copies their text (a few pages per request). */
-  const readWithAi = async (files: File[]) => {
-    setBusy('نجهّز الصفحات...');
+  /** Reads the waiting files one after another (the AI ones take a while each). */
+  const runBatch = async () => {
+    if (running.current) return;
+    running.current = true;
     try {
-      const r = await filesToPageImages(files, AI_MAX_PAGES);
-      if (r.truncated) notify(`سنقرأ أول ${AI_MAX_PAGES} صفحة فقط. قسّم الملف الكبير لعدة مصادر.`, 'warning');
-      if (!r.images.length) return notify('لم نجد صفحات أو صوراً لقراءتها.', 'warning');
-      const pages: PaperPage[] = await Promise.all(r.images.map((f) => prepareImageForGrading(f)));
-      const parts: string[] = [];
-      let unreadable = 0;
-      for (let i = 0; i < pages.length; i += AI_BATCH) {
-        setBusy(`الذكاء الاصطناعي يقرأ الصفحات ${i + 1}–${Math.min(i + AI_BATCH, pages.length)} من ${pages.length}...`);
-        const res = await store.aiReadSource(pages.slice(i, i + AI_BATCH));
-        if (res.readable && res.text) parts.push(res.text);
-        else unreadable++;
+      for (;;) {
+        const next = batchRef.current.find((b) => b.status === 'waiting');
+        if (!next) break;
+        patchItem(next.key, { status: 'reading', progress: 'نقرأ الملف...', error: '' });
+        try {
+          const r = await readSourceFiles(read, next.files, (msg) => patchItem(next.key, { progress: msg }));
+          patchItem(next.key, { status: 'ready', text: r.text, origin: r.origin, notes: r.notes, canAi: r.canAi, progress: '' });
+        } catch (e) {
+          patchItem(next.key, { status: 'failed', error: readErrorText(e), progress: '' });
+        }
       }
-      if (!parts.length) return notify('لم نتمكن من قراءة الصور. صوّر الورقة بوضوح ومن الأعلى.', 'warning');
-      if (unreadable) notify('بعض الصفحات لم تُقرأ بوضوح. راجع النص وأكمله إن لزم.', 'warning');
-      set({ content: parts.join('\n\n').slice(0, SOURCE_MAX_CHARS), origin: 'ai_read' });
+    } finally {
+      running.current = false;
+    }
+  };
+
+  const addToBatch = (files: File[]) => {
+    const room = MAX_BATCH_FILES - batchRef.current.reduce((n, b) => n + (b.status === 'saved' ? 0 : b.files.length), 0);
+    if (files.length > room) notify(`نضيف حتى ${MAX_BATCH_FILES} ملفاً في المرة الواحدة. أضفنا أول ${Math.max(room, 0)}.`, 'warning');
+    const items = toBatchItems(files.slice(0, Math.max(room, 0)));
+    if (!items.length) return;
+    updateBatch((cur) => [...cur, ...items]);
+    void runBatch();
+  };
+
+  /** AI reading of a PDF that was read as plain text (to describe its drawings). */
+  const aiReadItem = async (item: BatchItem) => {
+    patchItem(item.key, { status: 'reading', progress: 'نجهّز الصفحات...', error: '' });
+    try {
+      const r = await aiReadPages(read, item.files, (msg) => patchItem(item.key, { progress: msg }));
+      patchItem(item.key, { status: 'ready', text: r.text, origin: r.origin, notes: r.notes, canAi: false, progress: '' });
+    } catch (e) {
+      // Keep the text already read.
+      patchItem(item.key, { status: 'ready', progress: '' });
+      notify(readErrorText(e), 'warning');
+    }
+  };
+
+  /** The single-source AI reading (photos, scans, or a PDF with drawings). */
+  const readWithAi = async (files: File[]) => {
+    try {
+      const r = await aiReadPages(read, files, setBusy);
+      r.notes.forEach((n) => notify(n, 'warning'));
+      set({ content: r.text, origin: 'ai_read' });
       setMode('text');
       setCanAiRead(false);
     } catch (e) {
-      notify(e instanceof SourceReadError ? e.message : pdfErrorText(e, errorMessage(e, 'تعذّرت قراءة الصفحات.')));
+      notify(readErrorText(e));
     } finally {
       setBusy(null);
     }
@@ -646,41 +788,68 @@ const SourceEditor: React.FC<{
   const pickFiles = async (list: FileList | null) => {
     const files = list ? [...list] : [];
     if (!files.length) return;
+    // Editing one source: its text is replaced by the new file(s) read together.
+    const several = !id && (batchRef.current.length > 0 || toBatchItems(files).length > 1);
+    if (several) {
+      // The file already read on its own joins the list as the first source.
+      if (!batchRef.current.length && lastFiles.current.length && form.content.trim() && form.origin !== 'typed') {
+        const [first] = toBatchItems(lastFiles.current);
+        updateBatch(() => [{ ...first, title: form.title.trim() || first.title, status: 'ready', text: form.content, origin: form.origin, canAi: canAiRead }]);
+      }
+      lastFiles.current = [];
+      setMode('file');
+      return addToBatch(files);
+    }
+    if (id && toBatchItems(files).length > 1) return notify('اختر ملفاً واحداً لهذا المصدر، أو عدة صور معاً.', 'warning');
     lastFiles.current = files;
-    const kinds = files.map(sourceFileKind);
-    const fileName = files.length === 1 ? files[0].name : `${files.length} ملفات`;
+    const fileName = files.length === 1 ? files[0].name : `${files.length} صور`;
     if (!form.title.trim()) set({ title: titleFrom(files[0].name) });
     set({ fileName });
-    // Photos only: straight to the AI.
-    if (kinds.every((k) => k === 'image')) return readWithAi(files);
-    if (files.length > 1) return notify('اختر ملفاً واحداً، أو عدة صور معاً.', 'warning');
-    setBusy('نقرأ الملف...');
     try {
-      const r = await fileToText(files[0]);
-      if (r.needsAi) {
-        setBusy(null);
-        if (sourceFileKind(files[0]) === 'pdf') return readWithAi(files);
-        return notify('لم نجد نصاً في هذا الملف. احفظه PDF وارفعه من جديد.', 'warning');
-      }
-      if (r.text.length > SOURCE_MAX_CHARS) notify(`الملف طويل، حفظنا أول ${SOURCE_MAX_CHARS.toLocaleString('ar')} حرف. قسّمه لعدة مصادر حسب الدروس.`, 'warning');
-      if (r.totalPages && r.totalPages > 60) notify('قرأنا أول 60 صفحة فقط. قسّم الملف لعدة مصادر.', 'warning');
-      set({ content: r.text.slice(0, SOURCE_MAX_CHARS), origin: 'file' });
-      setCanAiRead(sourceFileKind(files[0]) === 'pdf');
+      const r = await readSourceFiles(read, files, setBusy);
+      r.notes.forEach((n) => notify(n, 'warning'));
+      set({ content: r.text, origin: r.origin });
+      setCanAiRead(r.canAi);
       setMode('text');
     } catch (e) {
-      notify(e instanceof SourceReadError ? e.message : 'تعذّرت قراءة الملف.');
+      notify(readErrorText(e));
     } finally {
       setBusy(null);
     }
   };
 
+  const saveBatch = async () => {
+    const todo = batchRef.current.filter((b) => b.status === 'ready');
+    if (!todo.length) return notify('لا توجد ملفات جاهزة للحفظ.');
+    if (todo.some((b) => !b.title.trim())) return notify('اكتب عنواناً لكل ملف.');
+    setSaving(true);
+    const saved: TeacherSource[] = [];
+    let failed = 0;
+    for (const b of todo) {
+      try {
+        const s = await store.saveSource({ ...form, title: b.title.trim(), content: b.text, origin: b.origin, fileName: b.fileName }, undefined);
+        saved.push(s);
+        patchItem(b.key, { status: 'saved' });
+      } catch (err) {
+        failed++;
+        patchItem(b.key, { error: errorMessage(err, 'تعذّر حفظ هذا الملف.') });
+      }
+    }
+    setSaving(false);
+    const left = batchRef.current.filter((b) => b.status !== 'saved');
+    if (saved.length) onSaved(saved, !left.length);
+    if (failed) notify(`لم يُحفظ ${failed} من الملفات. اضغط «حفظ» مرة أخرى للمحاولة.`, 'warning');
+    else if (left.length) notify(`حُفظ ${saved.length}. بقيت ملفات لم تُقرأ: احذفها أو أعد المحاولة.`, 'warning');
+  };
+
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (batch) return saveBatch();
     if (!form.title.trim()) return notify('اكتب عنواناً للمصدر');
     if (!form.content.trim()) return notify('أضف محتوى المصدر: ارفع ملفاً أو الصق نصاً');
     setSaving(true);
     try {
-      onSaved(await store.saveSource(form, id));
+      onSaved([await store.saveSource(form, id)], true);
     } catch (err) {
       notify(errorMessage(err, 'تعذّر حفظ المصدر.'));
     } finally {
@@ -690,21 +859,36 @@ const SourceEditor: React.FC<{
 
   const toggleLesson = (lid: string) => set({ lessonIds: form.lessonIds.includes(lid) ? form.lessonIds.filter((x) => x !== lid) : [...form.lessonIds, lid] });
 
+  const pending = batch?.filter((b) => b.status !== 'saved') ?? [];
+  const readyCount = pending.filter((b) => b.status === 'ready').length;
+  const fileInput = (
+    <input
+      type="file"
+      accept={SOURCE_FILE_ACCEPT}
+      multiple
+      className="hidden"
+      onChange={(e) => {
+        void pickFiles(e.target.files);
+        e.target.value = '';
+      }}
+    />
+  );
+
   return (
-    <div className="fixed inset-0 bg-slate-900/50 z-50 overflow-y-auto p-3 sm:p-4" onClick={() => !busy && onClose()}>
+    <div className="fixed inset-0 bg-slate-900/50 z-50 overflow-y-auto p-3 sm:p-4" onClick={() => !locked && onClose()}>
       <div className="bg-white rounded-2xl max-w-2xl w-full mx-auto my-4 p-4 sm:p-6 text-right space-y-4 shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <h3 className="font-bold text-base text-[#1E3A5F] flex items-center gap-2">
             <FileText className="w-5 h-5" />
             <span>{id ? 'عرض وتعديل المصدر' : 'إضافة مصدر للذكاء الاصطناعي'}</span>
           </h3>
-          <button type="button" onClick={onClose} disabled={!!busy} className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer" title="إغلاق">
+          <button type="button" onClick={onClose} disabled={locked} className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer" title="إغلاق">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <form onSubmit={save} className="space-y-4 text-xs">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className={`grid grid-cols-1 gap-3 ${batch ? '' : 'sm:grid-cols-2'}`}>
             <label className="block space-y-1">
               <span className="block text-slate-700 font-bold">المادة</span>
               <select
@@ -719,20 +903,22 @@ const SourceEditor: React.FC<{
                 ))}
               </select>
             </label>
-            <label className="block space-y-1">
-              <span className="block text-slate-700 font-bold">عنوان المصدر</span>
-              <input
-                value={form.title}
-                onChange={(e) => set({ title: e.target.value })}
-                placeholder="مثال: ملخص الوحدة الأولى"
-                maxLength={200}
-                className="w-full p-2.5 border border-slate-300 rounded-lg text-slate-900"
-              />
-            </label>
+            {!batch && (
+              <label className="block space-y-1">
+                <span className="block text-slate-700 font-bold">عنوان المصدر</span>
+                <input
+                  value={form.title}
+                  onChange={(e) => set({ title: e.target.value })}
+                  placeholder="مثال: ملخص الوحدة الأولى"
+                  maxLength={200}
+                  className="w-full p-2.5 border border-slate-300 rounded-lg text-slate-900"
+                />
+              </label>
+            )}
           </div>
 
           <div>
-            <span className="block text-slate-700 font-bold mb-1">نوع المصدر</span>
+            <span className="block text-slate-700 font-bold mb-1">{batch ? 'نوع المصادر' : 'نوع المصدر'}</span>
             <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
               {KINDS.map((t) => (
                 <button
@@ -778,73 +964,203 @@ const SourceEditor: React.FC<{
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            {[
-              { id: 'file' as const, label: 'رفع ملف أو صور', icon: Upload },
-              { id: 'text' as const, label: id ? 'النص' : 'كتابة أو لصق نص', icon: Type },
-            ].map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setMode(t.id)}
-                className={`p-2.5 rounded-xl font-bold border flex items-center justify-center gap-1.5 cursor-pointer ${
-                  mode === t.id ? 'bg-indigo-50 text-indigo-800 border-indigo-300' : 'bg-white text-slate-600 border-slate-200'
-                }`}
-              >
-                <t.icon className="w-4 h-4" />
-                <span>{t.label}</span>
-              </button>
-            ))}
-          </div>
-
-          {busy ? (
-            <div className="border border-indigo-200 bg-indigo-50 rounded-xl p-5 flex items-center justify-center gap-2 text-indigo-800 font-bold">
-              <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-              <span>{busy}</span>
-            </div>
-          ) : mode === 'file' ? (
-            <label className="block border-2 border-dashed border-slate-300 rounded-xl p-5 text-center space-y-2 bg-slate-50 hover:bg-slate-100/60 transition-colors cursor-pointer">
-              <input type="file" accept={SOURCE_FILE_ACCEPT} multiple className="hidden" onChange={(e) => { void pickFiles(e.target.files); e.target.value = ''; }} />
-              <Upload className="w-8 h-8 text-slate-400 mx-auto" />
-              <div className="font-bold text-slate-700">اضغط لاختيار ملف PDF أو Word أو PowerPoint، أو صور أوراقك</div>
-              <div className="text-[11px] text-slate-500 leading-relaxed">
-                الملفات التي فيها نص تُقرأ فوراً. الصور والملفات الممسوحة ضوئياً يقرؤها الذكاء الاصطناعي ويصف رسوماتها (حتى {AI_MAX_PAGES} صفحة).
-              </div>
-            </label>
-          ) : (
-            <div className="space-y-1.5">
-              <textarea
-                value={form.content}
-                onChange={(e) => set({ content: e.target.value.slice(0, SOURCE_MAX_CHARS) })}
-                rows={12}
-                placeholder="اكتب أو الصق هنا ملخصك أو أسئلتك أو ملاحظاتك..."
-                className="w-full p-3 border border-slate-300 rounded-lg text-slate-900 leading-relaxed"
-                dir="auto"
-              />
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-                <span>
-                  {form.content.length.toLocaleString('ar')} / {SOURCE_MAX_CHARS.toLocaleString('ar')} حرف
-                  {form.fileName ? ` • من: ${form.fileName}` : ''}
+          {batch ? (
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-bold text-slate-800">
+                  {pending.length} ملف • كل ملف يُحفظ مصدراً مستقلاً
                 </span>
+                {batchReading && (
+                  <span className="text-indigo-700 font-bold flex items-center gap-1">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    <span>جاري القراءة...</span>
+                  </span>
+                )}
               </div>
-              {canAiRead && (
-                <div className="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3 space-y-2">
-                  <p className="text-[11px] text-indigo-900 leading-relaxed">
-                    قرأنا كلمات الملف فقط. إذا كان فيه رسومات أو أشكال أو جداول مهمة، أو ظهر النص غير مرتب، دع الذكاء الاصطناعي يقرأ الصفحات
-                    نفسها: يكتب النص ويصف كل رسم بسطر. يتم مرة واحدة الآن، ويحسب طلب ذكاء اصطناعي لكل {AI_BATCH} صفحات.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => readWithAi(lastFiles.current)}
-                    className="bg-white border border-indigo-300 text-indigo-700 px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 cursor-pointer hover:bg-indigo-50"
+              <ul className="space-y-2">
+                {pending.map((b) => (
+                  <li
+                    key={b.key}
+                    className={`rounded-xl border p-2.5 space-y-2 ${
+                      b.status === 'failed' ? 'border-red-200 bg-red-50/60' : b.status === 'ready' ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-slate-50'
+                    }`}
                   >
-                    <ScanLine className="w-3.5 h-3.5" />
-                    <span>اقرأ الملف مع الرسومات بالذكاء الاصطناعي</span>
+                    <div className="flex items-start gap-2">
+                      <span className="mt-2 shrink-0">
+                        {b.status === 'ready' ? (
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                        ) : b.status === 'failed' ? (
+                          <AlertCircle className="w-4 h-4 text-red-600" />
+                        ) : b.status === 'reading' ? (
+                          <Loader2 className="w-4 h-4 text-indigo-600 animate-spin" />
+                        ) : (
+                          <FileText className="w-4 h-4 text-slate-400" />
+                        )}
+                      </span>
+                      <div className="flex-1 min-w-0 space-y-1">
+                        <input
+                          value={b.title}
+                          onChange={(e) => patchItem(b.key, { title: e.target.value })}
+                          maxLength={200}
+                          aria-label="عنوان المصدر"
+                          className="w-full p-2 border border-slate-300 rounded-lg text-slate-900 bg-white text-base sm:text-xs"
+                        />
+                        <div className="text-[11px] text-slate-500 truncate" dir="auto">
+                          {b.fileName}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => updateBatch((items) => items.filter((x) => x.key !== b.key))}
+                        disabled={b.status === 'reading' || saving}
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 cursor-pointer disabled:opacity-40 shrink-0"
+                        title="إزالة من القائمة"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                    {b.status === 'waiting' && <p className="text-[11px] text-slate-500">في الانتظار...</p>}
+                    {b.status === 'reading' && <p className="text-[11px] text-indigo-700 font-bold">{b.progress}</p>}
+                    {b.status === 'failed' && (
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-[11px] text-red-700 leading-relaxed">{b.error}</p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            patchItem(b.key, { status: 'waiting', error: '' });
+                            void runBatch();
+                          }}
+                          className="bg-white border border-red-200 text-red-700 px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 cursor-pointer"
+                        >
+                          <RotateCcw className="w-3.5 h-3.5" />
+                          <span>إعادة المحاولة</span>
+                        </button>
+                      </div>
+                    )}
+                    {b.status === 'ready' && (
+                      <div className="space-y-1.5">
+                        {b.error && <p className="text-[11px] text-red-700">{b.error}</p>}
+                        {b.notes.map((n) => (
+                          <p key={n} className="text-[11px] text-amber-700 leading-relaxed">
+                            {n}
+                          </p>
+                        ))}
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+                          <span className="text-slate-500">
+                            {b.text.length.toLocaleString('ar')} حرف{b.origin === 'ai_read' ? ' • قرأه الذكاء الاصطناعي' : ''}
+                          </span>
+                          <button type="button" onClick={() => patchItem(b.key, { open: !b.open })} className="text-[#1E3A5F] font-bold hover:underline cursor-pointer">
+                            {b.open ? 'إخفاء النص' : 'عرض النص وتعديله'}
+                          </button>
+                          {b.canAi && (
+                            <button
+                              type="button"
+                              onClick={() => void aiReadItem(b)}
+                              disabled={saving}
+                              className="text-indigo-700 font-bold hover:underline cursor-pointer flex items-center gap-1"
+                            >
+                              <ScanLine className="w-3.5 h-3.5" />
+                              <span>اقرأه مع الرسومات</span>
+                            </button>
+                          )}
+                        </div>
+                        {b.open && (
+                          <textarea
+                            value={b.text}
+                            onChange={(e) => patchItem(b.key, { text: e.target.value.slice(0, SOURCE_MAX_CHARS) })}
+                            rows={8}
+                            className="w-full p-2.5 border border-slate-300 rounded-lg text-slate-900 leading-relaxed bg-white text-base sm:text-xs"
+                            dir="auto"
+                          />
+                        )}
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <label className="flex items-center justify-center gap-1.5 border-2 border-dashed border-slate-300 rounded-xl p-3 font-bold text-slate-600 bg-slate-50 hover:bg-slate-100/60 cursor-pointer">
+                {fileInput}
+                <Plus className="w-4 h-4" />
+                <span>إضافة ملفات أو صور أخرى</span>
+              </label>
+              <p className="text-[11px] text-slate-500 leading-relaxed">
+                الصور التي تختارها معاً تُحفظ مصدراً واحداً (صفحات ورقة واحدة). الملفات الممسوحة ضوئياً يقرؤها الذكاء الاصطناعي حتى {AI_MAX_PAGES} صفحة لكل ملف.
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  { id: 'file' as const, label: id ? 'رفع ملف أو صور' : 'رفع ملفات أو صور', icon: Upload },
+                  { id: 'text' as const, label: id ? 'النص' : 'كتابة أو لصق نص', icon: Type },
+                ].map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setMode(t.id)}
+                    className={`p-2.5 rounded-xl font-bold border flex items-center justify-center gap-1.5 cursor-pointer ${
+                      mode === t.id ? 'bg-indigo-50 text-indigo-800 border-indigo-300' : 'bg-white text-slate-600 border-slate-200'
+                    }`}
+                  >
+                    <t.icon className="w-4 h-4" />
+                    <span>{t.label}</span>
                   </button>
+                ))}
+              </div>
+
+              {busy ? (
+                <div className="border border-indigo-200 bg-indigo-50 rounded-xl p-5 flex items-center justify-center gap-2 text-indigo-800 font-bold">
+                  <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                  <span>{busy}</span>
+                </div>
+              ) : mode === 'file' ? (
+                <label className="block border-2 border-dashed border-slate-300 rounded-xl p-5 text-center space-y-2 bg-slate-50 hover:bg-slate-100/60 transition-colors cursor-pointer">
+                  {fileInput}
+                  <Upload className="w-8 h-8 text-slate-400 mx-auto" />
+                  <div className="font-bold text-slate-700">
+                    {id ? 'اضغط لاختيار ملف PDF أو Word أو PowerPoint، أو صور أوراقك' : 'اضغط لاختيار ملف أو عدة ملفات PDF أو Word أو PowerPoint، أو صور أوراقك'}
+                  </div>
+                  <div className="text-[11px] text-slate-500 leading-relaxed">
+                    {id ? '' : 'كل ملف يُحفظ مصدراً مستقلاً، والصور التي تختارها معاً مصدراً واحداً. '}
+                    الملفات التي فيها نص تُقرأ فوراً. الصور والملفات الممسوحة ضوئياً يقرؤها الذكاء الاصطناعي ويصف رسوماتها (حتى {AI_MAX_PAGES} صفحة).
+                  </div>
+                </label>
+              ) : (
+                <div className="space-y-1.5">
+                  <textarea
+                    value={form.content}
+                    onChange={(e) => set({ content: e.target.value.slice(0, SOURCE_MAX_CHARS) })}
+                    rows={12}
+                    placeholder="اكتب أو الصق هنا ملخصك أو أسئلتك أو ملاحظاتك..."
+                    className="w-full p-3 border border-slate-300 rounded-lg text-slate-900 leading-relaxed"
+                    dir="auto"
+                  />
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                    <span>
+                      {form.content.length.toLocaleString('ar')} / {SOURCE_MAX_CHARS.toLocaleString('ar')} حرف
+                      {form.fileName ? ` • من: ${form.fileName}` : ''}
+                    </span>
+                  </div>
+                  {canAiRead && (
+                    <div className="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3 space-y-2">
+                      <p className="text-[11px] text-indigo-900 leading-relaxed">
+                        قرأنا كلمات الملف فقط. إذا كان فيه رسومات أو أشكال أو جداول مهمة، أو ظهر النص غير مرتب، دع الذكاء الاصطناعي يقرأ الصفحات
+                        نفسها: يكتب النص ويصف كل رسم بسطر. يتم مرة واحدة الآن، ويحسب طلب ذكاء اصطناعي لكل {AI_BATCH} صفحات.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => readWithAi(lastFiles.current)}
+                        className="bg-white border border-indigo-300 text-indigo-700 px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 cursor-pointer hover:bg-indigo-50"
+                      >
+                        <ScanLine className="w-3.5 h-3.5" />
+                        <span>اقرأ الملف مع الرسومات بالذكاء الاصطناعي</span>
+                      </button>
+                    </div>
+                  )}
+                  <p className="text-[11px] text-slate-500">هذا هو النص الذي سيقرؤه الذكاء الاصطناعي. راجعه وعدّله إن لزم.</p>
                 </div>
               )}
-              <p className="text-[11px] text-slate-500">هذا هو النص الذي سيقرؤه الذكاء الاصطناعي. راجعه وعدّله إن لزم.</p>
-            </div>
+            </>
           )}
 
           <label className="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
@@ -855,13 +1171,13 @@ const SourceEditor: React.FC<{
           <div className="flex items-center gap-2 pt-3 border-t border-slate-100">
             <button
               type="submit"
-              disabled={saving || !!busy}
+              disabled={locked || (!!batch && !readyCount)}
               className="flex-1 bg-[#1E3A5F] hover:bg-[#152a45] text-white py-2.5 rounded-xl font-bold transition-colors shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
             >
               {saving && <Loader2 className="w-4 h-4 animate-spin" />}
-              <span>{id ? 'حفظ التعديلات' : 'حفظ المصدر'}</span>
+              <span>{id ? 'حفظ التعديلات' : batch ? (readyCount === 1 ? 'حفظ مصدر واحد' : `حفظ ${readyCount} مصادر`) : 'حفظ المصدر'}</span>
             </button>
-            <button type="button" onClick={onClose} disabled={!!busy} className="bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 px-4 rounded-xl font-medium transition-colors cursor-pointer">
+            <button type="button" onClick={onClose} disabled={locked} className="bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 px-4 rounded-xl font-medium transition-colors cursor-pointer">
               إلغاء
             </button>
           </div>
