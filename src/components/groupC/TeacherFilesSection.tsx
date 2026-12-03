@@ -25,8 +25,8 @@ import { SOURCE_MAX_CHARS, type SourceInput, type SourceKind, type TeacherSource
 import type { PaperPage } from '../../data/types';
 import { notify } from '../../lib/notify';
 import { prepareImageForGrading } from '../../lib/imageResize';
-import { filesToPageImages, pdfErrorText } from '../../lib/pdfPages';
-import { fileToText, sourceFileKind, SOURCE_FILE_ACCEPT, SourceReadError } from '../../lib/sourceText';
+import { openPdf, pdfErrorText, type OpenPdf } from '../../lib/pdfPages';
+import { fileToText, sourceFileKind, splitParts, SOURCE_FILE_ACCEPT, SourceReadError } from '../../lib/sourceText';
 
 interface TeacherFilesSectionProps {
   onNavigate: (screen: ScreenId) => void;
@@ -44,7 +44,7 @@ const KINDS: { id: SourceKind; label: string; color: string }[] = [
 const kindOf = (k: SourceKind) => KINDS.find((x) => x.id === k) ?? KINDS[4];
 
 /** Most pages read by AI for one source (photos or a scanned PDF). */
-const AI_MAX_PAGES = 20;
+const AI_MAX_PAGES = 300;
 const AI_BATCH = 6;
 
 type LessonOption = { id: string; title: string; outcomes: string[]; terms: string[] };
@@ -602,51 +602,107 @@ const LessonViewer: React.FC<{ subject: SubjectOption; lesson: LessonOption; has
 
 /** Most files picked in one go (each becomes its own source). */
 const MAX_BATCH_FILES = 20;
+/** Pages of a text PDF read in the browser (free, fast). */
+const TEXT_MAX_PAGES = 600;
+/** AI requests sent at the same time while reading a scanned book. */
+const AI_PARALLEL = 3;
+/** One saved source holds at most this much; a longer book is saved in parts. */
+const PART_CHARS = SOURCE_MAX_CHARS - 1000;
 
 type ReadSource = (pages: PaperPage[]) => Promise<{ text: string; readable: boolean }>;
 type ReadResult = { text: string; origin: SourceInput['origin']; notes: string[]; canAi: boolean };
+/** Pages the AI already read for a file (batch start → text), so a retry goes on from there. */
+type AiCache = Map<number, string>;
 
-/** Photos or scanned pages: the AI copies their text (a few pages per request). */
-async function aiReadPages(read: ReadSource, files: File[], progress: (msg: string) => void): Promise<ReadResult> {
-  const notes: string[] = [];
-  progress('نجهّز الصفحات...');
-  let r: Awaited<ReturnType<typeof filesToPageImages>>;
+/** Keeps the phone screen on while a long book is read (the reading stops if it sleeps). */
+async function keepScreenOn(): Promise<() => void> {
   try {
-    r = await filesToPageImages(files, AI_MAX_PAGES);
-  } catch (e) {
-    throw new SourceReadError(pdfErrorText(e, 'تعذّر فتح الصفحات.'));
+    const lock = await (navigator as Navigator & { wakeLock?: { request(t: 'screen'): Promise<{ release(): Promise<void> }> } }).wakeLock?.request('screen');
+    return () => void lock?.release().catch(() => undefined);
+  } catch {
+    return () => undefined;
   }
-  if (r.truncated) notes.push(`قرأنا أول ${AI_MAX_PAGES} صفحة فقط. قسّم الملف الكبير لعدة ملفات.`);
-  if (!r.images.length) throw new SourceReadError('لم نجد صفحات أو صوراً لقراءتها.');
-  const pages: PaperPage[] = await Promise.all(r.images.map((f) => prepareImageForGrading(f)));
-  const parts: string[] = [];
-  let unreadable = 0;
-  for (let i = 0; i < pages.length; i += AI_BATCH) {
-    progress(`الذكاء الاصطناعي يقرأ الصفحات ${i + 1}–${Math.min(i + AI_BATCH, pages.length)} من ${pages.length}...`);
-    const res = await read(pages.slice(i, i + AI_BATCH));
-    if (res.readable && res.text) parts.push(res.text);
-    else unreadable++;
-  }
-  if (!parts.length) throw new SourceReadError('لم نتمكن من قراءة الصور. صوّر الورقة بوضوح ومن الأعلى.');
-  if (unreadable) notes.push('بعض الصفحات لم تُقرأ بوضوح. راجع النص وأكمله إن لزم.');
-  return { text: parts.join('\n\n').slice(0, SOURCE_MAX_CHARS), origin: 'ai_read', notes, canAi: false };
 }
 
-/** One source from these files: a Word/PowerPoint/PDF/text file, or several photos together. */
-async function readSourceFiles(read: ReadSource, files: File[], progress: (msg: string) => void): Promise<ReadResult> {
-  if (files.every((f) => sourceFileKind(f) === 'image')) return aiReadPages(read, files, progress);
+/** Photos or scanned pages: the AI copies their text, a few pages per request, several requests at once. */
+async function aiReadPages(read: ReadSource, files: File[], progress: (msg: string) => void, cache: AiCache = new Map()): Promise<ReadResult> {
+  const notes: string[] = [];
+  progress('نجهّز الصفحات...');
+  // Every page of every file, as a way to draw it when its turn comes.
+  const pdfs: OpenPdf[] = [];
+  const pages: (() => Promise<File>)[] = [];
+  try {
+    for (const f of files) {
+      if (sourceFileKind(f) === 'pdf') {
+        let pdf: OpenPdf;
+        try {
+          pdf = await openPdf(f);
+        } catch (e) {
+          throw new SourceReadError(pdfErrorText(e, 'تعذّر فتح الملف.'));
+        }
+        pdfs.push(pdf);
+        for (let n = 1; n <= pdf.numPages; n++) pages.push(() => pdf.page(n));
+      } else if (sourceFileKind(f) === 'image') pages.push(async () => f);
+    }
+    if (!pages.length) throw new SourceReadError('لم نجد صفحات أو صوراً لقراءتها.');
+    if (pages.length > AI_MAX_PAGES) {
+      notes.push(`الملف ${pages.length} صفحة، قرأنا أول ${AI_MAX_PAGES} صفحة منه. لقراءة الباقي احفظه ملفاً ثانياً يبدأ من الصفحة ${AI_MAX_PAGES + 1}.`);
+      pages.length = AI_MAX_PAGES;
+    }
+    const starts: number[] = [];
+    for (let i = 0; i < pages.length; i += AI_BATCH) starts.push(i);
+    let done = starts.filter((s) => cache.has(s)).reduce((n, s) => n + Math.min(AI_BATCH, pages.length - s), 0);
+    const tell = () => progress(`الذكاء الاصطناعي يقرأ: ${done} من ${pages.length} صفحة...`);
+    tell();
+    const todo = starts.filter((s) => !cache.has(s));
+    let failure: unknown = null;
+    const worker = async () => {
+      for (;;) {
+        const s = todo.shift();
+        if (s === undefined || failure) return;
+        try {
+          const imgs = await Promise.all(pages.slice(s, s + AI_BATCH).map((p) => p()));
+          const prepared = await Promise.all(imgs.map((f) => prepareImageForGrading(f)));
+          const res = await read(prepared);
+          cache.set(s, res.readable && res.text ? res.text : '');
+          done += imgs.length;
+          tell();
+        } catch (e) {
+          failure ??= e;
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: AI_PARALLEL }, worker));
+    if (failure) {
+      const sofar = cache.size ? ` قرأنا ${done} صفحة، واضغط «إعادة المحاولة» ليكمل من حيث توقف.` : '';
+      throw new SourceReadError(`${errorMessage(failure, 'انقطعت القراءة (الإنترنت أو إغلاق الشاشة).')}${sofar}`);
+    }
+    const multi = pages.length > AI_BATCH;
+    const parts = starts
+      .filter((s) => cache.get(s))
+      .map((s) => (multi ? `[صفحة ${s + 1}–${Math.min(s + AI_BATCH, pages.length)}]\n${cache.get(s)}` : cache.get(s)!));
+    if (!parts.length) throw new SourceReadError('لم نتمكن من قراءة الصور. صوّر الورقة بوضوح ومن الأعلى.');
+    if (parts.length < starts.length) notes.push('بعض الصفحات لم تُقرأ بوضوح. راجع النص وأكمله إن لزم.');
+    return { text: parts.join('\n\n'), origin: 'ai_read', notes, canAi: false };
+  } finally {
+    pdfs.forEach((p) => p.close());
+  }
+}
+
+/** One source from these files: a Word/PowerPoint/PDF/text file, or several photos together. The whole file, however long. */
+async function readSourceFiles(read: ReadSource, files: File[], progress: (msg: string) => void, cache?: AiCache): Promise<ReadResult> {
+  if (files.every((f) => sourceFileKind(f) === 'image')) return aiReadPages(read, files, progress, cache);
   const file = files[0];
   progress('نقرأ الملف...');
-  const r = await fileToText(file);
+  const r = await fileToText(file, TEXT_MAX_PAGES);
   if (r.needsAi) {
-    if (sourceFileKind(file) === 'pdf') return aiReadPages(read, [file], progress);
+    if (sourceFileKind(file) === 'pdf') return aiReadPages(read, [file], progress, cache);
     throw new SourceReadError('لم نجد نصاً في هذا الملف. احفظه PDF وارفعه من جديد.');
   }
   if (!r.text.trim()) throw new SourceReadError('الملف فارغ.');
   const notes: string[] = [];
-  if (r.text.length > SOURCE_MAX_CHARS) notes.push(`الملف طويل، حفظنا أول ${SOURCE_MAX_CHARS.toLocaleString('ar')} حرف. قسّمه لعدة ملفات حسب الدروس.`);
-  if (r.totalPages && r.totalPages > 60) notes.push('قرأنا أول 60 صفحة فقط. قسّم الملف لعدة ملفات.');
-  return { text: r.text.slice(0, SOURCE_MAX_CHARS), origin: 'file', notes, canAi: sourceFileKind(file) === 'pdf' };
+  if (r.totalPages && r.totalPages > TEXT_MAX_PAGES) notes.push(`الملف ${r.totalPages} صفحة، قرأنا أول ${TEXT_MAX_PAGES} صفحة منه.`);
+  return { text: r.text, origin: 'file', notes, canAi: sourceFileKind(file) === 'pdf' };
 }
 
 const readErrorText = (e: unknown) => (e instanceof SourceReadError ? e.message : errorMessage(e, 'تعذّرت قراءة الملف.'));
@@ -666,19 +722,23 @@ interface BatchItem {
   error: string;
   canAi: boolean;
   open: boolean;
+  /** AI pages read so far (a retry goes on from there). */
+  cache: AiCache;
+  /** Parts already saved (a long book is saved as several sources). */
+  savedParts: number;
 }
 
 let batchKey = 0;
 /** Each file is its own source; photos picked together are the pages of one source. */
 function toBatchItems(files: File[]): BatchItem[] {
-  const blank = { status: 'waiting' as const, progress: '', text: '', origin: 'file' as const, notes: [], error: '', canAi: false, open: false };
+  const blank = () => ({ status: 'waiting' as const, progress: '', text: '', origin: 'file' as const, notes: [], error: '', canAi: false, open: false, cache: new Map() as AiCache, savedParts: 0 });
   const images = files.filter((f) => sourceFileKind(f) === 'image');
   const items: BatchItem[] = files
     .filter((f) => sourceFileKind(f) !== 'image')
-    .map((f) => ({ ...blank, key: `b${++batchKey}`, files: [f], fileName: f.name, title: titleFrom(f.name) }));
+    .map((f) => ({ ...blank(), key: `b${++batchKey}`, files: [f], fileName: f.name, title: titleFrom(f.name) }));
   if (images.length)
     items.push({
-      ...blank,
+      ...blank(),
       key: `b${++batchKey}`,
       files: images,
       fileName: images.length === 1 ? images[0].name : `${images.length} صور`,
@@ -731,13 +791,14 @@ const SourceEditor: React.FC<{
   const runBatch = async () => {
     if (running.current) return;
     running.current = true;
+    const release = await keepScreenOn();
     try {
       for (;;) {
         const next = batchRef.current.find((b) => b.status === 'waiting');
         if (!next) break;
         patchItem(next.key, { status: 'reading', progress: 'نقرأ الملف...', error: '' });
         try {
-          const r = await readSourceFiles(read, next.files, (msg) => patchItem(next.key, { progress: msg }));
+          const r = await readSourceFiles(read, next.files, (msg) => patchItem(next.key, { progress: msg }), next.cache);
           patchItem(next.key, { status: 'ready', text: r.text, origin: r.origin, notes: r.notes, canAi: r.canAi, progress: '' });
         } catch (e) {
           patchItem(next.key, { status: 'failed', error: readErrorText(e), progress: '' });
@@ -745,6 +806,7 @@ const SourceEditor: React.FC<{
       }
     } finally {
       running.current = false;
+      release();
     }
   };
 
@@ -760,28 +822,50 @@ const SourceEditor: React.FC<{
   /** AI reading of a PDF that was read as plain text (to describe its drawings). */
   const aiReadItem = async (item: BatchItem) => {
     patchItem(item.key, { status: 'reading', progress: 'نجهّز الصفحات...', error: '' });
+    const release = await keepScreenOn();
     try {
-      const r = await aiReadPages(read, item.files, (msg) => patchItem(item.key, { progress: msg }));
+      const r = await aiReadPages(read, item.files, (msg) => patchItem(item.key, { progress: msg }), item.cache);
       patchItem(item.key, { status: 'ready', text: r.text, origin: r.origin, notes: r.notes, canAi: false, progress: '' });
     } catch (e) {
-      // Keep the text already read.
+      // Keep the text already read; pressing again goes on from where it stopped.
       patchItem(item.key, { status: 'ready', progress: '' });
       notify(readErrorText(e), 'warning');
+    } finally {
+      release();
     }
+  };
+
+  /** A file read alone came out longer than one source: it goes to the list, to be saved in parts. */
+  const takeResult = (files: File[], r: ReadResult) => {
+    r.notes.forEach((n) => notify(n, 'warning'));
+    if (r.text.length <= PART_CHARS) {
+      set({ content: r.text, origin: r.origin });
+      setCanAiRead(r.canAi);
+      setMode('text');
+      return;
+    }
+    if (id) {
+      // An existing source keeps one part; the whole book goes in as a new source.
+      notify('الملف أطول من مصدر واحد، فحفظنا أوله هنا. لحفظه كاملاً أضفه كمصدر جديد.', 'warning');
+      set({ content: splitParts(r.text, PART_CHARS)[0], origin: r.origin });
+      setMode('text');
+      return;
+    }
+    const [item] = toBatchItems(files);
+    updateBatch(() => [{ ...item, title: form.title.trim() || item.title, status: 'ready', text: r.text, origin: r.origin, notes: r.notes, canAi: r.canAi }]);
+    lastFiles.current = [];
   };
 
   /** The single-source AI reading (photos, scans, or a PDF with drawings). */
   const readWithAi = async (files: File[]) => {
+    const release = await keepScreenOn();
     try {
-      const r = await aiReadPages(read, files, setBusy);
-      r.notes.forEach((n) => notify(n, 'warning'));
-      set({ content: r.text, origin: 'ai_read' });
-      setMode('text');
-      setCanAiRead(false);
+      takeResult(files, await aiReadPages(read, files, setBusy));
     } catch (e) {
       notify(readErrorText(e));
     } finally {
       setBusy(null);
+      release();
     }
   };
 
@@ -805,16 +889,14 @@ const SourceEditor: React.FC<{
     const fileName = files.length === 1 ? files[0].name : `${files.length} صور`;
     if (!form.title.trim()) set({ title: titleFrom(files[0].name) });
     set({ fileName });
+    const release = await keepScreenOn();
     try {
-      const r = await readSourceFiles(read, files, setBusy);
-      r.notes.forEach((n) => notify(n, 'warning'));
-      set({ content: r.text, origin: r.origin });
-      setCanAiRead(r.canAi);
-      setMode('text');
+      takeResult(files, await readSourceFiles(read, files, setBusy));
     } catch (e) {
       notify(readErrorText(e));
     } finally {
       setBusy(null);
+      release();
     }
   };
 
@@ -826,13 +908,18 @@ const SourceEditor: React.FC<{
     const saved: TeacherSource[] = [];
     let failed = 0;
     for (const b of todo) {
+      // A whole book is saved as several sources: «العنوان (جزء 2 من 5)».
+      const parts = splitParts(b.text, PART_CHARS);
+      let n = b.savedParts;
       try {
-        const s = await store.saveSource({ ...form, title: b.title.trim(), content: b.text, origin: b.origin, fileName: b.fileName }, undefined);
-        saved.push(s);
-        patchItem(b.key, { status: 'saved' });
+        for (; n < parts.length; n++) {
+          const title = parts.length > 1 ? `${b.title.trim().slice(0, 180)} (جزء ${n + 1} من ${parts.length})` : b.title.trim();
+          saved.push(await store.saveSource({ ...form, title, content: parts[n], origin: b.origin, fileName: b.fileName }, undefined));
+        }
+        patchItem(b.key, { status: 'saved', savedParts: n });
       } catch (err) {
         failed++;
-        patchItem(b.key, { error: errorMessage(err, 'تعذّر حفظ هذا الملف.') });
+        patchItem(b.key, { savedParts: n, error: errorMessage(err, 'تعذّر حفظ هذا الملف.') });
       }
     }
     setSaving(false);
@@ -860,7 +947,8 @@ const SourceEditor: React.FC<{
   const toggleLesson = (lid: string) => set({ lessonIds: form.lessonIds.includes(lid) ? form.lessonIds.filter((x) => x !== lid) : [...form.lessonIds, lid] });
 
   const pending = batch?.filter((b) => b.status !== 'saved') ?? [];
-  const readyCount = pending.filter((b) => b.status === 'ready').length;
+  const partsOf = (b: BatchItem) => Math.max(0, Math.ceil(b.text.length / PART_CHARS) - b.savedParts);
+  const readyCount = pending.filter((b) => b.status === 'ready').reduce((n, b) => n + Math.max(1, partsOf(b)), 0);
   const fileInput = (
     <input
       type="file"
@@ -1048,6 +1136,7 @@ const SourceEditor: React.FC<{
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
                           <span className="text-slate-500">
                             {b.text.length.toLocaleString('ar')} حرف{b.origin === 'ai_read' ? ' • قرأه الذكاء الاصطناعي' : ''}
+                            {b.text.length > PART_CHARS ? ` • كتاب طويل: يُحفظ كاملاً في ${Math.ceil(b.text.length / PART_CHARS)} أجزاء` : ''}
                           </span>
                           <button type="button" onClick={() => patchItem(b.key, { open: !b.open })} className="text-[#1E3A5F] font-bold hover:underline cursor-pointer">
                             {b.open ? 'إخفاء النص' : 'عرض النص وتعديله'}
@@ -1067,7 +1156,7 @@ const SourceEditor: React.FC<{
                         {b.open && (
                           <textarea
                             value={b.text}
-                            onChange={(e) => patchItem(b.key, { text: e.target.value.slice(0, SOURCE_MAX_CHARS) })}
+                            onChange={(e) => patchItem(b.key, { text: e.target.value })}
                             rows={8}
                             className="w-full p-2.5 border border-slate-300 rounded-lg text-slate-900 leading-relaxed bg-white text-base sm:text-xs"
                             dir="auto"
@@ -1084,7 +1173,7 @@ const SourceEditor: React.FC<{
                 <span>إضافة ملفات أو صور أخرى</span>
               </label>
               <p className="text-[11px] text-slate-500 leading-relaxed">
-                الصور التي تختارها معاً تُحفظ مصدراً واحداً (صفحات ورقة واحدة). الملفات الممسوحة ضوئياً يقرؤها الذكاء الاصطناعي حتى {AI_MAX_PAGES} صفحة لكل ملف.
+                الصور التي تختارها معاً تُحفظ مصدراً واحداً (صفحات ورقة واحدة). الكتاب يُقرأ كاملاً، والطويل يُحفظ في عدة أجزاء تلقائياً. أبقِ الشاشة مفتوحة حتى تنتهي القراءة.
               </p>
             </div>
           ) : (
@@ -1122,7 +1211,7 @@ const SourceEditor: React.FC<{
                   </div>
                   <div className="text-[11px] text-slate-500 leading-relaxed">
                     {id ? '' : 'كل ملف يُحفظ مصدراً مستقلاً، والصور التي تختارها معاً مصدراً واحداً. '}
-                    الملفات التي فيها نص تُقرأ فوراً. الصور والملفات الممسوحة ضوئياً يقرؤها الذكاء الاصطناعي ويصف رسوماتها (حتى {AI_MAX_PAGES} صفحة).
+                    الملفات التي فيها نص تُقرأ فوراً وكاملة. الصور والكتب الممسوحة ضوئياً يقرؤها الذكاء الاصطناعي ويصف رسوماتها (حتى {AI_MAX_PAGES} صفحة لكل ملف). الكتاب الطويل يُحفظ في عدة أجزاء تلقائياً.
                   </div>
                 </label>
               ) : (

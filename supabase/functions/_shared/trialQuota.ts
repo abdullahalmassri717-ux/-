@@ -17,8 +17,8 @@ export const TRIAL_PAPERS_MESSAGE = (limit: number) =>
 export const TRIAL_AI_MESSAGE = (limit: number) =>
   `انتهى رصيد الفترة التجريبية لأدوات الذكاء الاصطناعي (${limit} طلباً). اشترك لتكمل استخدامها بلا حدود تجريبية.`;
 
-// Importing the student list is part of getting started, so it never counts.
-export const FREE_TRIAL_TASKS = new Set(['map_student_columns', 'read_student_list']);
+// Importing the student list and reading the teacher's books are part of getting started, so they never count.
+export const FREE_TRIAL_TASKS = new Set(['map_student_columns', 'read_student_list', 'read_source']);
 
 export async function trialQuota(admin: SupabaseClient, orgId: string): Promise<TrialQuota> {
   const { data, error } = await admin.rpc('org_trial_quota', { p_org: orgId });

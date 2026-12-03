@@ -78,3 +78,34 @@ test('garbled or empty PDF text is sent to AI reading', () => {
   assert.equal(looksReadable('ﺍﻟﺪﺭﺱ ﺍﻷﻭﻝ ﺍﻷﻋﺪﺍﺩ ﺍﻟﻄﺒﻴﻌﻴﺔ ﻭﺧﺼﺎﺋﺼﻬﺎ ﻭﺍﻟﺠﻤﻊ ﻭﺍﻟﻄﺮﺡ ﻓﻲ ﻣﺠﻤﻮﻋﺔ ﺍﻷﻋﺪﺍﺩ ﺍﻟﻄﺒﻴﻌﻴﺔ ﻣﻊ ﺃﻣﺜﻠﺔ'), false);
   assert.equal(looksReadable('\u0001\u0002\u0003'.repeat(40)), false);
 });
+
+test('a long book is split into parts at page markers, nothing lost', async () => {
+  const { splitParts } = await import('../../src/lib/sourceText.ts');
+  const pages = Array.from({ length: 50 }, (_, i) => `[صفحة ${i + 1}]\n${'نص '.repeat(1000)}`);
+  const text = pages.join('\n\n');
+  const parts = splitParts(text, 20000);
+  assert.ok(parts.length >= 8);
+  assert.ok(parts.every((p) => p.length <= 20000));
+  assert.ok(parts.every((p) => p.startsWith('[صفحة')));
+  assert.equal(parts.join('\n\n').replace(/\s+/g, ''), text.replace(/\s+/g, ''));
+  assert.deepEqual(splitParts('قصير', 100), ['قصير']);
+  // One huge line with no breaks is still cut.
+  assert.ok(splitParts('a'.repeat(250), 100).every((p) => p.length <= 100));
+});
+
+test('from a whole book, the pages about the chosen lessons are sent', async () => {
+  const { pickSourceExcerpts } = await import('../../supabase/functions/_shared/aiTools/tools.ts');
+  const filler = (n: number) => Array.from({ length: n }, (_, i) => `[صفحة ${i + 1}]\n${'كلام عام عن اللغة والقراءة '.repeat(60)}`);
+  const pages = filler(80);
+  pages[57] = `[صفحة 58]\nThe Present Perfect tense: have + past participle. ${'Present Perfect examples. '.repeat(40)}`;
+  const book = source('book', [], pages.join('\n\n'));
+  const note = source('note', [], 'ملاحظة قصيرة من المدرّس');
+  const l: LessonContext = { ...lesson(1), title: 'Present Perfect', terms: ['participle'] };
+  const out = pickSourceExcerpts([book, note], [l], 6000);
+  const total = out.reduce((n, s) => n + s.content.length, 0);
+  assert.ok(total <= 6000);
+  assert.equal(out.find((s) => s.id === 'note')?.content, 'ملاحظة قصيرة من المدرّس');
+  assert.match(out.find((s) => s.id === 'book')!.content, /\[صفحة 58\]/);
+  // Small enough: sent whole.
+  assert.deepEqual(pickSourceExcerpts([note], [l]).map((s) => s.content), ['ملاحظة قصيرة من المدرّس']);
+});
