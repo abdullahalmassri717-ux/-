@@ -664,6 +664,20 @@ select tests.eq((select link from public.notifications where kind = 'support_rep
   '/school/support?org=' || tests.org('school')::text, 'الإشعارات: رد الدعم لصاحب التذكرة في منطقة المدرسة');
 select tests.eq((select count(*) from public.claim_pending_pushes(50) where endpoint = 'https://push.example.com/abc'), 1::bigint, 'الإشعارات: الإرسال للجوال يجد الجهاز');
 select tests.eq((select count(*) from public.claim_pending_pushes(50)), 0::bigint, 'الإشعارات: ولا يرسل مرتين');
+-- إشعار الجوال فوراً، حتى ليلاً: إضافة إشعار لصاحب جهاز توقظ وظيفة push مرة واحدة
+create or replace function private.is_notify_daytime() returns boolean language sql stable as $$ select false $$;
+create schema if not exists net;
+create table net.test_calls (url text, headers jsonb);
+create function net.http_post(url text, headers jsonb, body jsonb) returns bigint language sql as
+  $$ insert into net.test_calls values (url, headers); select 1::bigint $$;
+insert into private.app_secrets (name, value) values ('functions_url', 'https://fn.example.com'), ('weekly_reports_token', 'tok')
+  on conflict (name) do update set value = excluded.value;
+insert into public.notifications (user_id, kind, title, dedupe_key)
+values (tests.uid('+970590000002'), 'source_ready', 'انتهت القراءة', 'push-now-1'), (tests.uid('+970590000002'), 'source_ready', 'انتهت القراءة', 'push-now-2');
+select tests.eq((select count(*) from net.test_calls where url = 'https://fn.example.com/push'), 1::bigint, 'الإشعارات: إشعار جديد يوقظ الإرسال فوراً (مرة واحدة)');
+select tests.eq((select count(*) from public.claim_pending_pushes(50)), 2::bigint, 'الإشعارات: ويُرسل ليلاً أيضاً');
+insert into public.notifications (user_id, kind, title, dedupe_key) values (tests.uid('+970590000001'), 'source_ready', 'x', 'push-now-3');
+select tests.eq((select count(*) from net.test_calls), 1::bigint, 'الإشعارات: لا إيقاظ لمن لا جهاز له');
 rollback;
 
 -- تدريب الذكاء على مصادري: المصدر خاص بالمدرّس الذي أضافه فقط، داخل جهته
