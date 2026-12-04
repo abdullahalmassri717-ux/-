@@ -10,6 +10,9 @@ export type PushState =
   | 'off' // possible, not turned on yet on this device
   | 'on'; // turned on on this device
 
+// Set when the person presses «إيقاف» on this device, so the app doesn't turn it back on by itself.
+const OFF_KEY = 'daqa.push.off';
+
 function supported(): boolean {
   return (
     typeof window !== 'undefined' &&
@@ -49,16 +52,9 @@ function keyBytes(base64url: string): Uint8Array<ArrayBuffer> {
   return out;
 }
 
-/** Asks permission (must follow a tap) and registers this device. Returns an Arabic error or null. */
-export async function enablePush(): Promise<string | null> {
+/** Makes sure this device has a subscription with today's key, and saves it on the server. */
+async function subscribeAndSave(): Promise<string | null> {
   if (!supabase) return 'الإشعارات تعمل في النسخة الحقيقية فقط.';
-  const state = await getPushState();
-  if (state === 'needs_install') return 'على الآيفون: ثبّت دقة على الشاشة الرئيسية أولاً، ثم افتحها من الأيقونة.';
-  if (state === 'unsupported') return 'هذا المتصفح لا يدعم الإشعارات. جرّب Chrome أو Safari بنسخة حديثة.';
-
-  const permission = await Notification.requestPermission();
-  if (permission !== 'granted') return 'لم تسمح بالإشعارات. يمكنك السماح بها من إعدادات الجوال.';
-
   const reg = await registration();
   if (!reg) return 'تعذّر تجهيز الإشعارات على هذا الجهاز.';
   await navigator.serviceWorker.ready;
@@ -94,10 +90,52 @@ export async function enablePush(): Promise<string | null> {
   return saveError ? 'تعذّر حفظ الجهاز. حاول مرة أخرى.' : null;
 }
 
+/** Asks permission (must follow a tap) and registers this device. Returns an Arabic error or null. */
+export async function enablePush(): Promise<string | null> {
+  if (!supabase) return 'الإشعارات تعمل في النسخة الحقيقية فقط.';
+  const state = await getPushState();
+  if (state === 'needs_install') return 'على الآيفون: ثبّت دقة على الشاشة الرئيسية أولاً، ثم افتحها من الأيقونة.';
+  if (state === 'unsupported') return 'هذا المتصفح لا يدعم الإشعارات. جرّب Chrome أو Safari بنسخة حديثة.';
+
+  const permission = await Notification.requestPermission();
+  if (permission !== 'granted') return 'لم تسمح بالإشعارات. يمكنك السماح بها من إعدادات الجوال.';
+  try {
+    localStorage.removeItem(OFF_KEY);
+  } catch {
+    // no storage
+  }
+  return subscribeAndSave();
+}
+
+/**
+ * On every app start, when notifications are already allowed on this device: keep the
+ * device registered on the server. The phone can drop or renew its subscription by itself
+ * (app update, iOS clean-up), and the server removes devices that stopped answering;
+ * without this the person would silently stop getting notifications.
+ */
+let synced = false;
+export async function syncPush(): Promise<void> {
+  if (synced || !supabase || !supported()) return;
+  if (isIos() && !isInstalled()) return;
+  if (Notification.permission !== 'granted') return;
+  try {
+    if (localStorage.getItem(OFF_KEY) === '1') return; // turned off on purpose here
+  } catch {
+    // no storage: carry on
+  }
+  synced = true;
+  await subscribeAndSave().catch(() => null);
+}
+
 /** Stops notifications on this device. */
 export async function disablePush(): Promise<void> {
   const reg = await registration();
   const sub = await reg?.pushManager.getSubscription();
+  try {
+    localStorage.setItem(OFF_KEY, '1');
+  } catch {
+    // no storage
+  }
   if (!sub) return;
   await supabase?.rpc('remove_push_subscription', { p_endpoint: sub.endpoint });
   await sub.unsubscribe().catch(() => {});

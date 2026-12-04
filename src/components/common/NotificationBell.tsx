@@ -9,12 +9,24 @@ import {
   markNotificationRead,
 } from '../../lib/notifications';
 import { timeAgo } from '../../lib/timeAgo';
-import { PushState, disablePush, enablePush, getPushState, sendTestPush } from '../../lib/push';
+import { PushState, disablePush, enablePush, getPushState, sendTestPush, syncPush } from '../../lib/push';
 import { notify } from '../../lib/notify';
 
 const REFRESH_MS = 60_000;
 
 /** The bell in the top bar: the person's notifications + turning on phone notifications. */
+// The «turn on phone notifications» card: after «لاحقاً» it comes back a week later.
+const PROMPT_KEY = 'daqa.pushPrompt.dismissedAt';
+const PROMPT_HIDE_MS = 7 * 24 * 60 * 60 * 1000;
+function promptDismissedRecently(): boolean {
+  try {
+    const at = Number(localStorage.getItem(PROMPT_KEY));
+    return Number.isFinite(at) && at > 0 && Date.now() - at < PROMPT_HIDE_MS;
+  } catch {
+    return false;
+  }
+}
+
 export const NotificationBell: React.FC = () => {
   const auth = useAuth();
   const navigate = useNavigate();
@@ -23,6 +35,7 @@ export const NotificationBell: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [pushState, setPushState] = useState<PushState | null>(null);
   const [busy, setBusy] = useState(false);
+  const [promptHidden, setPromptHidden] = useState(promptDismissedRecently);
   const boxRef = useRef<HTMLDivElement>(null);
 
   const load = useCallback(async () => {
@@ -44,6 +57,20 @@ export const NotificationBell: React.FC = () => {
       document.removeEventListener('visibilitychange', tick);
     };
   }, [enabled, load]);
+
+  // On app start: keep this device registered if notifications are already allowed,
+  // then learn whether to invite the person to turn them on.
+  useEffect(() => {
+    if (!enabled) return;
+    let alive = true;
+    void syncPush().then(async () => {
+      const state = await getPushState();
+      if (alive) setPushState(state);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [enabled]);
 
   useEffect(() => {
     if (!open) return;
@@ -79,8 +106,26 @@ export const NotificationBell: React.FC = () => {
     const error = await enablePush();
     setBusy(false);
     setPushState(await getPushState());
-    if (error) notify(error, 'warning');
-    else notify('تم تفعيل الإشعارات على هذا الجهاز ✓', 'success');
+    if (error) {
+      notify(error, 'warning');
+      return;
+    }
+    hidePrompt();
+    // Show right away that it works: a test notification on this phone.
+    const testError = await sendTestPush();
+    notify(
+      testError ? 'تم تفعيل الإشعارات على هذا الجهاز ✓' : 'تم التفعيل ✓ أرسلنا إشعار تجربة، سيظهر على جوالك خلال ثوانٍ.',
+      'success',
+    );
+  };
+
+  const hidePrompt = () => {
+    try {
+      localStorage.setItem(PROMPT_KEY, String(Date.now()));
+    } catch {
+      // Private browsing: it will just show again next time.
+    }
+    setPromptHidden(true);
   };
 
   const turnOff = async () => {
@@ -100,6 +145,44 @@ export const NotificationBell: React.FC = () => {
 
   return (
     <div className="relative" ref={boxRef}>
+      {pushState === 'off' && !promptHidden && !open && (
+        <div
+          role="dialog"
+          aria-label="فعّل إشعارات الجوال"
+          className="fixed top-[4.5rem] inset-x-3 sm:inset-x-auto sm:right-6 sm:w-96 z-50"
+        >
+          <div className="bg-white border border-slate-200 rounded-2xl shadow-xl p-4 flex items-start gap-3 text-right">
+            <span className="w-10 h-10 rounded-xl bg-blue-50 text-[#1E3A5F] flex items-center justify-center shrink-0">
+              <BellRing className="w-5 h-5" />
+            </span>
+            <div className="flex-1 min-w-0">
+              <p className="font-bold text-sm text-[#1E3A5F]">خلّي تنبيهات دقة توصلك على الجوال</p>
+              <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                مثل: أوراق جاهزة للمراجعة، انتهاء قراءة كتاب، ردّ الدعم الفني. حتى لو كان التطبيق مسكّراً.
+              </p>
+              <div className="mt-3 flex gap-2">
+                <button
+                  onClick={turnOn}
+                  disabled={busy}
+                  className="inline-flex items-center gap-1.5 bg-[#1E3A5F] hover:bg-[#152a45] text-white text-xs font-bold px-4 py-2 rounded-lg cursor-pointer disabled:opacity-60"
+                >
+                  <Smartphone className="w-4 h-4" />
+                  {busy ? 'جارٍ التفعيل…' : 'فعّل الإشعارات'}
+                </button>
+                <button
+                  onClick={hidePrompt}
+                  className="text-xs font-bold px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer"
+                >
+                  لاحقاً
+                </button>
+              </div>
+            </div>
+            <button onClick={hidePrompt} className="p-1 text-slate-400 hover:text-slate-600 cursor-pointer shrink-0" aria-label="إغلاق">
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
       <button
         onClick={() => setOpen((v) => !v)}
         className={`relative p-2 rounded-xl border transition-colors cursor-pointer ${
