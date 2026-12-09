@@ -11,6 +11,8 @@ export interface QueuedPaper {
   studentId?: string | null;
   studentCode?: string;
   pages: { base64: string; dataUrl: string; mediaType: 'image/jpeg' }[];
+  /** Student link: answers typed in the exam page. */
+  answers?: { number: number; answer: string }[];
   createdAt: string;
 }
 

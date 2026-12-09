@@ -491,7 +491,7 @@ export const UploadPapersPage: React.FC<UploadPapersPageProps> = ({ onNavigate }
                     </div>
                     {sub ? (
                       <span className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded text-[11px] shrink-0 flex items-center gap-1">
-                        <CheckCircle2 className="w-3 h-3" /> سلّم ({sub.pageCount} ص)
+                        <CheckCircle2 className="w-3 h-3" /> سلّم ({sub.onlineAnswerCount ? (sub.pageCount ? `أونلاين + ${sub.pageCount} ص` : 'أونلاين') : `${sub.pageCount} ص`})
                       </span>
                     ) : link ? (
                       <a href={link} target="_blank" rel="noreferrer" className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded text-[11px] shrink-0 flex items-center gap-1">

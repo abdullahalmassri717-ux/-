@@ -283,7 +283,13 @@ export const GradingReviewPage: React.FC<GradingReviewPageProps> = ({ onNavigate
                   <img src={pages[pageIndex]} alt="صورة ورقة الطالب" className="w-full h-auto rounded-lg border border-slate-300 bg-white" />
                 )}
                 <div className="text-sm text-slate-900 bg-white/80 p-3 border border-dashed border-slate-300 rounded-lg">
-                  <p className="text-xs text-slate-500 mb-1">ما قرأه الذكاء الاصطناعي من الورقة:</p>
+                  <p className="text-xs text-slate-500 mb-1">
+                    {currentSub?.onlineAnswerCount
+                      ? pages.length
+                        ? 'إجابة الطالب (كتبها في رابط الامتحان، أو قرأها الذكاء الاصطناعي من صورة ورقته):'
+                        : 'إجابة الطالب كما كتبها في رابط الامتحان:'
+                      : 'ما قرأه الذكاء الاصطناعي من الورقة:'}
+                  </p>
                   <p className="whitespace-pre-wrap break-words leading-loose font-serif">{currentItem.aiTranscription || '—'}</p>
                 </div>
               </div>
@@ -299,7 +305,7 @@ export const GradingReviewPage: React.FC<GradingReviewPageProps> = ({ onNavigate
                   ))}
                 </div>
               ) : (
-                <span>{pages.length ? 'صفحة واحدة' : 'لا توجد صورة محفوظة'}</span>
+                <span>{pages.length ? 'صفحة واحدة' : currentSub?.onlineAnswerCount ? 'حلّ أونلاين في الرابط (بلا صور)' : 'لا توجد صورة محفوظة'}</span>
               )}
               <button
                 onClick={() => {

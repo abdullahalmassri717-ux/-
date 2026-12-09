@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ScreenId } from '../../types';
 import {
@@ -11,11 +11,13 @@ import {
   Clock,
   Check,
   ArrowUp,
-  ArrowDown
+  ArrowDown,
+  PenLine,
 } from 'lucide-react';
+import { LinkExamQuestions } from './LinkExamQuestions';
 import { filesToPageImages, pdfErrorText, PAGE_FILE_ACCEPT } from '../../lib/pdfPages';
 import { prepareImageForGrading } from '../../lib/imageResize';
-import { findMyCode, getLinkInfo, isTooDark, LinkError, submitPaper, type LinkInfo } from '../../lib/studentLink';
+import { findMyCode, getLinkInfo, isTooDark, LinkError, openExam, submitPaper, type LinkExam, type LinkInfo } from '../../lib/studentLink';
 import { listQueued, queuePaper, removeQueued } from '../../lib/offlineQueue';
 import { notify } from '../../lib/notify';
 import { formatWhen } from '../../../supabase/functions/_shared/submissionWindow.ts';
@@ -47,6 +49,16 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
   const [firstName, setFirstName] = useState('');
   const [savedOffline, setSavedOffline] = useState(false);
   const cameraRef = useRef<HTMLInputElement>(null);
+  // The exam itself, shown once the student's code is checked.
+  const [exam, setExam] = useState<LinkExam | null>(null);
+  const [opening, setOpening] = useState(false);
+  const [codeError, setCodeError] = useState<string | null>(null);
+  // No internet when opening: the student can still send photos of a paper.
+  const [photosOnly, setPhotosOnly] = useState(false);
+  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [confirmMissing, setConfirmMissing] = useState(false);
+  const [sentSummary, setSentSummary] = useState({ answers: 0, pages: 0 });
+  const [now, setNow] = useState(() => Date.now());
   // «نسيت رمزي؟»: the student's full name shows their own code.
   const [findOpen, setFindOpen] = useState(false);
   const [findName, setFindName] = useState('');
@@ -72,6 +84,88 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
 
   const codeComplete = studentCodeInput.length === 4;
   const maxPages = info?.maxPages ?? 6;
+  const ready = !!exam || photosOnly;
+  const what = info?.kind === 'homework' ? 'الواجب' : 'الامتحان';
+  const draftKey = `daqa.linkDraft.${linkCode}.${studentCodeInput}`;
+  const answerList = useMemo(
+    () =>
+      (exam?.questions ?? [])
+        .map((q) => ({ number: q.number, answer: (answers[q.number] ?? '').trim() }))
+        .filter((a) => a.answer),
+    [exam, answers],
+  );
+  const total = exam?.questions.length ?? 0;
+  const missing = total - answerList.length;
+
+  // Open the exam as soon as the 4 digits are typed.
+  useEffect(() => {
+    if (!codeComplete || exam || !info?.open) return;
+    let cancelled = false;
+    setOpening(true);
+    setCodeError(null);
+    openExam(linkCode, studentCodeInput)
+      .then((r) => {
+        if (cancelled) return;
+        setExam(r);
+        setPhotosOnly(false);
+        // A draft on this phone wins over what was sent before.
+        let restored: Record<number, string> = {};
+        try {
+          restored = JSON.parse(localStorage.getItem(`daqa.linkDraft.${linkCode}.${studentCodeInput}`) ?? '{}') ?? {};
+        } catch {
+          restored = {};
+        }
+        if (!Object.keys(restored).length && r.previousAnswers) {
+          for (const a of r.previousAnswers) restored[a.number] = a.answer;
+        }
+        setAnswers(restored);
+      })
+      .catch((e) => {
+        if (cancelled) return;
+        if (e instanceof LinkError && e.offline) {
+          setPhotosOnly(true);
+        } else if (e instanceof LinkError && e.closed) {
+          setInfo((prev) => (prev ? { ...prev, open: false, state: 'ended', closedMessage: e.message } : prev));
+        } else {
+          setCodeError(e instanceof Error ? e.message : 'حدث خطأ. حاول مرة أخرى.');
+        }
+      })
+      .finally(() => !cancelled && setOpening(false));
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [codeComplete, studentCodeInput, linkCode, info?.open]);
+
+  // Answers are kept on the phone while typing, so a refresh or a closed tab loses nothing.
+  const setAnswer = (n: number, v: string) => {
+    setConfirmMissing(false);
+    setAnswers((prev) => {
+      const next = { ...prev, [n]: v };
+      try {
+        localStorage.setItem(draftKey, JSON.stringify(next));
+      } catch {
+        /* storage full or blocked: the answers stay on the page */
+      }
+      return next;
+    });
+  };
+
+  const changeCode = () => {
+    setExam(null);
+    setPhotosOnly(false);
+    setAnswers({});
+    setCodeError(null);
+    setStudentCodeInput('');
+  };
+
+  // A reminder when the time is almost over.
+  useEffect(() => {
+    if (!info?.closesAt) return;
+    const t = window.setInterval(() => setNow(Date.now()), 30_000);
+    return () => window.clearInterval(t);
+  }, [info?.closesAt]);
+  const minutesLeft = info?.closesAt ? Math.floor((Date.parse(info.closesAt) - now) / 60_000) : null;
 
   useEffect(() => {
     getLinkInfo(linkCode)
@@ -84,7 +178,7 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
     const flush = async () => {
       for (const item of await listQueued('student', linkCode)) {
         try {
-          const r = await submitPaper(item.target, item.studentCode ?? '', item.pages, item.createdAt);
+          const r = await submitPaper(item.target, item.studentCode ?? '', item.pages, item.createdAt, item.answers ?? []);
           await removeQueued(item.id);
           setFirstName(r.firstName);
           setSavedOffline(false);
@@ -153,14 +247,30 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!codeComplete || !pages.length) return;
+    if (!codeComplete || !ready || (!pages.length && !answerList.length)) return;
+    // Unanswered questions and no photo: ask once before sending.
+    if (!pages.length && missing > 0 && !confirmMissing) {
+      setConfirmMissing(true);
+      return;
+    }
     setError(null);
     setIsSubmitting(true);
     const payload = pages.map((p) => ({ base64: p.base64, mediaType: 'image/jpeg' as const }));
+    const sent = { answers: answerList.length, pages: pages.length };
+    const clearDraft = () => {
+      try {
+        localStorage.removeItem(draftKey);
+      } catch {
+        /* ignore */
+      }
+    };
     try {
-      const r = await submitPaper(linkCode, studentCodeInput, payload);
+      const r = await submitPaper(linkCode, studentCodeInput, payload, undefined, answerList);
       setFirstName(r.firstName);
+      setSentSummary(sent);
       setIsSubmitted(true);
+      setConfirmMissing(false);
+      clearDraft();
     } catch (err) {
       if (err instanceof LinkError && err.offline) {
         const ok = await queuePaper({
@@ -169,11 +279,14 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
           target: linkCode,
           studentCode: studentCodeInput,
           pages: pages.map((p) => ({ base64: p.base64, dataUrl: p.dataUrl, mediaType: 'image/jpeg' })),
+          answers: answerList,
           createdAt: new Date().toISOString(),
         });
         if (ok) {
           setSavedOffline(true);
+          setSentSummary(sent);
           setIsSubmitted(true);
+          clearDraft();
         } else {
           setError('لا يوجد إنترنت. حاول مرة أخرى عند عودة الاتصال.');
         }
@@ -222,12 +335,20 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
           <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-10 h-10" />
           </div>
-          <h2 className="text-2xl font-black text-[#1E3A5F]">{savedOffline ? 'حُفظت ورقتك على جهازك' : 'وصلت ورقتك بنجاح ✓'}</h2>
+          <h2 className="text-2xl font-black text-[#1E3A5F]">
+            {savedOffline ? (sentSummary.pages ? 'حُفظت ورقتك على جهازك' : 'حُفظت إجاباتك على جهازك') : sentSummary.pages ? 'وصلت ورقتك بنجاح ✓' : 'وصلت إجاباتك بنجاح ✓'}
+          </h2>
           <p className="text-xs text-slate-600 leading-relaxed">
             {savedOffline ? (
-              <>لا يوجد إنترنت الآن. ستُرسل ورقتك تلقائياً عند عودة الاتصال، أبقِ هذه الصفحة مفتوحة أو افتحها لاحقاً من نفس الجهاز.</>
+              <>لا يوجد إنترنت الآن. ستُرسل تلقائياً عند عودة الاتصال، أبقِ هذه الصفحة مفتوحة أو افتحها لاحقاً من نفس الجهاز.</>
             ) : (
-              <>شكراً {firstName}، استلمنا <strong>{pages.length} صفحات</strong> في <strong>{info.title}</strong>.</>
+              <>
+                شكراً {firstName}، استلمنا{' '}
+                {sentSummary.answers > 0 && <strong>إجاباتك عن {sentSummary.answers} {sentSummary.answers === 1 ? 'سؤال' : 'أسئلة'}</strong>}
+                {sentSummary.answers > 0 && sentSummary.pages > 0 && ' و'}
+                {sentSummary.pages > 0 && <strong>{sentSummary.pages === 1 ? 'صفحة واحدة' : `${sentSummary.pages} صفحات`}</strong>}
+                {' '}في <strong>{info.title}</strong>.
+              </>
             )}
           </p>
 
@@ -236,7 +357,7 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
               <span>ماذا بعد التسليم؟</span>
             </div>
             <p className="text-[11px] text-emerald-800 leading-normal">
-              يراجع المدرّس التصحيح ويعتمده، ثم تصلك ورقتك مصحّحة بالقلم الأحمر على واتساب.
+              يصحّح النظام إجاباتك، ثم يراجع المدرّس التصحيح ويعتمده، وبعدها تصل النتيجة لأهلك.
             </p>
           </div>
 
@@ -245,10 +366,11 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
               onClick={() => {
                 setIsSubmitted(false);
                 setPages([]);
+                setExam((prev) => (prev ? { ...prev, sent: 'sent' } : prev));
               }}
               className="text-xs text-[#1E3A5F] hover:underline font-bold cursor-pointer"
             >
-              إعادة التسليم (تستبدل الورقة السابقة)
+              تعديل وإعادة التسليم (يستبدل تسليمك السابق)
             </button>
           </div>
         </div>
@@ -263,7 +385,7 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <span className="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">
-              {info.kind === 'homework' ? 'رابط تسليم الواجب' : 'رابط تسليم الامتحان'}
+              {info.kind === 'homework' ? 'الواجب' : 'الامتحان'}
             </span>
             <h1 className="font-extrabold text-base text-[#1E3A5F] mt-1 break-words">{info.title}</h1>
             <p className="text-xs text-slate-500 font-medium">{info.organizationName}</p>
@@ -283,7 +405,14 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
       {isOffline && (
         <div className="flex items-center gap-2 bg-amber-50 p-2.5 rounded-xl text-xs text-amber-900 border border-amber-200">
           <WifiOff className="w-4 h-4 text-amber-600 shrink-0" />
-          <span className="text-[11px]">لا يوجد إنترنت: عند الإرسال تُحفظ ورقتك على جهازك وتُرسل تلقائياً عند عودة الاتصال.</span>
+          <span className="text-[11px]">لا يوجد إنترنت: إجاباتك محفوظة على جهازك، وعند الإرسال تُرسل تلقائياً عند عودة الاتصال.</span>
+        </div>
+      )}
+
+      {minutesLeft !== null && minutesLeft >= 0 && minutesLeft < 10 && (
+        <div className="flex items-center gap-2 bg-red-50 p-2.5 rounded-xl text-xs text-red-800 border border-red-200 font-bold">
+          <Clock className="w-4 h-4 shrink-0" />
+          <span>{minutesLeft < 1 ? 'أقل من دقيقة على انتهاء الوقت! أرسل الآن.' : `باقي ${minutesLeft} ${minutesLeft <= 10 && minutesLeft >= 3 ? 'دقائق' : 'دقيقة'} على انتهاء الوقت. لا تنسَ الإرسال.`}</span>
         </div>
       )}
 
@@ -296,18 +425,36 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
           <p className="text-[11px] text-slate-500 -mt-1">
             الرمز مكتوب على بطاقة رمزك أو على ورقة الإجابة، أو أرسله المدرّس لأهلك على واتساب.
           </p>
+          {ready && (
+            <div className="flex items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
+              <span className="text-xs font-bold text-emerald-900 min-w-0 break-words">
+                {exam ? `أهلاً ${exam.firstName} ✓` : 'رمزك مكتوب ✓'} <span dir="ltr" className="font-mono tabular-nums">{studentCodeInput}</span>
+              </span>
+              <button type="button" onClick={changeCode} className="text-[11px] font-bold text-[#1E3A5F] underline cursor-pointer shrink-0">
+                تغيير الرمز
+              </button>
+            </div>
+          )}
           <input
             id="student-code"
             type="text"
             inputMode="numeric"
             autoComplete="off"
             maxLength={4}
+            hidden={ready}
             value={studentCodeInput}
             onChange={(e) => setStudentCodeInput(e.target.value.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/[^0-9]/g, '').slice(0, 4))}
             className="w-full p-3 text-center bg-[#F7F8FA] border border-slate-300 rounded-xl font-bold text-xl tracking-[0.5em] tabular-nums focus:bg-white focus:border-[#1E3A5F] focus:outline-none"
             placeholder="••••"
             dir="ltr"
           />
+          {opening && <p className="text-xs text-slate-500 text-center">لحظة، نفتح {what}…</p>}
+          {codeError && (
+            <p className="text-xs text-red-700 font-semibold flex items-center gap-1.5">
+              <AlertTriangle className="w-4 h-4 shrink-0" />
+              <span>{codeError}</span>
+            </p>
+          )}
 
           {foundCode && (
             <div className="bg-emerald-50 border border-emerald-300 rounded-xl p-3 text-center space-y-1">
@@ -319,7 +466,7 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
             </div>
           )}
 
-          {!foundCode && !findOpen && (
+          {!foundCode && !findOpen && !ready && (
             <button type="button" onClick={() => setFindOpen(true)} className="text-xs font-bold text-[#1E3A5F] underline cursor-pointer">
               لا تعرف رمزك أو نسيته؟
             </button>
@@ -361,14 +508,47 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
           )}
         </div>
 
-        {/* Step 2: Camera / Upload Pages */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs space-y-4">
-          <div className="flex items-center justify-between">
-            <label className="text-xs font-bold text-slate-800">
-              صفحات الورقة المحلولة ({pages.length} من {maxPages}):
-            </label>
-            <span className="text-[10px] text-slate-500">JPG أو PNG واضحة</span>
+        {exam?.sent === 'approved' && (
+          <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-sm text-emerald-900 font-bold text-center">
+            صحّح المدرّس تسليمك في هذا {what} واعتمده. تواصل معه إذا أردت تعديلاً.
           </div>
+        )}
+
+        {/* Step 2: the exam itself, answered right here */}
+        {exam && exam.sent !== 'approved' && total > 0 && (
+          <>
+            {exam.sent === 'sent' && (
+              <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 leading-relaxed">
+                سلّمت هذا {what} من قبل. إذا أرسلت من جديد يُستبدل تسليمك السابق.
+              </div>
+            )}
+            <div className="flex items-start gap-2 p-3 bg-[#E8F0F8] rounded-xl text-xs text-[#1E3A5F] leading-relaxed">
+              <PenLine className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>
+                أجب هنا مباشرة. إذا كان سؤال يحتاج حلاً بخطوات أو رسماً، حلّه على ورقة وصوّرها بالأسفل. إجاباتك تُحفظ على جهازك أولاً بأول.
+              </span>
+            </div>
+            <LinkExamQuestions questions={exam.questions} language={exam.language} answers={answers} onAnswer={setAnswer} />
+            <p className="text-xs font-bold text-slate-600 text-center">
+              أجبت عن {answerList.length} من {total}
+            </p>
+          </>
+        )}
+
+        {/* Step 3: Camera / Upload Pages (the whole paper, or the questions solved on paper) */}
+        {ready && exam?.sent !== 'approved' && (
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <label className="text-xs font-bold text-slate-800">
+              {exam && total > 0 ? 'حلّيت على ورقة؟ صوّرها (اختياري)' : 'صفحات الورقة المحلولة'} ({pages.length} من {maxPages}):
+            </label>
+            <span className="text-[10px] text-slate-500 shrink-0">صور واضحة</span>
+          </div>
+          {photosOnly && (
+            <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2">
+              لا يوجد إنترنت لفتح أسئلة {what}. صوّر ورقتك المحلولة وأرسلها، وتُرسل تلقائياً عند عودة الاتصال.
+            </p>
+          )}
 
           <input ref={cameraRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => { void handleAddFiles(e.target.files); e.target.value = ''; }} />
           <input ref={filesRef} type="file" accept={PAGE_FILE_ACCEPT} multiple className="hidden" onChange={(e) => { void handleAddFiles(e.target.files); e.target.value = ''; }} />
@@ -455,6 +635,17 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
           </div>
         </div>
 
+        )}
+
+        {confirmMissing && (
+          <div className="p-3 bg-amber-50 border border-amber-300 rounded-xl text-xs text-amber-900 font-bold flex items-start gap-2">
+            <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600" />
+            <span>
+              لم تُجب عن {missing} من {total} {missing === 1 ? 'سؤال' : 'أسئلة'}. ارجع وأكملها، أو اضغط «إرسال على أي حال».
+            </span>
+          </div>
+        )}
+
         {error && (
           <div className="p-2.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-800 flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0" />
@@ -465,21 +656,29 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
         {/* Submit Button */}
         <button
           type="submit"
-          disabled={pages.length === 0 || isSubmitting || !codeComplete}
+          disabled={isSubmitting || !ready || exam?.sent === 'approved' || (!pages.length && !answerList.length)}
           className="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white py-3.5 rounded-xl font-bold text-sm transition-all shadow-md cursor-pointer flex items-center justify-center gap-2"
         >
           {isSubmitting ? (
             <span>جارِ الرفع والتحقق...</span>
           ) : (
             <>
-              <span>{!codeComplete ? 'اكتب رمزك أولاً' : !pages.length ? 'أضف صورة ورقتك' : 'إرسال الورقة للمدرّس'}</span>
+              <span>
+                {!codeComplete
+                  ? 'اكتب رمزك أولاً'
+                  : !ready
+                    ? opening ? 'لحظة…' : 'تأكد من رمزك'
+                    : !pages.length && !answerList.length
+                      ? exam && total > 0 ? 'أجب عن الأسئلة أو أضف صورة ورقتك' : 'أضف صورة ورقتك'
+                      : confirmMissing ? 'إرسال على أي حال' : 'إرسال للمدرّس'}
+              </span>
               <Check className="w-4 h-4" />
             </>
           )}
         </button>
 
         <p className="text-[11px] text-slate-400 text-center">
-          بالضغط على إرسال، تُرفع صور الورقة لنظام التصحيح وتُسجل تحت اسمك ورقمك.
+          بالضغط على إرسال، تُرسل إجاباتك لنظام التصحيح وتُسجل تحت اسمك ورمزك.
         </p>
       </form>
     </div>

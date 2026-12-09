@@ -127,6 +127,7 @@ function initialState(): DemoState {
       lowConfidenceUnreviewed: rows.filter((r) => !r.reviewedAt && (r.aiConfidence ?? 1) < 0.7).length,
       submittedAt: new Date().toISOString(),
       pageCount: 1,
+      onlineAnswerCount: 0,
     };
   });
   return { groups, students, archivedStudents: [], progress: { g1: taughtG1 }, assessments, submissions, grades, pages: {}, reports: {} };
@@ -532,6 +533,7 @@ export function createDemoStore(): DataStore {
         lowConfidenceUnreviewed: 0,
         submittedAt: new Date().toISOString(),
         pageCount: pages.length,
+        onlineAnswerCount: 0,
       });
       s().pages[id] = pages.map((p) => p.dataUrl);
       const a = s().assessments.find((x) => x.id === assessmentId);

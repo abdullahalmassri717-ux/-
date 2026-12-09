@@ -1,7 +1,7 @@
 // The student submission link (/s/<code>) talks to the student-submit Edge
 // Function. Students have no account; the server checks their 4-digit code.
 import { isSupabaseConfigured } from './supabase';
-import { MOCK_EXAMS, MOCK_STUDENTS, MOCK_ENTITIES } from '../mockData';
+import { MOCK_EXAMS, MOCK_STUDENTS, MOCK_ENTITIES, MOCK_LINK_EXAM_QUESTIONS } from '../mockData';
 import type { LinkState } from '../../supabase/functions/_shared/submissionWindow.ts';
 import { findStudent } from '../../supabase/functions/_shared/studentLookup.ts';
 
@@ -17,6 +17,34 @@ export interface LinkInfo {
   /** Ready-to-show Arabic message when the link is closed. */
   closedMessage: string | null;
   maxPages: number;
+}
+
+/** One question of the exam as the student sees it in the link (no answers, no rubric). */
+export interface LinkQuestion {
+  number: number;
+  section: string | null;
+  text: string;
+  type: 'multiple_choice' | 'short_answer' | 'problem_solving' | 'essay';
+  maxScore: number;
+}
+
+/** An answer the student typed in the page. */
+export interface LinkAnswer {
+  number: number;
+  answer: string;
+}
+
+/** The exam, once the student's code is checked. */
+export interface LinkExam {
+  firstName: string;
+  /** The subject's language (ar/en/fr): English questions read left to right. */
+  language: string;
+  numerals: 'arabic' | 'latin';
+  questions: LinkQuestion[];
+  /** The student already sent a paper ('sent', may replace it) or the teacher approved it. */
+  sent: 'sent' | 'approved' | null;
+  previousAnswers: LinkAnswer[] | null;
+  previousPages: number;
 }
 
 export interface LinkPage {
@@ -57,8 +85,32 @@ export async function getLinkInfo(code: string): Promise<LinkInfo> {
   return call<LinkInfo>(`${endpoint()}?code=${encodeURIComponent(code)}`, { headers: headers() });
 }
 
-/** savedAt: when the student pressed send while offline (the paper waited on the phone). */
-export async function submitPaper(code: string, studentCode: string, pages: LinkPage[], savedAt?: string): Promise<{ firstName: string }> {
+/** Checks the student's code and opens the exam (its questions) for them. */
+export async function openExam(code: string, studentCode: string): Promise<LinkExam> {
+  if (!isSupabaseConfigured) {
+    await new Promise((r) => setTimeout(r, 500));
+    const st = MOCK_STUDENTS.find((s) => s.studentCode === studentCode);
+    if (!st) throw new LinkError('رمز الطالب غير صحيح. تأكد منه مع المدرّس.');
+    return { firstName: st.name.split(' ')[0], language: 'ar', numerals: 'arabic', questions: MOCK_LINK_EXAM_QUESTIONS, sent: null, previousAnswers: null, previousPages: 0 };
+  }
+  return call<LinkExam>(endpoint(), {
+    method: 'POST',
+    headers: headers(),
+    body: JSON.stringify({ code, action: 'open', studentCode }),
+  });
+}
+
+/**
+ * Sends the paper: photos, answers typed in the page, or both.
+ * savedAt: when the student pressed send while offline (the paper waited on the phone).
+ */
+export async function submitPaper(
+  code: string,
+  studentCode: string,
+  pages: LinkPage[],
+  savedAt?: string,
+  answers: LinkAnswer[] = [],
+): Promise<{ firstName: string }> {
   if (!isSupabaseConfigured) {
     await new Promise((r) => setTimeout(r, 800));
     const st = MOCK_STUDENTS.find((s) => s.studentCode === studentCode);
@@ -69,7 +121,7 @@ export async function submitPaper(code: string, studentCode: string, pages: Link
     method: 'POST',
     headers: headers(),
     // The server reads each page as { data, mediaType }.
-    body: JSON.stringify({ code, studentCode, savedAt, pages: pages.map((p) => ({ data: p.base64, mediaType: p.mediaType })) }),
+    body: JSON.stringify({ code, studentCode, savedAt, answers, pages: pages.map((p) => ({ data: p.base64, mediaType: p.mediaType })) }),
   });
 }
 

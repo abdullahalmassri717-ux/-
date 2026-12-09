@@ -144,6 +144,8 @@ export interface SubmissionRow {
   lowConfidenceUnreviewed: number;
   submittedAt: string;
   pageCount: number;
+  /** How many answers the student typed in the exam page of the link (0 = photos only). */
+  onlineAnswerCount: number;
 }
 
 export interface QuestionGradeRow {

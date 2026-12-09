@@ -40,7 +40,7 @@ export const ExamsListPage: React.FC<ExamsListPageProps> = ({ onNavigate }) => {
     const url = `${window.location.origin}/s/${code}`;
     try {
       await navigator.clipboard.writeText(url);
-      notify('تم نسخ رابط التسليم. أرسله للطلاب على واتساب. كل طالب يكتب رمزه الخاص (من «المجموعات والطلاب» ← «رموز الطلاب للتسليم»).');
+      notify('تم نسخ رابط الامتحان. أرسله للطلاب على واتساب: كل طالب يكتب رمزه الخاص فيظهر له الامتحان، فيحلّه داخل الصفحة أو يصوّر ورقته (الرموز في «المجموعات والطلاب» ← «رموز الطلاب للتسليم»).');
     } catch {
       notify(url, 'info');
     }

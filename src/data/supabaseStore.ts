@@ -922,13 +922,14 @@ export function createSupabaseStore(db: SupabaseClient, orgId: string): DataStor
     async listSubmissions(assessmentId) {
       const { data, error } = await db
         .from('submissions')
-        .select('id, assessment_id, student_id, source, status, submitted_at, students(full_name, student_code), submission_pages(id)')
+        .select('id, assessment_id, student_id, source, status, submitted_at, students(full_name, student_code), submission_pages(id), online_answers')
         .eq('assessment_id', assessmentId)
         .order('submitted_at');
       if (error) fail(error, 'تعذّر تحميل التسليمات.');
       const rows = (data ?? []) as unknown as {
         id: string; assessment_id: string; student_id: string | null; source: SubmissionRow['source']; status: SubmissionRow['status'];
         submitted_at: string; students: { full_name: string; student_code: string } | null; submission_pages: { id: string }[];
+        online_answers: unknown[] | null;
       }[];
       const { data: scores } = rows.length
         ? await db.from('submission_scores').select('submission_id, total_score, low_confidence_unreviewed').in('submission_id', rows.map((r) => r.id))
@@ -949,6 +950,7 @@ export function createSupabaseStore(db: SupabaseClient, orgId: string): DataStor
           lowConfidenceUnreviewed: Number(sc?.low_confidence_unreviewed ?? 0),
           submittedAt: r.submitted_at,
           pageCount: (r.submission_pages ?? []).length,
+          onlineAnswerCount: Array.isArray(r.online_answers) ? r.online_answers.length : 0,
         };
       });
     },

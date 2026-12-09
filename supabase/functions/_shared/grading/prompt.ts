@@ -24,6 +24,8 @@ For each question in the exam:
    Be honest. A wrong "high" is worse than an honest "low", because the teacher only reviews unsure answers.
 8. If the answer area is blank, give 0, say so, and use high confidence. If it is unreadable, set unreadable to true and confidence to low.
 
+Answers typed online: a student may answer some or all questions by typing them in the exam's web page instead of on paper. Those answers come in <typed_answers>, one per question number. A typed answer is the student's answer to that question: copy it exactly as the transcription, there is nothing to read, so never lower confidence for handwriting. A multiple-choice typed answer is the choice the student picked; a true/false one is ✓ or ✗, possibly followed by the student's correction. For a question with no typed answer, look for it in the photos (if any); if it is in neither, it is blank. When there are no photos, report null for the code and the name.
+
 Also report the student code written on the paper (usually 4 digits near the top), or null if there is none.
 If a class list is given, also read the student's name written on the paper (it may be handwritten by a young child, often near the top) and report the one name from the class list that it matches, copied exactly as it appears in the list. Report null if no name is written, or if you are not sure which single student it is (for example, two students in the list share the written first name).
 
@@ -74,6 +76,18 @@ export function renderExam(exam: ExamToGrade): string {
     for (const name of exam.classRoster) lines.push(name);
     lines.push('</class_list>');
   }
+  return lines.join('\n');
+}
+
+/** The answers the student typed in the link page, for the questions they answered there. */
+export function renderTypedAnswers(answers: { questionNumber: number; answer: string }[]): string {
+  const lines = ['<typed_answers>'];
+  for (const a of answers) {
+    lines.push(`<answer question="${a.questionNumber}">`);
+    lines.push(a.answer);
+    lines.push('</answer>');
+  }
+  lines.push('</typed_answers>');
   return lines.join('\n');
 }
 

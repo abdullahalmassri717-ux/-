@@ -1,6 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
-import { GRADING_INSTRUCTIONS, renderExam } from './prompt.ts';
+import { GRADING_INSTRUCTIONS, renderExam, renderTypedAnswers } from './prompt.ts';
 import { normalizeQuestions } from './normalize.ts';
 import { GradingOutputSchema } from './schema.ts';
 import {
@@ -20,19 +20,24 @@ export class ClaudeGradingProvider implements GradingProvider {
   }
 
   async gradeOnce(input: GradePaperInput, model: string, options: GradeOnceOptions): Promise<ProviderOutput> {
+    const typed = input.typedAnswers ?? [];
+    const pages = input.pages ?? [];
+    const closing = !pages.length
+      ? "This student answered online: the typed answers above are the student's whole paper (there are no photos). Grade every question in the exam."
+      : typed.length
+        ? `The student typed some answers online (above) and these are the ${pages.length} page photo(s) of their paper. Grade every question in the exam.`
+        : `These are the ${pages.length} page photo(s) of one student's paper. Grade every question in the exam.`;
     const content: Anthropic.ContentBlockParam[] = [
       // Same for every student in the exam, so it is cached after the first paper.
       { type: 'text', text: renderExam(input.exam), cache_control: { type: 'ephemeral' } },
-      ...input.pages.map(
+      ...(typed.length ? [{ type: 'text' as const, text: renderTypedAnswers(typed) }] : []),
+      ...pages.map(
         (page): Anthropic.ImageBlockParam => ({
           type: 'image',
           source: { type: 'base64', media_type: page.mediaType, data: page.data },
         }),
       ),
-      {
-        type: 'text',
-        text: `These are the ${input.pages.length} page photo(s) of one student's paper. Grade every question in the exam.`,
-      },
+      { type: 'text', text: closing },
     ];
 
     let response;
