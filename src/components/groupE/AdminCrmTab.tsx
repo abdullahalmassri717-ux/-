@@ -26,6 +26,7 @@ import {
   fillTemplate,
   smsParts,
   whatsappLink,
+  SMS_ONE,
   TEMPLATE_LABEL,
   type CrmEvent,
   type CrmKind,
@@ -331,7 +332,10 @@ const PersonCard: React.FC<{
   const suggested = suggestedTemplate(p, task);
   const [tpl, setTpl] = useState<TemplateKey | 'custom'>(suggested ?? 'custom');
   const textFor = (k: TemplateKey | 'custom') => (k === 'custom' ? '' : fillTemplate(settings.templates[k] ?? '', p, settings, daysFor(k, p)));
+  // The short SMS version (one message = 70 Arabic letters).
+  const smsFor = (k: TemplateKey | 'custom') => (k === 'custom' ? '' : fillTemplate(settings.sms_templates[k] ?? '', p, settings, daysFor(k, p)));
   const [text, setText] = useState(() => textFor(suggested ?? 'custom'));
+  const [smsText, setSmsText] = useState(() => smsFor(suggested ?? 'custom'));
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [confirmSms, setConfirmSms] = useState(false);
@@ -359,7 +363,7 @@ const PersonCard: React.FC<{
     setConfirmSms(false);
     setBusy(true);
     try {
-      const ev = await api.sendSms({ userId: p.id, kind, body: text, organizationId: org?.id ?? null });
+      const ev = await api.sendSms({ userId: p.id, kind, body: smsText.trim(), organizationId: org?.id ?? null });
       if (ev) onEvent(ev);
       notify('أُرسلت الرسالة النصية.', 'success');
     } catch (e) {
@@ -450,6 +454,7 @@ const PersonCard: React.FC<{
                 const k = e.target.value as TemplateKey | 'custom';
                 setTpl(k);
                 setText(textFor(k));
+                setSmsText(smsFor(k));
               }}
               className="w-full p-2 border border-slate-300 rounded-xl bg-white text-base sm:text-xs"
               aria-label="الرسالة الجاهزة"
@@ -482,10 +487,10 @@ const PersonCard: React.FC<{
               ) : (
                 <span className="flex-1 text-slate-500 p-2">{p.phone ? 'اكتب الرسالة أولاً.' : 'لا يوجد رقم لهذا الشخص.'}</span>
               )}
-              {p.phone && text.trim() && (
+              {p.phone && (
                 <button
                   disabled={busy}
-                  onClick={() => setConfirmSms(true)}
+                  onClick={() => setConfirmSms(!confirmSms)}
                   className="flex items-center gap-1.5 border border-slate-300 bg-white rounded-xl px-3 py-2.5 font-bold text-slate-700 disabled:opacity-50"
                 >
                   <MessageSquareText className="w-4 h-4" /> SMS من دقة
@@ -512,19 +517,7 @@ const PersonCard: React.FC<{
               )}
             </div>
             {confirmSms && (
-              <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl space-y-2">
-                <p className="text-amber-900">
-                  ستُرسل من رصيد رسائل المنصة: {smsParts(text)} {smsParts(text) === 1 ? 'رسالة' : 'رسائل'} SMS (كل 70 حرفاً عربياً = رسالة). الروابط والرموز التعبيرية قد لا تظهر في بعض الهواتف.
-                </p>
-                <div className="flex gap-2">
-                  <button onClick={sendSms} disabled={busy} className="bg-[#1E3A5F] text-white rounded-lg px-3 py-1.5 font-bold disabled:opacity-50">
-                    نعم، أرسلها
-                  </button>
-                  <button onClick={() => setConfirmSms(false)} className="text-slate-600 px-3 py-1.5">
-                    إلغاء
-                  </button>
-                </div>
-              </div>
+              <SmsBox text={smsText} onChange={setSmsText} busy={busy} onSend={sendSms} onCancel={() => setConfirmSms(false)} />
             )}
           </div>
 
@@ -590,6 +583,62 @@ const PersonCard: React.FC<{
   );
 };
 
+/** Letters used out of the 70 of one Arabic SMS, in green while it fits one message. */
+const SmsCounter: React.FC<{ text: string; approx?: boolean }> = ({ text, approx }) => {
+  const parts = smsParts(text);
+  const ok = parts <= 1;
+  return (
+    <span className={`font-bold tabular-nums ${ok ? 'text-emerald-700' : 'text-rose-700'}`}>
+      {approx ? 'تقريباً ' : ''}
+      {text.length}/{SMS_ONE} حرف · {ok ? 'رسالة واحدة' : `${parts} رسائل`}
+    </span>
+  );
+};
+
+// The short SMS text: editable, with the live counter. Sending more than one
+// message needs a second, clearly labelled tap.
+const SmsBox: React.FC<{ text: string; onChange: (t: string) => void; busy: boolean; onSend: () => void; onCancel: () => void }> = ({
+  text,
+  onChange,
+  busy,
+  onSend,
+  onCancel,
+}) => {
+  const parts = smsParts(text);
+  return (
+    <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl space-y-2">
+      <div className="flex items-center justify-between gap-2">
+        <strong className="text-amber-900">رسالة SMS قصيرة (من رصيد المنصة)</strong>
+        <SmsCounter text={text} />
+      </div>
+      <textarea
+        value={text}
+        onChange={(e) => onChange(e.target.value)}
+        rows={3}
+        placeholder="اكتب رسالة قصيرة…"
+        className="w-full p-2.5 border border-amber-300 rounded-xl bg-white leading-relaxed text-base sm:text-xs"
+      />
+      {parts > 1 && (
+        <p className="text-rose-700">
+          الرسالة أطول من 70 حرفاً، فستُحسب {parts} رسائل من الرصيد. اختصرها لتصبح رسالة واحدة.
+        </p>
+      )}
+      <div className="flex gap-2">
+        <button
+          onClick={onSend}
+          disabled={busy || !text.trim()}
+          className={`${parts > 1 ? 'bg-rose-700' : 'bg-[#1E3A5F]'} text-white rounded-lg px-3 py-1.5 font-bold disabled:opacity-50`}
+        >
+          {parts > 1 ? `أرسل رغم ذلك (${parts} رسائل)` : 'أرسل SMS'}
+        </button>
+        <button onClick={onCancel} className="text-slate-600 px-3 py-1.5">
+          إلغاء
+        </button>
+      </div>
+    </div>
+  );
+};
+
 const Info: React.FC<{ label: string; value: React.ReactNode; wide?: boolean }> = ({ label, value, wide }) => (
   <div className={`bg-white border border-slate-200 rounded-xl p-2 ${wide ? 'col-span-2' : ''}`}>
     <span className="block text-slate-500 truncate">{label}</span>
@@ -598,6 +647,9 @@ const Info: React.FC<{ label: string; value: React.ReactNode; wide?: boolean }> 
 );
 
 // ---------------------------------------------------------------- Ready messages & days
+/** Fills the words with typical lengths, to estimate the SMS size while editing. */
+const sampleFill = (t: string) =>
+  t.replaceAll('{الاسم}', 'عبدالرحمن').replaceAll('{الجهة}', 'مدرسة الأمل').replaceAll('{الأيام}', '14').replaceAll('{الرابط}', 'https://dequa.study');
 const SettingsModal: React.FC<{ settings: CrmSettings; onClose: () => void; onSaved: (s: CrmSettings) => void }> = ({ settings, onClose, onSaved }) => {
   const [s, setS] = useState<CrmSettings>(settings);
   const [busy, setBusy] = useState(false);
@@ -633,16 +685,33 @@ const SettingsModal: React.FC<{ settings: CrmSettings; onClose: () => void; onSa
       <p className="text-slate-500 bg-slate-50 rounded-xl p-2">
         تُستبدل هذه الكلمات تلقائياً: {'{الاسم}'} الاسم الأول، {'{الجهة}'} اسم المدرسة أو الأكاديمية، {'{الأيام}'} عدد الأيام، {'{الرابط}'} رابط المنصة.
       </p>
+      <p className="text-slate-500 bg-amber-50 rounded-xl p-2">
+        لكل رسالة نسختان: الطويلة لواتساب، والقصيرة للـSMS. الرسالة النصية بالعربي تتسع لـ70 حرفاً فقط، وما زاد يُحسب رسالتين أو أكثر من الرصيد.
+        العدّاد يحسب الاسم والجهة بطول تقريبي.
+      </p>
       {(Object.keys(TEMPLATE_LABEL) as TemplateKey[]).map((k) => (
-        <label key={k} className="block space-y-1">
-          <span className="font-bold text-slate-700">{TEMPLATE_LABEL[k]}</span>
+        <div key={k} className="space-y-1 border-t border-slate-100 pt-2">
+          <span className="font-bold text-slate-700 block">{TEMPLATE_LABEL[k]}</span>
+          <span className="text-slate-500 block">واتساب</span>
           <textarea
             value={s.templates[k] ?? ''}
             onChange={(e) => setS({ ...s, templates: { ...s.templates, [k]: e.target.value } })}
             rows={4}
+            aria-label={`${TEMPLATE_LABEL[k]}: واتساب`}
             className="w-full p-2 border border-slate-300 rounded-lg leading-relaxed text-base sm:text-xs"
           />
-        </label>
+          <span className="flex items-center justify-between gap-2 text-slate-500">
+            <span>SMS قصيرة</span>
+            <SmsCounter text={sampleFill(s.sms_templates[k] ?? '')} approx />
+          </span>
+          <textarea
+            value={s.sms_templates[k] ?? ''}
+            onChange={(e) => setS({ ...s, sms_templates: { ...s.sms_templates, [k]: e.target.value } })}
+            rows={2}
+            aria-label={`${TEMPLATE_LABEL[k]}: SMS`}
+            className="w-full p-2 border border-amber-300 rounded-lg leading-relaxed text-base sm:text-xs"
+          />
+        </div>
       ))}
       <div className="flex gap-2 pt-1">
         <button onClick={save} disabled={busy} className="bg-[#1E3A5F] text-white rounded-xl px-4 py-2 font-bold disabled:opacity-50">
