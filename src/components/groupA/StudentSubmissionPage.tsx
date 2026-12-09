@@ -273,7 +273,7 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
             اكتب رمزك الخاص (4 أرقام):
           </label>
           <p className="text-[11px] text-slate-500 -mt-1">
-            الرمز مطبوع على ورقة الإجابة، أو أرسله لك المدرّس على واتساب.
+            الرمز مكتوب على بطاقة رمزك أو على ورقة الإجابة، أو أرسله المدرّس لأهلك على واتساب. إذا نسيته اسأل مدرّسك.
           </p>
           <input
             id="student-code"

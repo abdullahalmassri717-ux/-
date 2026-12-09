@@ -214,11 +214,12 @@ export const UploadPapersPage: React.FC<UploadPapersPageProps> = ({ onNavigate }
 
   const submittedIds = new Set(submissions.map((s) => s.studentId).filter(Boolean));
   const notSubmitted = groupStudents.filter((s) => !submittedIds.has(s.id));
-  const reminderLink = (phone: string, name: string) => {
+  const reminderLink = (phone: string, name: string, studentCode: string) => {
     const intl = toInternationalPhone(phone);
     if (!intl || !selectedExam) return null;
     const link = `${window.location.origin}/s/${selectedExam.submissionCode}`;
-    const text = `السلام عليكم، نذكّركم بتسليم ورقة «${selectedExam.title}» للطالب ${name.split(' ')[0]} من هذا الرابط: ${link}`;
+    // The student's own code goes in this private message, so they can hand in right away.
+    const text = `السلام عليكم، نذكّركم بتسليم ورقة «${selectedExam.title}» للطالب ${name.split(' ')[0]} من هذا الرابط: ${link}\nرمز الطالب الخاص: ${studentCode}`;
     return `https://wa.me/${intl.slice(1)}?text=${encodeURIComponent(text)}`;
   };
 
@@ -480,7 +481,7 @@ export const UploadPapersPage: React.FC<UploadPapersPageProps> = ({ onNavigate }
             <div className="divide-y divide-slate-100 text-xs">
               {groupStudents.map((st) => {
                 const sub = submissions.find((s) => s.studentId === st.id);
-                const link = !sub && selectedExam?.submissionMode === 'link' ? reminderLink(st.parentPhone || st.studentPhone || '', st.name) : null;
+                const link = !sub && selectedExam?.submissionMode === 'link' ? reminderLink(st.parentPhone || st.studentPhone || '', st.name, st.studentCode) : null;
                 return (
                   <div key={st.id} className={`py-2.5 flex items-center justify-between gap-2 ${sub ? '' : 'bg-red-50/40 px-2 rounded-lg'}`}>
                     <div className="flex items-center gap-2 min-w-0">
