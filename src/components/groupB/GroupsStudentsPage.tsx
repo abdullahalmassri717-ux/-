@@ -23,6 +23,7 @@ import {
   CheckSquare,
   Settings2,
   Sparkles,
+  KeyRound,
   X
 } from 'lucide-react';
 import { notify } from '../../lib/notify';
@@ -33,6 +34,7 @@ import { filesToPageImages, isPdf, pdfErrorText } from '../../lib/pdfPages';
 import { prepareImageForGrading } from '../../lib/imageResize';
 import StudentImportPreview, { type AiReadState } from './StudentImportPreview';
 import { AddGroupModal } from './AddGroupModal';
+import { StudentCodesModal } from './StudentCodesModal';
 
 interface GroupsStudentsPageProps {
   onNavigate: (screen: ScreenId) => void;
@@ -75,6 +77,7 @@ export const GroupsStudentsPage: React.FC<GroupsStudentsPageProps> = ({
   const [showAddModal, setShowAddModal] = useState(false);
   const [showExcelModal, setShowExcelModal] = useState(false);
   const [showAddGroupModal, setShowAddGroupModal] = useState(false);
+  const [showCodes, setShowCodes] = useState(false);
   const [saving, setSaving] = useState(false);
   // Add-student form
   const [newStudentName, setNewStudentName] = useState('');
@@ -775,6 +778,13 @@ export const GroupsStudentsPage: React.FC<GroupsStudentsPageProps> = ({
               <CheckSquare className="w-4 h-4 text-[#1E3A5F]" /> تحديد عدة طلاب
             </button>
           )}
+          {!selectMode && <button
+            onClick={() => setShowCodes(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-[#1E3A5F] font-bold cursor-pointer"
+          >
+            <KeyRound className="w-4 h-4" />
+            رموز الطلاب للتسليم
+          </button>}
         </div>
       )}
 
@@ -1774,6 +1784,15 @@ export const GroupsStudentsPage: React.FC<GroupsStudentsPageProps> = ({
             if (showExcelModal) setImportGroupId(group.id);
             setShowAddGroupModal(false);
           }}
+        />
+      )}
+      {showCodes && (
+        <StudentCodesModal
+          students={filteredStudents}
+          orgName={org.name}
+          groupLabel={groupsLabel}
+          title={currentGroupObj ? currentGroupObj.name.split('(')[0].trim() : searchQuery ? 'نتيجة البحث' : 'كل الطلاب'}
+          onClose={() => setShowCodes(false)}
         />
       )}
     </div>
