@@ -15,6 +15,8 @@ export interface AccountProfile {
   id: string;
   fullName: string | null;
   phone: string | null;
+  /** Optional, for a birthday greeting from the Dequa team (yyyy-mm-dd). */
+  birthDate: string | null;
   isPlatformAdmin: boolean;
   /** The platform staff member's role and sections; null for everyone else. */
   adminAccess: AdminAccess | null;
@@ -38,9 +40,12 @@ interface AuthContextValue {
     name: string;
     kind: EntityType;
     fullName: string;
+    birthDate?: string;
     region?: string;
     invites?: { name: string; phone: string }[];
   }) => Promise<{ id: string | null; error: string | null }>;
+  /** Saves the person's own name and birth date. Returns an Arabic error, or null. */
+  updateProfile: (input: { fullName: string; birthDate: string | null }) => Promise<string | null>;
   /** Re-reads profile and memberships (e.g. after creating an organization). */
   refresh: () => Promise<void>;
   signOut: () => Promise<void>;
@@ -107,6 +112,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const userId = current.user.id;
     // A teacher who already had an account joins the schools that invited them.
     await supabase.rpc('accept_my_invitations').then(() => undefined, () => undefined);
+    // «Last seen» for the admin's follow-up of teachers who stopped using the platform.
+    void supabase.rpc('touch_last_seen').then(() => undefined, () => undefined);
     // Platform staff are kept in their own table and checked by a server function,
     // so nobody can make themselves admin by editing their own profile. This call
     // also turns a pending staff invitation for this number into a real membership.
@@ -118,19 +125,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       adminAccess = old.data === true ? FULL_ACCESS : null;
     }
     const memberships = (cols: string) => supabase!.from('memberships').select(`role, organizations(${cols})`).eq('user_id', userId).eq('status', 'active');
-    const [profileRes, firstMemberships] = await Promise.all([
-      supabase.from('profiles').select('id, full_name, phone').eq('id', userId).maybeSingle(),
+    const readProfile = (cols: string) => supabase!.from('profiles').select(cols).eq('id', userId).maybeSingle();
+    const [firstProfile, firstMemberships] = await Promise.all([
+      readProfile('id, full_name, phone, birth_date'),
       memberships('id, name, kind, region, status, status_note'),
     ]);
     // Until the database update with organization status is applied, read without it.
     const membershipsRes = firstMemberships.error ? await memberships('id, name, kind, region') : firstMemberships;
+    // Until the database update with the birth date is applied, read without it.
+    const profileRes = firstProfile.error ? await readProfile('id, full_name, phone') : firstProfile;
 
-    const p = profileRes.data as { id: string; full_name: string | null; phone: string | null } | null;
+    const p = profileRes.data as unknown as { id: string; full_name: string | null; phone: string | null; birth_date?: string | null } | null;
     const fullName = p?.full_name ?? null;
     setProfile({
       id: userId,
       fullName,
       phone: p?.phone ?? current.user.phone ?? null,
+      birthDate: p?.birth_date ?? null,
       isPlatformAdmin: !!adminAccess,
       adminAccess,
     });
@@ -205,6 +216,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     name: string;
     kind: EntityType;
     fullName: string;
+    birthDate?: string;
     region?: string;
     invites?: { name: string; phone: string }[];
   }) => {
@@ -219,6 +231,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const orgId = data as string;
     // Region and teacher invitations are extras: a failure here must not block sign-up.
     if (input.region?.trim()) await supabase.from('organizations').update({ region: input.region.trim() }).eq('id', orgId);
+    if (input.birthDate) {
+      const { data: me } = await supabase.auth.getUser();
+      if (me.user) await supabase.from('profiles').update({ birth_date: input.birthDate }).eq('id', me.user.id);
+    }
     const invites = (input.invites ?? [])
       .map((t) => ({ organization_id: orgId, phone: toInternationalPhone(t.phone), full_name: t.name.trim() || null, role: 'teacher' }))
       .filter((t) => t.phone);
@@ -226,6 +242,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const { data: current } = await supabase.auth.getSession();
     await loadAccount(current.session);
     return { id: (data as string) ?? null, error: null };
+  }, [loadAccount]);
+
+  const updateProfile = useCallback(async (input: { fullName: string; birthDate: string | null }) => {
+    if (!supabase) return null;
+    const { data: me } = await supabase.auth.getUser();
+    if (!me.user) return 'سجّل الدخول أولاً.';
+    const { error } = await supabase
+      .from('profiles')
+      .update({ full_name: input.fullName.trim() || null, birth_date: input.birthDate || null })
+      .eq('id', me.user.id);
+    if (error) return error.message.includes('birth_date') ? 'تاريخ الميلاد غير صحيح.' : friendlyError(error);
+    const { data } = await supabase.auth.getSession();
+    await loadAccount(data.session);
+    return null;
   }, [loadAccount]);
 
   const refresh = useCallback(async () => {
@@ -253,10 +283,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       sendCode,
       verifyCode,
       createOrganization,
+      updateProfile,
       refresh,
       signOut,
     }),
-    [status, session, profile, entities, sendCode, verifyCode, createOrganization, refresh, signOut]
+    [status, session, profile, entities, sendCode, verifyCode, createOrganization, updateProfile, refresh, signOut]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
