@@ -37,6 +37,23 @@ test.describe('teacher', () => {
     expect(errors).toEqual([]);
   });
 
+  test('sees what is left, the receipt vouchers and the account statement', async ({ page }) => {
+    const errors = watchErrors(page);
+    await open(page, '/app/billing');
+    await page.getByRole('button', { name: 'اشتراكي في دقة' }).click();
+    await page.getByRole('button', { name: /سندات القبض/ }).first().click();
+    await page.getByRole('button', { name: 'عرض السند' }).first().click();
+    await expect(page.getByRole('heading', { name: 'سند قبض' })).toBeVisible();
+    await page.getByRole('button', { name: 'إغلاق' }).last().click();
+    await page.keyboard.press('Escape');
+    await open(page, '/app/billing');
+    await page.getByRole('button', { name: 'اشتراكي في دقة' }).click();
+    await page.getByRole('button', { name: 'كشف الحساب' }).click();
+    await expect(page.getByRole('heading', { name: 'كشف حساب' })).toBeVisible();
+    await expectNoHorizontalScroll(page);
+    expect(errors).toEqual([]);
+  });
+
   test('pauses a group and turns it back on', async ({ page }) => {
     const errors = watchErrors(page);
     await open(page, '/app/groups');
@@ -224,6 +241,33 @@ test.describe('platform admin', () => {
     await open(page, '/admin/billing');
     await page.getByRole('button', { name: 'مراجعة' }).first().click();
     await expect(page.getByRole('button', { name: /تأكيد/ }).first()).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test('records a partial payment, gets a numbered receipt voucher, voids it, and opens the statement', async ({ page }) => {
+    const errors = watchErrors(page);
+    await open(page, '/admin/billing');
+    await page.getByRole('button', { name: 'إضافة دفعة' }).first().click();
+    const amount = page.getByRole('spinbutton').first();
+    const full = Number(await amount.inputValue());
+    await amount.fill(String(Math.floor(full / 2)));
+    await page.getByRole('button', { name: 'تسجيل الدفعة' }).click();
+    await expect(toast(page, /الباقي على الفاتورة/)).toBeVisible();
+    // The voucher opens by itself, with the amount in words and what is left.
+    await expect(page.getByRole('heading', { name: 'سند قبض' })).toBeVisible();
+    await expect(page.getByText(/^فقط .* لا غير$/)).toBeVisible();
+    await expect(page.getByText('المتبقي على الفاتورة بعد هذه الدفعة')).toBeVisible();
+    await page.getByLabel('إغلاق').click();
+    // Void it with a reason: it stays listed as cancelled.
+    await page.getByRole('button', { name: 'الدفعات والسندات' }).first().click();
+    await page.getByRole('button', { name: 'إلغاء السند' }).first().click();
+    await page.getByPlaceholder(/سُجّلت مرتين/).fill('تجربة');
+    await page.getByRole('button', { name: 'إلغاء السند' }).last().click();
+    await expect(toast(page, /أُلغي السند/)).toBeVisible();
+    // Account statement of an organization.
+    await page.getByRole('button', { name: 'كشف حساب الجهة' }).first().click();
+    await expect(page.getByRole('heading', { name: 'كشف حساب' })).toBeVisible();
+    await expect(page.getByText('مجموع الفواتير')).toBeVisible();
     expect(errors).toEqual([]);
   });
 

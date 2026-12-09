@@ -79,6 +79,8 @@ select tests.eq((select count(*) from public.students where organization_id = (s
   1::bigint, 'محمد: لا يرى طلاب الشعب غير المسندة إليه');
 select tests.eq((select count(*) from public.invoices), 2::bigint, 'محمد: يرى فواتير جهته فقط، لا فواتير المدرسة');
 select tests.eq((select count(*) from public.subscriptions), 1::bigint, 'محمد: لا يرى اشتراك المدرسة');
+select tests.eq(public.org_account_statement(tests.org('individual_teacher')) ? 'entries', true, 'محمد: يرى كشف حساب جهته');
+select tests.throws($$select public.org_account_statement(tests.org('school'))$$, 'محمد: لا يرى كشف حساب المدرسة');
 select tests.eq((select count(*) from public.tuition_charges), 8::bigint, 'محمد: يرى رسوم طلابه');
 select tests.eq((select count(*) from public.platform_admins), 0::bigint, 'محمد: ليس مدير منصة');
 select tests.eq(public.is_platform_admin(), false, 'محمد: is_platform_admin = false');
@@ -161,6 +163,7 @@ select tests.eq((select count(*) from public.groups), 2::bigint, 'أحمد حل�
 select tests.eq((select count(*) from public.students), 2::bigint, 'أحمد حلس: يرى طلاب شعبتيه فقط');
 select tests.eq((select count(*) from public.invoices), 0::bigint, 'أحمد حلس: لا يرى الفواتير');
 select tests.eq((select count(*) from public.subscriptions), 0::bigint, 'أحمد حلس: لا يرى الاشتراك');
+select tests.throws($$select public.org_account_statement(tests.org('school'))$$, 'أحمد حلس: لا يرى كشف حساب المدرسة');
 select tests.eq((select count(*) from public.tuition_charges), 0::bigint, 'أحمد حلس: لا يرى الرسوم');
 select tests.eq((public.dashboard_summary(tests.org('school'))->>'groupsCount')::int, 2, 'أحمد حلس: لوحة التحكم تعدّ شعبتيه فقط');
 select tests.eq(public.dashboard_summary(tests.org('school'))->'tuition', 'null'::jsonb, 'أحمد حلس: لوحة التحكم بلا رسوم');
@@ -302,6 +305,30 @@ select tests.eq((select status::text from public.invoices where notes = 'فات�
 select public.admin_record_payment((select id from public.invoices where notes = 'فاتورة يدوية'), 60, 'e_wallet', 'W-1', null);
 select tests.eq((select status::text from public.invoices where notes = 'فاتورة يدوية'), 'paid', 'دفعة كاملة: الفاتورة مدفوعة');
 select tests.eq((select paid_at is not null from public.invoices where notes = 'فاتورة يدوية'), true, 'دفعة كاملة: وقت الدفع محفوظ');
+-- سندات القبض: رقم متسلسل والمتبقي بعد كل دفعة.
+select tests.eq((select string_agg(balance_after::text, ',' order by voucher_no) from public.payment_receipts
+                  where invoice_id = (select id from public.invoices where notes = 'فاتورة يدوية')), '60.00,0.00', 'سند القبض: المتبقي بعد كل دفعة');
+select tests.eq((select max(voucher_no) - min(voucher_no) from public.payment_receipts
+                  where invoice_id = (select id from public.invoices where notes = 'فاتورة يدوية')), 1::bigint, 'سند القبض: أرقام متتالية');
+select tests.throws($$select public.admin_record_payment((select id from public.invoices where notes = 'فاتورة يدوية'), 1, 'cash')$$, 'دفعة أكبر من المتبقي: مرفوضة');
+delete from public.payment_receipts where amount = 40 and recorded_by_admin;
+select tests.eq((select count(*) from public.payment_receipts where amount = 40 and recorded_by_admin), 1::bigint, 'سند القبض: لا يُحذف');
+select tests.throws($$update public.payment_receipts set status = 'pending' where amount = 40 and recorded_by_admin$$, 'سند القبض: لا تتغير حالته');
+select tests.throws($$select public.admin_void_payment((select id from public.payment_receipts where amount = 40 and recorded_by_admin), ' ')$$, 'إلغاء السند: يحتاج سبباً');
+select public.admin_void_payment((select id from public.payment_receipts where amount = 40 and recorded_by_admin), 'سُجّلت خطأً');
+select tests.eq((select status::text from public.invoices where notes = 'فاتورة يدوية'), 'issued', 'إلغاء السند: الفاتورة عادت مستحقة');
+select tests.eq((public.org_account_statement(tests.org('individual_teacher')) ->> 'balance')::numeric
+                = (select sum(amount) from public.invoices where organization_id = tests.org('individual_teacher') and status <> 'void')
+                  - (select coalesce(sum(amount), 0) from public.payment_receipts where organization_id = tests.org('individual_teacher') and status = 'confirmed'),
+                true, 'كشف الحساب: الرصيد = الفواتير − الدفعات');
+reset role;
+select tests.eq((select count(*) from public.notifications where kind = 'payment_received'
+                  and user_id = (select user_id from public.memberships where organization_id = tests.org('individual_teacher') and role = 'owner' limit 1)) >= 2,
+                true, 'سند القبض: إشعار لمالك الجهة');
+set local role authenticated;
+select public.admin_record_payment((select id from public.invoices where notes = 'فاتورة يدوية'), 40, 'cash', null, null, current_date - 3);
+select tests.eq((select paid_on from public.payment_receipts where amount = 40 and status = 'confirmed'
+                  and invoice_id = (select id from public.invoices where notes = 'فاتورة يدوية')), current_date - 3, 'تسجيل دفعة بتاريخ سابق');
 update public.invoices set status = 'overdue' where notes = 'فاتورة يدوية';
 select tests.eq((select paid_at is null from public.invoices where notes = 'فاتورة يدوية'), true, 'تغيير الحالة يدوياً: يزيل وقت الدفع');
 -- إضافة جهة من المدير بمالك ليس له حساب: دعوة مالك
@@ -645,7 +672,7 @@ select tests.eq((select count(*) from public.notifications where pushed_at is nu
 -- تذكرة دعم: رسالة المستخدم لطاقم الدعم، ورد الدعم لصاحب التذكرة
 select tests.login('+970590000002');
 set local role authenticated;
-select tests.eq((select count(*) from public.notifications), 0::bigint, 'الإشعارات: لا يرى إشعارات غيره');
+select tests.eq((select count(*) from public.notifications where user_id <> auth.uid()), 0::bigint, 'الإشعارات: لا يرى إشعارات غيره');
 insert into public.support_tickets (organization_id, subject) values (tests.org('school'), 'تذكرة تجربة الإشعارات');
 insert into public.support_messages (ticket_id, body) select id, 'مرحبا' from public.support_tickets where subject = 'تذكرة تجربة الإشعارات';
 select tests.throws($q$insert into public.notifications (user_id, kind, title, dedupe_key) values (auth.uid(), 'x', 'x', 'x')$q$, 'الإشعارات: المستخدم لا ينشئ إشعاراً');

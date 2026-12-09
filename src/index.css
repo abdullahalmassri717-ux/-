@@ -59,3 +59,8 @@
   .print-portal .print-sheet { max-width: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; }
   .print-portal .print-sheet + .print-sheet { break-before: page; page-break-before: always; }
 }
+/* Inside a PDF made in the browser (pagesToPdf): hide what print hides. */
+.pdf-clone .print\:hidden { display: none !important; }
+/* One-page sheets (invoice, receipt voucher, statement) drawn into a PDF. */
+.pdf-sheet { width: 680px !important; max-width: none !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; border: none !important; }
+.pdf-sheet .print\:hidden { display: none !important; }
