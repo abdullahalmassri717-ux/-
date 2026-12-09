@@ -82,6 +82,20 @@ const loadImage = (src: string) =>
     img.src = src;
   });
 
+/** An SVG image can't load files, so pictures (like the logo) become data: URLs. */
+async function inlineImages(root: HTMLElement): Promise<void> {
+  const imgs = Array.from(root.querySelectorAll('img')).filter((i) => i.getAttribute('src') && !i.getAttribute('src')!.startsWith('data:'));
+  await Promise.all(
+    imgs.map(async (img) => {
+      try {
+        img.setAttribute('src', await toDataUrl(await (await fetch(img.src || img.getAttribute('src')!)).blob()));
+      } catch {
+        img.remove();
+      }
+    }),
+  );
+}
+
 const nextFrame = () => new Promise((r) => setTimeout(r, 0));
 
 /** Draws one element (which must be laid out, not display:none) as a JPEG. */
@@ -99,7 +113,11 @@ async function elementToJpeg(el: HTMLElement, css: string, scale: number): Promi
   const style = document.createElement('style');
   style.textContent = css;
   wrap.appendChild(style);
-  wrap.appendChild(el.cloneNode(true));
+  // .pdf-clone lets the page CSS hide buttons (print:hidden) in the file too.
+  wrap.className = 'pdf-clone';
+  const clone = el.cloneNode(true) as HTMLElement;
+  await inlineImages(clone);
+  wrap.appendChild(clone);
   const xhtml = new XMLSerializer().serializeToString(wrap);
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +

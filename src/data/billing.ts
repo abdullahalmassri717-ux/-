@@ -43,6 +43,130 @@ export interface InvoiceRow {
   notes: string;
   /** Latest receipt the owner uploaded for this invoice. */
   receipt: { status: 'pending' | 'confirmed' | 'rejected'; note: string | null } | null;
+  /** Every payment on this invoice, newest first (confirmed ones carry a receipt voucher). */
+  payments: PaymentVoucher[];
+}
+
+/** One payment on an invoice. A confirmed payment has a numbered receipt voucher (سند قبض). */
+export interface PaymentVoucher {
+  id: string;
+  voucherNo: number | null;
+  /** Day the money was received. */
+  paidOn: string | null;
+  amount: number;
+  method: string;
+  reference: string;
+  status: 'pending' | 'confirmed' | 'rejected';
+  note: string;
+  createdAt: string;
+  /** Left to pay on the invoice right after this payment. */
+  balanceAfter: number | null;
+  /** Left to pay on the whole account right after this payment. */
+  accountBalanceAfter: number | null;
+  voidedAt: string | null;
+  voidReason: string;
+  invoiceId: string;
+  invoiceNumber: string;
+  invoiceAmount: number;
+  orgName: string;
+}
+
+export const METHOD_TEXT: Record<string, string> = { bank_transfer: 'حوالة بنكية', e_wallet: 'محفظة إلكترونية', cash: 'نقداً', other: 'أخرى' };
+
+/** Columns of payment_receipts that make a PaymentVoucher (with the invoice). */
+export const VOUCHER_COLS =
+  'id, invoice_id, organization_id, method, amount, reference, status, review_note, created_at, voucher_no, paid_on, balance_after, account_balance_after, voided_at, void_reason';
+
+type VoucherDb = {
+  id: string; invoice_id: string; method: string; amount: number; reference: string | null; status: PaymentVoucher['status'];
+  review_note: string | null; created_at: string; voucher_no: number | null; paid_on: string | null; balance_after: number | null;
+  account_balance_after: number | null; voided_at: string | null; void_reason: string | null;
+};
+export function toVoucher(r: VoucherDb, inv: { number: string; amount: number }, orgName: string): PaymentVoucher {
+  const num = (v: number | null) => (v === null || v === undefined ? null : Number(v));
+  return {
+    id: r.id,
+    voucherNo: num(r.voucher_no),
+    paidOn: r.paid_on,
+    amount: Number(r.amount),
+    method: r.method,
+    reference: r.reference ?? '',
+    status: r.status,
+    note: r.review_note ?? '',
+    createdAt: r.created_at,
+    balanceAfter: num(r.balance_after),
+    accountBalanceAfter: num(r.account_balance_after),
+    voidedAt: r.voided_at,
+    voidReason: r.void_reason ?? '',
+    invoiceId: r.invoice_id,
+    invoiceNumber: inv.number,
+    invoiceAmount: Number(inv.amount),
+    orgName,
+  };
+}
+
+/** Account statement (كشف حساب): invoices owed, payments made, and what is left after each. */
+export interface StatementEntry {
+  date: string;
+  kind: 'invoice' | 'payment';
+  invoiceNumber: string;
+  voucherNo: number | null;
+  debit: number;
+  credit: number;
+  balance: number;
+  note: string;
+  periodStart: string | null;
+  periodEnd: string | null;
+  method: string | null;
+}
+export interface AccountStatement {
+  orgName: string;
+  invoiced: number;
+  paid: number;
+  /** Left to pay (negative = credit in the organization's favour). */
+  balance: number;
+  entries: StatementEntry[];
+}
+export function toStatement(raw: unknown): AccountStatement {
+  const v = (raw ?? {}) as Record<string, unknown>;
+  const entries = (Array.isArray(v.entries) ? v.entries : []) as Record<string, unknown>[];
+  return {
+    orgName: String(v.org_name ?? ''),
+    invoiced: Number(v.invoiced ?? 0),
+    paid: Number(v.paid ?? 0),
+    balance: Number(v.balance ?? 0),
+    entries: entries.map((e) => ({
+      date: String(e.date ?? ''),
+      kind: e.kind === 'payment' ? 'payment' : 'invoice',
+      invoiceNumber: String(e.invoice_number ?? ''),
+      voucherNo: e.voucher_no === null || e.voucher_no === undefined ? null : Number(e.voucher_no),
+      debit: Number(e.debit ?? 0),
+      credit: Number(e.credit ?? 0),
+      balance: Number(e.balance ?? 0),
+      note: String(e.note ?? ''),
+      periodStart: (e.period_start as string) ?? null,
+      periodEnd: (e.period_end as string) ?? null,
+      method: (e.method as string) ?? null,
+    })),
+  };
+}
+
+/** Builds a statement from invoices with their payments (demo mode). */
+export function statementFrom(orgName: string, invoices: { number: string; amount: number; status: string; createdAt: string; notes: string; periodStart: string; periodEnd: string; payments: PaymentVoucher[] }[]): AccountStatement {
+  const moves: (StatementEntry & { ord: number })[] = [];
+  for (const i of invoices) {
+    if (i.status === 'void') continue;
+    moves.push({ date: i.createdAt.slice(0, 10), kind: 'invoice', invoiceNumber: i.number, voucherNo: null, debit: i.amount, credit: 0, balance: 0, note: i.notes, periodStart: i.periodStart, periodEnd: i.periodEnd, method: null, ord: 0 });
+    for (const p of i.payments)
+      if (p.status === 'confirmed')
+        moves.push({ date: p.paidOn ?? p.createdAt.slice(0, 10), kind: 'payment', invoiceNumber: i.number, voucherNo: p.voucherNo, debit: 0, credit: p.amount, balance: 0, note: p.reference, periodStart: null, periodEnd: null, method: p.method, ord: 1 });
+  }
+  moves.sort((a, b) => a.date.localeCompare(b.date) || a.ord - b.ord);
+  let run = 0;
+  const entries = moves.map(({ ord: _ord, ...m }) => ({ ...m, balance: (run += m.debit - m.credit) }));
+  const invoiced = entries.reduce((n, e) => n + e.debit, 0);
+  const paid = entries.reduce((n, e) => n + e.credit, 0);
+  return { orgName, invoiced, paid, balance: invoiced - paid, entries };
 }
 
 /** A bank account or e-wallet the platform accepts transfers on (from settings). */
@@ -54,7 +178,7 @@ export interface PaymentAccount {
 }
 
 export interface BillingSummary {
-  currency: { code: string; symbol: string };
+  currency: { code: string; symbol: string; name?: string };
   plan: PlanInfo | null;
   subscriptionStatus: 'trial' | 'active' | 'past_due' | 'canceled' | null;
   trialEndsOn: string | null;
@@ -111,6 +235,8 @@ export interface TuitionPayment {
 
 export interface BillingStore {
   getBilling(): Promise<BillingSummary>;
+  /** Account statement of the active organization (owner only). */
+  getStatement(): Promise<AccountStatement>;
   uploadPaymentReceipt(invoiceId: string, input: ReceiptUpload): Promise<void>;
   /** Pause a monthly subscription (e.g. vacation months). from null = today, until null = until resumed. */
   pauseSubscription(from: string | null, until: string | null): Promise<void>;
@@ -197,7 +323,7 @@ export function createSupabaseBilling(db: SupabaseClient, orgId: string): Billin
           .maybeSingle(),
         db
           .from('invoices')
-          .select('*, payment_receipts(status, review_note, created_at, amount)')
+          .select(`*, organizations(name), payment_receipts(${VOUCHER_COLS})`)
           .eq('organization_id', orgId)
           .order('period_start', { ascending: false }),
         db.from('students').select('id', { count: 'exact', head: true }).eq('organization_id', orgId).eq('status', 'active'),
@@ -236,10 +362,11 @@ export function createSupabaseBilling(db: SupabaseClient, orgId: string): Billin
         id: string; number: string; period_start: string; period_end: string; installment_no: number; active_students: number;
         price_per_student: number; amount: number; status: InvoiceStatus; due_on: string | null; paid_at: string | null;
         pricing_model?: PricingModel | null; units?: number | null; notes?: string | null;
-        payment_receipts: { status: 'pending' | 'confirmed' | 'rejected'; review_note: string | null; created_at: string; amount: number }[];
+        payment_receipts: VoucherDb[];
+        organizations: { name: string } | { name: string }[] | null;
       };
       return {
-        currency: { code: cur?.code ?? PLATFORM_CONFIG.currencyCode, symbol: cur?.symbol ?? PLATFORM_CONFIG.currencySymbol },
+        currency: { code: cur?.code ?? PLATFORM_CONFIG.currencyCode, symbol: cur?.symbol ?? PLATFORM_CONFIG.currencySymbol, name: (cur as { name?: string } | undefined)?.name },
         plan,
         subscriptionStatus: s?.status ?? null,
         trialEndsOn: s?.trial_ends_on ?? null,
@@ -267,9 +394,18 @@ export function createSupabaseBilling(db: SupabaseClient, orgId: string): Billin
             paidAmount: (i.payment_receipts ?? []).filter((r) => r.status === 'confirmed').reduce((n, r) => n + Number(r.amount ?? 0), 0),
             notes: i.notes ?? '',
             receipt: latest ? { status: latest.status, note: latest.review_note } : null,
+            payments: [...(i.payment_receipts ?? [])]
+              .sort((a, b) => b.created_at.localeCompare(a.created_at))
+              .map((r) => toVoucher(r, i, (Array.isArray(i.organizations) ? i.organizations[0] : i.organizations)?.name ?? '')),
           };
         }),
       };
+    },
+
+    async getStatement() {
+      const { data, error } = await db.rpc('org_account_statement', { p_org: orgId });
+      if (error) fail(error, 'تعذّر تحميل كشف الحساب.');
+      return toStatement(data);
     },
 
     async pauseSubscription(from, until) {
@@ -491,8 +627,23 @@ export function createDemoBilling(): BillingStore {
       paidAmount: back === 1 ? 0 : periodDue(plan, n),
       notes: '',
       receipt: back === 1 ? null : { status: 'confirmed', note: null },
+      payments: [],
     };
   });
+  // Demo: older invoices fully paid, the latest half paid (a partial payment).
+  let voucherNo = 0;
+  for (const inv of [...invoices].reverse()) {
+    const paid = inv.status === 'paid' ? inv.amount : Math.round(inv.amount / 2);
+    if (!paid) continue;
+    inv.paidAmount = paid;
+    inv.payments = [
+      {
+        id: `pv${inv.id}`, voucherNo: ++voucherNo, paidOn: inv.periodStart, amount: paid, method: 'cash', reference: '', status: 'confirmed', note: '',
+        createdAt: `${inv.periodStart}T10:00:00`, balanceAfter: inv.amount - paid, accountBalanceAfter: inv.amount - paid, voidedAt: null, voidReason: '',
+        invoiceId: inv.id, invoiceNumber: inv.number, invoiceAmount: inv.amount, orgName: 'مركز تجريبي',
+      },
+    ];
+  }
   const wait = <T,>(v: T) => new Promise<T>((r) => setTimeout(() => r(v), 120));
   let pause: SubscriptionPause | null = null;
   const today = () => new Date().toISOString().slice(0, 10);
@@ -507,7 +658,7 @@ export function createDemoBilling(): BillingStore {
         activeStudents: MOCK_STUDENTS.length,
         estimatedDue: pause?.active ? 0 : periodDue(plan, MOCK_STUDENTS.length),
         estimatedUnits: MOCK_STUDENTS.length,
-        invoices: invoices.map((i) => ({ ...i })),
+        invoices: invoices.map((i) => ({ ...i, payments: i.payments.map((p) => ({ ...p })) })),
         paymentAccounts: [
           { title: 'حساب بنكي (تجريبي)', holder: 'يُضاف من إعدادات المنصة', number: '—' },
           { title: 'محفظة إلكترونية (تجريبي)', number: '—', note: 'اكتب اسمك في ملاحظة التحويل.' },
@@ -525,6 +676,9 @@ export function createDemoBilling(): BillingStore {
     async resumeSubscription() {
       pause = null;
       await wait(null);
+    },
+    async getStatement() {
+      return wait(statementFrom('مركز تجريبي', invoices.map((i) => ({ ...i, createdAt: `${i.periodStart}T09:00:00` }))));
     },
     async uploadPaymentReceipt(invoiceId) {
       const inv = invoices.find((i) => i.id === invoiceId);
