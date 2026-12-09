@@ -778,13 +778,13 @@ export const GroupsStudentsPage: React.FC<GroupsStudentsPageProps> = ({
               <CheckSquare className="w-4 h-4 text-[#1E3A5F]" /> تحديد عدة طلاب
             </button>
           )}
-          <button
+          {!selectMode && <button
             onClick={() => setShowCodes(true)}
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-[#1E3A5F] font-bold cursor-pointer"
           >
             <KeyRound className="w-4 h-4" />
-            {selectMode && selectedIds.length ? `رموز المحدَّدين (${selectedIds.length})` : 'رموز الطلاب للتسليم'}
-          </button>
+            رموز الطلاب للتسليم
+          </button>}
         </div>
       )}
 
@@ -1788,7 +1788,7 @@ export const GroupsStudentsPage: React.FC<GroupsStudentsPageProps> = ({
       )}
       {showCodes && (
         <StudentCodesModal
-          students={selectMode && selectedIds.length ? filteredStudents.filter((st) => selectedIds.includes(st.id)) : filteredStudents}
+          students={filteredStudents}
           orgName={org.name}
           groupLabel={groupsLabel}
           title={currentGroupObj ? currentGroupObj.name.split('(')[0].trim() : searchQuery ? 'نتيجة البحث' : 'كل الطلاب'}
