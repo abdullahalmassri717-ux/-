@@ -73,21 +73,29 @@ export async function submitPaper(code: string, studentCode: string, pages: Link
   });
 }
 
-/** «نسيت رمزي؟»: the student's name + a phone the teacher saved -> their own code. */
-export async function findMyCode(code: string, name: string, phone: string): Promise<{ studentCode: string; firstName: string }> {
+// Demo mode: which students already saw their code by name (first time only).
+const DEMO_KNOWN = 'daqa.demo.codeKnown';
+const demoKnown = {
+  has: (id: string) => (sessionStorage.getItem(DEMO_KNOWN) ?? '').split(',').includes(id),
+  add: (id: string) => sessionStorage.setItem(DEMO_KNOWN, `${sessionStorage.getItem(DEMO_KNOWN) ?? ''},${id}`),
+};
+
+/** «نسيت رمزي؟»: the student's full name -> their own code, the first time only. */
+export async function findMyCode(code: string, name: string): Promise<{ studentCode: string; firstName: string }> {
   if (!isSupabaseConfigured) {
     await new Promise((r) => setTimeout(r, 600));
-    const roster = MOCK_STUDENTS.map((s) => ({
-      id: s.id, full_name: s.name, student_code: s.studentCode, parent_phone: s.parentPhone || null, student_phone: null,
-    }));
-    const st = findStudent(roster, name, phone);
-    if (!st) throw new LinkError('لم نجد طالباً بهذا الاسم وهذا الرقم. جرّب رقم جوال آخر مسجّلاً عند المدرّس (رقمك أو رقم أحد والديك)، أو اطلب رمزك من المدرّس.');
+    if (name.trim().split(/\s+/).length < 2) throw new LinkError('اكتب اسمك الأول واسم العائلة.');
+    const roster = MOCK_STUDENTS.map((s) => ({ id: s.id, full_name: s.name, student_code: s.studentCode }));
+    const st = findStudent(roster, name);
+    if (!st) throw new LinkError('لم نجد اسمك. اكتبه كما هو عند المدرّس (اسمك واسم أبيك واسم العائلة)، أو اطلب رمزك من المدرّس.');
+    if (demoKnown.has(st.id)) throw new LinkError('رمزك ظهر لك من قبل. اكتبه من حفظك أو من رسالة التقرير، أو اطلبه من المدرّس.');
+    demoKnown.add(st.id);
     return { studentCode: st.student_code, firstName: st.full_name.split(' ')[0] };
   }
   return call<{ studentCode: string; firstName: string }>(endpoint(), {
     method: 'POST',
     headers: headers(),
-    body: JSON.stringify({ code, action: 'find', name, phone }),
+    body: JSON.stringify({ code, action: 'find', name }),
   });
 }
 

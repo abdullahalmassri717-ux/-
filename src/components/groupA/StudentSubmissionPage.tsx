@@ -47,19 +47,18 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
   const [firstName, setFirstName] = useState('');
   const [savedOffline, setSavedOffline] = useState(false);
   const cameraRef = useRef<HTMLInputElement>(null);
-  // «نسيت رمزي؟»: name + a phone the teacher saved shows the student's own code.
+  // «نسيت رمزي؟»: the student's full name shows their own code.
   const [findOpen, setFindOpen] = useState(false);
   const [findName, setFindName] = useState('');
-  const [findPhone, setFindPhone] = useState('');
   const [finding, setFinding] = useState(false);
   const [findError, setFindError] = useState<string | null>(null);
   const [foundCode, setFoundCode] = useState<{ studentCode: string; firstName: string } | null>(null);
   const lookUpCode = async () => {
-    if (!findName.trim() || !findPhone.trim()) return setFindError('اكتب اسمك ورقم الجوال.');
+    if (findName.trim().split(/\s+/).length < 2) return setFindError('اكتب اسمك الأول واسم العائلة.');
     setFinding(true);
     setFindError(null);
     try {
-      const r = await findMyCode(linkCode, findName, findPhone);
+      const r = await findMyCode(linkCode, findName);
       setFoundCode(r);
       setStudentCodeInput(r.studentCode);
       setFindOpen(false);
@@ -315,7 +314,7 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
               <div className="text-xs font-bold text-emerald-900">أهلاً {foundCode.firstName}، هذا رمزك:</div>
               <div dir="ltr" className="font-mono font-black text-3xl text-[#1E3A5F] tracking-[0.3em] tabular-nums">{foundCode.studentCode}</div>
               <div className="text-[11px] text-emerald-900 leading-relaxed">
-                احفظه: صوّر الشاشة أو اكتبه على دفترك. ستحتاجه في كل واجب وامتحان، وهو نفسه في كل المواد. لا تعطه لأحد.
+                احفظه الآن: صوّر الشاشة أو اكتبه على دفترك. لن يظهر لك هنا مرة أخرى، وستحتاجه في كل واجب وامتحان. لا تعطه لأحد.
               </div>
             </div>
           )}
@@ -330,25 +329,15 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
               <div className="text-xs font-bold text-slate-800">اعرف رمزك</div>
               <p className="text-[11px] text-slate-500">
-                اكتب اسمك ورقم جوال مسجّل عند المدرّس (رقمك أو رقم أحد والديك).
+                اكتب اسمك الثلاثي كما هو عند المدرّس. يظهر رمزك هنا مرة واحدة فقط.
               </p>
               <input
                 type="text"
                 autoComplete="name"
                 value={findName}
                 onChange={(e) => setFindName(e.target.value)}
-                placeholder="اسمك (الاسم الأول والعائلة)"
+                placeholder="اسمك الثلاثي، مثل: أحمد محمود المصري"
                 className="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-base focus:border-[#1E3A5F] focus:outline-none"
-              />
-              <input
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel"
-                value={findPhone}
-                onChange={(e) => setFindPhone(e.target.value)}
-                placeholder="رقم الجوال، مثل 0599123456"
-                dir="ltr"
-                className="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-base text-right focus:border-[#1E3A5F] focus:outline-none"
               />
               {findError && <p className="text-[11px] text-red-700 font-semibold">{findError}</p>}
               <div className="flex gap-2">

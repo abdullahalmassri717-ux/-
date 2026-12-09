@@ -293,6 +293,7 @@ export function createDemoStore(): DataStore {
         if (input.parentPhone !== undefined) st.parentPhone = input.parentPhone;
         if (input.studentPhone !== undefined) st.studentPhone = input.studentPhone;
         if (input.parentApproval !== undefined) st.parentApproval = input.parentApproval;
+        if (input.allowCodeByName) st.codeKnown = false;
         if (input.moodle !== undefined) st.moodle = input.moodle?.value.trim() ? { ...input.moodle, value: input.moodle.value.trim() } : null;
         if (input.groupId !== undefined) await this.setStudentGroups(id, input.groupId ? [input.groupId] : []);
       }

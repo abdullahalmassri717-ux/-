@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { KeyRound, Loader2, MessageCircle, Printer, Share2, X } from 'lucide-react';
 import type { StudentRow } from '../../data/types';
+import { useData, errorMessage } from '../../data/DataContext';
 import { notify } from '../../lib/notify';
 import { toInternationalPhone } from '../../lib/phone';
 import { isAppleMobile, pagesToPdf, sharePdf } from '../../lib/pagesToPdf';
@@ -59,6 +60,18 @@ export const StudentCodesModal: React.FC<{
   const [busy, setBusy] = useState<{ done: number; total: number } | null>(null);
   const [pdfReady, setPdfReady] = useState<{ blob: Blob; name: string } | null>(null);
   const [sent, setSent] = useState<string[]>([]);
+  // «نسيت رمزي؟» on the link works once per student; the teacher can allow it again.
+  const store = useData();
+  const [reopened, setReopened] = useState<string[]>([]);
+  const allowAgain = async (st: StudentRow) => {
+    try {
+      await store.updateStudent(st.id, { allowCodeByName: true });
+      setReopened((r) => [...r, st.id]);
+      notify(`يقدر ${st.name.split(' ')[0]} يعرف رمزه باسمه من الرابط مرة ثانية.`, 'success');
+    } catch (e) {
+      notify(errorMessage(e, 'تعذّر الحفظ. حاول مرة أخرى.'), 'warning');
+    }
+  };
 
   const pages = useMemo(() => {
     const out: StudentRow[][] = [];
@@ -124,7 +137,7 @@ export const StudentCodesModal: React.FC<{
         <p className="text-xs text-slate-700 leading-relaxed bg-blue-50 border border-blue-200 rounded-xl p-3">
           لما يفتح الطالب رابط الواجب، بيكتب رمزه الخاص (4 أرقام) بدل اسمه. أعطِ كل طالب رمزه مرة وحدة، وبيضل نفس الرمز لكل الواجبات والمواد.
           كل طالب بيوصله رمزه هو فقط.
-          وإذا نسي رمزه، بيقدر يعرفه من الرابط نفسه: بيكتب اسمه ورقم جوال مسجّل عندك (رقمه أو رقم أهله). الطالب اللي ما إله رقم مسجّل بياخد رمزه منك.
+          وأول مرة بيقدر الطالب يعرف رمزه من الرابط نفسه بكتابة اسمه الكامل. بعد هيك لازم يستخدم الرمز، وإذا نسيه بتسمحله مرة ثانية من هون.
         </p>
 
         {/* Way 1: printed cards */}
@@ -176,6 +189,14 @@ export const StudentCodesModal: React.FC<{
                       رمز: <span className="font-mono tabular-nums">{st.studentCode}</span>
                       {groupLabel(st) ? ` · ${groupLabel(st)}` : ''}
                     </div>
+                    {st.codeKnown && !reopened.includes(st.id) && (
+                      <div className="text-[10px] text-emerald-700">
+                        عرف رمزه ✓{' '}
+                        <button type="button" onClick={() => void allowAgain(st)} className="underline font-bold text-[#1E3A5F] cursor-pointer">
+                          نسيه؟ اسمح له يعرفه باسمه مرة ثانية
+                        </button>
+                      </div>
+                    )}
                   </div>
                   {link ? (
                     <a

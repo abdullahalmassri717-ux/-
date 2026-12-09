@@ -4,8 +4,9 @@
 //                                      Never returns the list of students (minors).
 // POST { code, studentCode, pages } -> checks the student's private 4-digit code,
 //                                      stores the photos privately, starts grading.
-// POST { code, action:'find', name, phone } -> «نسيت رمزي؟»: the student's own code,
-//                                      only when the phone is one the teacher saved.
+// POST { code, action:'find', name } -> «نسيت رمزي؟»: the student's own code,
+//                                      when exactly one student has that full name,
+//                                      the first time only (students.code_known_at).
 //
 // Guessing codes is limited: 5 wrong codes from one device in 15 minutes blocks it.
 // If many wrong codes reach one exam link from many devices (someone switching
@@ -15,7 +16,7 @@
 import { adminClient, corsHeaders, env, json, runInBackground } from '../_shared/http.ts';
 import { gradeSubmission } from '../_shared/gradeSubmission.ts';
 import { billingLock } from '../_shared/billingLock.ts';
-import { findStudent, phoneKey, type RosterStudent } from '../_shared/studentLookup.ts';
+import { findStudent, type RosterStudent } from '../_shared/studentLookup.ts';
 import { closedMessage, linkState, OFFLINE_GRACE_MINUTES, type SubmissionWindow } from '../_shared/submissionWindow.ts';
 
 const MAX_PAGES = 6;
@@ -104,7 +105,7 @@ Deno.serve(async (req) => {
 
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
 
-  let body: { code?: string; action?: string; name?: string; phone?: string; studentCode?: string; pages?: { data: string; mediaType: string }[]; savedAt?: string };
+  let body: { code?: string; action?: string; name?: string; studentCode?: string; pages?: { data: string; mediaType: string }[]; savedAt?: string };
   try {
     body = await req.json();
   } catch {
@@ -133,12 +134,13 @@ Deno.serve(async (req) => {
     return json({ error: `محاولات كثيرة. انتظر ${WINDOW_MINUTES} دقيقة ثم حاول مرة أخرى.` }, 429);
   }
 
-  // «نسيت رمزي؟»: name + a phone the teacher saved -> the student's own code.
-  // A failed try counts like a wrong code, so the same limit stops guessing.
+  // «نسيت رمزي؟»: the student's full name -> their own code, the FIRST time
+  // only (students.code_known_at; the teacher can allow it again). A failed try
+  // counts like a wrong code, so the same limit stops guessing; two students
+  // with the same name must ask the teacher.
   if (body.action === 'find') {
     const name = String(body.name ?? '').slice(0, 80);
-    const phone = String(body.phone ?? '').slice(0, 30);
-    if (!name.trim() || !phoneKey(phone)) return json({ error: 'اكتب اسمك ورقم الجوال المسجّل عند المدرّس.' }, 400);
+    if (name.trim().split(/\s+/).length < 2) return json({ error: 'اكتب اسمك الأول واسم العائلة.' }, 400);
     // The students of this link's group, and of the same exam in other sections.
     let q = admin
       .from('assessments')
@@ -152,15 +154,29 @@ Deno.serve(async (req) => {
     const groupIds = [...new Set([a.group_id, ...(copies ?? []).map((c) => c.group_id)])].filter(Boolean);
     const { data: roster } = await admin
       .from('students')
-      .select('id, full_name, student_code, parent_phone, student_phone, group_students!inner(group_id, left_at)')
+      .select('id, full_name, student_code, code_known_at, group_students!inner(group_id, left_at)')
       .eq('organization_id', a.organization_id)
       .eq('status', 'active')
       .in('group_students.group_id', groupIds)
       .is('group_students.left_at', null);
-    const found = findStudent((roster ?? []) as RosterStudent[], name, phone);
+    const found = findStudent((roster ?? []) as (RosterStudent & { code_known_at: string | null })[], name);
     await admin.from('submission_link_attempts').insert({ assessment_id: a.id, client_hash: hash, succeeded: !!found });
+    // Only the first time: after that the student uses their code.
+    if (found?.code_known_at) {
+      return json({ error: 'رمزك ظهر لك من قبل. اكتبه من حفظك أو من رسالة التقرير، أو اطلبه من المدرّس.', known: true }, 403);
+    }
+    if (found) {
+      // Only if still unknown, so two taps at once can't both show it.
+      const { data: marked } = await admin
+        .from('students')
+        .update({ code_known_at: new Date().toISOString() })
+        .eq('id', found.id)
+        .is('code_known_at', null)
+        .select('id');
+      if (!marked?.length) return json({ error: 'رمزك ظهر لك من قبل. اكتبه من حفظك أو من رسالة التقرير، أو اطلبه من المدرّس.', known: true }, 403);
+    }
     if (!found) {
-      return json({ error: 'لم نجد طالباً بهذا الاسم وهذا الرقم. جرّب رقم جوال آخر مسجّلاً عند المدرّس (رقمك أو رقم أحد والديك)، أو اطلب رمزك من المدرّس.' }, 404);
+      return json({ error: 'لم نجد اسمك. اكتبه كما هو عند المدرّس (اسمك واسم أبيك واسم العائلة)، أو اطلب رمزك من المدرّس.' }, 404);
     }
     return json({ ok: true, studentCode: found.student_code, firstName: String(found.full_name).split(/\s+/)[0] });
   }
@@ -300,6 +316,9 @@ Deno.serve(async (req) => {
   }
   const { error: pagesError } = await admin.from('submission_pages').insert(rows);
   if (pagesError) return json({ error: 'تعذّر حفظ الصور. حاول مرة أخرى.' }, 500);
+
+  // From now on the student knows their code: no more finding it by name.
+  await admin.from('students').update({ code_known_at: new Date().toISOString() }).eq('id', student.id).is('code_known_at', null);
 
   // Grade right away; the teacher still reviews before any grade reaches the family.
   runInBackground(gradeSubmission(admin, submissionId!, env()));

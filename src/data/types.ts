@@ -28,6 +28,8 @@ export interface StudentRow extends Student {
   moodle?: MoodleLink | null;
   /** False when no approved grade exists yet, so the score and trend mean nothing. */
   hasScore?: boolean;
+  /** The student already knows their code (saw it by name on the link, or sent a paper with it). */
+  codeKnown?: boolean;
 }
 
 export interface NewGroupInput {
@@ -50,6 +52,8 @@ export interface StudentInput {
   parentApproval?: boolean;
   /** null removes the link. */
   moodle?: MoodleLink | null;
+  /** true: the student may find their code by name on the link once more. */
+  allowCodeByName?: boolean;
 }
 
 export interface AssessmentRow extends Exam {
