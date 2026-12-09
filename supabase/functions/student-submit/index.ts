@@ -4,6 +4,8 @@
 //                                      Never returns the list of students (minors).
 // POST { code, studentCode, pages } -> checks the student's private 4-digit code,
 //                                      stores the photos privately, starts grading.
+// POST { code, action:'find', name, phone } -> «نسيت رمزي؟»: the student's own code,
+//                                      only when the phone is one the teacher saved.
 //
 // Guessing codes is limited: 5 wrong codes from one device in 15 minutes blocks it.
 // If many wrong codes reach one exam link from many devices (someone switching
@@ -13,6 +15,7 @@
 import { adminClient, corsHeaders, env, json, runInBackground } from '../_shared/http.ts';
 import { gradeSubmission } from '../_shared/gradeSubmission.ts';
 import { billingLock } from '../_shared/billingLock.ts';
+import { findStudent, phoneKey, type RosterStudent } from '../_shared/studentLookup.ts';
 import { closedMessage, linkState, OFFLINE_GRACE_MINUTES, type SubmissionWindow } from '../_shared/submissionWindow.ts';
 
 const MAX_PAGES = 6;
@@ -101,7 +104,7 @@ Deno.serve(async (req) => {
 
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
 
-  let body: { code?: string; studentCode?: string; pages?: { data: string; mediaType: string }[]; savedAt?: string };
+  let body: { code?: string; action?: string; name?: string; phone?: string; studentCode?: string; pages?: { data: string; mediaType: string }[]; savedAt?: string };
   try {
     body = await req.json();
   } catch {
@@ -110,6 +113,57 @@ Deno.serve(async (req) => {
 
   const a = await findAssessment(String(body.code ?? ''));
   if (!a) return json({ error: 'الرابط غير صحيح أو انتهت صلاحيته.' }, 404);
+
+  const hash = await clientHash(req, a.id);
+  const since = new Date(Date.now() - WINDOW_MINUTES * 60_000).toISOString();
+  const attempts = (succeeded: boolean, thisDevice: boolean) => {
+    let q = admin
+      .from('submission_link_attempts')
+      .select('id', { count: 'exact', head: true })
+      .eq('assessment_id', a.id)
+      .eq('succeeded', succeeded)
+      .gte('created_at', since);
+    if (thisDevice) q = q.eq('client_hash', hash);
+    return q.then(({ count }) => count ?? 0);
+  };
+  const [deviceWrong, linkWrong] = await Promise.all([attempts(false, true), attempts(false, false)]);
+  const tooManyWrong =
+    deviceWrong >= WRONG_CODE_LIMIT || (linkWrong >= LINK_WRONG_CODE_LIMIT && deviceWrong > 0);
+  if (tooManyWrong) {
+    return json({ error: `محاولات كثيرة. انتظر ${WINDOW_MINUTES} دقيقة ثم حاول مرة أخرى.` }, 429);
+  }
+
+  // «نسيت رمزي؟»: name + a phone the teacher saved -> the student's own code.
+  // A failed try counts like a wrong code, so the same limit stops guessing.
+  if (body.action === 'find') {
+    const name = String(body.name ?? '').slice(0, 80);
+    const phone = String(body.phone ?? '').slice(0, 30);
+    if (!name.trim() || !phoneKey(phone)) return json({ error: 'اكتب اسمك ورقم الجوال المسجّل عند المدرّس.' }, 400);
+    // The students of this link's group, and of the same exam in other sections.
+    let q = admin
+      .from('assessments')
+      .select('group_id')
+      .eq('organization_id', a.organization_id)
+      .eq('title', a.title)
+      .eq('kind', a.kind)
+      .eq('submission_mode', 'link');
+    q = a.subject_id ? q.eq('subject_id', a.subject_id) : q.is('subject_id', null);
+    const { data: copies } = await q;
+    const groupIds = [...new Set([a.group_id, ...(copies ?? []).map((c) => c.group_id)])].filter(Boolean);
+    const { data: roster } = await admin
+      .from('students')
+      .select('id, full_name, student_code, parent_phone, student_phone, group_students!inner(group_id, left_at)')
+      .eq('organization_id', a.organization_id)
+      .eq('status', 'active')
+      .in('group_students.group_id', groupIds)
+      .is('group_students.left_at', null);
+    const found = findStudent((roster ?? []) as RosterStudent[], name, phone);
+    await admin.from('submission_link_attempts').insert({ assessment_id: a.id, client_hash: hash, succeeded: !!found });
+    if (!found) {
+      return json({ error: 'لم نجد طالباً بهذا الاسم وهذا الرقم. جرّب رقم جوال آخر مسجّلاً عند المدرّس (رقمك أو رقم أحد والديك)، أو اطلب رمزك من المدرّس.' }, 404);
+    }
+    return json({ ok: true, studentCode: found.student_code, firstName: String(found.full_name).split(/\s+/)[0] });
+  }
   // The time window is checked here on the server, so a closed link cannot be
   // bypassed. One exception: a paper saved on the phone while offline before the
   // closing time may still arrive up to OFFLINE_GRACE_MINUTES late.
@@ -137,25 +191,6 @@ Deno.serve(async (req) => {
   if ((paused ?? 0) > 0) return json({ error: 'التسليم متوقف مؤقتاً عند المدرّس. تواصل معه.' }, 403);
   // Unpaid subscription (the student is not told why; that is between the teacher and the platform).
   if (await billingLock(admin, a.organization_id)) return json({ error: 'التسليم متوقف مؤقتاً عند المدرّس. تواصل معه.' }, 403);
-
-  const hash = await clientHash(req, a.id);
-  const since = new Date(Date.now() - WINDOW_MINUTES * 60_000).toISOString();
-  const attempts = (succeeded: boolean, thisDevice: boolean) => {
-    let q = admin
-      .from('submission_link_attempts')
-      .select('id', { count: 'exact', head: true })
-      .eq('assessment_id', a.id)
-      .eq('succeeded', succeeded)
-      .gte('created_at', since);
-    if (thisDevice) q = q.eq('client_hash', hash);
-    return q.then(({ count }) => count ?? 0);
-  };
-  const [deviceWrong, linkWrong] = await Promise.all([attempts(false, true), attempts(false, false)]);
-  const tooManyWrong =
-    deviceWrong >= WRONG_CODE_LIMIT || (linkWrong >= LINK_WRONG_CODE_LIMIT && deviceWrong > 0);
-  if (tooManyWrong) {
-    return json({ error: `محاولات كثيرة. انتظر ${WINDOW_MINUTES} دقيقة ثم حاول مرة أخرى.` }, 429);
-  }
 
   const studentCode = String(body.studentCode ?? '').replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
   const pages = Array.isArray(body.pages) ? body.pages : [];

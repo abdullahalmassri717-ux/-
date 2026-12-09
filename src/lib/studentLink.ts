@@ -3,6 +3,7 @@
 import { isSupabaseConfigured } from './supabase';
 import { MOCK_EXAMS, MOCK_STUDENTS, MOCK_ENTITIES } from '../mockData';
 import type { LinkState } from '../../supabase/functions/_shared/submissionWindow.ts';
+import { findStudent } from '../../supabase/functions/_shared/studentLookup.ts';
 
 export interface LinkInfo {
   title: string;
@@ -69,6 +70,24 @@ export async function submitPaper(code: string, studentCode: string, pages: Link
     headers: headers(),
     // The server reads each page as { data, mediaType }.
     body: JSON.stringify({ code, studentCode, savedAt, pages: pages.map((p) => ({ data: p.base64, mediaType: p.mediaType })) }),
+  });
+}
+
+/** «نسيت رمزي؟»: the student's name + a phone the teacher saved -> their own code. */
+export async function findMyCode(code: string, name: string, phone: string): Promise<{ studentCode: string; firstName: string }> {
+  if (!isSupabaseConfigured) {
+    await new Promise((r) => setTimeout(r, 600));
+    const roster = MOCK_STUDENTS.map((s) => ({
+      id: s.id, full_name: s.name, student_code: s.studentCode, parent_phone: s.parentPhone || null, student_phone: null,
+    }));
+    const st = findStudent(roster, name, phone);
+    if (!st) throw new LinkError('لم نجد طالباً بهذا الاسم وهذا الرقم. جرّب رقم جوال آخر مسجّلاً عند المدرّس (رقمك أو رقم أحد والديك)، أو اطلب رمزك من المدرّس.');
+    return { studentCode: st.student_code, firstName: st.full_name.split(' ')[0] };
+  }
+  return call<{ studentCode: string; firstName: string }>(endpoint(), {
+    method: 'POST',
+    headers: headers(),
+    body: JSON.stringify({ code, action: 'find', name, phone }),
   });
 }
 
