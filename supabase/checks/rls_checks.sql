@@ -246,8 +246,8 @@ set local role authenticated;
 select tests.eq((select count(*) from public.organizations), 0::bigint, 'مستخدم جديد: لا يرى أي جهة قبل إنشاء جهته');
 select tests.eq((select public.create_organization('أكاديمية تجريبية', 'individual_teacher', 'أ. تجربة')) is not null, true, 'مستخدم جديد: أنشأ جهته');
 select tests.eq((select role::text from public.memberships where user_id = auth.uid()), 'owner', 'مستخدم جديد: صار مالكاً');
-select tests.eq((select status::text from public.organizations where id = (select organization_id from public.memberships where user_id = auth.uid())), 'pending', 'مستخدم جديد: جهته بانتظار موافقة مدير المنصة');
-select tests.eq((select count(*) from public.subscriptions), 0::bigint, 'مستخدم جديد: لا يصل لبيانات جهته قبل الموافقة');
+select tests.eq((select status::text from public.organizations where id = (select organization_id from public.memberships where user_id = auth.uid())), 'active', 'مستخدم جديد: جهته نشطة فوراً بلا موافقة');
+select tests.eq((select count(*) from public.subscriptions), 1::bigint, 'مستخدم جديد: يرى اشتراكه التجريبي مباشرة');
 reset role;
 select tests.eq((select status::text from public.subscriptions where organization_id = (select organization_id from public.memberships where user_id = '22222222-2222-4222-8222-222222222222')), 'trial', 'مستخدم جديد: اشتراك تجريبي تلقائي');
 set local role authenticated;
@@ -762,6 +762,64 @@ select tests.throws($q$select public.save_source_read_chunk((select id from publ
 delete from public.source_read_jobs;
 select tests.eq((select count(*) from public.source_read_jobs), 0::bigint, 'قراءة الكتب: المدرّس يلغي طلبه');
 reset role;
+rollback;
+
+-- ---------------------------------------------------------------- متابعة العملاء (CRM)
+begin;
+-- مسجّل جديد: جهته نشطة فوراً بلا موافقة، ومدير المنصة يصله إشعار.
+insert into auth.users (id, phone) values ('c0000000-0000-4000-8000-000000000001', '+970590000777');
+insert into public.profiles (id, phone) values ('c0000000-0000-4000-8000-000000000001', '+970590000777') on conflict do nothing;
+select tests.login('+970590000777');
+set local role authenticated;
+select public.create_organization('أكاديمية تجربة', 'individual_teacher', 'سامي تجربة');
+select tests.eq((select status::text from public.organizations where name = 'أكاديمية تجربة'), 'active', 'CRM: التسجيل الجديد نشط فوراً بلا موافقة');
+update public.profiles set birth_date = '1990-05-04' where id = auth.uid();
+select tests.eq((select birth_date from public.profiles where id = auth.uid()), '1990-05-04'::date, 'CRM: المدرّس يحفظ تاريخ ميلاده');
+select tests.throws($$update public.profiles set last_seen_at = now() - interval '1 year' where id = auth.uid()$$, 'CRM: لا يزوّر آخر ظهور');
+select public.touch_last_seen();
+select tests.eq((select last_seen_at is not null from public.profiles where id = auth.uid()), true, 'CRM: يُسجَّل آخر ظهور');
+select tests.throws($$select public.admin_crm_overview()$$, 'CRM: المدرّس لا يفتح المتابعة');
+select tests.eq((select count(*) from public.crm_events), 0::bigint, 'CRM: المدرّس لا يرى سجل التواصل');
+select tests.throws($$insert into public.crm_events (user_id, kind, channel) values (auth.uid(), 'note', 'note')$$, 'CRM: المدرّس لا يكتب في السجل');
+reset role;
+select tests.eq((select count(*) from public.notifications where kind = 'crm_new' and body like 'أكاديمية تجربة%' and user_id = tests.uid('+970590000099')), 1::bigint, 'CRM: إشعار «مسجّل جديد» للمدير');
+
+-- المدير العام: يرى الجديد ويحتاج ترحيباً، ثم يسجّل الإرسال فيختفي من «يحتاج ترحيب».
+select tests.login('+970590000099');
+set local role authenticated;
+select tests.eq((select (p ->> 'needs_welcome')::boolean from jsonb_array_elements(public.admin_crm_overview() -> 'people') p
+                  where p ->> 'phone' = '+970590000777'), true, 'CRM: المسجّل الجديد يحتاج ترحيباً');
+select tests.eq((select p ->> 'welcome_kind' from jsonb_array_elements(public.admin_crm_overview() -> 'people') p
+                  where p ->> 'phone' = '+970590000777'), 'welcome_tutor', 'CRM: رسالة ترحيب المدرّس الخصوصي');
+insert into public.crm_events (user_id, kind, channel, body) values (tests.uid('+970590000777'), 'welcome', 'whatsapp', 'أهلاً');
+select tests.eq((select (p ->> 'needs_welcome')::boolean from jsonb_array_elements(public.admin_crm_overview() -> 'people') p
+                  where p ->> 'phone' = '+970590000777'), false, 'CRM: بعد الترحيب يخرج من القائمة');
+select tests.eq(public.admin_crm_phone(tests.uid('+970590000777')), '+970590000777', 'CRM: رقم الشخص للـSMS');
+select tests.eq((select count(*) from jsonb_array_elements(public.admin_crm_overview() -> 'people') p
+                  where p ->> 'phone' = '+970590000099'), 0::bigint, 'CRM: طاقم المنصة ليس في القائمة');
+select public.admin_crm_save_settings(jsonb_build_object('inactive_days', 10, 'trial_soon_days', 2, 'templates', '{}'::jsonb));
+select tests.throws($$select public.admin_crm_save_settings('{"inactive_days": 1, "trial_soon_days": 2, "templates": {}}')$$, 'CRM: أيام الغياب غير منطقية');
+-- المحاسب بلا قسم المتابعة لا يفتحها.
+select public.admin_add_staff('+970590000011', null, 'accountant', array['finance']);
+select public.admin_add_staff('+970590000012', null, 'custom', array['crm']);
+select tests.login('+970590000011');
+select tests.throws($$select public.admin_crm_overview()$$, 'CRM: المحاسب لا يفتح المتابعة');
+select tests.eq((select count(*) from public.crm_events), 0::bigint, 'CRM: المحاسب لا يرى السجل');
+select tests.login('+970590000012');
+select tests.eq(jsonb_typeof(public.admin_crm_overview() -> 'people'), 'array', 'CRM: موظف المتابعة يفتح القسم');
+select tests.eq((select count(*) from public.crm_events), 1::bigint, 'CRM: موظف المتابعة يرى السجل');
+reset role;
+-- غائب طويلاً، وتجربة تنتهي قريباً، وعيد ميلاد اليوم.
+update public.profiles set last_seen_at = now() - interval '40 days', created_at = now() - interval '50 days',
+       birth_date = ((now() at time zone 'Asia/Gaza')::date - interval '30 years')::date
+ where phone = '+970590000777';
+update public.subscriptions set trial_ends_on = (now() at time zone 'Asia/Gaza')::date + 1
+ where organization_id = (select id from public.organizations where name = 'أكاديمية تجربة');
+select tests.eq((select inactive_due from private.crm_people() where phone = '+970590000777'), true, 'CRM: الغائب طويلاً يظهر للتذكير');
+select tests.eq((select trial_state || ':' || trial_days || ':' || trial_due from private.crm_people() where phone = '+970590000777'), 'trial:1:true', 'CRM: التجربة تنتهي غداً');
+select tests.eq((select birthday_in || ':' || birthday_due from private.crm_people() where phone = '+970590000777'), '0:true', 'CRM: عيد الميلاد اليوم');
+select private.crm_daily_digest();
+select tests.eq((select count(*) from public.notifications where kind = 'crm_digest' and user_id = tests.uid('+970590000012')), 1::bigint, 'CRM: ملخص الصباح لموظف المتابعة');
 rollback;
 
 \echo 'كل الفحوص نجحت ✓'

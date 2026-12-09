@@ -17,6 +17,7 @@ const RESEND_WAIT_SECONDS = 60;
 interface Props {
   phone: string;
   fullName: string;
+  birthDate?: string;
   orgName: string;
   kind: EntityType;
   region?: string;
@@ -26,7 +27,7 @@ interface Props {
   onCreated: (organizationId: string, kind: EntityType) => void;
 }
 
-export const FinishSignupWithWhatsApp: React.FC<Props> = ({ phone, fullName, orgName, kind, region, invites, buttonLabel, onBack, onCreated }) => {
+export const FinishSignupWithWhatsApp: React.FC<Props> = ({ phone, fullName, birthDate, orgName, kind, region, invites, buttonLabel, onBack, onCreated }) => {
   const auth = useAuth();
   const signedIn = auth.status === 'signed_in';
   const words = codeChannelWords(useCodeChannel());
@@ -49,7 +50,7 @@ export const FinishSignupWithWhatsApp: React.FC<Props> = ({ phone, fullName, org
   }, [phone]);
 
   const create = async () => {
-    const { id, error: createError } = await auth.createOrganization({ name: orgName, kind, fullName, region, invites });
+    const { id, error: createError } = await auth.createOrganization({ name: orgName, kind, fullName, birthDate, region, invites });
     if (createError || !id) {
       setError(createError ?? 'تعذّر إنشاء الحساب. حاول مرة أخرى.');
       return;

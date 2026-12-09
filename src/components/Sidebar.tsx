@@ -36,7 +36,7 @@ export interface NavItem {
 }
 
 import { Entity } from '../types';
-import { BookOpen, Target, Headphones, UserCog } from 'lucide-react';
+import { BookOpen, Target, Headphones, UserCog, HeartHandshake } from 'lucide-react';
 
 interface SidebarProps {
   currentRole: UserRole;
@@ -104,6 +104,7 @@ export const getRoleNavItems = (currentRole: UserRole, activeEntity?: Entity, ad
     // Each staff member only sees the sections their role allows (the database checks again).
     const items: (NavItem & { need?: AdminPermission | 'super' })[] = [
       { id: 'E1' as ScreenId, label: 'لوحة الإشراف العام', icon: ShieldCheck },
+      { id: 'E8' as ScreenId, label: 'متابعة العملاء (CRM)', icon: HeartHandshake, badge: 'جديد', need: 'crm' },
       { id: 'E6' as ScreenId, label: 'إعدادات الصفحة التعريفية (CMS)', icon: LayoutTemplate, badge: 'تحكم', need: 'landing' },
       { id: 'E2' as ScreenId, label: 'العملاء والفواتير والتحويلات', icon: CreditCard, need: 'finance' },
       { id: 'E3' as ScreenId, label: 'جودة التصحيح وتكلفة AI', icon: BrainCircuit, need: 'quality' },

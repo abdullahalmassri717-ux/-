@@ -28,6 +28,7 @@ type RegCurriculum = {
   grades: { id: string; name: string; subjects: { id: string; name: string; code?: string; status: 'draft' | 'published' }[] }[];
 };
 import { useAuth } from '../../lib/auth';
+import { BirthDateField } from '../common/BirthDateField';
 import { FinishSignupWithWhatsApp } from './FinishSignupWithWhatsApp';
 import { adminApi, type AdminPlan } from '../../data/admin';
 import { codeChannelWords, useCodeChannel, usePublicSetting } from '../../lib/settings';
@@ -51,7 +52,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
   // Account Type
   const [entityType, setEntityType] = useState<EntityType>('individual_teacher');
   // «/register?type=tutor»: a signed-in teacher (e.g. at a school) asks for their own
-  // private-tutor page. It goes straight to the tutor form and waits for approval.
+  // private-tutor page. It goes straight to the tutor form and opens right away.
   const tutorRequest = isReal && auth.status === 'signed_in' && auth.entities.length > 0 &&
     new URLSearchParams(window.location.search).get('type') === 'tutor';
   const [step, setStep] = useState<number>(tutorRequest ? 2 : 1);
@@ -108,6 +109,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
   // Demo mode keeps sample values so the prototype can be clicked through quickly.
   const [teacherName, setTeacherName] = useState(isReal ? auth.profile?.fullName ?? '' : 'أ. محمد المصري');
   const [teacherPhone, setTeacherPhone] = useState(isReal ? '' : '0599123456');
+  const [birthDate, setBirthDate] = useState(isReal ? auth.profile?.birthDate ?? '' : '');
 
   // School / Center Form State
   const [orgName, setOrgName] = useState(isReal ? '' : 'مدرسة الأمل الخاصة');
@@ -336,7 +338,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
         {tutorRequest && entityType === 'individual_teacher' && step > 1 && (
           <div className="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 leading-relaxed">
             <strong className="block mb-0.5">طلب صفحة دروس خصوصية خاصة بك</strong>
-            هذا حساب مستقل عن حساب مدرستك، ببياناته وطلابه واشتراكه الشهري الخاص. يصل طلبك لإدارة المنصة، وتُفتح الصفحة بعد موافقتها.
+            هذا حساب مستقل عن حساب مدرستك، ببياناته وطلابه واشتراكه الشهري الخاص، ويُفتح لك فوراً مع الفترة التجريبية.
           </div>
         )}
 
@@ -469,6 +471,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                   className="w-full p-2.5 bg-[#F7F8FA] border border-slate-300 rounded-xl font-bold text-slate-900"
                 />
               </div>
+              {isReal && <BirthDateField value={birthDate} onChange={setBirthDate} />}
 
               {isReal && auth.status === 'signed_in' ? (
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-700">
@@ -515,9 +518,10 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
               <FinishSignupWithWhatsApp
                 phone={teacherPhone}
                 fullName={teacherName}
+                birthDate={birthDate || undefined}
                 orgName={`أكاديمية ${teacherName.trim()}`}
                 kind="individual_teacher"
-                buttonLabel={tutorRequest ? 'أرسل الطلب لإدارة المنصة' : 'ابدأ الآن وادخل للوحة التحكم'}
+                buttonLabel={tutorRequest ? 'افتح صفحتي الخاصة الآن' : 'ابدأ الآن وادخل للوحة التحكم'}
                 onBack={() => setStep(2)}
                 onCreated={(id, kind) => onOrganizationCreated?.(id, kind)}
               />
@@ -700,6 +704,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                     className="w-full p-2.5 bg-[#F7F8FA] border border-slate-300 rounded-xl font-bold text-slate-900"
                   />
                 </div>
+                <BirthDateField value={birthDate} onChange={setBirthDate} />
                 {auth.status === 'signed_in' ? (
                   <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-700">
                     أنت مسجّل الدخول برقم{' '}
@@ -725,6 +730,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                 <FinishSignupWithWhatsApp
                   phone={teacherPhone}
                   fullName={teacherName}
+                birthDate={birthDate || undefined}
                   orgName={orgName}
                   kind={entityType}
                   region={orgRegion}

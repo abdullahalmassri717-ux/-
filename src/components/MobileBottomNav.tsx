@@ -10,8 +10,11 @@ import {
   GraduationCap,
   Menu,
   ShieldCheck,
-  CreditCard
+  CreditCard,
+  HeartHandshake
 } from 'lucide-react';
+import { useAdminAccess } from '../lib/auth';
+import { adminCan } from '../lib/adminAccess';
 
 interface MobileBottomNavProps {
   currentRole: UserRole;
@@ -28,6 +31,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   onOpenAI,
   onOpenDrawer,
 }) => {
+  const adminAccess = useAdminAccess();
   // If visitor or student, no persistent bottom bar needed
   if (currentRole === 'visitor' || currentRole === 'student') {
     return null;
@@ -65,7 +69,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
 
     return [
       { id: 'E1' as ScreenId, label: 'الإشراف', icon: ShieldCheck },
-      { id: 'E2' as ScreenId, label: 'العملاء والخطط', icon: CreditCard },
+      ...(adminCan(adminAccess, 'crm') ? [{ id: 'E8' as ScreenId, label: 'المتابعة', icon: HeartHandshake }] : []),
+      ...(adminCan(adminAccess, 'finance') ? [{ id: 'E2' as ScreenId, label: 'الفواتير', icon: CreditCard }] : []),
       { label: 'القائمة', icon: Menu, isMenuToggle: true },
     ];
   };

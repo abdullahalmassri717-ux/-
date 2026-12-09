@@ -22,17 +22,21 @@ import {
   Settings,
   Trash2,
   UserCog,
+  HeartHandshake,
 } from 'lucide-react';
 import { LandingPageCMS } from './LandingPageCMS';
 import { AdminStaffTab } from './AdminStaffTab';
+import { AdminCrmTab } from './AdminCrmTab';
+import { crmApi } from '../../data/crm';
 import { notify } from '../../lib/notify';
 import { useAdminAccess } from '../../lib/auth';
 import { AdminPermission, adminCan, roleLabel, permissionLabel } from '../../lib/adminAccess';
 
-type Tab = 'overview' | 'financials' | 'analytics' | 'plans' | 'clients' | 'support' | 'landing' | 'settings' | 'staff';
+type Tab = 'overview' | 'crm' | 'financials' | 'analytics' | 'plans' | 'clients' | 'support' | 'landing' | 'settings' | 'staff';
 
 // Which section each tab needs ('super' = only a super admin; none = everyone on the staff).
 const TAB_NEEDS: Partial<Record<Tab, AdminPermission | 'super'>> = {
+  crm: 'crm',
   financials: 'finance',
   clients: 'orgs',
   plans: 'plans',
@@ -60,6 +64,7 @@ export const PlatformAdminDashboard: React.FC<{
 
   const allTabs: { id: Tab; label: string; icon: React.ElementType }[] = [
     { id: 'overview', label: 'نظرة عامة', icon: ShieldCheck },
+    { id: 'crm', label: 'متابعة العملاء', icon: HeartHandshake },
     { id: 'financials', label: 'المدفوعات والفواتير', icon: DollarSign },
     { id: 'clients', label: 'الجهات', icon: Building2 },
     { id: 'plans', label: 'الباقات والأسعار', icon: Sliders },
@@ -79,7 +84,7 @@ export const PlatformAdminDashboard: React.FC<{
           <ShieldCheck className="w-6 h-6 text-emerald-600" />
           <span>لوحة مدير المنصة</span>
         </h1>
-        <p className="text-xs text-slate-500 mt-1">الجهات، المدفوعات، الباقات، جودة التصحيح والدعم الفني.</p>
+        <p className="text-xs text-slate-500 mt-1">متابعة العملاء، الجهات، المدفوعات، الباقات، جودة التصحيح والدعم الفني.</p>
       </div>
 
       <div className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-slate-200">
@@ -101,12 +106,14 @@ export const PlatformAdminDashboard: React.FC<{
         })}
       </div>
 
+      {show('overview') && adminCan(access, 'crm') && <CrmTodayCard go={setActiveTab} />}
       {show('overview') &&
         (adminCan(access, 'orgs') || adminCan(access, 'finance') ? (
           <OverviewTab go={setActiveTab} showReceipts={adminCan(access, 'finance')} />
         ) : (
           <StaffWelcome />
         ))}
+      {show('crm') && <AdminCrmTab />}
       {show('financials') && <AdminFinanceTab />}
       {show('clients') && <AdminOrgsTab />}
       {show('plans') && <AdminPlansTab />}
@@ -133,6 +140,34 @@ export const NoAdminAccess: React.FC = () => (
 export const AdminSectionGate: React.FC<{ need: AdminPermission; children: React.ReactNode }> = ({ need, children }) => {
   const access = useAdminAccess();
   return adminCan(access, need) ? <>{children}</> : <NoAdminAccess />;
+};
+
+// Overview: how many ready follow-up messages wait today (new sign-ups first).
+const CrmTodayCard: React.FC<{ go: (t: Tab) => void }> = ({ go }) => {
+  const q = useAsync(() => crmApi().overview());
+  if (!q.data) return null;
+  const people = q.data.people;
+  const fresh = people.filter((p) => p.needsWelcome);
+  const others = people.filter((p) => p.birthdayDue || p.trialDue || p.inactiveDue).length;
+  if (!fresh.length && !others) return null;
+  return (
+    <button
+      onClick={() => go('crm')}
+      className="w-full p-4 bg-emerald-50 border border-emerald-300 rounded-2xl text-right text-xs text-emerald-900 flex items-center justify-between gap-3"
+    >
+      <span className="min-w-0">
+        <strong className="text-sm block">
+          {fresh.length ? `${fresh.length} ${fresh.length === 1 ? 'مسجّل جديد ينتظر' : 'مسجّلين جدد ينتظرون'} رسالة ترحيب` : 'رسائل متابعة جاهزة'}
+        </strong>
+        <span className="block truncate">
+          {fresh.slice(0, 3).map((p) => p.name || p.orgs[0]?.name).join('، ')}
+          {fresh.length > 3 ? '…' : ''}
+          {others ? `${fresh.length ? ' · ' : ''}${others} تذكير وتهنئة أخرى` : ''}
+        </span>
+      </span>
+      <span className="font-bold shrink-0">افتح المتابعة ←</span>
+    </button>
+  );
 };
 
 // A staff member without the organizations or payments sections sees what they can open.

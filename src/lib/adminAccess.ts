@@ -2,7 +2,7 @@
 // (private.admin_can in supabase/migrations/20261110000200_platform_staff_roles.sql);
 // the app only uses them to hide sections a staff member can't open.
 
-export type AdminPermission = 'orgs' | 'finance' | 'plans' | 'quality' | 'support' | 'curricula' | 'landing' | 'settings';
+export type AdminPermission = 'orgs' | 'finance' | 'plans' | 'quality' | 'support' | 'curricula' | 'landing' | 'settings' | 'crm';
 export type StaffRole = 'super_admin' | 'accountant' | 'support_agent' | 'content_editor' | 'custom';
 
 export interface AdminAccess {
@@ -20,6 +20,7 @@ export const ADMIN_PERMISSIONS: { id: AdminPermission; label: string; hint: stri
   { id: 'support', label: 'الدعم الفني', hint: 'قراءة التذاكر والرد عليها' },
   { id: 'curricula', label: 'المناهج والكتب', hint: 'استيراد المناهج وتعديلها ونشرها' },
   { id: 'landing', label: 'الصفحة التعريفية', hint: 'تعديل محتوى الصفحة الرئيسية للموقع' },
+  { id: 'crm', label: 'متابعة العملاء (CRM)', hint: 'رسائل الترحيب والتهاني وتذكير الغائبين ومن انتهت تجربتهم' },
   { id: 'settings', label: 'إعدادات المنصة', hint: 'الحسابات البنكية والعملة والفترة التجريبية ورقم الدعم' },
 ];
 
@@ -29,7 +30,7 @@ export const ALL_PERMISSIONS = ADMIN_PERMISSIONS.map((p) => p.id);
 export const STAFF_ROLES: { id: StaffRole; label: string; hint: string; preset: AdminPermission[] }[] = [
   { id: 'super_admin', label: 'مدير عام', hint: 'كل الأقسام، ويدير طاقم الإدارة', preset: ALL_PERMISSIONS },
   { id: 'accountant', label: 'محاسب', hint: 'المدفوعات والفواتير والباقات', preset: ['finance', 'plans'] },
-  { id: 'support_agent', label: 'دعم فني', hint: 'تذاكر الدعم ومتابعة الجهات', preset: ['support', 'orgs'] },
+  { id: 'support_agent', label: 'دعم فني', hint: 'تذاكر الدعم ومتابعة الجهات', preset: ['support', 'orgs', 'crm'] },
   { id: 'content_editor', label: 'محرر محتوى', hint: 'المناهج والصفحة التعريفية', preset: ['curricula', 'landing'] },
   { id: 'custom', label: 'دور مخصص', hint: 'تختار أقسامه بنفسك', preset: [] },
 ];
