@@ -9,10 +9,12 @@ test('a student sends a two-page PDF and gets two pages', async ({ page }) => {
   const errors = watchErrors(page);
   await open(page, '/s/demo');
   await page.getByPlaceholder('••••').fill('1042');
+  // The code opens the exam; photos of a paper can still be sent.
+  await expect(page.getByText(/^أهلاً/).first()).toBeVisible({ timeout: 10_000 });
   // The second picker is "photos or PDF" (the first one opens the camera).
   await page.locator('input[type=file]').nth(1).setInputFiles(fixture('two-pages.pdf'));
   await expect(page.getByText('الصفحة 2').first()).toBeVisible({ timeout: 15_000 });
-  const send = page.getByRole('button', { name: 'إرسال الورقة للمدرّس' }).first();
+  const send = page.getByRole('button', { name: 'إرسال للمدرّس' }).first();
   await expect(send).toBeEnabled();
   await send.click();
   await expect(page.getByText(/وصلت|تم استلام|شكراً/).first()).toBeVisible({ timeout: 10_000 });

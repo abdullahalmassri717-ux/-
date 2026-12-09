@@ -172,8 +172,9 @@ test.describe('student submission link', () => {
     const errors = watchErrors(page);
     await open(page, '/s/demo');
     await page.getByPlaceholder('••••').fill('1042');
+    await expect(page.getByText(/^أهلاً/).first()).toBeVisible({ timeout: 10_000 });
     await page.locator('input[type=file]').first().setInputFiles(photo);
-    const send = page.getByRole('button', { name: 'إرسال الورقة للمدرّس' }).first();
+    const send = page.getByRole('button', { name: 'إرسال للمدرّس' }).first();
     await expect(send).toBeEnabled();
     await send.click();
     await expect(page.getByText(/وصلت|تم استلام|شكراً/).first()).toBeVisible({ timeout: 10_000 });
@@ -183,9 +184,25 @@ test.describe('student submission link', () => {
   test('a wrong student code is refused', async ({ page }) => {
     await open(page, '/s/demo');
     await page.getByPlaceholder('••••').fill('9999');
-    await page.locator('input[type=file]').first().setInputFiles(photo);
-    await page.getByRole('button', { name: 'إرسال الورقة للمدرّس' }).first().click();
     await expect(page.getByText('رمز الطالب غير صحيح').first()).toBeVisible({ timeout: 10_000 });
+    // No exam questions for a wrong code.
+    await expect(page.getByText('السؤال الأول')).toHaveCount(0);
+  });
+
+  test('a student solves the exam inside the link and sends the answers', async ({ page }) => {
+    const errors = watchErrors(page);
+    await open(page, '/s/demo');
+    await page.getByPlaceholder('••••').fill('1042');
+    await expect(page.getByText('السؤال الأول').first()).toBeVisible({ timeout: 10_000 });
+    await page.getByRole('radio').first().click();
+    await page.getByPlaceholder('اكتب إجابتك هنا').first().fill('5');
+    await expectNoHorizontalScroll(page);
+    const send = page.getByRole('button', { name: 'إرسال للمدرّس' }).first();
+    await send.click();
+    // Unanswered questions: asked once before sending.
+    await page.getByRole('button', { name: 'إرسال على أي حال' }).first().click();
+    await expect(page.getByText('وصلت إجاباتك').first()).toBeVisible({ timeout: 10_000 });
+    expect(errors).toEqual([]);
   });
 
   test('a student who forgot their code finds it with their full name', async ({ page }) => {
