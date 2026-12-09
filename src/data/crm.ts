@@ -67,7 +67,12 @@ export interface CrmSettings {
   trial_soon_days: number;
   link: string;
   templates: Partial<Record<TemplateKey, string>>;
+  /** Short versions for SMS: one Arabic SMS holds only 70 letters. */
+  sms_templates: Partial<Record<TemplateKey, string>>;
 }
+
+/** One Arabic SMS holds 70 letters; longer text is sent and charged as several messages. */
+export const SMS_ONE = 70;
 
 export interface CrmOverview {
   settings: CrmSettings;
@@ -194,6 +199,7 @@ function realApi(): CrmApi {
           trial_soon_days: st.trial_soon_days ?? 3,
           link: st.link ?? '',
           templates: st.templates ?? {},
+          sms_templates: st.sms_templates ?? {},
         },
         today: d.today,
         people: (d.people ?? []).map(toPerson),
@@ -283,6 +289,15 @@ function demoApi(): CrmApi {
       inactive: 'مرحباً {الاسم} 👋 اشتقنالك! صار لك {الأيام} يوم ما دخلت.\n{الرابط}',
       trial_soon: 'مرحباً {الاسم}، فترتك التجريبية بتخلص بعد {الأيام} أيام.',
       trial_ended: 'مرحباً {الاسم}، خلصت فترتك التجريبية على دقة.',
+    },
+    sms_templates: {
+      welcome_tutor: 'أهلاً {الاسم}، حسابك على دقة جاهز. لأي مساعدة راسلنا. dequa.study',
+      welcome_school: 'أهلاً {الاسم}، حساب {الجهة} على دقة جاهز. بخدمتكم دائماً',
+      welcome_teacher: 'أهلاً {الاسم}، صرت ضمن فريق {الجهة} على دقة. بالتوفيق',
+      birthday: 'كل عام وأنت بخير {الاسم}، فريق دقة يتمنى لك سنة كلها نجاح',
+      inactive: 'اشتقنالك {الاسم}! صار لك {الأيام} يوم ما دخلت دقة. بتحتاج مساعدة؟',
+      trial_soon: '{الاسم}، تجربتك على دقة بتخلص بعد {الأيام} أيام. اشترك من المنصة',
+      trial_ended: '{الاسم}، خلصت تجربتك على دقة وبياناتك محفوظة. اشترك لتكمل',
     },
   };
   const refresh = (p: CrmPerson) => {
