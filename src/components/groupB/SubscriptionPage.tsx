@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ScreenId, Entity } from '../../types';
 import { errorMessage, useData, useLoad } from '../../data/DataContext';
-import { monthStart, whatsappLink, type InvoiceRow, type TuitionPayment, type TuitionRow } from '../../data/billing';
+import { METHOD_TEXT, monthStart, whatsappLink, type InvoiceRow, type PaymentVoucher, type TuitionPayment, type TuitionRow } from '../../data/billing';
 import {
   CreditCard,
   Building,
@@ -26,9 +26,13 @@ import {
   XCircle,
   PauseCircle,
   PlayCircle,
+  BookOpen,
 } from 'lucide-react';
 import { notify } from '../../lib/notify';
 import { InvoiceSheet } from '../common/InvoiceSheet';
+import { PaymentVoucherSheet, voucherNumber } from '../common/PaymentVoucherSheet';
+import { AccountStatementSheet } from '../common/AccountStatementSheet';
+import { SheetPdfButton } from '../common/SheetPdfButton';
 import { getBillingState, requestSubscriptionInvoice, type TrialQuota } from '../../data/billingHold';
 
 interface SubscriptionPageProps {
@@ -105,12 +109,16 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({ onNavigate, 
   // Modals
   const [payFor, setPayFor] = useState<{ studentId: string; amount: number; method: string; notes: string } | null>(null);
   const [voucher, setVoucher] = useState<{ row: TuitionRow; payment: TuitionPayment } | null>(null);
+  const tuitionVoucherRef = useRef<HTMLDivElement>(null);
   const [chargesOpen, setChargesOpen] = useState(false);
   const [defaultFee, setDefaultFee] = useState('');
   const [remindOpen, setRemindOpen] = useState(false);
   const [editFee, setEditFee] = useState<{ studentId: string; value: string } | null>(null);
   const [receiptFor, setReceiptFor] = useState<InvoiceRow | null>(null);
   const [sheetFor, setSheetFor] = useState<InvoiceRow | null>(null);
+  const [paymentsFor, setPaymentsFor] = useState<InvoiceRow | null>(null);
+  const [ownVoucher, setOwnVoucher] = useState<PaymentVoucher | null>(null);
+  const [statementOpen, setStatementOpen] = useState(false);
   const [receiptForm, setReceiptForm] = useState<{ file: File | null; method: 'bank_transfer' | 'e_wallet'; amount: string; reference: string }>({
     file: null,
     method: 'bank_transfer',
@@ -300,6 +308,9 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({ onNavigate, 
   }
 
   const openInvoice = billing?.invoices.find((i) => i.status === 'issued' || i.status === 'overdue');
+  // «الباقي»: what is left to pay on every open invoice together.
+  const openInvoices = (billing?.invoices ?? []).filter((i) => ['issued', 'overdue', 'pending_confirmation'].includes(i.status));
+  const openRemaining = openInvoices.reduce((n, i) => n + Math.max(0, i.amount - i.paidAmount), 0);
   const plan = billing?.plan ?? null;
 
   return (
@@ -708,10 +719,16 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({ onNavigate, 
                   <div className="bg-white border-2 border-blue-600 rounded-2xl p-5 shadow-2xs space-y-1 bg-blue-50/20">
                     <span className="text-xs text-blue-900 font-bold">المستحق الآن</span>
                     <div className="text-3xl font-black text-blue-900 font-mono tabular-nums">
-                      {fmt(openInvoice ? Math.max(0, openInvoice.amount - openInvoice.paidAmount) : 0)} <span className="text-sm font-bold">{sym}</span>
+                      {fmt(openRemaining)} <span className="text-sm font-bold">{sym}</span>
                     </div>
                     <p className="text-[11px] text-blue-700 font-medium">
-                      {openInvoice ? `فاتورة ${openInvoice.number} · الاستحقاق ${dateLabel(openInvoice.dueOn)}` : 'لا توجد فاتورة مستحقة.'}
+                      {openInvoices.length > 1
+                        ? `الباقي على ${openInvoices.length} فواتير`
+                        : openInvoice
+                          ? `فاتورة ${openInvoice.number} · الاستحقاق ${dateLabel(openInvoice.dueOn)}`
+                          : openInvoices.length
+                            ? 'إيصالك بانتظار التأكيد.'
+                            : 'لا توجد فاتورة مستحقة.'}
                     </p>
                     {openInvoice && (
                       <button
@@ -796,7 +813,20 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({ onNavigate, 
                 </div>
 
                 <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-4">
-                  <h3 className="font-extrabold text-[#1E3A5F] text-base">الفواتير</h3>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h3 className="font-extrabold text-[#1E3A5F] text-base">الفواتير</h3>
+                      <p className="text-[11px] text-slate-500">يمكنك دفع الفاتورة على دفعات. عند تأكيد كل دفعة يصلك سند قبض مرقّم.</p>
+                    </div>
+                    {billing.invoices.length > 0 && (
+                      <button
+                        onClick={() => setStatementOpen(true)}
+                        className="bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"
+                      >
+                        <BookOpen className="w-4 h-4" /> كشف الحساب
+                      </button>
+                    )}
+                  </div>
                   {!billing.invoices.length ? (
                     <p className="text-xs text-slate-500">لا توجد فواتير بعد.</p>
                   ) : (
@@ -859,6 +889,11 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({ onNavigate, 
                                     <button onClick={() => setSheetFor(inv)} className="text-slate-600 hover:underline font-bold cursor-pointer flex items-center gap-1">
                                       <Printer className="w-3.5 h-3.5" /> عرض وطباعة
                                     </button>
+                                    {inv.payments.some((p) => p.voucherNo !== null) && (
+                                      <button onClick={() => setPaymentsFor(inv)} className="text-emerald-700 hover:underline font-bold cursor-pointer flex items-center gap-1">
+                                        <Receipt className="w-3.5 h-3.5" /> سندات القبض ({inv.payments.filter((p) => p.voucherNo !== null).length})
+                                      </button>
+                                    )}
                                   </div>
                                 </td>
                               </tr>
@@ -876,6 +911,63 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({ onNavigate, 
       )}
 
       {/* ============================ MODALS ============================ */}
+      {paymentsFor && billing && (
+        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-3 sm:p-4 overflow-y-auto" onClick={() => setPaymentsFor(null)}>
+          <div className="bg-white rounded-3xl max-w-md w-full shadow-2xl p-5 space-y-3 text-right text-xs my-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between">
+              <h3 className="font-bold text-base text-[#1E3A5F]">دفعات الفاتورة {paymentsFor.number}</h3>
+              <button onClick={() => setPaymentsFor(null)} className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold" aria-label="إغلاق">
+                ✕
+              </button>
+            </div>
+            <div className="grid grid-cols-3 gap-2 text-center">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-2">
+                <span className="block text-[10px] text-slate-500">الفاتورة</span>
+                <strong className="font-mono">{fmt(paymentsFor.amount)}</strong>
+              </div>
+              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-2">
+                <span className="block text-[10px] text-emerald-800">المدفوع</span>
+                <strong className="font-mono text-emerald-700">{fmt(paymentsFor.paidAmount)}</strong>
+              </div>
+              <div className="bg-rose-50 border border-rose-200 rounded-xl p-2">
+                <span className="block text-[10px] text-rose-800">الباقي</span>
+                <strong className="font-mono text-rose-700">{fmt(Math.max(0, paymentsFor.amount - paymentsFor.paidAmount))}</strong>
+              </div>
+            </div>
+            <div className="divide-y divide-slate-100">
+              {paymentsFor.payments.map((p) => (
+                <div key={p.id} className="py-2 flex items-center justify-between gap-2">
+                  <div className={p.voidedAt || p.status === 'rejected' ? 'opacity-60' : ''}>
+                    <strong className="font-mono">
+                      {fmt(p.amount)} {sym}
+                    </strong>{' '}
+                    · {METHOD_TEXT[p.method] ?? p.method}
+                    <span className="block text-[11px] text-slate-500">
+                      {p.voidedAt
+                        ? `سند ${voucherNumber(p.voucherNo)} ملغى${p.voidReason ? `: ${p.voidReason}` : ''}`
+                        : p.voucherNo !== null
+                          ? `سند ${voucherNumber(p.voucherNo)} · ${dateLabel(p.paidOn)}`
+                          : p.status === 'pending'
+                            ? 'إيصال بانتظار التأكيد'
+                            : `رُفض الإيصال${p.note ? `: ${p.note}` : ''}`}
+                    </span>
+                  </div>
+                  {p.voucherNo !== null && (
+                    <button
+                      onClick={() => setOwnVoucher({ ...p, orgName: p.orgName || activeEntity?.name || '' })}
+                      className="text-emerald-700 font-bold flex items-center gap-1 shrink-0"
+                    >
+                      <Receipt className="w-3.5 h-3.5" /> عرض السند
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+      {ownVoucher && billing && <PaymentVoucherSheet voucher={ownVoucher} currency={billing.currency} onClose={() => setOwnVoucher(null)} />}
+      {statementOpen && billing && <AccountStatementSheet load={() => store.getStatement()} currency={billing.currency} onClose={() => setStatementOpen(false)} />}
       {sheetFor && billing && (
         <InvoiceSheet
           invoice={{ ...sheetFor, orgName: activeEntity?.name ?? '', unitPrice: sheetFor.pricePerStudent }}
@@ -886,7 +978,7 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({ onNavigate, 
       )}
       {voucher && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="print-area bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-200 my-auto text-right">
+          <div ref={tuitionVoucherRef} className="print-area bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-200 my-auto text-right">
             <div className="bg-[#1E3A5F] text-white p-5 flex items-center justify-between border-b-4 border-emerald-500">
               <div className="min-w-0">
                 <h3 className="font-extrabold text-sm sm:text-base">سند قبض</h3>
@@ -954,13 +1046,7 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({ onNavigate, 
                   <span className="flex-1 text-[11px] text-slate-500">لا يوجد رقم ولي أمر صحيح لهذا الطالب.</span>
                 );
               })()}
-              <button
-                onClick={() => window.print()}
-                className="bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-1.5 cursor-pointer"
-              >
-                <Printer className="w-4 h-4" />
-                <span>طباعة</span>
-              </button>
+              <SheetPdfButton target={tuitionVoucherRef} fileName={`daqa-receipt-${voucher.payment.receiptNumber || 'tuition'}.pdf`} version={voucher.payment.id} />
             </div>
           </div>
         </div>

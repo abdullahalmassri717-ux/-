@@ -1,7 +1,8 @@
 // A printable invoice the platform sends to a teacher or school, with a
 // WhatsApp share. Used by the platform admin and in the owner's subscription page.
-import React from 'react';
-import { MessageCircle, Printer } from 'lucide-react';
+import React, { useRef } from 'react';
+import { MessageCircle } from 'lucide-react';
+import { SheetPdfButton } from './SheetPdfButton';
 import { whatsappLink, type PaymentAccount } from '../../data/billing';
 
 export interface InvoiceSheetData {
@@ -66,11 +67,12 @@ export const InvoiceSheet: React.FC<{
   phone?: string;
   onClose: () => void;
 }> = ({ invoice: inv, sym, accounts, phone, onClose }) => {
+  const ref = useRef<HTMLDivElement>(null);
   const remaining = Math.max(0, inv.amount - inv.paidAmount);
   const wa = phone ? whatsappLink(phone, invoiceMessage(inv, sym, accounts)) : null;
   return (
     <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-      <div className="print-area bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-200 my-auto text-right">
+      <div ref={ref} className="print-area bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-200 my-auto text-right">
         <div className="bg-[#1E3A5F] text-white p-5 flex items-center justify-between border-b-4 border-emerald-500">
           <div className="flex items-center gap-3 min-w-0">
             <img src="/dequa-logo.png" alt="" className="w-9 h-9 rounded-lg bg-white p-1 shrink-0" />
@@ -182,12 +184,7 @@ export const InvoiceSheet: React.FC<{
               <MessageCircle className="w-4 h-4" /> إرسال على واتساب
             </a>
           )}
-          <button
-            onClick={() => window.print()}
-            className={`${wa ? '' : 'flex-1 justify-center'} bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-1.5`}
-          >
-            <Printer className="w-4 h-4" /> طباعة / PDF
-          </button>
+          <SheetPdfButton target={ref} fileName={`daqa-invoice-${inv.number}.pdf`} version={`${inv.number}:${inv.paidAmount}`} className={wa ? '' : 'flex-1'} />
         </div>
       </div>
     </div>

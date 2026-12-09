@@ -3,6 +3,7 @@
 import { supabase } from '../lib/supabase';
 import { toTiers, unitPriceFor, type PriceTier } from '../lib/pricing';
 import { MOCK_PLATFORM_CLIENTS, MOCK_SUBSCRIPTION_PLANS } from '../mockData';
+import { statementFrom, toStatement, type AccountStatement } from './billing';
 
 export type OrgStatus = 'pending' | 'active' | 'disabled';
 export type PricingModel = 'per_student' | 'per_paper';
@@ -51,6 +52,14 @@ export interface AdminReceipt {
   storagePath: string | null;
   recordedByAdmin: boolean;
   note: string;
+  orgId: string;
+  /** Receipt voucher (سند قبض) number: set once the payment is confirmed. */
+  voucherNo: number | null;
+  paidOn: string | null;
+  balanceAfter: number | null;
+  accountBalanceAfter: number | null;
+  voidedAt: string | null;
+  voidReason: string;
 }
 
 export interface AdminInvoice {
@@ -176,7 +185,11 @@ export interface AdminApi {
   issueInvoice(orgId: string, amount?: number, note?: string): Promise<void>;
   issueInvoicesBulk(kind: 'individual_teacher' | 'schools' | 'all'): Promise<number>;
   createInvoice(orgId: string, amount: number, note: string, dueOn: string | null): Promise<void>;
-  recordPayment(invoiceId: string, input: { amount: number; method: PaymentMethod; reference: string; note: string }): Promise<void>;
+  /** Returns the new payment's id (its receipt voucher is ready at once). */
+  recordPayment(invoiceId: string, input: { amount: number; method: PaymentMethod; reference: string; note: string; paidOn?: string | null }): Promise<string>;
+  /** Cancels a receipt voucher (it stays in the records, marked cancelled). */
+  voidPayment(id: string, reason: string): Promise<void>;
+  getStatement(orgId: string): Promise<AccountStatement>;
   setInvoiceStatus(id: string, status: InvoiceStatus): Promise<void>;
   listPlans(): Promise<AdminPlan[]>;
   savePlan(plan: Omit<AdminPlan, 'id'> & { id?: string }): Promise<void>;
@@ -232,8 +245,12 @@ type ReceiptDb = {
   id: string; invoice_id: string; method: PaymentMethod; amount: number; reference: string | null; status: AdminReceipt['status'];
   created_at: string; storage_path: string | null; recorded_by_admin: boolean | null; review_note: string | null;
   invoices: { number: string; amount: number } | null; organizations: { name: string } | null;
+  organization_id: string; voucher_no: number | null; paid_on: string | null; balance_after: number | null;
+  account_balance_after: number | null; voided_at: string | null; void_reason: string | null;
 };
-const RECEIPT_COLS = 'id, invoice_id, method, amount, reference, status, created_at, storage_path, recorded_by_admin, review_note, invoices(number, amount), organizations(name)';
+const RECEIPT_COLS =
+  'id, invoice_id, organization_id, method, amount, reference, status, created_at, storage_path, recorded_by_admin, review_note, voucher_no, paid_on, balance_after, account_balance_after, voided_at, void_reason, invoices(number, amount), organizations(name)';
+const numOrNull = (v: number | null | undefined) => (v === null || v === undefined ? null : Number(v));
 const toReceipt = (r: ReceiptDb): AdminReceipt => ({
   id: r.id,
   invoiceId: r.invoice_id,
@@ -248,6 +265,13 @@ const toReceipt = (r: ReceiptDb): AdminReceipt => ({
   storagePath: r.storage_path,
   recordedByAdmin: !!r.recorded_by_admin,
   note: r.review_note ?? '',
+  orgId: r.organization_id,
+  voucherNo: numOrNull(r.voucher_no),
+  paidOn: r.paid_on,
+  balanceAfter: numOrNull(r.balance_after),
+  accountBalanceAfter: numOrNull(r.account_balance_after),
+  voidedAt: r.voided_at,
+  voidReason: r.void_reason ?? '',
 });
 
 function realApi(): AdminApi {
@@ -380,11 +404,19 @@ function realApi(): AdminApi {
       await rpc('admin_create_invoice', { p_org: orgId, p_amount: amount, p_note: note, p_due_on: dueOn }, 'تعذّر إنشاء الفاتورة.');
     },
     async recordPayment(invoiceId, input) {
-      await rpc(
-        'admin_record_payment',
-        { p_invoice: invoiceId, p_amount: input.amount, p_method: input.method, p_reference: input.reference, p_note: input.note },
-        'تعذّر تسجيل الدفعة.',
+      return String(
+        await rpc(
+          'admin_record_payment',
+          { p_invoice: invoiceId, p_amount: input.amount, p_method: input.method, p_reference: input.reference, p_note: input.note, p_paid_on: input.paidOn || null },
+          'تعذّر تسجيل الدفعة.',
+        ),
       );
+    },
+    async voidPayment(id, reason) {
+      await rpc('admin_void_payment', { p_receipt: id, p_reason: reason }, 'تعذّر إلغاء السند.');
+    },
+    async getStatement(orgId) {
+      return toStatement(await rpc('org_account_statement', { p_org: orgId }, 'تعذّر تحميل كشف الحساب.'));
     },
     async setInvoiceStatus(id, status) {
       const { error } = await db.from('invoices').update({ status }).eq('id', id);
@@ -581,7 +613,27 @@ function demoApi(): AdminApi {
       storagePath: null,
       recordedByAdmin: false,
       note: '',
+      orgId: i.orgId,
+      voucherNo: null,
+      paidOn: null,
+      balanceAfter: null,
+      accountBalanceAfter: null,
+      voidedAt: null,
+      voidReason: '',
     }));
+  let lastVoucher = 0;
+  const orgBalance = (orgId: string) =>
+    invoices.filter((i) => i.orgId === orgId && i.status !== 'void').reduce((n, i) => n + i.amount, 0) -
+    receipts.filter((r) => r.orgId === orgId && r.status === 'confirmed').reduce((n, r) => n + r.amount, 0);
+  /** Same as the database: a confirmed payment gets the next voucher number and the balances after it. */
+  const issueVoucher = (r: AdminReceipt) => {
+    if (r.status !== 'confirmed' || r.voucherNo !== null) return;
+    const inv = invoices.find((i) => i.id === r.invoiceId);
+    r.voucherNo = ++lastVoucher;
+    r.paidOn ??= today();
+    r.balanceAfter = (inv?.amount ?? 0) - receipts.filter((x) => x.invoiceId === r.invoiceId && x.status === 'confirmed').reduce((n, x) => n + x.amount, 0);
+    r.accountBalanceAfter = orgBalance(r.orgId);
+  };
   const refresh = (invoiceId: string) => {
     const inv = invoices.find((i) => i.id === invoiceId);
     if (!inv || inv.status === 'void') return;
@@ -592,7 +644,7 @@ function demoApi(): AdminApi {
       inv.paidAt ??= new Date().toISOString();
     } else if (mine.some((r) => r.status === 'pending')) {
       if (inv.status === 'issued' || inv.status === 'overdue') inv.status = 'pending_confirmation';
-    } else if (inv.status === 'pending_confirmation') inv.status = 'issued';
+    } else if (inv.status === 'pending_confirmation' || inv.status === 'paid') inv.status = 'issued';
   };
   const quote = (orgId: string): UsageQuote | null => {
     const o = orgs.find((x) => x.id === orgId);
@@ -693,9 +745,37 @@ function demoApi(): AdminApi {
       const r = receipts.find((x) => x.id === id);
       if (r) {
         r.status = status;
+        issueVoucher(r);
         refresh(r.invoiceId);
       }
       await wait(null);
+    },
+    async voidPayment(id, reason) {
+      const r = receipts.find((x) => x.id === id);
+      if (!reason.trim()) throw new Error('اكتب سبب إلغاء السند');
+      if (r) {
+        r.status = 'rejected';
+        r.voidedAt = new Date().toISOString();
+        r.voidReason = reason.trim();
+        refresh(r.invoiceId);
+      }
+      await wait(null);
+    },
+    async getStatement(orgId) {
+      const org = orgs.find((o) => o.id === orgId);
+      return wait(
+        statementFrom(
+          org?.name ?? '',
+          invoices
+            .filter((i) => i.orgId === orgId)
+            .map((i) => ({
+              ...i,
+              payments: receipts
+                .filter((r) => r.invoiceId === i.id)
+                .map((r) => ({ ...r, createdAt: r.createdAt, invoiceId: r.invoiceId, method: r.method as string })),
+            })),
+        ),
+      );
     },
     async deletePayment(id) {
       const i = receipts.findIndex((x) => x.id === id);
@@ -744,9 +824,17 @@ function demoApi(): AdminApi {
         storagePath: null,
         recordedByAdmin: true,
         note: input.note,
+        orgId: inv?.orgId ?? '',
+        voucherNo: null,
+        paidOn: input.paidOn || today(),
+        balanceAfter: null,
+        accountBalanceAfter: null,
+        voidedAt: null,
+        voidReason: '',
       });
+      issueVoucher(receipts[0]);
       refresh(invoiceId);
-      await wait(null);
+      return wait(receipts[0].id);
     },
     async setInvoiceStatus(id, status) {
       const i = invoices.find((x) => x.id === id);
