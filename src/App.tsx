@@ -483,6 +483,8 @@ export default function App() {
         return <PlatformAdminDashboard onNavigate={handleNavigate} initialTab="landing" />;
       case 'E7':
         return <PlatformAdminDashboard onNavigate={handleNavigate} initialTab="staff" />;
+      case 'E8':
+        return <PlatformAdminDashboard onNavigate={handleNavigate} initialTab="crm" />;
 
       // Common / Global
       case 'SUPPORT':

@@ -56,6 +56,7 @@ export const SCREEN_PATHS: Record<ScreenId, string> = {
   E5: '/admin/support',
   E6: '/admin/landing',
   E7: '/admin/team',
+  E8: '/admin/crm',
 };
 
 // A school or centre owner also opens a few shared screens (quality of grading,

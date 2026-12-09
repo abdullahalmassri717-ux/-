@@ -19,6 +19,7 @@ import {
 import { PLATFORM_CONFIG, MOCK_ENTITIES } from '../mockData';
 import { useAuth } from '../lib/auth';
 import { NotificationBell } from './common/NotificationBell';
+import { MyProfileModal } from './common/MyProfileModal';
 
 interface NavbarProps {
   currentRole: UserRole;
@@ -52,12 +53,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenMobileMenu,
 }) => {
   const [showEntityDropdown, setShowEntityDropdown] = useState(false);
+  const [showProfile, setShowProfile] = useState(false);
   const auth = useAuth();
   // A platform admin who also teaches reaches both areas from the header.
   const canOpenAdmin = auth.mode === 'real' && auth.status === 'signed_in' && !!auth.profile?.isPlatformAdmin;
   const hasOwnAccount = auth.mode === 'real' && auth.entities.length > 0;
   const navigate = useNavigate();
-  // A teacher with no private-tutor page of their own may ask for one (admin approves it).
+  // A teacher with no private-tutor page of their own may open one (it opens right away).
   const canRequestTutorPage = hasOwnAccount && !auth.entities.some((e) => e.type === 'individual_teacher' && e.role === 'owner');
   // The owner of a school or centre may also teach there.
   const isSchoolOwner = activeEntity.role === 'owner' && activeEntity.type !== 'individual_teacher';
@@ -336,6 +338,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                       </button>
                     </div>
                   )}
+                  {auth.mode === 'real' && auth.status === 'signed_in' && (
+                    <div className="pt-2 border-t border-slate-100">
+                      <button
+                        onClick={() => {
+                          setShowEntityDropdown(false);
+                          setShowProfile(true);
+                        }}
+                        className="w-full text-center py-2 text-slate-700 hover:bg-slate-50 rounded-xl font-bold transition-colors cursor-pointer text-xs"
+                      >
+                        بياناتي (الاسم وتاريخ الميلاد)
+                      </button>
+                    </div>
+                  )}
                   <div className="pt-2 border-t border-slate-100">
                     <button
                       onClick={() => {
@@ -357,7 +372,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         >
                           + طلب صفحة دروس خصوصية خاصة بي
                         </button>
-                        <p className="text-[10px] text-slate-500 text-center px-2">حساب مستقل باشتراك شهري، يُفتح بعد موافقة إدارة المنصة</p>
+                        <p className="text-[10px] text-slate-500 text-center px-2">حساب مستقل باشتراك شهري، يُفتح فوراً مع فترة تجريبية</p>
                       </>
                     )}
                   </div>
@@ -428,6 +443,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           )}
 
           <NotificationBell />
+          {showProfile && <MyProfileModal onClose={() => setShowProfile(false)} />}
 
           {/* Logout Button */}
           {onLogout && (

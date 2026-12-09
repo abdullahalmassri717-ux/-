@@ -23,6 +23,10 @@ import_map = "./functions/deno.json"
 [functions.send-reports]
 import_map = "./functions/deno.json"
 
+# متابعة العملاء: SMS من رصيد المنصة، لطاقم الإدارة بتسجيل دخولهم.
+[functions.crm-sms]
+import_map = "./functions/deno.json"
+
 # يشغّلها جدول القاعدة (كل 10 دقائق) برمز داخلي، لا بتسجيل دخول.
 [functions.grading-sweep]
 verify_jwt = false
