@@ -1455,3 +1455,12 @@ export const MOCK_TEACHER_DEEP_ANALYTICS = {
   ],
 };
 
+
+/** Demo mode: the questions shown inside the demo student link (/s/demo). */
+export const MOCK_LINK_EXAM_QUESTIONS: { number: number; section: string | null; text: string; type: 'multiple_choice' | 'short_answer' | 'problem_solving' | 'essay'; maxScore: number }[] = [
+  { number: 1, section: 'اختر رمز الإجابة الصحيحة فيما يأتي:', text: 'مشتقة الاقتران ق(س) = س٣ هي:\nأ) ٣س٢\nب) س٢\nج) ٣س\nد) ٢س٣', type: 'multiple_choice', maxScore: 2 },
+  { number: 2, section: 'اختر رمز الإجابة الصحيحة فيما يأتي:', text: 'مشتقة الاقتران الثابت ق(س) = ٧ هي:\nأ) ٧\nب) ١\nج) صفر\nد) س', type: 'multiple_choice', maxScore: 2 },
+  { number: 3, section: 'ضع إشارة (✓) أمام العبارة الصحيحة، وإشارة (✗) أمام العبارة غير الصحيحة فيما يأتي:', text: 'مشتقة مجموع اقترانين تساوي مجموع مشتقتيهما.', type: 'short_answer', maxScore: 2 },
+  { number: 4, section: 'أكمل الفراغ فيما يأتي بما يناسبه:', text: 'إذا كان ص = ٥س، فإن دص/دس = .........', type: 'short_answer', maxScore: 2 },
+  { number: 5, section: null, text: 'جد مشتقة الاقتران ق(س) = ٢س٣ − ٤س + ١، مبيّناً خطوات الحل.', type: 'problem_solving', maxScore: 4 },
+];

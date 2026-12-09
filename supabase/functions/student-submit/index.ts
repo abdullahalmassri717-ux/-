@@ -4,6 +4,11 @@
 //                                      Never returns the list of students (minors).
 // POST { code, studentCode, pages } -> checks the student's private 4-digit code,
 //                                      stores the photos privately, starts grading.
+// POST { code, action:'open', studentCode } -> checks the code, then returns the
+//                                      exam's questions (no answers, no rubric) so the
+//                                      student can solve it in the page.
+// POST { code, studentCode, pages?, answers? } -> answers typed in the page
+//                                      ([{ number, answer }]) and/or photos; at least one.
 // POST { code, action:'find', name } -> «نسيت رمزي؟»: the student's own code,
 //                                      when exactly one student has that full name,
 //                                      the first time only (students.code_known_at).
@@ -25,6 +30,7 @@ const WRONG_CODE_LIMIT = 5;
 const WINDOW_MINUTES = 15;
 const LINK_WRONG_CODE_LIMIT = 30;
 const REPLACE_COOLDOWN_MS = 2 * 60_000;
+const MAX_ANSWER_CHARS = 4000;
 // Times in server messages are shown in Gaza time.
 const TIME_ZONE = 'Asia/Gaza';
 const EXT: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
@@ -105,7 +111,12 @@ Deno.serve(async (req) => {
 
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
 
-  let body: { code?: string; action?: string; name?: string; studentCode?: string; pages?: { data: string; mediaType: string }[]; savedAt?: string };
+  let body: {
+    code?: string; action?: string; name?: string; studentCode?: string;
+    pages?: { data: string; mediaType: string }[];
+    answers?: { number?: unknown; answer?: unknown }[];
+    savedAt?: string;
+  };
   try {
     body = await req.json();
   } catch {
@@ -196,7 +207,8 @@ Deno.serve(async (req) => {
     if (!lateOfflinePaper) return json({ error: closedMessage(state, w, a.kind, TIME_ZONE), closed: true }, 403);
   }
 
-  // The teacher paused the subscription (e.g. a vacation month): no new papers.
+  // The teacher paused the subscription (e.g. a vacation month), or it is unpaid: no new papers.
+  // (The student is not told why; that is between the teacher and the platform.)
   const today = new Date().toISOString().slice(0, 10);
   const { count: paused } = await admin
     .from('subscription_pauses')
@@ -204,14 +216,18 @@ Deno.serve(async (req) => {
     .eq('organization_id', a.organization_id)
     .lte('starts_on', today)
     .or(`ends_on.is.null,ends_on.gte.${today}`);
-  if ((paused ?? 0) > 0) return json({ error: 'التسليم متوقف مؤقتاً عند المدرّس. تواصل معه.' }, 403);
-  // Unpaid subscription (the student is not told why; that is between the teacher and the platform).
-  if (await billingLock(admin, a.organization_id)) return json({ error: 'التسليم متوقف مؤقتاً عند المدرّس. تواصل معه.' }, 403);
+  if ((paused ?? 0) > 0 || (await billingLock(admin, a.organization_id))) {
+    return json({ error: 'التسليم متوقف مؤقتاً عند المدرّس. تواصل معه.' }, 403);
+  }
 
   const studentCode = String(body.studentCode ?? '').replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
-  const pages = Array.isArray(body.pages) ? body.pages : [];
   if (!/^[0-9]{4}$/.test(studentCode)) return json({ error: 'رمز الطالب 4 أرقام.' }, 400);
-  if (!pages.length) return json({ error: 'أضف صورة ورقتك أولاً.' }, 400);
+  const opening = body.action === 'open';
+  const pages = opening ? [] : Array.isArray(body.pages) ? body.pages : [];
+  const rawAnswers = opening ? [] : Array.isArray(body.answers) ? body.answers.slice(0, 300) : [];
+  if (!opening && !pages.length && !rawAnswers.some((x) => typeof x?.answer === 'string' && x.answer.trim())) {
+    return json({ error: 'اكتب إجاباتك أو أضف صورة ورقتك أولاً.' }, 400);
+  }
   if (pages.length > MAX_PAGES) return json({ error: `الحد الأقصى ${MAX_PAGES} صفحات.` }, 400);
 
   // The student must be active and in the exam's group.
@@ -264,6 +280,56 @@ Deno.serve(async (req) => {
   await admin.from('submission_link_attempts').insert({ assessment_id: a.id, client_hash: hash, succeeded: !!student });
   if (notListed) return json({ error: `هذا ${a.kind === 'homework' ? 'الواجب' : 'الامتحان'} ليس مطلوباً منك. تأكد من الرابط مع المدرّس.` }, 403);
   if (!student) return json({ error: 'رمز الطالب غير صحيح. تأكد منه مع المدرّس.' }, 404);
+  const firstName = String(student.full_name).split(/\s+/)[0];
+
+  // The exam as the student sees it: the questions only, never the model answers or the rubric.
+  const { data: questionRows } = await admin
+    .from('questions')
+    .select('number, section, text, type, max_score')
+    .eq('assessment_id', target.id)
+    .order('number');
+  const examQuestions = (questionRows ?? []) as { number: number; section: string | null; text: string; type: string; max_score: number }[];
+
+  // One paper per student per exam: a new one replaces an earlier one (unless approved).
+  const { data: existing } = await admin
+    .from('submissions')
+    .select('id, status, submitted_at, online_answers, submission_pages(storage_path)')
+    .eq('assessment_id', target.id)
+    .eq('student_id', student.id)
+    .maybeSingle();
+
+  if (opening) {
+    // From now on the student knows their code: no more finding it by name.
+    await admin.from('students').update({ code_known_at: new Date().toISOString() }).eq('id', student.id).is('code_known_at', null);
+    let language = 'ar';
+    let numerals = 'arabic';
+    if (a.subject_id) {
+      const { data: subj } = await admin.from('subjects').select('language, numerals').eq('id', a.subject_id).maybeSingle();
+      if (subj?.language) language = String(subj.language);
+      if (subj?.numerals === 'latin' || language !== 'ar') numerals = 'latin';
+    }
+    return json({
+      ok: true,
+      firstName,
+      language,
+      numerals,
+      questions: examQuestions.map((q) => ({ number: q.number, section: q.section, text: q.text, type: q.type, maxScore: Number(q.max_score) })),
+      // What the student sent before (to change it), unless the teacher already approved it.
+      sent: existing ? (existing.status === 'approved' ? 'approved' : 'sent') : null,
+      previousAnswers: existing && existing.status !== 'approved' && Array.isArray(existing.online_answers) ? existing.online_answers : null,
+      previousPages: existing ? (existing.submission_pages ?? []).length : 0,
+    });
+  }
+
+  // Typed answers: only this exam's questions, one each, in a sane size.
+  const numbers = new Set(examQuestions.map((q) => q.number));
+  const answers: { number: number; answer: string }[] = [];
+  for (const x of rawAnswers) {
+    const n = Number(x?.number);
+    const answer = typeof x?.answer === 'string' ? x.answer.trim().slice(0, MAX_ANSWER_CHARS) : '';
+    if (numbers.has(n) && answer && !answers.some((y) => y.number === n)) answers.push({ number: n, answer });
+  }
+  if (!pages.length && !answers.length) return json({ error: 'اكتب إجاباتك أو أضف صورة ورقتك أولاً.' }, 400);
 
   const decoded: { bytes: Uint8Array; ext: string; mediaType: string }[] = [];
   for (const p of pages) {
@@ -274,13 +340,6 @@ Deno.serve(async (req) => {
     decoded.push({ bytes, ext, mediaType: p.mediaType });
   }
 
-  // One paper per student per exam: a new upload replaces an earlier one (unless approved).
-  const { data: existing } = await admin
-    .from('submissions')
-    .select('id, status, submitted_at, submission_pages(storage_path)')
-    .eq('assessment_id', target.id)
-    .eq('student_id', student.id)
-    .maybeSingle();
   if (existing?.status === 'approved') {
     return json({ error: 'ورقتك صُحّحت واعتمدها المدرّس. تواصل معه إذا أردت تعديلاً.' }, 409);
   }
@@ -294,11 +353,20 @@ Deno.serve(async (req) => {
     const oldPaths = (existing.submission_pages ?? []).map((p: { storage_path: string }) => p.storage_path);
     if (oldPaths.length) await admin.storage.from('submission-pages').remove(oldPaths);
     await admin.from('submission_pages').delete().eq('submission_id', existing.id);
-    await admin.from('submissions').update({ status: 'uploaded', submitted_at: new Date().toISOString() }).eq('id', existing.id);
+    await admin
+      .from('submissions')
+      .update({ status: 'uploaded', submitted_at: new Date().toISOString(), online_answers: answers.length ? answers : null })
+      .eq('id', existing.id);
   } else {
     const { data: created, error } = await admin
       .from('submissions')
-      .insert({ organization_id: a.organization_id, assessment_id: target.id, student_id: student.id, source: 'student_link' })
+      .insert({
+        organization_id: a.organization_id,
+        assessment_id: target.id,
+        student_id: student.id,
+        source: 'student_link',
+        online_answers: answers.length ? answers : null,
+      })
       .select('id')
       .single();
     if (error || !created) return json({ error: 'تعذّر حفظ التسليم. حاول مرة أخرى.' }, 500);
@@ -314,8 +382,10 @@ Deno.serve(async (req) => {
     if (error) return json({ error: 'تعذّر رفع الصور. حاول مرة أخرى.' }, 500);
     rows.push({ submission_id: submissionId, organization_id: a.organization_id, page_number: i + 1, storage_path: path });
   }
-  const { error: pagesError } = await admin.from('submission_pages').insert(rows);
-  if (pagesError) return json({ error: 'تعذّر حفظ الصور. حاول مرة أخرى.' }, 500);
+  if (rows.length) {
+    const { error: pagesError } = await admin.from('submission_pages').insert(rows);
+    if (pagesError) return json({ error: 'تعذّر حفظ الصور. حاول مرة أخرى.' }, 500);
+  }
 
   // From now on the student knows their code: no more finding it by name.
   await admin.from('students').update({ code_known_at: new Date().toISOString() }).eq('id', student.id).is('code_known_at', null);
@@ -323,6 +393,5 @@ Deno.serve(async (req) => {
   // Grade right away; the teacher still reviews before any grade reaches the family.
   runInBackground(gradeSubmission(admin, submissionId!, env()));
 
-  const firstName = String(student.full_name).split(/\s+/)[0];
-  return json({ ok: true, firstName, pages: rows.length });
+  return json({ ok: true, firstName, pages: rows.length, answers: answers.length });
 });

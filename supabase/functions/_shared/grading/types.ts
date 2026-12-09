@@ -46,10 +46,18 @@ export interface PaperImage {
   mediaType: 'image/jpeg' | 'image/png' | 'image/webp';
 }
 
+/** An answer the student typed in the exam page of the submission link (no handwriting to read). */
+export interface TypedAnswer {
+  questionNumber: number;
+  answer: string;
+}
+
 export interface GradePaperInput {
   exam: ExamToGrade;
-  /** One or more photographed pages of the same student's paper, in order. */
+  /** Photographed pages of the same student's paper, in order (may be empty when every answer was typed). */
   pages: PaperImage[];
+  /** Answers typed online in the submission link. A paper has photos, typed answers, or both. */
+  typedAnswers?: TypedAnswer[];
 }
 
 export interface CriterionResult {

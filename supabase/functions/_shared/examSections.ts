@@ -79,6 +79,14 @@ export function splitSection(section: string | null | undefined): { heading: str
   return nl < 0 ? { heading: s, passage: '' } : { heading: s.slice(0, nl).trim(), passage: s.slice(nl + 1).trim() };
 }
 
+/** Which kind of main question a stored instruction line is (null when it is the teacher's own wording). */
+export function kindOfHeading(heading: string | null | undefined): SectionKind | null {
+  const h = (heading ?? '').trim();
+  if (!h) return null;
+  for (const k of SECTION_KINDS) if (HEADINGS[k].ar === h || HEADINGS[k].en === h) return k;
+  return null;
+}
+
 /** The usual paper order: reading first, then objective items, then written answers and problems. */
 export function kindOrder(kind: SectionKind | null | undefined): number {
   return kind ? SECTION_KINDS.indexOf(kind) : SECTION_KINDS.length;

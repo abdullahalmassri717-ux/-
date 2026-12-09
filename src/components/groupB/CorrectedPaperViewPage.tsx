@@ -215,6 +215,17 @@ export const CorrectedPaperViewPage: React.FC<CorrectedPaperViewPageProps> = ({ 
           </div>
         ))}
 
+        {/* Solved online in the link: no photo, so the score stamp sits on the answers themselves. */}
+        {!pagesQ.loading && !pages.length && paper.onlineAnswerCount > 0 && (
+          <div className="flex items-center justify-between gap-3 bg-white border-2 border-slate-300 rounded-2xl p-4">
+            <span className="text-xs font-bold text-slate-700">حلّ الطالب هذا التسليم أونلاين داخل رابط الامتحان، وهذه إجاباته كما كتبها.</span>
+            <div className="w-16 h-16 shrink-0 rounded-full border-4 border-red-600 bg-white text-red-700 flex flex-col items-center justify-center font-black font-mono tabular-nums rotate-[-8deg]">
+              <span className="text-base leading-none">{totalCurrentScore}</span>
+              <span className="text-[10px] border-t-2 border-red-600 px-2">{totalMaxScore}</span>
+            </div>
+          </div>
+        )}
+
         <div className="bg-[#FFFDF9] border-2 border-slate-300 rounded-2xl shadow-xl p-5 sm:p-8 space-y-6 font-sans">
           {questions.map((q) => (
             <div key={q.id} className="border-b border-slate-200 pb-5 space-y-3 last:border-b-0">
@@ -235,6 +246,10 @@ export const CorrectedPaperViewPage: React.FC<CorrectedPaperViewPageProps> = ({ 
                   </button>
                 </div>
               </div>
+
+              {!pages.length && paper.onlineAnswerCount > 0 && q.questionText && (
+                <p dir="auto" className="text-xs text-slate-600 leading-relaxed whitespace-pre-wrap break-words">{q.questionText}</p>
+              )}
 
               {q.aiTranscription && (
                 <div className="p-3 bg-white/70 border border-slate-200 rounded-xl font-serif text-slate-800 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap break-words">

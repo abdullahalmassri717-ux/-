@@ -73,8 +73,11 @@ export async function gradePaper(
   // The note and the reason use the digits of the subject's book, whatever the model wrote.
   // The transcription stays exactly as the student wrote it.
   const numerals = input.exam.numerals ?? 'arabic';
+  // A typed answer is exactly what the student sent: no reading guesswork.
+  const typed = new Map((input.typedAnswers ?? []).map((t) => [t.questionNumber, t.answer]));
   questions = questions.map((q) => ({
     ...q,
+    ...(typed.has(q.questionNumber) ? { transcription: typed.get(q.questionNumber)!, unreadable: false } : {}),
     reason: applyNumerals(q.reason, numerals),
     feedbackForStudent: applyNumerals(q.feedbackForStudent, numerals),
   }));
@@ -120,10 +123,10 @@ function validateInput(input: GradePaperInput) {
   if (!input.exam?.questions?.length) {
     throw new GradingError('Exam has no questions', 'لا توجد أسئلة في هذا الامتحان.');
   }
-  if (!input.pages?.length) {
-    throw new GradingError('No pages', 'لم تُرفع أي صورة.');
+  if (!input.pages?.length && !input.typedAnswers?.length) {
+    throw new GradingError('No pages', 'لم تُرفع أي صورة ولم تُكتب أي إجابة.');
   }
-  if (input.pages.length > MAX_PAGES) {
+  if ((input.pages?.length ?? 0) > MAX_PAGES) {
     throw new GradingError('Too many pages', `الحد الأقصى ${MAX_PAGES} صفحات للورقة الواحدة.`);
   }
 }

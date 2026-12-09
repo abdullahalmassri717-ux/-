@@ -18,6 +18,7 @@ import {
   type ExamToGrade,
   type PaperImage,
   type QuestionResult,
+  type TypedAnswer,
 } from './grading/index.ts';
 import { logFunctionError } from './http.ts';
 
@@ -52,6 +53,18 @@ function mediaTypeFor(path: string): PaperImage['mediaType'] | null {
   return null;
 }
 
+/** The stored online answers ([{ number, answer }]) of the exam's questions, non-empty only. */
+export function typedAnswersOf(stored: unknown, numbers: Set<number>): TypedAnswer[] {
+  if (!Array.isArray(stored)) return [];
+  const out: TypedAnswer[] = [];
+  for (const a of stored as { number?: unknown; answer?: unknown }[]) {
+    const n = Number(a?.number);
+    const answer = typeof a?.answer === 'string' ? a.answer.trim() : '';
+    if (numbers.has(n) && answer && !out.some((x) => x.questionNumber === n)) out.push({ questionNumber: n, answer });
+  }
+  return out;
+}
+
 export interface GradeSubmissionResult {
   ok: boolean;
   status: string;
@@ -73,7 +86,7 @@ export async function gradeSubmission(
 
   const { data: sub, error: subError } = await admin
     .from('submissions')
-    .select('id, organization_id, assessment_id, student_id, status, assessments(title, kind, subject_id, group_id, auto_send_reports, status, subjects(name, numerals, language))')
+    .select('id, organization_id, assessment_id, student_id, status, online_answers, assessments(title, kind, subject_id, group_id, auto_send_reports, status, subjects(name, numerals, language))')
     .eq('id', submissionId)
     .maybeSingle();
   if (subError || !sub) return { ok: false, status: 'failed', error: 'لم نجد هذه الورقة.' };
@@ -209,11 +222,17 @@ export async function gradeSubmission(
       images.push({ data: toBase64(new Uint8Array(await blob.arrayBuffer())), mediaType });
     }
 
+    // Answers the student typed in the exam page of the link (with or without photos).
+    const typedAnswers = typedAnswersOf(sub.online_answers, new Set(qs.map((q) => q.number)));
     if (demo && !exam.questions.length) throw new GradingError('no questions', 'لا توجد أسئلة في هذا الامتحان.');
-    if (demo && !(pages ?? []).length) throw new GradingError('no pages', 'لم تُرفع أي صورة.');
+    if (demo && !(pages ?? []).length && !typedAnswers.length) throw new GradingError('no pages', 'لم تُرفع أي صورة.');
     const result = demo
       ? demoGrade(exam, submissionId)
-      : await gradePaper(new ClaudeGradingProvider(apiKey!), gradingConfigFromEnv(env), { exam, pages: images });
+      : await gradePaper(new ClaudeGradingProvider(apiKey!), gradingConfigFromEnv(env), { exam, pages: images, typedAnswers });
+    if (demo) {
+      const typed = new Map(typedAnswers.map((t) => [t.questionNumber, t.answer]));
+      result.questions = result.questions.map((q) => (typed.has(q.questionNumber) ? { ...q, transcription: typed.get(q.questionNumber)! } : q));
+    }
 
     // Match the student from the code written on the paper, or else from the
     // name written on it (only inside this exam's class), if not known yet.
