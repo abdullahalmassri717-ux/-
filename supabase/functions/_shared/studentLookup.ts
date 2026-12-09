@@ -1,7 +1,8 @@
 // «نسيت رمزي؟» on the student link: a student types their full name (first
 // name and family name at least) and gets their 4-digit code, only when exactly
-// one student of that link's class has that name. The owner chose name only
-// (2026-12-09); the wrong-try limit on the link stops guessing.
+// one student of that link's class has that name, and only the first time
+// (owner's rule, 2026-12-09; see students.code_known_at). The wrong-try limit
+// on the link stops guessing.
 
 /** Spaces, hamza forms, taa marbuta, alef maqsura and diacritics don't matter. */
 export function nameWords(name: string): string[] {
@@ -27,7 +28,7 @@ export interface RosterStudent {
  * holds every other typed word (so «أحمد المصري» finds «أحمد محمود المصري»).
  * At least two words are needed. Null when none, or when two students fit.
  */
-export function findStudent(roster: RosterStudent[], name: string): RosterStudent | null {
+export function findStudent<T extends RosterStudent>(roster: T[], name: string): T | null {
   const typed = nameWords(name);
   if (typed.length < 2) return null;
   const hits = roster.filter((s) => {

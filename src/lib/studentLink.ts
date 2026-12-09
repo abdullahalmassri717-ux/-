@@ -73,7 +73,14 @@ export async function submitPaper(code: string, studentCode: string, pages: Link
   });
 }
 
-/** «نسيت رمزي؟»: the student's full name -> their own code. */
+// Demo mode: which students already saw their code by name (first time only).
+const DEMO_KNOWN = 'daqa.demo.codeKnown';
+const demoKnown = {
+  has: (id: string) => (sessionStorage.getItem(DEMO_KNOWN) ?? '').split(',').includes(id),
+  add: (id: string) => sessionStorage.setItem(DEMO_KNOWN, `${sessionStorage.getItem(DEMO_KNOWN) ?? ''},${id}`),
+};
+
+/** «نسيت رمزي؟»: the student's full name -> their own code, the first time only. */
 export async function findMyCode(code: string, name: string): Promise<{ studentCode: string; firstName: string }> {
   if (!isSupabaseConfigured) {
     await new Promise((r) => setTimeout(r, 600));
@@ -81,6 +88,8 @@ export async function findMyCode(code: string, name: string): Promise<{ studentC
     const roster = MOCK_STUDENTS.map((s) => ({ id: s.id, full_name: s.name, student_code: s.studentCode }));
     const st = findStudent(roster, name);
     if (!st) throw new LinkError('لم نجد اسمك. اكتبه كما هو عند المدرّس (اسمك واسم أبيك واسم العائلة)، أو اطلب رمزك من المدرّس.');
+    if (demoKnown.has(st.id)) throw new LinkError('رمزك ظهر لك من قبل. اكتبه من حفظك أو من رسالة التقرير، أو اطلبه من المدرّس.');
+    demoKnown.add(st.id);
     return { studentCode: st.student_code, firstName: st.full_name.split(' ')[0] };
   }
   return call<{ studentCode: string; firstName: string }>(endpoint(), {

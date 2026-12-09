@@ -314,7 +314,7 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
               <div className="text-xs font-bold text-emerald-900">أهلاً {foundCode.firstName}، هذا رمزك:</div>
               <div dir="ltr" className="font-mono font-black text-3xl text-[#1E3A5F] tracking-[0.3em] tabular-nums">{foundCode.studentCode}</div>
               <div className="text-[11px] text-emerald-900 leading-relaxed">
-                احفظه: صوّر الشاشة أو اكتبه على دفترك. ستحتاجه في كل واجب وامتحان، وهو نفسه في كل المواد. لا تعطه لأحد.
+                احفظه الآن: صوّر الشاشة أو اكتبه على دفترك. لن يظهر لك هنا مرة أخرى، وستحتاجه في كل واجب وامتحان. لا تعطه لأحد.
               </div>
             </div>
           )}
@@ -329,7 +329,7 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
               <div className="text-xs font-bold text-slate-800">اعرف رمزك</div>
               <p className="text-[11px] text-slate-500">
-                اكتب اسمك الثلاثي كما هو عند المدرّس.
+                اكتب اسمك الثلاثي كما هو عند المدرّس. يظهر رمزك هنا مرة واحدة فقط.
               </p>
               <input
                 type="text"

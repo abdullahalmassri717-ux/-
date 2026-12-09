@@ -199,6 +199,12 @@ test.describe('student submission link', () => {
     await page.getByRole('button', { name: 'اعرض رمزي' }).click();
     await expect(page.getByText('هذا رمزك')).toBeVisible();
     await expect(page.getByPlaceholder('••••')).toHaveValue('1042');
+    // Only the first time: a second try by name is refused.
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'لا تعرف رمزك أو نسيته؟' }).click();
+    await page.getByPlaceholder(/^اسمك/).fill('أحمد المصري');
+    await page.getByRole('button', { name: 'اعرض رمزي' }).click();
+    await expect(page.getByText('رمزك ظهر لك من قبل')).toBeVisible();
     // Still no list of names, only the one student's first name.
     await expect(page.getByText('أحمد محمود المصري')).toHaveCount(0);
     expect(errors).toEqual([]);
