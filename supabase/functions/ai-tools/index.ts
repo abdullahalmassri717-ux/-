@@ -46,7 +46,7 @@ async function loadLessons(db: SupabaseClient, lessonIds: string[], subjectId: s
   const order = new Map(lessonIds.map((id, i) => [id, i]));
   // Whole lesson text; the generator cuts it to its budget (fitLessonContent)
   // keeping the parts the teacher named in the notes.
-  const perLesson = 20000;
+  const perLesson = 30000;
   return ((data ?? []) as Row[])
     .sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0))
     .map((l) => {

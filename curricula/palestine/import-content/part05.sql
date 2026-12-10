@@ -2,6 +2,2922 @@
 begin;
 create temp table imp (grade text, subject text, unit text, lesson text, content text) on commit drop;
 insert into imp values
+('الصف السابع','اللغة الإنجليزية','Unit 15: Embroidery','Embroidery','UNIT
+Period 1
+Embroidery
+1 Listen and repeat the words and expressions.
+daughter design embroidery intend
+skills soft wonderful
+pass on
+Word formation:
+embroidery (noun)
+embroider (verb)
+embroidered (adjective)
+past
+2 Work in pairs. Look at the pictures and answer the questions.
+1 What are the girls looking at?
+2 What do you know about dresses like this?
+3 Listen and answer the questions.
+4 Listen and read. Underline the words from activity 1.
+Sophie: I promised to buy my mother a traditional gift. Can you help me,
+Mona?
+Mona:
+Of course Sophie, what about some olive oil soap from Nablus.
+It will make her skin soft.
+Sophie: No, I don’t want soap. What about a dress?
+Mona:
+I can show you some great ones.
+Sophie: I love that dress. I’m going to buy it.
+Mona:
+The embroidery is beautiful, isn’t it?
+Sophie: Yes, the colours and patterns are wonderful.
+Mona:
+I want to make dresses like that.
+Sophie: Do all girls learn to embroider in
+Palestine?
+Mona:
+No, not now. In the past they did. Mothers passed on their skills
+to their daughters.
+Sophie: Will your mother teach you?
+Mona:
+Sadly, she never had time to learn.
+Sophie: Who will teach you?
+Mona:
+I intend to ask my grandmother. She
+learnt when she was a girl. She knows
+many designs.
+Sophie: That’s so interesting! I want to learn more.
+Mona:
+Then come with me to see my grandmother. She’ll help us.
+5 Work in pairs. Act out the conversation in activity 4.
+Everyday
+English
+Can you help me?
+I love that dress!
+That’s so interesting!
+9780230415683_text.indb 40
+Period 2
+1 Listen and circle the words and expressions you hear.
+daughter design embroidery
+intend
+pass on
+past
+skill soft
+wonderful
+Which word didn’t you hear?
+2 Read and circle the correct words.
+When I have some money I pass on / intend to buy a traditional dress.
+Mothers teach their daughters / design traditional skills.
+The design / embroidery on this vase is beautiful.
+We learnt about traditional clothes at school – I think they’re wonderful / soft.
+It was usual in the past / pass on for old people to past / pass on skills to their children.
+3 Complete the sentences with words from activity 1. Then match the
+sentences with the pictures.
+Mona’s grandmother can embroider with great ____________.
+I want to learn a lot about ____________ so I ____________ to do a lot of work.
+I like the ____________ of that modern building – it looks good.
+The family has had that house for a long time – they ____________ it ____________ from parents
+to children.
+5 People don’t make many clothes now. They made more in the ____________.
+a
+c
+b
+d
+e
+4 Listen and check your sentences.
+5 Read the conversation on page 40 again and answer the questions.
+Why does Mona suggest olive oil soap as a gift for Sophie’s mother?
+What does Sophie like about the dress?
+When did mothers teach their daughters to embroider?
+Why can’t Mona’s mother teach Mona to embroider?
+Why does Mona invite Sophie to visit her grandmother?
+9780230415683_text.indb 41
+Period 3
+1 Listen and repeat the words and expressions.
+introduce make up meaning pregnant
+start up strengthen style therefore
+Word formation:
+strong – strength – strengthen
+2 Work in pairs. What do you know about traditional embroidery in Palestine?
+3 Listen and read. Then answer the questions.
+1 How many paragraphs does the passage have?
+2 Each paragraph is about something different (a different topic). Read the passage and write the
+number of the paragraph.
+_____ village designs
+_____ recent changes
+_____ different dresses for different times of life
+_____ history
+_____ patterns and colours
+Embroidery in Palestine has a history of more than 4000 years. For
+many centuries, women met to talk and embroider dresses after work.
+Each village had its own design. Therefore, people knew where a
+woman came from by looking at her dress. Mothers passed on their
+skills to their daughters.
+Women had different dresses for different times of life. For example,
+there were different dresses for a young wife, a pregnant woman and
+a mother.
+The embroidery at the front of a traditional dress has patterns of fruit,
+trees, flowers or birds. The colours also have a meaning. Green shows
+things growing, yellow shows the harvest and brown shows the earth.
+Recently, Palestinian women have strengthened their traditional embroidery. New places of work have started
+up. The women here use the old designs but they make up new ones too. They have introduced a modern style.
+They sell their beautiful embroidered dresses all over the world.
+4 Read and tick the true sentences. Then correct the false sentences.
+1 Women had different dresses for different times of the day.
+2 The colours in the dresses have a meaning.
+3 Women don’t embroider dresses today.
+5 Read and answer the questions.
+1 How did girls learn to embroider in the past?
+2 What is the difference between traditional dresses and the embroidered dresses made today?
+6 Work in pairs. Read the passage aloud.
+9780230415683_text.indb 42
+Period 4
+1 Listen and number the words in the order you hear them.
+introduced
+make up
+strengthened
+style
+meaning
+pregnant
+started up
+therefore
+Which words didn’t you hear?
+2 Read and circle the correct words.
+My mother introduced / strengthened me to embroidery when I was young.
+I really like the make up / style of your clothes.
+She is eight months meaning / pregnant so the baby will be here soon.
+I don’t understand the meaning / therefore of this word.
+We have to make up / start up a story for homework today.
+3 Complete the sentences with words from activity 1. Then match the
+sentences with the pictures.
+The women have ______________ new ideas to help old traditions.
+That building was dangerous – they have ______________ it.
+My mother is ______________ – I’m going to have a new brother or sister.
+I love stories – I ______________ stories to tell my brothers and sisters.
+A businessman has ______________ a new business near the mosque.
+a
+b
+d
+c
+e
+4 Listen and repeat.
+What did Sophie promise?
+What does she intend to do?
+Will she buy the lovely dress
+Or make one instead?
+What did Mona say?
+What does she intend to do?
+Will she help friend Sophie
+To learn to embroider too?
+Pronunciation: Rising and
+falling voice in questions with or
+When we ask a question with
+or, our voice rises before or
+and falls after.
+5 Listen and say.
+1 Will she buy the lovely dress or make one instead?
+2 Would you like tea or coffee?
+3 Is that a traditional design or a modern one?
+4 Is that dress for a young wife or a mother?
+6 Work in pairs. Read the poem aloud.
+9780230415683_text.indb 43
+Period 5
+1 Listen and read. Then complete the rule.
+I love that dress.
+I’m going to buy it.
+I want to learn to embroider.
+I intend to ask my
+grandmother to teach me.
+And I intend to
+go with you.
+I’m going to visit
+my grandmother
+on Friday.
+When we are sure we want to do something, we use ___________ or ___________ + verb.
+2 Think and write. Make a list of five things you intend to do, see or buy.
+My intentions
+1 _______________________________________________________________________________________
+2 _______________________________________________________________________________________
+3 _______________________________________________________________________________________
+4 _______________________________________________________________________________________
+5 _______________________________________________________________________________________
+3 Work in pairs. Tell each other your intentions.
+I’m going to ...
+I intend to ...
+4 Listen and read.
+I promise to buy one for you.
+I love embroidered dresses.
+5 Work in pairs. Ask and answer the questions.
+Has anyone promised to
+buy or do anything for you?
+What have you promised
+to do for other people?
+What did they promise
+to buy or do?
+Did you keep
+your promises?
+Did they keep
+their promise?
+Grammar: intentions and promises
+For intentions: use going to or intend to + verb
+For promises: use promise to + verb
+9780230415683_text.indb 44
+Period 6
+1 Work in pairs. Look at the pictures and answer the questions.
+1 What are they?
+2 Which one would you like to have the most? Why?
+2 Listen and answer.
+1 What gift did the father intend to buy?
+2 Which gift does the father promise to buy?
+3 Listen again and answer the questions.
+What does the boy want the most? _________________________________
+Will his father buy it? _________________________________
+What two things does the boy say he needs? _________________________________
+Why did the father intend to buy a dictionary? _________________________________
+Why won’t the father buy the video game as well? _________________________________
+4 Read and think. Imagine you have one million dollars.
+•
+•
+What will you buy and do?
+What will you do and buy for other people?
+5 Work in pairs. Ask and answer questions about what you will do with
+the money.
+What do you intend to
+do with the money?
+I intend to ...
+What do you promise
+to do for other people?
+I promise to ...
+9780230415683_text.indb 45
+Period 7
+Using a dictionary: word families
+1 Look at the dictionary entries and answer the questions.
+All three words are part of the same word family.
+embroider verb
+to decorate cloth with a design of coloured stitches The
+women embroider dresses after work.
+embroidered adjective decorated with a design of coloured
+stitches The dresses have an embroidered front.
+embroidery noun
+a design of coloured stitches on cloth Palestinian embroidery
+has a long history.
+strengthen
+introduce
+intend
+mean
+meaningful
+strong
+intention
+meaning
+1 Which one is a noun?
+________________________
+________________________
+________________________
+________________________
+2 Which one is a verb?
+________________________
+________________________
+________________________
+3 Which one is an adjective?
+________________________
+________________________
+________________________
+introduction
+strength
+2 Join up words from the same word family.
+Writing skills: using therefore and however
+Therefore is used to develop or conclude an idea.
+However is used to add an opposing or contrasting idea. A comma is often used after
+therefore or however.
+3 Complete the sentences with therefore or however.
+1 Many Palestinian women embroidered well in the past. ______________,
+Palestinian embroidery
+Therefore
+was famous. _____________,
+not so many women embroider today.
+However
+2 I haven’t eaten today, _____________ I’m hungry.
+3 I haven’t eaten today, _____________, I’m not hungry yet.
+4 My father is ill, _____________ he didn’t go to work today.
+5 My mother is also ill. _____________, she went to work.
+4 Read what Khalid wrote. What does he intend and promise to do?
+With a million dollars I intend to build my family a new house. I also intend to
+buy my father a car. We are going to have a great family holiday.
+I promise to help the poor. I will give a lot of the money to others. I promise I
+won’t keep the money for myself.
+5 Write sentences about the intentions and promises you talked about in
+activity 5 on page 45.
+9780230415683_text.indb 46
+Period 8
+Unit task: Writing a letter from Sophie to her mother
+in England to tell her about a dress
+1 Work in groups. Talk about what the dress looks like (design, style, colours).
+2 Listen and complete the sentences. Check your spelling.
+I’ve seen a ____________ ____________ ____________.
+It ____________ ____________ ____________.
+The ____________ ____________ ____________.
+Mona knows about ____________ ____________ ____________ ____________ ____________.
+The ____________ ____________ ____________ ____________ ____________ ____________.
+3 Listen and say the sentences.
+4 Work in pairs. Write a letter to Sophie’s mother.
+•
+•
+Look at page 18 to help you to write the letter.
+Include
+• The address (20 Almanara Street, Ramallah)
+• Today’s date
+• Dear Mum
+• Paragraph 1: tell her that you are well
+• Paragraph 2: tell her about the dress
+• Paragraph 3: tell her you can’t wait to see her
+• An end to the letter and your name (Sophie)
+5 Show your letter to other pairs. Look at the letters they have written.
+•
+•
+Can you see any mistakes?
+Can you see how you could make your letter better?
+6 Work on your own. Rewrite your letter neatly.
+9780230415683_text.indb 47'),
+('الصف السابع','اللغة الإنجليزية','Unit 16: The talking world','The talking world','UNIT
+Period 1
+The talking world
+1 Listen and repeat the words and expressions.
+although camera inside
+microphone mistake
+outside
+video call
+worry
+2 Work in pairs. Look at the picture and answer the questions.
+•
+•
+What are the people doing?
+Have you ever made a video call? If so, tell the class about it.
+Who did you talk to?
+What did you talk about?
+3 Listen and answer the questions.
+4 Listen and read. Underline the words in activity 1.
+Majed wants to speak to his father. However, his father is working in the United States so he
+makes a video call. First he turns on the computer and then he turns on the microphone.
+Majed: Hello Dad. I can see you well, can you
+see me?
+Father: No, Majed. There’s a problem. I can
+hear you very well but I can’t see you.
+Majed: Sorry – I made a mistake! I didn’t turn
+on the camera. Can you see me now?
+Father: Yes, that’s good. How are you,
+[aw 48.1 boy about 13 on video call to his
+Majed? How’s your mother?
+father]
+Majed: We’re all well – and you?
+Father: I’m fine although the weather is very
+bad here. There are terrible winds,
+rain and snow outside but I’m warm
+inside the house. Tell your mother that
+I’m well. She’ll worry when she hears
+about the weather.
+Majed: I’ll do that.
+Father: Are you doing well at school?
+Majed: Yes, we are doing work on communications now. We’re learning about modern
+communications – home phones, mobile phones, computers and things like that.
+Father: Very good – so this video call is a good example of modern communications.
+Majed: Yes, I know. This is part of my homework!
+5 Work in pairs. Act out the conversation in activity 4.
+Everyday
+English
+Sorry – I made a mistake!
+We’re all well – and you?
+... and things like that
+9780230415683_text.indb 48
+Period 2
+1 Listen and circle the words and expressions you hear.
+although camera inside microphone mistake
+outside
+video call
+worry
+Which word didn’t you hear?
+2 Read and circle the correct words.
+There is no need to mistake / worry about me because I’m fine.
+Alena is ill although / outside she is now getting better.
+Buying this phone was a video call / mistake – it doesn’t work very well.
+It’s raining outside / inside so let’s play video games.
+I can’t hear you! Will you turn the microphone / camera on, please?
+3 Complete the sentences with words from activity 1. Then match the
+sentences with pictures.
+I made a _____________ – I called the wrong number.
+The dog is _____________ the house – in the kitchen.
+To make a video call you need a _____________ for the picture and a microphone for the words.
+My friends are already _____________ – can I go, please?
+a
+b
+c
+d
+4 Listen and check your sentences.
+5 Read the conversation on page 48 again and answer these questions.
+What does Majed do before he can start the video call?
+What is Majed’s mistake?
+How is Majed’s father?
+Why will Majed’s mother worry about his father?
+What does Majed tell his father about school?
+9780230415683_text.indb 49
+Period 3
+1 Listen and repeat the words.
+allow another keep network receive
+revolution
+satellite
+several
+2 Work in pairs. Look at the pictures and answer the questions.
+1 Can you name them?
+2 What do you use them for?
+3 Listen and read. Make a list of the ways to communicate in the passage.
+Palestinian people live all over the world. However, modern communications allow us to keep in contact.
+A hundred and fifty years ago, there were no phones and no email. It took
+weeks to send a letter to another country. And then it took several weeks to
+receive an answer. The telephone changed that.
+The mobile phone allowed a second revolution in
+communications. Millions of people are now on the
+world’s telephone network. With a modern mobile
+phone they can talk, send text messages, send or
+receive emails or use the internet.
+However, the mobile phone network does not
+work at the top of mountains or out at sea.
+Sometimes it won’t work outside of towns and
+cities. Satellite phones use satellites in outer
+space so they will work anywhere.
+Video calls bring people’s faces into our home.
+These use the internet so all we need to do is put
+a small camera and a microphone on a computer.
+4 Read and tick the true sentences. Then correct the false sentences.
+1 The first revolution in communications was the mobile phone.
+2 Mobile phones will work anywhere.
+3 Satellite phones do not use the mobile phone network.
+5 Read and answer the questions.
+1 What do people use their mobile phones for?
+2 What do you need to make a video call?
+6 Work in pairs. Read the passage aloud.
+9780230415683_text.indb 50
+Period 4
+1 Listen and number the words in the order you hear them.
+allow
+satellite
+another
+keep
+network
+receive
+revolution
+several
+Which words didn’t you hear?
+2 Read and circle the correct words.
+There has been a revolution / satellite in the way we communicate in the last 25 years.
+The teacher received / allowed us to use the computer today.
+The internet is a satellite / network of computers all communicating with each other.
+There are several / another emails waiting for you to read.
+Can I have several / another phone, please? My old one isn’t working.
+3 Complete the sentences with words from activity 1. Then match the
+sentences with the pictures.
+a
+I can ____________ emails on my new phone.
+The video call from the United States went to a ____________ before we received it here.
+The internet is a huge ____________ of computers all over the world.
+I am going to ____________ this old computer – I don’t want a new one.
+c
+d
+b
+INBOX (1)
+From:
+Jana
+To:
+Abeer
+Don’t forget to bring
+my book with you,
+when we meet later.
+J.
+USA
+Palestine
+4 Listen and repeat.
+You have to get up.
+I don’t want to get up.
+You must get up.
+I don’t want to get up.
+You’ve got to get up.
+I don’t want to get up.
+You’re up! You’re up!
+Good morning. Good morning.
+You have to go to bed.
+I don’t want to go to bed.
+You must go to bed.
+I don’t want to go to bed.
+You’ve got to go to bed.
+I don’t want to go to bed.
+You’re in bed! You’re in bed!
+Goodnight. Goodnight.
+9780230415683_text.indb 51
+Pronunciation: Joining words
+When we speak quickly words join together
+and some letters aren’t heard.
+5 Listen to the underlined
+letters and words.
+Repeat the sentences.
+1 You have to get up.
+I don’t want to get up.
+6 Work in pairs. Chant the poem
+aloud.
+Period 5
+1 Read and think. Then complete the activities.
+I must make a video
+call to my father.
+I have to do
+my homework.
+He must get up now.
+He has to go to school.
+1 Do must and have to have a the same meaning, or b opposite meanings?
+2 Complete the table with the correct forms of have to.
+I / You / We / They
+___________
+go now.
+He / She / It
+___________
+go now.
+2 Work in pairs. Write three school rules using have to.
+1 You have to __________________________________________
+2 ____________________________________________________
+3 ____________________________________________________
+3 Read and think. Then complete the sentence.
+1 The opposite of have to is __________________.
+4 Read and complete. Use don’t have to or doesn’t have to + the verb from
+the question.
+I don’t have to call home.
+My mother won’t worry.
+He doesn’t have to go
+home yet. It’s not late.
+Why are you waiting? You _______________________. You can go.
+Why is he going to bed now? He _______________________ to bed now. It’s not late.
+Why are you doing your homework now? You _______________________ it now. You can do it tonight.
+Why is she eating that? She doesn’t like it. She _______________________ that.
+5 Complete the sentences. Use have to, has to, don’t have to or doesn’t have to.
+We ________________________________________ make the video call now. We can do it tomorrow.
+Nawal __________________________________________ phone her father. He wants to speak to her.
+You’re going to be late. You __________________________________________________________ run.
+She __________________________________________ play tennis with us. I know she doesn’t like it.
+It rained yesterday so we ________________________________________________ water the garden.
+Grammar: have to / must
+• have to and must have the same meaning. We use them to talk about a rule or something
+that is very important.
+• don’t / doesn’t have to is the opposite of have to. We use it when it is not necessary to do
+something.
+9780230415683_text.indb 52
+Period 6
+1 Work in pairs. Look at the pictures and answer the questions.
+1 What are they?
+2 What do you know about them?
+2 Listen and answer. Which one of the above are they talking about?
+3 Listen and tick the true sentences. Then listen again and correct the false
+sentences.
+They say it has a clever design.
+Computer User says it is a very good phone.
+It is easy to connect to the internet with it.
+You need to buy a microphone and camera to make video calls.
+You can choose from three different colours.
+4 Work in pairs. Read and number the instructions in the correct order.
+To make a video call to a friend:
+______ Call your friend.
+______ Connect to the internet.
+______ Talk to your friend. Look into the camera and speak into the microphone.
+______ Turn the computer on.
+5 Work in pairs. Ask and answer questions about making a video call.
+A: You are grandfather. You have a laptop but don’t know how to use it.
+You want to make a video call to a friend. Ask questions.
+B: Tell your grandfather what he has to do.
+What do I do?
+What do I do next?
+First, you have to turn
+the computer on.
+Then you have to ...
+9780230415683_text.indb 53
+Period 7
+1 Read the dictionary entry and answer the questions.
+Dictionary skills: joining ideas
+although conjunction
+a word used to join two
+ideas when the second
+idea makes the first
+surprising They played
+football although it was
+snowing.
+I’m fine although the
+weather is very bad.
+The weather is very
+bad so it is surprising
+that he is fine.
+1 What part of speech is although?
+2 What other conjunctions do you know? (Look back to Unit 13 period 7.)
+2 Work in pairs. Make sentences.
+A
+Rania went to bed
+He didn’t wear a coat
+I didn’t have a drink
+Faisal wants to play football
+Ghada went to school
+Writing skills: joining ideas with although
+although
+B
+I was thirsty.
+she was ill.
+he hurt his leg.
+she wasn’t tired.
+it was cold.
+3 Listen and check your sentences.
+4 Work alone. Write the sentences in activity 2.
+5 Write the sentences again. Start with although.
+We can also use although at the beginning of a sentence.
+Although the weather is very bad, Majed’s father is fine.
+6 Choose and complete.
+Writing skills: using conjunctions to join ideas
+I didn’t phone you yesterday __________ I was ill. (because / although)
+I can’t receive emails __________ my computer is working. (because / although)
+I want to get a new phone __________ I can use the internet outside. (because / so)
+The mobile phone doesn’t work here __________ we are outside of the city – we need to use a
+satellite phone. (because / so / although)
+5 This phone works fine here __________ it is very old. (because / so / although)
+9780230415683_text.indb 54
+Period 8
+1 Work in groups.
+•
+•
+Unit task: Writing an advert for a new mobile phone
+Talk about what will be new and
+wonderful about your phone (text messaging, email, internet, etc.)
+What will you call your phone?
+2 Listen and complete the sentences. Check your spelling.
+This is the phone __________ __________ __________ __________.
+It is part of __________ __________ __________ __________ __________.
+Make __________ __________ __________ __________ __________.
+__________ __________ __________ __________ __________ __________ __________ __________
+__________ wherever you are.
+5 __________ __________ __________ __________ __________ __________ __________, it’s not expensive.
+3 Listen and say the sentences.
+4 Work in the same groups. Write an advert for your new phone telling people
+how good it is and why they should buy it.
+•
+•
+•
+Write a first sentence.
+This is the phone you have to have.
+Write sentences about what the phone can do and why it is good.
+It can do wonderful things!
+It is a new revolution in mobile phone design.
+Draw some pictures or diagrams for your phone.
+5 Present your advert
+and try to sell your phone
+to the rest of the class.
+9780230415683_text.indb 55'),
+('الصف السابع','اللغة الإنجليزية','Unit 17: Let''s go for a picnic!','Let''s go for a picnic!','UNIT
+Period 1
+Let’s go for a picnic!
+1 Listen and repeat the words.
+carry catch decide forget
+same
+sandwich
+suggestion
+weekend
+2 Work in pairs and talk about the weekend.
+1 What are you going to do?
+2 What would you like to do?
+3 Listen and answer the questions.
+4 Listen and read. Underline the words from activity 1.
+Imad, Sam and Majed are making plans for the weekend.
+Imad:
+Sam:
+Imad:
+Sam:
+Majed:
+Imad:
+What are you doing this weekend?
+I don’t know. Do you have any suggestions?
+Let’s go for a picnic.
+That’s a great idea!
+It may rain.
+It might but I don’t think so.
+Majed:
+Sam:
+Imad:
+Sam:
+Imad:
+Majed:
+OK, I’ll go. What should we take to eat?
+Let’s all take something and share it.
+Good idea. But let’s decide what to take now so we don’t all take the same food.
+OK. I’ll take some sfeha.
+I’ll make sandwiches.
+Then I’ll take some humos and salad.
+Imad:
+Sam:
+Majed:
+Sam:
+Majed:
+Then we need some drinks.
+We have lots of orange juice – I’ll take that.
+We might have some lemonade I can take.
+Remember to take your camera, Majed.
+Don’t worry, I won’t forget. I love to take photos.
+Imad:
+Sam:
+Majed:
+Imad:
+Majed:
+Sam:
+Majed:
+That’s it then. That’s not a lot to carry.
+No, it isn’t. But where are we going to have our picnic?
+Oh, I know a great place. I always go there with my family.
+Where is it?
+I’m not going to tell you. It’ll be a surprise!
+How will we get there?
+We’ll catch a bus and then walk.
+5 Work in groups of three. Act out the conversation in activity 4.
+Everyday
+English
+9780230415683_text.indb 56
+It may rain.
+It might but I don’t think so.
+That’s it then.
+Period 2
+1 Listen and circle the words you hear.
+carry
+catch decide forget
+same
+sandwich
+suggestion weekend
+Which words didn’t you hear?
+2 Read and circle the correct words.
+We usually make a sandwich / salad with bread.
+We call the days of the week when we don’t go to school or work the weekdays / weekend.
+Can you give me a something / suggestion for what we can do?
+Majed’s family always go to the same / different picnic place.
+Please don’t remember / forget your homework tomorrow.
+3 Complete the sentences with words from activity 1. Then match the
+sentences with the pictures.
+We have lots of bread so I will make some _____________.
+What do you want to do next lesson – who has a _____________?
+I can’t _____________ what I want to do this weekend.
+It’s a long distance to walk – we can go by taxi or _____________ a bus.
+This picnic bag is full of food and drink so it’s very heavy – I can’t _____________ it.
+a
+b
+d
+c
+e
+4 Listen and check your sentences.
+5 Read the conversation on page 56 again and answer the questions.
+What does Sam suggest they do with the food they take?
+What food will Majed take?
+Who will take the orange juice?
+Who knows a good place for a picnic?
+What do you like to eat at a picnic?
+9780230415683_text.indb 57
+Period 3
+1 Listen and repeat the words.
+bring
+huge
+narrow
+nature path protect
+route
+woods
+2 Work in pairs. Tell each other where you like to go for a picnic.
+3 Look at the pictures. Then listen and read to find out which one is Majed’s
+picnic place.
+a
+b
+c
+People often ask me what I like to do at weekends. wind and the sun. There you eat your picnic. You
+My answer is always the same: I like to go for a listen to the birds singing and smell the flowers.
+picnic with my family.
+You enjoy nature with your family. It brings you
+great happiness.
+‘Oh, do you have a favourite place?’ they ask.
+‘Oh,’ they say. ‘It sounds wonderful. Where
+So I tell them about a beautiful quiet place we
+is it?’
+know. I tell them about the route that takes you
+between two mountains. You leave the car and But I don’t tell them. I don’t want it to be popular.
+walk along a small path. The narrow path takes It is my place.
+you along a valley where there are always lots
+So no, I won’t tell you where it is.
+of flowers. At the end there are some woods
+with huge old trees. They protect you from the
+4 Read and tick the true sentences. Then correct the false sentences.
+1 Majed likes to go for a picnic with his friends.
+2 The picnic place is usually windy.
+3 Majed likes nature.
+Word formation:
+happy – happiness
+5 Read and answer the questions.
+1 Where does the path from the car park take you?
+2 Why doesn’t Majed tell people about the picnic place?
+6 Work in pairs. Read the passage aloud.
+9780230415683_text.indb 58
+Period 4
+1 Listen and number the words in the order you hear them.
+brings
+huge
+narrow
+nature
+path
+protect
+route
+woods
+Which words didn’t you hear?
+2 Read and circle the correct words.
+The river is narrow / huge where it starts but very wide where it gets near to the sea.
+It was difficult to see in the route / woods because the high trees hid the sun.
+We need to find another path / protect up the mountain – this one is closed.
+The trees can protect / bring us from the sun.
+The Dead Sea is one of the most interesting places in nature / path.
+3 Complete the sentences with words from activity 1. Then match the
+sentences with the pictures.
+It was dark in the _____________ because of all the big trees.
+There was a _____________ rock on the path. We couldn’t pass it.
+We walked up the _____________ to the door of the house.
+It was difficult for the car to drive along the valley as the road was very _____________.
+My favourite things in _____________ are bird song and wild flowers.
+a
+c
+b
+d
+4 Listen and repeat.
+The picnic
+It may rain or the sun might shine
+But I’m sure we’ll all be fine
+So bring some food for all to share
+And we’ll run and play in the open air.
+We may be on the beach or in the woods
+But wherever we go, it’ll be so good
+So bring a camera and we’ll all have a go
+Taking photos of what nature has to show.
+e
+Pronunciation: joining words
+5 Listen and repeat.
+1 rain or shine
+3 for all to share
+5 run and play
+we’ll all be fine
+in the open air
+beach or woods
+6 Work in pairs. Read the poem aloud.
+We may have kabab or maybe falafil
+But whatever we have, it’ll be wonderful
+So come along and bring a friend or two
+All our picnic is missing is you, you, you.
+9780230415683_text.indb 59
+Period 5
+1 Read and answer the questions.
+It may rain.
+It might rain but it might
+not. We don’t know.
+1 Are Majed and Imad sure it will rain? Are they sure it will not rain?
+2 Which is the correct sentence?
+a It may be sunny tomorrow. b It be may sunny tomorrow.
+2 Put the words in the correct order to make sentences.
+might picnic we a have __________________________________________________________________
+tomorrow may windy be it _______________________________________________________________
+today they not arrive may ________________________________________________________________
+lesson might you the miss _______________________________________________________________
+I not eat tonight might want to ____________________________________________________________
+with come us may he not ________________________________________________________________
+3 Rewrite the sentences. Use the words in brackets.
+Maybe Fatima isn’t feeling well. (may not) __________________________________________________
+Fatima may not be feeling well.
+Perhaps we will have a picnic tomorrow. (may) _____________________________________________
+It’s possible I won’t go with you. (might not) ________________________________________________
+Maybe I will come later. (might) ___________________________________________________________
+Perhaps the weather will be bad tomorrow. (may) ___________________________________________
+Perhaps she’ll feel better later. (might) _____________________________________________________
+4 Listen and check your sentences.
+5 Work in pairs. Talk about your plans for this evening and the weekend.
+What are you going
+to do this evening?
+I don’t know, I may ...
+What are you doing
+this weekend?
+I’m not sure, I might ...
+Grammar: may / might
+• We use may and might to say that things are possible.
+• In this use may and might have the same meaning.
+• We put may / might before the verb.
+9780230415683_text.indb 60
+Period 6
+1 Work in pairs. Look at the pictures. What jobs are the children thinking about?
+2 Listen and match what the children say with the picture. Write the number.
+3 Listen again and answer the questions.
+Why does Hiba say she might be a scientist? _______________________________________________
+Why does Firas think he may not be a doctor or nurse? ______________________________________
+Why does Jana think she might be a teacher? ______________________________________________
+What skill does Salim have that will help him be a good diver? ________________________________
+Why does Huda think she might be a doctor? _______________________________________________
+What job does Hani’s father do? __________________________________________________________
+4 Work in groups. Make a list of all the jobs you can think of in five minutes.
+•
+•
+Count the number of jobs you have written.
+Which group wrote the most jobs?
+5 Work in pairs. Ask and answer questions about the job you might have in
+the future.
+What do you think you
+might be in the future?
+I don’t know.
+I might be ...
+Oh, really. Why?
+Because ... What
+about you?
+I’m not sure but
+I may be ...
+Oh, really. Why?
+Because ...
+9780230415683_text.indb 61
+Period 7
+Using a dictionary: words with more than one meaning
+1 Read the dictionary entry and write one more example sentence for each
+meaning.
+wood noun
+1 what trees are made from The table is made from wood.
+2 (usually the woods) a small forest We had a picnic in the woods.
+2 Complete the dictionary entries. Use before and after.
+1 __________
+at an earlier time We had our
+picnic _________ it started to rain.
+2 __________
+at a later time We played
+games _________ the picnic.
+Writing skills:
+using before
+and after
+3 Complete the sentences using before or after.
+1 Tomorrow is the day __________ today.
+2 Yesterday is the day __________ today.
+3 Father will take us to school __________ he starts work and then pick us up __________ he finishes.
+4 Work in pairs. Make a list of things you have to do before and after you go on
+a picnic.
+5 Work in a group. Write sentences about what you may or might do in the next
+school holiday.
+I might help my father. We may go to our village.
+•
+Show your sentences to another student. He / She writes a question.
+How might you help your father?
+•
+Read the question and write an answer.
+I might work in his shop or I might work on the farm.
+•
+Show your questions and answers to other students in your group. Continue to write questions
+and answers.
+What might you do in the shop?
+I may clean or I may put things on the shelves to sell.
+6 Write a paragraph about what you may or might do in the next school holiday.
+Use the sentences you wrote in activity 5 to help you.
+In the next holidays I might help my father in his shop. I may clean the
+shop or put things on the shelves. Or I may go to our village and work on the
+farm. I might ...
+9780230415683_text.indb 62
+Period 8
+1 Work in groups.
+•
+•
+Unit task: Planning
+a picnic
+Talk about what you like to eat at a picnic.
+Talk about where you like to go for a picnic.
+2 Listen and complete the sentences. Check your spelling.
+Where are we going __________ __________ __________ __________?
+Oh, __________ __________ __________ __________ __________.
+Who __________ __________ __________ __________ __________ __________ __________?
+What ___________ __________ __________ __________ __________?
+Let’s all __________ __________ __________ __________ __________.
+Don’t __________ __________ __________ __________ __________.
+3 Listen and say the sentences.
+4 Work in groups. Make notes about when, where, who and what.
+1 When will you go for the picnic?
+• Agree on a day and a time.
+• It might rain or be cold so think about where you can go in the rain.
+2 Where will you go?
+• Agree on a good place for a picnic.
+3 Who will you invite?
+• Make a list of friends and family to invite.
+• Who do you think might come? Who might not come?
+4 What will you eat and drink?
+• Make a list.
+• Agree who will take what.
+5 Prepare to tell the class about your picnic.
+•
+•
+Think about who will present each part 1 to 4.
+Practise together.
+6 Tell the rest of the class about your picnic. Listen to the other groups and
+make notes about their picnic.
+Group name
+When
+Where
+Who
+What
+Which group planned the best picnic?
+9780230415683_text.indb 63'),
+('الصف السابع','التربية الإسلامية','الوحدة الأولى: القرآن الكريم','المكي والمدني',':يتوقع من الطلبة بعد دراسة هذا الدرس تحقيق الأهداف الآتية
+. تعريف المكي والمدني-1
+. المقارنة بين الآيات المكية والمدنية-2
+. توضيح خصائص المكي والمدني-3
+. بيان فوائد معرفة المكي والمدني-4
+الأهداف
+المكي والمدني
+الدرس الأول
+:نشاط.نوضح التحديات التي واجهتها الدعوة الإ سلامية في الفترتين المكية والمدنية
+ثلاثة وعشرين عاما، منها ثلاثة عشر عاما في مكة)
+( استمر نزول القرآن الكريم على النبي
+المكرمة، وعشرة أعوام في المدينة المنورة، وقد بذل علماء المسلمين جهودا جبارة في دراسة القرآن
+،الكريم، وكان مما اعتنوا به معرفة أماكن نزول السور وأوقاتها، والتمييز بين المكي والمدني منها
+فما المقصود بالمكي والمدني؟ وما موضوعات كل منهما؟ وما خصائصه؟
+.) قبل الهجرة إلى المدينة( المكي: ما نزل من القرآن الكريم على النبي
+.) بعد الهجرة إلى المدينة( والمدني: ما نزل من القرآن الكريم على النبي
+:موضوعات الآيات المكية
+) ثلاث عشرة سنة في مكة يدعو الناس إلى دين الله سبحانه، فقاومه( مكث النبي
+الكافرون أشد مقاومة، ولذا جاءت آيات القرآن الكريم في مكة توضح العقيدة الإ سلامية، فكان من
+:أهم الموضوعات التي تناولتها الآيات المكية ما يأتي
+.1 الدعوة إلى توحيد الله سبحانه، والرد على شبهات المشركين
+( 2 ذكر قصص الأنبياء، وبيان ثباتهم وصبرهم على تكذيب أقوامهم، للتخفيف عن النبي
+.وتثبيت المؤمنين معه
+.3 إثبات البعث، وإبطال شبهات المشككين فيه
+.4 وصف نعيم المؤمنين في الجنة، وعذاب الكافرين في النار
+:موضوعات الآيات المدنية
+) المجتمع الإ سلامي في المدينة المنورة بعد هجرته إليها، وكان من أهم( أقام النبي
+:التي تناولها القرآن المدني ما يأتي الموضوعات :نناقش
+خصائص الآيات المدنية تنسجم
+مع التحديات التي واجهتها الدعوة
+الإ سلامية في المدينة.
+1 بيان أحكام الشريعة الإ سلامية في مجالات المعاملات
+،المالية، وأحكام الزواج، والطلاق، والميراث
+.والعقوبات
+.2 مناقشة أهل الكتاب، والرد عليهم
+.3 فضح مؤامرات المنافقين ومواقفهم
+4 الحث على الجهاد في سبيل الله، والحديث عن الغزوات وما يستفاد منها من دروس
+.وأحكام
+:فوائد معرفة المكي والمدني
+:لمعرفة المكي والمدني فوائد، منها
+.1 تعين على فهم القرآن وتفسيره
+2 تكشف عن منهج القرآن الحكيم في تربية الناس والتدرج بهم، فقد عنيت السور المكية
+،بترسيخ العقيدة الإ سلامية؛ لأنها الأساس، ثم جاءت السور المدنية ببيان أحكام الشريعة
+.وتنظيم المجتمع، والأمر بالجهاد
+3 تبرز عناية علماء المسلمين العظيمة بالقرآن الكريم، وتكشف عن الجهود الجبارة التي
+.بذلوها في تعلمه وتعليمه
+.1 يغلب على الآيات المكية القصر، ويغلب على الآيات المدنية الطول
+2 عنيت كل من السور المكية والمدنية ببيان العقيدة الإ سلامية، إلا أن السور المكية
+غالبا ما تعنى بالرد على المشركين، وغالبا ما تعنى السور المدنية بمناقشة أهل
+الكتاب.
+3 قد تعرض بعض السور المكية لبعض الأحكام الشرعية دون تفصيل، ومن أمثلة
+ذلك: تحريم القتل، والزنى، والتطفيف في الميزان، وإيجاب الصلاة والزكاة،
+ولكن تفصيل الأحكام جاء في السور المدنية.
+4 كل سورة جاءت فيها كلمة (كلا)، أو جاء فيها سجدة تلاوة فهي مكية.
+:أتعلم
+:نشاط أتدبر السور الكريمة الآتية، وأصنفها إلى مكية ومدنية: سورة النبأ، وسورة
+.الحشر، وسورة الجمعة
+التقويم
+) يمين العبارة غير( ) يمين العبارة الصحيحة، وإشارة( أضع إشارة :السؤال الأول
+:الصحيحة فيما يأتي
+.1 ( ) عني القرآن المكي بالبيان المفصل لأحكام الشريعة
+.2 ( ) جاء الحض على الجهاد في السور المكية والمدنية
+.3 ( ) من موضوعات القرآن المدني مناقشة أهل الكتاب، والرد عليهم
+.4 ( ) بينت بعض السور المكية تحريم القتل والزنى
+.5 ( ) كل السور التي جاء فيها سجدة تلاوة مدنية
+. ( ) يكثر الحديث عن المنافقين في السور المكية6
+:أعرف كلا مما يأتي :السؤال الثاني
+.الآيات المدنية 2
+.1 الآيات المكية
+:أعلل ما يأتي :السؤال الثالث
+.1 البيان المفصل للأحكام الشرعية جاء في السور المدنية
+.2 فضح مواقف المنافقين ومؤامراتهم جاء في السور المدنية
+.) في حجة الوداع في مكة المكرمة يعد مدنيا( 3 ما نزل على النبي
+. أوضح فائدتين لمعرفة المكي والمدني:السؤال الرابع
+:أصنف الآيات الآتية إلى مكية ومدنية :السؤال الخامس
+.]6:[العلق تج به بم ٱ ٱبخ : :1 قال تعالى
+.]83 :[المائدة هم هج ني ٱنى : :2 قال تعالى
+ئح ئم ئى ئي بج بح بخ بم بى بي تج تح تختم تى تي ثج : :3 قال تعالى
+.]22 :[الأحزاب ثم ثى'),
+('الصف السابع','التربية الإسلامية','الوحدة الأولى: القرآن الكريم','سورة الفرقان الآيات (61-71)','أسئلة الوحدة الأولى
+:أضع دائرة حول رمز الإجابة الصحيحة فيما يلي
+:1 تعرف الآيات المدنية بأنها ما نزل
+.ب بعد الهجرة
+.أ في المدينة
+.د في بيان علاقة المسلمين في المدن المحيطة بهم .ج في بيان أحكام المعاملات المدنية
+:2 من موضوعات القرآن المكي
+.ب الحث على الجهاد
+.أ فضح مؤامرات المنافقين
+.د بيان الأحكام المتعلقة بالأسرة .ج الرد على شبهات المشركين حول النبوة والبعث
+:3 من صفات عباد الرحمن التي ذكرتها الآيات في سورة الفرقان
+.ب الجهاد في سبيل الله
+.أ الاعتدال في النفقة
+.د بر الوالدين
+.ج أداء الأمانة
+:)4 المراد من قوله تعالى: (يمشون على الأرض هونا
+.ب لا يهينون أنفسهم
+.أ الاستهانة بالكافرين
+.د التواضع من غير تكبر ولا تجبر
+.ج السعي في طلب الرزق
+:5 المراد من قوله تعالى (واجعلنا للمتقين إماما) أنهم يطلبون من الله سبحانه
+.أ أن ييسر لهم قادة وأئمة يتصفون بالتقوى
+.ب أن يجعل حرصهم على التقوى قائدهم في الحياة
+.ج أن يوفقهم ليكونوا أئمة في الدين
+.د أن يرزقهم المحافظة على صلاة الجماعة
+: ذكرت الآيات من سورة الفرقان جرائم ثلاث هددت عليها بالعذاب المضاعف، وهي 5
+.الكبر والظلم والكذب ب
+.الشرك والقتل والزنا أ
+.د ترك الصلاة والغيبة والنميمة .ج عقوق الوالدين والفساد في الأرض وأكل حقوق الناس
+: كان اعتراض الكافرين من قوم نوح على دعوته 5
+.فقر نوح أ
+.أن ابنه لم يؤمن به ب
+.أن أتباعه كانوا من فقراء الناس والمستضعفين منهم ج
+.أنه دعاهم إلى إنفاق أموالهم على أتباعه من الفقراء د
+العقيدة الإسلامية
+الوحدة الثانية
+]316 :[النساء ڳ
+أهداف الوحدة
+:يتوقع من الطلبة بعد دراسة هذه الوحدة تحقيق الأهداف الآتية
+.توضيح بعض معجزات الأنبياء 1
+.بيان أثر الإ يمان بالأنبياء والرسل 2'),
+('الصف السابع','التربية الإسلامية','الوحدة الأولى: القرآن الكريم','سورة الفرقان الآيات (72-77)',':يتوقع من الطلبة بعد دراسة هذا الدرس تحقيق الأهداف الآتية
+.1 تلاوة الآيات الكريمة تلاوة سليمة
+.2 توضيح معاني المفردات والتراكيب الواردة في الآيات الكريمة
+.3 توضيح مظاهر قدرة الله سبحانه الواردة في الآيات
+.4 بيان صفات عباد الرحمن الواردة في الآيات الكريمة
+.5 استنتاج العبر والعظات من الآيات الكريمة
+. حفظ الآيات الكريمة غيبا6
+الأهداف
+)71-61( سورة الفرقان الآيات
+تفسير وحفظ
+الدرس الثاني
+:المفردات والتراكيب
+نن: النجوم العظيمة والمدارات
+.التي تسير فيها
+ئخ: يتعاقبان، فيخلف أحدهما
+.الآخر
+.جم: بلين ورفق
+.فخ: مصيبة لا زوال لها
+.له: يبخلوا
+تفسير وحفظ )71-61 سورة الفرقان (الآيات
+:قال تعالى
+بروجٗا وجعل فيها تبارك ٱلي جعل ف ٱلسمآء﴿ٱ
+16 وهو ٱلي جعل ٱلۡل سرجٗا وقمرٗا منرٗا
+لمنۡ أراد أن يذكر أوۡ أراد شكورٗاٗخلۡفة وٱنلهار
+هوۡنٗا 26 وعباد ٱلرنمۡح ٱلين يمۡشون ع ٱلۡۡرض
+36 وٱلين إوذا خاطبهم ٱلۡجهلون قالوا سلمٗا
+46 وٱلين يقولون يبيتون لربهمۡ سجدٗا وقيمٗا
+ربنا ٱصۡفۡ عنا عذاب جهنمۖ إن عذابها كن
+66 وٱلين 56 إنها سآءتۡ مسۡتقرٗا ومقامٗا غراما
+وكن بنۡ ذلكيقۡروا ۡإذآ أنفقوا لمۡ يسۡفوا ولم
+76 وٱلين ل يدۡعون مع ٱلل إلها ءاخر قوامٗا
+ول يقۡتلون ٱنلفۡس ٱلي حرم ٱلل إل بٱلۡق ول
+ۡ86 يضعف يزۡنونۚ ومن يفۡعلۡ ذلك يلۡق أثامٗا
+96 إل ل ٱلۡعذاب يوۡم ٱلۡقيمة ويخۡدۡ فيهۦ مهانا
+من تاب وءامن وعمل عماٗ صلحٗا فأولٓئك
+يبدل ٱلل سي‍ٔاتهمۡ حسنتٖۗ وكن ٱلل غفورٗا
+07 ومن تاب وعمل صلحٗا فإنهۥ يتوب رحيمٗا
+﴾17 إل ٱلل متابٗا
+:نشاط نبين الصورة التي ينبغي أن يكون عليها المسلم في تعامله مع
+.أهله وأصدقائه
+:تفسير الآيات الكريمة
+:)62-6من مظاهر قدرة الله سبحانه التي ذكرتها الآيتان (1
+16 وهو ٱلي جعل ٱلۡل تبارك ٱلي جعل ف ٱلسمآء بروجٗا وجعل فيها سرجٗا وقمرٗا منرٗا﴿
+﴾26 وٱنلهار خلۡفةٗ لمنۡ أراد أن يذكر أوۡ أراد شكورٗا
+.1 النجوم العظيمة في السماوات، والمدارات الهائلة التي تدور فيها في الفضاء الواسع
+، في ضوء معرفتي العلمية
+:أفكر
+أوضح دقة التعبير عن الشمس
+بالسراج، وعن القمر بالمنير.
+،2 الشمس التي تمدنا بالحرارة والنور
+.والقمر المنير في السماء
+3 تعاقب الليل والنهار، فأحدهما يخلف
+الآخر، ويأتي بعده، وهذا ضروري لبقاء الحياة على الأرض، وعلى الناس أن يتذكروا هذه
+.النعمة العظيمة، وأن يشكروا الله سبحانه عليها
+:صفات عباد الرحمن
+17) صفات المؤمنين الصادقين، وتوضح الأخلاق الفاضلة التي بسببها فازوا-63( تبين الآيات
+:برضوان الله سبحانه، وثوابه العظيم
+﴾ 36 وعباد ٱلرنمۡح ٱلين يمۡشون ع ٱلۡۡرض هوۡنٗا إوذا خاطبهم ٱلۡجهلون قالوا سلمٗا﴿
+:توضح الآية الكريمة صفتين من صفات عباد الرحمن
+.1 التواضع والرحمة: فهم يمشون بين الناس في سكينة ووقار، من غير تكبر ولا تجبر
+2 الحلم: فهم يقابلون الإ ساءة بالصفح، وإذا خاطبهم الجاهلون بالإ ساءة وسوء الأدب، قابلوا
+.ذلك بالقول الطيب
+:نشاط بالرجوع إلى المكتبة أو الشبكة الإ لكترونية أذكر مواقف من حياة
+.الصالح تدل على اتصافهم بالحلم والتواضع السلف
+ۖ46 وٱلين يقولون ربنا ٱصۡفۡ عنا عذاب جهنم وٱلين يبيتون لربهمۡ سجدٗا وقيمٗا﴿
+﴾66 56 إنها سآءتۡ مسۡتقرٗا ومقامٗا إن عذابها كن غراما
+من صفات عباد الرحمن المداومة على صلاة قيام الليل، وذكرت الآية السجود والقيام؛ لما
+.لهما من أهمية، فالمصلي في قيامه يقرأ القرآن الكريم، وفي سجوده يكون أقرب ما يكون لربه
+ومن صفاتهم أيضا الخوف من عذاب جهنم، فهم يدعون ربهم سبحانه أن يصرف عذابها
+.عنهم؛ لأنه عذاب شديد، لا زوال له
+﴾ 76 وٱلين إذآ أنفقوا لمۡ يسۡفوا ولمۡ يقۡتوا وكن بيۡ ذلك قوامٗا﴿
+بينت الآية صفة أخرى من صفات عباد الرحمن، وهي: الاعتدال في النفقة: فهم إذا أنفقوا لم
+.يبخلوا على أنفسهم وعيالهم، ولم يسرفوا، ولم يبذروا، فينفقوا أموالهم فيما لا فائدة فيه
+وٱلين ل يدۡعون مع ٱلل إلها ءاخر ول يقۡتلون ٱنلفۡس ٱلي حرم ٱلل إل بٱلۡق ول﴿
+﴾96 86 يضعفۡ ل ٱلۡعذاب يوۡم ٱلۡقيمة ويخۡدۡ فيهۦ مهانا يزۡنونۚ ومن يفۡعلۡ ذلك يلۡق أثامٗا
+من صفات عباد الرحمن التوجه بالعبادة لله وحده، واجتناب كل صور الشرك. واجتناب
+المحرمات والمعاصي، ومن أخطرها قتل النفس بغير حق، وفاحشة الزنا، وعقوبة من يرتكب هذه
+.الفواحش الذل والهوان والعذاب الشديد المضاعف يوم القيامة
+إل من تاب وءامن وعمل عماٗ صلحٗا فأولٓئك يبدل ٱلل سي‍ٔاتهمۡ حسنتٖۗ وكن ٱلل﴿
+﴾17 07 ومن تاب وعمل صلحٗا فإنهۥ يتوب إل ٱلل متابٗا غفورٗا رحيمٗا
+،المعصية أنه يقبل توبة التائبين، فمن تاب توبة نصوحا، وترك-سبحانه وتعالى- من عظيم فضل الله
+.وندم عليها، وأقبل على الطاعة، فأولئك يغفر الله سبحانه لهم، ويمن عليهم بأن يبدل سيئاتهم حسنات
+:نشاط : بالرجوع إلى أحد كتب التفسير، أبين المعاني التي يحتملها قوله تعالى-1
+.﴾بن بم بز بر﴿
+: بالرجوع إلى أحد كتب التفسير، أفسر قوله تعالى-2
+﴾نى نم نخ نح نج مي مى مم﴿
+.﴾نى نم﴿ : من المخاطب بتنفيذ أمر القتل في قوله تعالى-ا أول
+. متى يباح له قتل النفس التي حرم الله- ثانيا
+شروط التوبة النصوح: 1 الإ خلاص، بأن يقصد في التوبة وجه الله تعالى-أ
+2 الإ قلاع عن الذنب.
+3 الندم على ارتكابه والعزم على عدم العودة له.
+4 رد الحقوق إلى أصحابها.
+:أتعلم
+التقويم
+.أوضح معاني المفردات الآتية: بروجا، غراما، يقتروا :السؤال الأول
+. ئخ ئح ئج يي يى ٱين : :أفسر قوله تعالى :السؤال الثاني
+؟ جم جح ثم ٱته : :ما معنى قوله تعالى :السؤال الثالث
+بم وصفت الآيات عذاب جهنم؟:السؤال الرابع
+ما المطلوب في نفقة المسلم على نفسه وعياله من خلال ما ورد :السؤال الخامس
+في الآيات الكريمة؟
+المؤمن لا ييأس من رحمة الله سبحانه ومغفرته، أكتب الآية الكريمة :السؤال السادس
+.الاتي تدل على ذلك، وأوضح معناه
+.ا) من سورة الفرقان غيب71-61( أتلو الآيات الكريمة :السؤال السابع
+:يتوقع من الطلبة بعد دراسة هذا الدرس تحقيق الأهداف الآتية
+.1 تلاوة الآيات الكريمة
+.2 حفظ الآيات الكريمة غيبا
+.3 توضيح معاني المفردات والتراكيب الواردة في الآيات الكريمة
+.4 تفسير الآيات الكريمة تفسيرا إجماليا
+.5 بيان صفات عباد الرحمن الواردة في آيات الدرس
+. بيان الجزاء الذي أعده الله سبحانه للمؤمنين6
+.7 استنتاج العبر والعظات من الآيات الكريمة
+الأهداف
+)77-72( سورة الفرقان الآيات
+تفسير وحفظ
+الدرس الثالث
+:قال تعالى
+إوذا مروال يشۡهدون ٱلزور ٱوٱلين
+27 وٱلين إذا كرامٗا مروابٱللغۡو
+لمۡ يروا عليۡها ۡڱ ڱربهم
+37 وٱلين يقولون صمٗا وعمۡيانٗا
+ربنا هبۡ لا منۡ أزۡوجنا وذريتنا
+وٱجۡعلۡنا للۡمتقن إماماٖأعۡن قرة
+بماٱلۡغرۡفة 47 أولٓئك يۡزوۡن
+صروا ويلقوۡن فيها تيةٗ وسلما
+57 خلين فيهاۚ حسنتۡ مسۡتقرٗا
+بكمۡ ربيعۡبؤا 67 قلۡ ما ومقامٗا
+لوۡل دعٓؤكمۡۖ فقدۡ كذبۡتمۡ فسوۡف
+77 لزامۢا يكون
+:المفردات والتراكيب
+،: لا يحضرون مجالس الباطلل يشۡهدون ٱلزور
+.ولا يكذبون في شهادتهم
+.: بالكلام الذي لا فائدة فيهبٱللغۡو
+.كرامٗا: معرضين مكرمين أنفسهم عن الخوض فيه
+صمٗا وعمۡيانٗا: لم لمۡ يروا عليۡها
+.يعرضوا عنها
+.: فرحا وسروراٖأعۡي قرة
+.: المنزلة العالية في الجنةٱلۡغرۡفة
+.: يبالييعۡبؤا
+.لزامۢا: ملازما لكم لا مفر منه
+تفسير وحفظ )77-72( سورة الفرقان الآيات
+:نشاط.بالتعاون مع أفراد مجموعتي أدون مضار ارتياد مجالس اللهو الباطل
+:تفسير الآيات الكريمة
+:من صفات المؤمنين
+:تبين الآيات الكريمة صفات أخرى لعباد الرحمن
+لي لى لم كي كى كم كل كا قي ٱ ٱقى
+:تدل الآية الكريمة على أن من صفات عباد الرحمن
+.1 لا يحضرون مجالس الباطل التي يفعل فيها ما حرمه الله سبحانه، ولا يشهدونها
+.2 لا يكذبون في شهادتهم، ولا يساعدون أهل الباطل على أكل حقوق الناس
+3 يترفعون عن العبث والسفه الذي لا خير فيه، وإذا مروا بمجالسه لم يشاركوا فيه، بل
+.أكرموا أنفسهم بالابتعاد عنه
+يز ير ى ني نى نن نم نز نر مم ٱ ٱما
+من صفات عباد الرحمن أنهم يتدبرون في آيات الله سبحانه، ويتفكرون فيها، فإذا تليت عليهم
+،خشعوا لها، واجتهدوا في تنفيذ أحكامها، خلافا لما عليه أهل الكفر والضلال من الإ عراض عنها
+.فهم لا يسمعون آيات الله، ولا يرونها، ولا يتفكرون فيها
+به بم بخ بح بج ئه ئم ئخ ئح ئج يي يى ين ٱ ٱيم
+،ومن صفاتهم أيضا أنهم يحرصون على صلاح أزواجهم وذرياتهم، ويشعرون بالسعادة والسرور لذلك
+.وهم يتوجهون إلى الله سبحانه وتعالى بالدعاء أن يرزقهم الذرية الصالحة
+،كما يطلبون من الله سبحانه أن يوفقهم؛ ليكونوا أئمة في الدين، على درجة عالية في الصلاح
+.وفعل الخيرات، يقتدي بهم الناس ويتبعونهم في سلوكهم الطيب وطاعتهم لله سبحانه
+:جزاء المؤمنين
+سح خمسج خج حم حج جم جح ثم ته تم تخ تح ٱ ٱتج
+صح سم سخ
+يدخلهم أعلى منازل الجنة جزاء صبرهم-سبحانه وتعالى- من الجزاء العظيم للمؤمنين أن الله
+.على طاعته، خالدين في نعيمها المقيم، تتلقاهم الملائكة بالتحية والتكريم
+:تهديد الكافرين
+﴾فح فج غم غج عم عج طحظم ضم ضخ ضح ضج صم صخ ﴿
+بأن ينذر الكافرين بعذاب الله سبحانه إن استمروا على كفرهم، فهو)
+( تأمر الآية النبي
+.سبحانه لا يبالي بتعذيبهم إن لم يؤمنوا، وسيكون عذابه ملازما لهم خالدين فيه
+التقويم
+.أبين معاني المفردات الآتية: اللغو، الغرفة، لزام :السؤال الأول
+:أدل على الآية الكريمة التي ورد فيها كل معنى من المعاني الآتية :السؤال الثاني
+.1 المؤمن لا يشهد شهادة الزور
+.2 الصبر من أهم صفات المؤمنين
+.3 يحرص المؤمن على صلاح أهله وذريته
+.أصف سلوك المؤمنين عند المرور بمجالس اللهو :السؤال الثالث
+: أفسر قوله تعالى:السؤال الرابع
+. ير ى ني نى نن نم نز نر مم ما 1
+. بم بخ بح 2
+.ا) من سورة الفرقان غيب77-72( أتلو الآيات الكريمة :السؤال الخامس
+.أستنتج ثلاث عبر مستفادة من الآيات الكريمة :السؤال السادس'),
+('الصف السابع','التربية الإسلامية','الوحدة الأولى: القرآن الكريم','سورة هود الآيات (25-47): قصة نوح عليه السلام',':يتوقع من الطلبة بعد دراسة هذا الدرس تحقيق الأهداف الآتية
+.1 تلاوة الآيات الكريمة
+.2 تفسير المفردات والتراكيب الواردة في الآيات الكريمة
+.3 شرح الآيات الكريمة شرحا إجماليا
+.4 بيان صبر الأنبياء في دعوة قومهم
+.5 توضيح رد نوح على الشبهات التي أثارها قومه
+. استنباط العبر والدروس من الآيات الكريمة6
+الأهداف
+)47-52(سورة هود الآيات
+( قصة نوح
+تفسير
+الدرس الرابع
+)24 :(هود
+:قال تعالى
+52 أن ولقدۡ أرۡسلۡنا نوحا إل قوۡمهۦٓ إن لكمۡ نذيرٞ مبن﴿
+62 ٖل تعۡبدوٓا إل ٱللۖ إنٓ أخاف عليۡكمۡ عذاب يوۡم ألم
+ٱلين كفروا من قوۡمهۦ ما نرىك إل برٗاٱلۡمأ فقال
+بادي ٱلرأۡي أراذلا ۡمثۡلنا وما نرىك ٱتبعك إل ٱلين هم
+وما نرى لكمۡ عليۡنا من فضۡل بلۡ نظنكمۡ كذبن
+72 قال يقوۡم أرءيۡتمۡ إن كنت ع بينةٖ من رب وءاتىي
+أنلۡزمكموها وأنتمۡ لها ۡ عليۡكمۡفعميت رحۡةٗ منۡ عندهۦ
+82 ويقوۡم لٓ أسۡ‍ٔلكمۡ عليۡه م الۖ إنۡ أجۡري إل كرهون
+ۡع ٱللۚ ومآ أنا۠ بطارد ٱلين ءامنوٓاۚ إنهم ملقوا ربهم
+92 ويقوۡم من ينرن من ولكيٓ أرىكمۡ قوۡمٗا تۡهلون
+03 ولٓ أقول لكمۡ عندي ٱلل إن طردتهمۡۚ أفا تذكرون
+خزآئن ٱلل ولٓ أعۡلم ٱلۡغيۡب ولٓ أقول إن ملكٞ ولٓ أقول
+لن يؤۡتيهم ٱلل خرۡاۖ ٱلل أعۡلمۡتزۡدريٓ أعۡينكم للين
+ۡ13 قالوا ينوح قد بما فٓ أنفسهمۡ إنٓ إذٗا لمن ٱلظلمن
+جدلۡنا فأكۡرۡت جدلا فأۡتنا بما تعدنآ إن كنت من
+23 قالإنما يأۡتيكم به ٱلل إن شآء ومآ أنتم ٱلصدقن
+ۡ33 ول ينفعكمۡ نصۡيٓ إنۡ أردت أنۡ أنصح لكم بمعۡجزين
+هو ربكمۡ إولۡه ترۡجعونۚۡيغۡويكم إن كن ٱلل يريد أن
+۠ٱفۡتيۡتهۥ فعي إجۡرام وأنا 43 أمۡ يقولون ٱفۡتىهۖ قلۡ إن
+53 وأوح إل نوح أنهۥ لن يؤۡمن من بريٓءٞ مما تۡرمون
+بما كنوا يفۡعلونۡتبۡتئس قوۡمك إل من قدۡ ءامن فا
+بأعۡيننا ووحۡينا ول تخطبۡي ف ٱلين وٱصۡنع ٱلۡفلۡك 63
+تفسير )47-52( سورة هود الآيات
+:المفردات والتراكيب
+.: الرؤساء والكبراءٱلۡمل
+.أراذلا: الضعفاء والفقراء منا
+.من غير تأمل وتفكر :بادي ٱلرأۡي
+.: خفيتۡفعميت
+أنلۡزمكموها: هل نجبركم
+.على اتباعها
+: تنظرونۡتزۡدريٓ أعۡينكم
+.إليهم باحتقار
+.: يضلكمۚۡيغۡويكم
+ٱفۡتيۡتهۥ: اختلقته وكذبت في
+.-سبحانه- إلى الله نسبته
+.: تحزنۡتبۡتئس
+.بأعۡيننا: بحفظنا
+73 ويصۡنع ٱلۡفلۡك وكما مر عليۡه ظلموٓا إنهم مغۡرقون
+مأٞ من قوۡمهۦ سخروا منۡهۚ قالإن تسۡخروا منا فإنا
+83 فسوۡف تعۡلمون من نسۡخر منكمۡ كما تسۡخرون
+ٓ93 حى يأۡتيه عذابٞ يۡزيه ويحل عليۡه عذابٞ مقيم
+ٖإذا جآء أمۡرنا وفار ٱتلنور قلۡنا ٱحۡلۡ فيها من ك
+ۡزوۡجنۡ ٱثۡننۡ وأهۡلك إل من سبق عليۡه ٱلۡقوۡل ومن
+04 ۞وقال ٱرۡكبوا فيها ٞءامنۚ ومآ ءامن معهۥٓ إل قليل
+14 وه ٞمٜۡرىها ومرۡسىهآۚ إن رب لغفورٞ رحيم مۡسب ٱلل
+تۡري بهمۡ ف موۡجٖ كٱلۡبال ونادى نوح ٱبۡنهۥ وكن ف
+24 قال معۡزلٖ يبي ٱرۡكب معنا ول تكن مع ٱلۡكفرين
+من ٱلۡمآءۚ قال ل عصم ٱلۡوۡميعۡصمي ٖس‍ٔاويٓ إل جبل
+منۡ أمۡر ٱلل إل من رحمۚ وحال بيۡنهما ٱلۡموۡج فان
+34 وقيل يٓأۡرض ٱبۡلي مآءك ويسمآء من ٱلۡمغۡرقن
+ۖٱلۡودي ٱلۡمآء وقي ٱلۡمۡر وٱسۡتوتۡ عوغيض أقۡلي
+44 ونادى نوحٞ ربهۥ فقال وقيل بعۡدٗا للۡقوۡم ٱلظلمن
+رب إن ٱبۡي منۡ أهۡي إون وعۡدك ٱلۡق وأنت أحۡكم
+54 قال ينوح إنهۥ ليۡس منۡ أهۡلكۖ إنهۥ ٱلۡحكمن
+ۖعمل غرۡ صلحٖۖ فا تسۡ‍ٔلۡن ما ليۡس لك بهۦ علۡم
+ٓ64 قال رب إن إنٓ أعظك أن تكون من ٱلۡجهلن
+أعوذ بك أنۡ أسۡ‍ٔلك ما ليۡس ل بهۦ علۡمٞۖ إول تغۡفرۡ ل
+﴾74 وترۡحۡيٓ أكن من ٱلۡخسين
+:المفردات والتراكيب
+.: يحميني ويحفظنييعۡصمن
+.: نقصوغيض
+.: اسم جبلۖٱلۡودي
+كى نلاحظ الإ مالة في كلمة
+:نشاط نستنبط ثلاثة دروس نستفيدها مما ذكره القرآن الكريم عن قصص الأنبياء مع
+أقوامهم؟
+أرسل الله سبحانه أنبياءه لهداية الناس إلى الحق، وإخراجهم من الظلمات إلى النور، وكانت
+أقوامهم تواجههم بالتكذيب والإ يذاء والاستهزاء، فلا يزيد ذلك الأنبياء إلا صبرا وثباتا. وهذه الآيات
+)، الذي لبث في قومه ألف سنة إلا خمسين عاما، يدعوهم( الكريمة توضح قصة نبي الله نوح
+.إلى عبادة الله وحده، ولكنهم أصروا على التكذيب، فأهلكهم الله بالطوفان
+:تفسير الآيات الكريمة
+:) يدعو قومه( نوح
+) دعا قومه إلى عبادة الله وحده، وأنه أنذرهم وخوفهم من( 2) أن نوحا6-52( تبين الآيتان
+.عذاب الله سبحانه إن أصروا على ضلالهم وكفرهم
+:) يقابلونه بالتكذيب( قوم نوح
+:2) أن قوم نوح كذبوه، واحتجوا على تكذيبهم بأمور7( بينت الآية
+. أنه بشر مثلهم، والبشر في وهمهم لا يصلح أن يكونوا رسلا من الله سبحانه:الأول
+أن أتباعه كانوا من فقراء الناس والمستضعفين منهم، واتهموهم بأنهم سارعوا إلى:الثاني
+.الإ يمان به دون تفكير
+. أنكروا أن يكون لنوح وأتباعه فضل عليهم، واتهموهم بالكذب:الثالث
+:) يرد على شبهات قومه( نوح
+: رد على شبهات قومه، وبين لهم)
+( ا) أن نوح31-28( بينت الآيات
+1 أن الله أيده بالبراهين والأدلة، وآتاه الرسالة والنبوة رحمة منه، ولكن قومه لا يبصرون
+هذه الأدلة؛ بسبب ظلمهم وطغيانهم، وهو لن يجبرهم على قبولها واتباعها؛ لأن الإ يمان
+الصادق يكون عن اقتناع واختيار، لا عن إكراه وإجبار، وأعلن أنه لا يطلب منهم على
+.تبليغ الدعوة أجرا؛ فأجره على الله سبحانه
+2 أنه لن يطرد الفقراء من أتباعه؛ لأن طردهم جريمة يعاقبه الله سبحانه عليها، والله سبحانه
+وحده يعلم ما في نفوسهم، وهو الذي سيحاسبهم على أعمالهم يوم القيامة، فالناس
+.يتفاضلون بإيمانهم وتقواهم لا بأموالهم وجاههم
+3 أنه لا يدعي حق التصرف في خزائن الله، ولا الاطلاع على الغيب، وهو ليس ملكا من
+.الملائكة، فما هو إلا بشر فضله الله بالنبوة
+4 أن الرزق بيد الله وحده، ومع ذلك فالمستكبرون ينظرون للفقراء والضعفاء من المؤمنين
+.نظرة استصغار واحتقار، مع أن الله يؤتيهم الخير في الدنيا والآخرة جزاء إيمانهم
+:) يستعجلون العذاب( قوم نوح
+43) أن قوم نوح أعلنوا تضجرهم من دعوة نوح، وطلبوا منه أن يأتيهم بالعذاب-23( تبين الآيات
+إن كان صادقا، فأجابهم بأن الله سبحانه قادر على تعذيبهم متى شاء، وإذا أراد الله تعذيبهم فلن
+يعجزه شيء، وهو وحده سبحانه القادر على هدايتهم إن شاء، وإن لم يوفقهم للهداية فلن ينفعهم
+.نصح ولا إرشاد
+:) وحي من الله سبحانه( ما أخبرت به الآيات عن قوم نوح
+53) أن الذي يخبر به القرآن عن قوم نوح لا يمكن أن يكون كذبا افتراه النبي( بينت الآية
+.، بل هو وحي من الله سبحانه، وسوف يعاقب الكافرين على إجرامهم بالتكذيب به)
+:)
+(نزول العذاب بقوم نوح
+14) أن الله سبحانه أخبر نوحا أنه لن يؤمن من قومه إلا من قد آمن، وأنه-36( بينت الآيات
+سيهلكهم بطوفان يغرقهم، وأمره أن يصنع سفينة؛ لينجو بها هو والذين آمنوا معه، ونهاه أن يشعر
+.بالحزن على أفعالهم وكفرهم، كما نهاه أن يطلب الرحمة لهم، فقد حقت العقوبة عليهم
+وبدأ نوح في صنع السفينة، وكان قومه يسخرون منه عندما يرونه يفعل ذلك، وكان يرد عليهم
+.بتهديدهم بعذاب الله سبحانه
+ولما جاء وقت الطوفان، أمره الله سبحانه أن يضع في السفينة من أنواع الحيوانات زوجين
+.اثنين، وأن يركب فيها هو ومن آمن معه من أتباعه وأهله
+:)
+( غرق ابن نوح
+34) أن السفينة كانت تجري بين أمواج عظيمة كالجبال، وعندها رأى نوح-24( تبين الآيتان
+له لم يكن في السفينة، فناداه، وطلب منه أن يركب معه، ولكن الابن الكافر رفض ركوب ابنا
+السفينة، وقال: إنه سيصعد إلى جبل يحميه من الغرق، فناداه أبوه: أن لا شيء سينجيه من عذاب
+.الله في هذا اليوم، وعندها أحاطت الأمواج بالابن العاصي، وكان مصيره الغرق
+:) ومن معه( نجاة نوح
+44) نجاة نوح ومن معه، فقد أمر الله سبحانه الأرض أن تبتلع الماء، والسماء أن( تبين الآية
+.تكف عن المطر، واستقرت السفينة على جبل الجودي بعد أن أهلك الله الظالمين
+:) يسأل ربه عن سبب هلاك ابنه( نوح
+74) أن نوحا سأل ربه سبحانه عن سبب هلاك ابنه مع أن الله وعده بنجاة-54( تبين الآيات
+أهله، فأجابه الله سبحانه بأن ولده الكافر لا يعد من أهله، وهو ليس من الذين وعده بنجاتهم؛ لأن
+ارابطة النسب لا قيمة لها إذا عارضتها رابطة الدين، ونهى الله سبحانه نوحا أن يسأله عن أشياء ل
+علم له بها؛ لأن ذلك من فعل الجاهلين. فما كان من نوح عندما خاطبه الله بذلك إلا أن أعلن
+.توبته، وطلب من الله سبحانه أن يغفر له، وأن يرحمه؛ لينجو من الخسران
+:نشاط:أستنتج بالتعاون مع أفراد مجموعتي
+. ثلاثة دروس من الآيات الكريمة- أ
+.) أثناء دعوته( ثلاثة أساليب اتبعها نوح-ب
+التقويم
+،أوضح معاني المفردات والتراكيب الآتية: أنلزمكموها، تزدري أعينكم :السؤال الأول
+.الجودي
+.أبين الشبهات التي أثارها قوم نوح في وجه دعوته :السؤال الثاني
+.أوضح العقوبة التي نزلت على قوم نوح :السؤال الثالث
+:أبين المقصود مما يأتي :السؤال الرابع
+. بز بر ئي ئى ئن ئم : :1 قوله تعالى
+. يخ يح يج ه هم هج نه نم نخ : :2 قوله تعالى
+. كح كج قم قح فم فخ فح : :3 قوله تعالى
+: أكتب الآية التي تدل على كل مما يأتي:السؤال الخامس
+.1 من صفات الكافرين التكبر على الضعفاء
+.2 رابطة الدين مقدمة على رابطة النسب، إذا حدث تعارض بينهما'),
+('الصف السابع','التربية الإسلامية','الوحدة الثانية: العقيدة الإسلامية','معجزات الأنبياء',':يتوقع من الطلبة بعد دراسة هذا الدرس تحقيق الأهداف الآتية
+.1 تعريف المعجزة
+.2 توضيح بعض معجزات الأنبياء السابقين
+.3 المقارنة بين معجزة القرآن الكريم، ومعجزات الأنبياء السابقين
+.4 تعظيم القرآن الكريم
+الأهداف
+( معجزات الأنبياء
+الدرس الخامس
+)(سورة البقرة
+:نشاط ٱۓ ڭ ڭڭ ڭ ۇ ۇ ۆ ۆ :نوضح ما تدل عليه الآية الكريمة
+من حكمة الله سبحانه وتعالى تأييد الأنبياء بمعجزات تدل على صدق نبوتهم، وصحة ما
+أخبروا به عن الله سبحانه وتعالى، فما المعجزة؟ وما معجزات الأنبياء التي ذكرها القرآن الكريم؟
+وما الفرق بينها وبين إعجاز القرآن الكريم؟
+أمر خارق لقوانين الكون، لا يستطيع البشر الإتيان بمثله، يظهره الله:المعجزة
+.سبحانه وتعالى على يد الأنبياء، تصديقا لهم
+:)
+( من معجزات الأنبياء
+) بمعجزات منها: تحويل العصا( أيد الله سبحانه موسى:)
+( من معجزات موسى
+إلى حية ضخمة حقيقية، وخروج يده بيضاء من غير سوء إذا أدخلها في قميصه، قال
+: [سورة الأعراف بمبن بز ئيبر ئى ئن ئم ئز ئر ٱ :تعالى
+.]801 – 701
+إحياء الموتى، وإبراء الأكمه والأبرص بإذن الله، وأنه كان:)
+( من معجزات عيسى
+ئي ٱ :يعمل من الطين كهيئة الطير، فينفخ فيه، فيصبح طيرا بإذن الله تعالى، قال تعالى
+ثن ثم ثز ثر تي تى تن تم تز تر بي بى بن بم بز بر
+ما لي لى لم كي كى كم كل قيكا قى في فى ثي ثى
+.]94 :[سورة آل عمران
+.1 الأكمه: من ولد أعمى
+2 الأبرص : المصاب بمرض البرص، وهو مرض جلدي يصعب الشفاء منه.
+:أتعلم
+ثم ٱ: خرج من النار العظيمة التي ألقي فيها سالما، قال تعالى:)
+( معجزة إبراهيم
+.]69 [سورة الأنبياء: الآية خم خج حم حج جم جح
+:)
+( معجزة النبي محمد
+) بمعجزات حسية كثيرة، منها انشقاق القمر، ونبع الماء من( أيد الله سبحانه نبيه محمدا
+هي القرآن الكريم، فجميع معجزات)
+( بين أصابعه، وحنين الجذع إليه، والمعجزة الأهم للنبي
+الأنبياء السابقين كانت معجزات حسية، ومؤقتة، وكل واحدة منها جاءت خاصة بالقوم الذين أرسل
+إليهم النبي، أما القرآن الكريم فهو المعجزة العقلية الخالدة الباقية، وكلما تقدم الناس في علومهم
+وجدوا فيه أدلة جديدة على كونه من عند الله سبحانه، وذلك هو المناسب لعموم شريعة الإ سلام
+.وخلودها إلى يوم القيامة
+:الفرق بين إعجاز القرآن الكريم ومعجزات الأنبياء السابقين
+معجزة القرآن الكريم
+معجزات الأنبياء السابقين
+.عقلية.حسية
+.باقية خالدة إلى يوم القيامة.خاصة بزمن النبي
+.عامة لجميع الناس في كل زمان ومكان.خاصة بالقوم الذين أرسل الرسول إليهم
+على يد عبد صالح-سبحانه وتعالى- الكرامة: أمر خارق للعادة، يجريه الله
+عليها- لا يدعي النبوة، ومن أمثلة ذلك: الرزق الذي كانت تجده مريم
+دون سعي منها، ونوم أصحاب الكهف ثلاثمئة وتسع سنين.-السلام
+:أتعلم
+.نناقش: كلما تقدم العلم زادت البراهين والأدلة على إعجاز القرآن
+التقويم
+) يمين العبارة( ) يمين العبارة الصحيحة، وإشارة( أضع إشارة :السؤال الأول
+:غير الصحيحة فيما يأتي
+خاصة بالقوم الذين أرسل معجزات جميع الأنبياء السابقين لبعثة النبي ) ( 1
+.الرسول إليهم
+.ما حصل مع أصحاب الكهف يعد معجزة ) ( 2
+.) أنه كان يحيي الموتى( من معجزات موسى ) ( 3
+.معجزة القرآن الكريم عقلية خالدة ) ( 4
+.أعرف المعجزة :السؤال الثاني
+4) من سورة آل9( الواردة في الآية)
+( أوضح معجزات عيسى :السؤال الثالث
+.عمران
+.معجزة القرآن الكريم خالدة، أعلل ذلك :السؤال الرابع
+: أكمل الفراغ فيما يأتي:السؤال الخامس
+:)
+( 1 من المعجزات الحسية لرسول الله محمد
+. ......... ب
+........... أ
+:2 من معجزات موسى عليه السلام
+. ......... ب
+........... أ
+. ........................ :3 كانت معجزة إبراهيم عليه السلام'),
+('الصف السابع','التربية الإسلامية','الوحدة الثانية: العقيدة الإسلامية','أثر الإيمان بالملائكة والرسل',':يتوقع من الطلبة بعد دراسة هذا الدرس تحقيق الأهداف الآتية
+1 الاستدلال على وجوب الإ يمان بالملائكة والرسل بالآيات الكريمة
+.والأحاديث النبوية الشريفة
+.2 توضيح أثر الإ يمان بالملائكة والرسل على المؤمن
+.3 بيان العلاقة بين الملائكة والرسل
+الأهداف
+( أثر الإيمان بالملائكة والرسل
+الدرس السادس
+)826-582 :(سورة البقرة
+: نشاط نوضح ما يدل عليه الحديث الشريف: عن أبي هريرة رضي الله عنه، أن رسول
+، قال: إن "مثلي ومثل الأنبياء من قبلي، كمثل رجل بنى بيتا فأحسنه)
+( الله
+وأجمله، إلا موضع لبنة من زاوية، فجعل الناس يطوفون به، ويعجبون له، ويقولون
+.5353 :(رواه البخاري: باب خاتم النبيين، رقم "هلا وضعت هذه اللبنة؟ قال: فأنا اللبنة وأنا خاتم النبيين
+الإ يمان بالملائكة والرسل ركنان من أركان الإ يمان، لا يصح إيمان العبد إلا بهما، فما الأدلة على
+وجوب الإ يمان بهما من القرآن الكريم والسنة النبوية الشريفة؟ وما أثر الإ يمان بهما في حياة المسلم؟
+:)
+( الأدلة على وجوب الإيمان بالملائكة والرسل
+)، ومن( دل القرآن الكريم والسنة النبوية الشريفة على وجوب الإ يمان بالملائكة وبالرسل
+يم يز ير ى نىني نن نم نز نر مم ما ٱ لي :ذلك قوله تعالى
+في حديث جبريل أركان الإ يمان فقال: «أن تؤمن)
+( ، وبين النبي]582: [البقرة يى ين
+.(((»بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، وتؤمن بالقدر خيره وشره
+:)نشاط (1( أرجع إلى صحيح مسلم أو الشبكة الإ لكترونية، وأذكر حديث جبريل
+".... )
+( ) "بينما نحن جلوس عند النبي
+:أثر الإيمان بالملائكة
+1 الاستقامة على أمر الله تعالى، والابتعاد عن الأقوال والأعمال السيئة؛ لأن المؤمن يشعر
+تى تن تم تز تر ٱ بي :برقابة الملائكة وتسجيلهم أقواله وأفعاله، قال تعالى
+.]21 – 01 : [الانفطار ثن ثم ثز ثر تي
+.2 الشعور بالثقة؛ لأن الملائكة تحفظ المؤمنين، وتؤيدهم، وتنصرهم
+)1( مسلم – باب معرفة الإ يمان: رقم الحديث (((
+:أثر الإيمان بالرسل
+يصدق المسلم بأن الله سبحانه وتعالى أرسل رسله إلى أقوام شتى، وقاموا بتبليغ رسالة ربهم إلى
+:هذه الأقوام، ولهذا الإ يمان آثار على المسلم منها
+.1 اتباع منهج الله سبحانه وشريعته التي أوحى بها إليهم
+.2 محبة الرسل والثناء عليهم؛ لأنهم بلغوا رسالة الله، ونصحوا لعباده
+( 3 الدعوة إلى الله بالحكمة والموعظة الحسنة اقتداء بالرسل الكرام
+.4 شكر الله سبحانه على نعمته العظيمة بأن أرسل إلينا الرسل يهدوننا إلى الصراط المستقيم
+:العلاقة بين الأنبياء والملائكة
+) بالوحي من الله سبحانه، فجبريل( 1 الملائكة هي التي نزلت على الرسل والأنبياء
+ٱ ٱكى :) بالقرآن الكريم، قال تعالى(عليه السلام هو الذي كان ينزل على النبي محمد
+291 :[الشعراء يز ير ى ني نى نن نم نز نر مم ما كيلملىلي
+.]491 –
+.)، وعلى أتباعهم، تثبتهم، وتؤيدهم( 2 الملائكة تنزل بالسكينة والرحمة على الأنبياء
+:)نشاط (2:)
+( أستنبط من الآية الآتية الواجب تجاه الرسول محمد
+ضح ضج صم صخ صح سم سخ سح سج ٱ ٱخم :قال تعالى
+.]65 :[النساء فج غم غج عم عج ظم طح ضم ضخ
+:)3( نشاط 8) من سورة الأنعام، وأكتب أسماء الأنبياء الذين6-38( أرجع إلى الآيات
+.ورد ذكرهم فيها
+التقويم
+( أذكر دليلا من القرآن الكريم على وجوب الإيمان بالملائكة والرسل :السؤال الأول
+.أعدد أثرين للإيمان بالملائكة على حياة المسلم :السؤال الثاني
+.أبين ثلاثة آثار للإيمان بالرسل على حياة المسلم :السؤال الثالث
+.أوضح العلاقة بين الأنبياء والملائكة :السؤال الرابع
+:أستنبط آثار الإيمان بالملائكة التي تدل عليها الآيات الآتية :السؤال الخامس
+.]21: [الأنفال كم كل كا قي قى في فى ثي ثى ٱثن :قال تعالى 1
+.]21-01 :[الانفطار ثم ثز ثر تي تى تن تم تز تر ٱ ٱبي :قال تعالى 2
+أسئلة الوحدة الثانية
+:أضع دائرة حول رمز الإجابة الصحيحة فيما يلي
+:1 الفرق بين المعجزة والكرامة أن
+.أ المعجزة أمر خارق للعادة بخلاف الكرامة
+.ب أن الكرامة تظهر على يد النبي غير مقرونة بالتحدي بخلاف المعجزة
+.ج أن المعجزة تظهر على يد النبي، أما الكرامة فتظهر على يد عبد صالح
+.د أن المعجزة باقية خالدة إلى يوم القيامة، أما الكرامة فهي خاصة بالقوم التي ظهرت فيهم
+:)
+( 2 معجزات النبي محمد
+.أ كانت حسية كلها
+.ب كانت عقلية كلها
+.ج منحصرة في القرآن الكريم، ولا يصح أن له معجزات أخرى
+.د القرآن الكريم هو المعجزة العقلية الخالدة، وأيده الله سبحانه بمعجزات أخرى حسية
+:3 المقصود الأساس من المعجزة
+.أ تخويف الكافرين الجاحدين
+.ب بيان قدرة الله سبحانه على البعث
+.ج إظهار صدق النبي الذي ظهرت على يده المعجزة
+.د لفت النظر إلى الآيات الكونية
+:4 من معجزات موسى عليه السلام
+.أ إحياء الموتى
+.ب إبراء الأكمه والأبرص
+.ج ينفخ في الطين كهيئة الطير فيصير طيرا بإذن الله سبحانه
+.د تحويل العصا إلى ثعبان
+: يز ير ى ني نى نن نم نز نر مم ٱ ما 5 المراد من قوله تعالى
+.أ نزول الملائكة بالتثبيت على قلوب المؤمنين
+.) بالقرآن الكريم( ب نزول جبريل على النبي
+.) في غار ثور( ج نزول السكينة على قلب النبي
+.د وجوب اتباع الرسل
+السنة النبوية الشريفة
+الوحدة الثالثة
+أهداف الوحدة
+:يتوقع من الطلبة بعد دراسة هذه الوحدة تحقيق الأهداف الآتية
+.بيان أنواع السنة النبوية 1
+.الاستدلال على أهمية السنة النبوية وحجيتها 2'),
+('الصف السابع','التربية الإسلامية','الوحدة الثالثة: السنة النبوية الشريفة','السنة النبوية الشريفة',':يتوقع من الطلبة بعد دراسة هذا الدرس تحقيق الأهداف الآتية
+.1 تعريف السنة النبوية الشريفة
+( 2 تعداد أنواع السنة من حيث صدورها عن النبي
+.3 الإ تيان بأمثلة لكل نوع من أنواع السنة النبوية
+.4 تقدير السنة النبوية الشريفة
+الأهداف
+السنة النبوية الشريفة
+الدرس السابع
+)7 :(سورة الحشر
+نشاط ، ونذكر)
+( نبين خمسا من القيم الإ سلامية التي حض عليها النبي
+.الأحاديث النبوية الشريفة التي أمرت بها
+السنة النبوية هي المصدر الثاني للتشريع الإ سلامي بعد القرآن الكريم، وقد بذل علماء المسلمين
+جهودا جبارة في جمعها ودراستها، وفي هذا الدرس نتعرف إلى مفهوم السنة، وأنواعها، مع أمثلة
+.عليها
+:مفهوم السنة النبوية
+.) من قول، أو فعل، أو تقرير، أو صفة( ما روي عن النبي:السنة
+:أنواع السنة
+:) إلى( من خلال التعريف السابق، نستنتج أن السنة النبوية تنقسم من حيث صدورها عن النبي
+): (لا تشد( ) التي تكلم بها، ومن أمثلة ذلك قوله( وهي أقوال النبي:أولا: سنة قولية
+.((())، ومسجد الأقصى( الرحالإلا إلى ثلاثة مساجد: المسجد الحرام، ومسجد الرسول
+،)، ومثال ذلك أفعاله في الوضوء، وأداء الصلوات( وهي أفعال النبي:ثانيا: سنة فعلية
+ٱ ٱفج :) فقال( ومناسك الحج، ولقد أمرنا الله سبحانه بالاقتداء والتأسي بأفعال النبي
+.]12 [سورة الأحزاب: الآية كح كج قم قح فم فخ فح
+)، ووافق عليه من أفعالأصحابه وأقوالهم( وهي ما أقره الرسول:السنة التقريرية :اثالث
+) على قول أو فعل صدر من( بالسكوت أو التأييد، ومعنى ذلك: أن يطلع النبي
+أحد الصحابة، فلا ينهى عنه، ولا ينكره، بل يسكت عنه، أو يؤيده، ويستحسنه، ومثال
+.9811 :البخاري: باب فضل الصلاة في مسجدي مكة والمدينة، رقم (((
+): «لا يصلين أحد العصر إلا في بني قريظة، فأدرك بعضهم العصر( ذلك قول النبي
+في الطريق، فقال بعضهم: لا نصلي حتى نأتيها، وقال بعضهم: بل نصلي، لم يرد منا
+(((»)، فلم يعنف واحدا منهم( ذلك، فذكر للنبي
+فقد اتصف بالأخلاق الحميدة والصفات العظيمة، فعن أنس بن مالك:)
+( رابعا: صفاته
+، أحسن الناس، وكان أجود الناس-صلى الله عليه وسلم- )، قال: «كان رسول الله(
+.(((»وكان أشجع الناس
+نشاط:أستنتج واجبي نحو السنة النبوية من الآية الكريمة الآتية
+نم نخ نح نج مي مى مم مخ مح مج لي لى لم ٱ ٱلخ :قال تعالى
+.]36 [سورة الأحزاب: آية يى يم يخ يح يج هي هى هم نيهج نى
+.496 :البخاري، باب: صلاة الطالب والمطلوب، رقم (((
+. 7032 :)، رقم( مسلم، باب في شجاعة النبي (((
+التقويم
+:أعرف ما يأتي :السؤال الأول
+.1 السنة النبوية القولية
+.2 السنة النبوية الفعلية
+.3 السنة النبوية التقريرية
+:أمثل لما يأتي بمثال واحد :السؤال الثاني
+.1 سنة قولية
+.2 سنة فعلية
+.3 سنة تقريرية
+:أصنف الأحاديث الآتية إلى سنة قولية، أو فعلية، أو تقريرية، أو صفة :السؤال الثالث
+): «لا يؤمن أحدكم، حتى أكون أحب إليه من والده وولده( 1 قال رسول الله
+.(((»والناس أجمعين
+،): إن لربك عليك حقا، ولنفسك عليك حقا( 2 قال سلمان لأبي الدرداء
+،)، فذكر ذلك له( ولأهلك عليك حقا، فأعط كل ذي حق حقه، فأتى النبي
+.(((): صدق سلمان( فقال النبي
+): «من صلى العشاء في جماعة فكأنما قام نصف الليل، ومن( 3 قال رسول الله
+.(((»صلى الصبح في جماعة فكأنما صلى الليل كله
+) يوما على باب حجرتي والحبشة( ): لقد رأيت رسول الله( 4 قالت عائشة
+.((() يسترني بردائه، أنظر إلى لعبهم( يلعبون في المسجد، ورسول الله
+. 51 :)، رقم( البخاري، باب: حب الرسول (((
+. 9168 :البخاري، باب: من أقسم على أخيه ليفطر، رقم (((
+. 656 :مسلم، في باب: فضل صلاة العشاء والصبح في جماعة، رقم (((
+. 454 :البخاري، باب أصحاب الحراب في المسجد، رقم (((
+،5 خرج رجلان في سفر، فحضرت الصلاة، وليس معهما ماء، فتيمما صعيدا طيبا
+فصليا، ثم وجدا الماء في الوقت، فأعاد أحدهما الصلاة والوضوء، ولم يعد
+) فذكرا ذلك له، فقال للذي لم يعد: «أصبت( الآخر، ثم أتيا رسول الله
+.(((»السنة، وأجزأتك صلاتك». وقال للذي توضأ، وأعاد: «لك الأجر مرتين
+) توضأ، فمضمض، ثم استنثر، ثم( عن زيد بن عاصم أنه رأى رسول الله6
+غسل وجهه ثلاثا، ويده اليمنى ثلاثا، والأخرى ثلاثا، ومسح برأسه بماء غير فضل
+.(((»يده، وغسل رجليه حتى أنقاهما
+) أجود الناس، وكان أجود ما يكون( 7 عن ابن عباس قال: «كان رسول الله
+.(((»في رمضان
+.833، وصححه الألباني :أبو داود باب: في التيمم يجد الماء، رقم (((
+. 326 :مسلم، باب: صفة الوضوء، رقم (((
+. 2091 :)، رقم( البخاري: باب: أجود ما كان النبي (((
+:يتوقع من الطلبة بعد دراسة هذا الدرس تحقيق الأهداف الآتية
+.1 الاستدلال على وجوب اتباع السنة النبوية الشريفة
+.2 بيان العلاقة بين القرآن الكريم والسنة النبوية الشريفة
+3 استنتاج أهمية السنة في بيان ما ورد في القرآن، والتوصل لحكم ما
+.لم يرد
+الأهداف
+أهمية السنة النبوية الشريفة
+الدرس الثامن
+نشاط .نذكر ثلاثة أمور جاءت مجملة في القرآن الكريم، وفصلتها السنة النبوية
+هاديا للناس، يرشدهم إلى الخير، ويوضح لهم )
+( بعث الله سبحانه خاتم النبيين محمدا
+ۡٱ ٱومآ ءاتىكم ٱلرسول فخذوه وما نهىكم :أحكام الإ سلام وشريعته، وقد أمر الله سبحانه بطاعته فقال
+، وسنته هي التي تشرح القرآن، وتبينه، وتفصل أحكامه، وواجب]7 [سورة الحشر: الآية ۚعنۡه فٱنتهوا
+.المسلمين التمسك بسنته، واتباع هديه
+:علاقة السنة الشريفة بالقرآن الكريم
+هي هى هم هج ني نى نم نخ نح ٱ نج :السنة النبوية وحي من الله سبحانه، قال تعالى
+) معاني القرآن الكريم، وكانت سنته الشريفة شرحا له، وهذا( ، وقد بين النبي]4-3 :[سورة النجم
+.]44 :[النحل ر ذ يي يى يم يخ يح ٱ ٱيج :ما دلت عليه الآية الكريمة
+:وتقسم السنة من حيث علاقتها بالقرآن الكريم إلى ما يأتي
+السنة المؤكدة لما جاء في القرآن الكريم: ومن أمثلة ذلك أن الله سبحانه أمر ببر :أول
+:[سورة لقمان بن بم بز بر ئي ئى ئن ٱ ٱئم :الوالدين، فقال تعالى
+، وجاءت السنة النبوية تؤكد على أهمية بر الوالدين، ومن ذلك أن رجلا قال: يا]41 الآية
+،رسول الله من أحق الناس بحسن الصحبة؟ قال: «أمك، ثم أمك، ثم أمك، ثم أبوك
+.(((»ثم أدناك أدناك
+لما جاء في القرآن الكريم: ومن أمثلة ذلك أن آيات القرآن الكريم أمرتالسنة المفصلة :اثاني
+،بالصلاة والزكاة والحج، وجاءت السنة، فبينت أعمال الصلاة ومواقيتها وواجباتها وسننها
+. وكذلك بينت السنة الأموال التي تجب فيها(((»): «وصلوا كما رأيتموني أصلي( قال
+. 8452 :مسلم، باب بر الوالدين، رقم (((
+. 613 :البخاري، باب الأذان للمسافر، رقم (((
+،) أن نتعلم منه المناسك( الزكاة وأنصبتها ومقدار الواجب فيها، وفي الحج، أمرنا النبي
+.(((»فقال: «لتأخذوا مناسككم، فإني لا أدري لعلي لا أحج بعد حجتي هذه
+:إضاءة
+.مقدار إذا بلغه المال وجبت فيه الزكاة، ولا تجب في أقل منه :النصاب
+) حرم لبس( ومن ذلك: أن النبي،ثالثا: سنة تذكر أحكاما لم ترد في القرآن الكريم
+الحرير والذهب على الرجال، وحرم الأكل والشرب في آنية الذهب والفضة، فقد قال
+،عليه الصلاة والسلام: "لا تلبسوا الحرير ولا الديباج، ولا تشربوا في آنية الذهب والفضة
+.((("ولا تأكلوا في صحافها
+:أهمية السنة النبوية
+:للسنة النبوية أهمية كبيرة في بيان أحكام الإسلام، ومن ذلك
+.، وأفعاله، وصفاته)
+( 1 تعرفنا بأقوال النبي
+.2 تبين معاني القرآن وتشرحه
+.3 هي التطبيق العملي للإ سلام، ودونها لا يمكن أن نعيش الإ سلام في واقع الحياة
+.4 نحتاج إليها في علوم الدين كلها، كالعقيدة، والتفسير، والفقه، والأخلاق، وغيرها
+:إضاءة:) أنها قالت( ثبت عن أم المؤمنين السيدة عائشة
+)476 :(رواه مسلم، باب جامع صلاة الليل، رقم .)) كان القرآن( "إن خلق النبي
+. 7921 :مسلم، باب: استحباب رمي جمرة العقبة، رقم (((
+. 2456 :البخاري، باب الأكل في إناء مفضض، رقم (((
+التقويم
+.أبين أنواع السنة، من حيث علاقتها بالقرآن الكريم :السؤال الأول
+.أذكر دليلا على وجوب العمل بالسنة النبوية الشريفة :السؤال الثاني
+:أمثل على كل مما يأتي :السؤال الثالث
+.1 سنة مؤكدة لما في القرآن الكريم
+.2 سنة مفصلة لما في القرآن الكريم
+:أوضح المستفاد مما يأتي :السؤال الرابع
+. ر ذ يي يى يم يخ يح ٱ ٱيج :أ قوله تعالى
+. يم يز ير ى ٱ ٱ :ب قوله تعالى
+. هي هى هم هج ني نى نم نخ نح نج ٱ :ج قوله تعالى
+.): (وصلوا كما رأيتموني أصلي)
+( د قول النبي
+:أبين نوع السنن الواردة فيما يأتي، من حيث علاقتها بالقرآن الكريم :السؤال الخامس
+. لأنصبة الزكاة)
+( أ بيان النبي
+. بغض البصر)
+( ب أمر النبي
+. الجمع بين المرأة وعمتها في الزواج)
+( ج تحريم النبي
+:وضح أهمية السنة النبوية في مجالي :السؤال السادس
+. دراسة العلوم الإ سلامية-ب
+تفسير القرآن الكريم. -أ
+إذا سمعت من يدعو إلى الاكتفاء بالقرآن الكريم، وترك السنة، فماذا :السؤال السابع
+تقول في الرد عليه؟
+:يتوقع من الطلبة بعد دراسة هذا الدرس تحقيق الأهداف الآتية
+.1 حفظ الحديث الشريف غيبا
+.2 توضيح المعاني المستفادة من الحديث الشريف
+.3 توضيح حقوق الجار
+.4 الالتزام بحقوق الجار
+.5 الابتعاد عن كل صور إيذاء الجار
+. استنباط القيم المستفادة من الدرس6
+الأهداف
+حق الجار في الإسلام
+الدرس التاسع
+عن ابن عمر رضي الله عنهما، قال: قال رسول الله صلى الله عليه وسلم: "ما زال جبريل
+ومسلم ،6510 :(متفق عليه: البخاري باب: الوصاة بالجار، رقم ."يوصيني بالجار، حتى ظننت أنه سيورثه
+.)2652 :باب: الوصية بالجار، رقم
+:راوي الحديث الشريف
+،الصحابي الجليل عبد الله بن عمر بن الخطاب، محدث، وفقيه، من المكثرين في الفتوى
+.37ه )، وتتبعا لآثاره، توفي سنة( ورواية الحديث، كان من أكثر الناس اقتداء بالنبي
+:المعنى المستفاد من الحديث
+) أوصاه بالجار، وأمره بالإ حسان إليه، وحفظ حقوقه، وشدد( أن جبريل)
+( ذكر النبي'),
+('الصف السابع','التربية الإسلامية','الوحدة الثالثة: السنة النبوية الشريفة','أهمية السنة النبوية الشريفة',':يتوقع من الطلبة بعد دراسة هذا الدرس تحقيق
+.1 ذكر بعض صور البطولة والفداء في غزوة بدر
+.2 تعليل تسمية القرآن معركة بدر بيوم الفرقان
+.3 استنتاج الدروس والعبر المستفادة من غزوة بدر الكبرى
+.4 بيان أهمية الأخذ بالأسباب
+.5 تقدير تضحية الصحابة وجهادهم في سبيل الله سبحانه
+الأهداف
+مواقف من غزوة بدر الكبرى
+الدرس الثاني عشر
+:نشاط .نناقش: منزلة الشورى في الإ سلام، وأثرها في رقي المجتمعات والمؤسسات
+:أهمية غزوة بدر
+،كان انتصار المسلمين في بدر نقطة فاصلة وبداية لعهد جديد في تاريخ الدعوة الإ سلامية
+فهي بداية هزيمة قوى الكفر، وبناء قوة المسلمين وهيبتهم، ولأهمية هذه الغزوة سماها الله سبحانه
+ى ر ذ يي يى يم يخ يح يج هي هى هم ٱ ٱهج :بيوم الفرقان، فقال
+.]14 :[الأنفال
+:دروس من غزوة بدر
+:ايستفاد من غزوة بدر دروس كثيرة، منه
+) من الدعاء( 1 الأخذ بالأسباب مع الدعاء، والتضرع لله سبحانه، فقد أكثر النبي
+والابتهال، وفي الوقت نفسه كان يشاور أصحابه، وينظم الجيش، ويشجع المقاتلين على
+.القتال
+حريصا على مشاورة المسلمين وسماع )
+( 2 مكانة الشورى وأهميتها، فقد كان النبي
+.رأيهم
+3 النصر بيد الله وحده، ينصر عباده المؤمنين إذا تمسكوا بأسباب النصر، وإن كان عددهم
+.أقل من عدد عدوهم
+القيم الإ يمانية المتمثلة في التضحية في سبيل الله، ونصرة دينه مقدمة على
+:أفكر ئج يي ٱ :تحقيق المكاسب المادية، أوضح ذلك في ضوء قوله تعالى
+تم تخ تح تج به بم بخ بح بج ئه ئم ئخ ئح
+.]7 :[الأنفال خم خج حم حج جم جح ثم ته
+:من صور البطولة والفداء في غزوة بدر
+،") المؤمنين على القتال قائلا: "قوموا إلى جنة عرضها السموات والأرض( 1 حرض النبي
+، فقال رسول الله صلى الله عليه وسلم: "ما(((فقال عمير بن الحمام الأنصاري: بخ بخ
+،يحملك على قولك بخ بخ؟" قال: لا والله يا رسول الله، إلا رجاءة أن أكون من أهلها
+قال: "فإنك من أهلها"، فأخرج تمرات فجعل يأكل منهن، ثم قال: لئن أنا حييت حتى
+آكل تمراتي هذه إنها لحياة طويلة، قال: فرمى بما كان معه من التمر، ثم قاتلهم حتى
+.(((قتل
+بقتل أبي جهل، فقد سألا عبد الرحمن بن عوف-وهما شابان- 2 قام معوذ ومعاذ ابنا عفراء
+أن يدلهما عليه، فسألهما: وما تصنعان به؟ فقالأحدهما: عاهدت الله إن رأيته أن أقتله أو
+أموت دونه، وقال صاحبه مثله، فأشار لهما إليه، فشدا عليه مثل الصقرين. وهذه صورة
+.من صور البطولة التي تجلت في شباب الصحابة الكرام
+) فقالت: يا رسول الله، قد عرفت( 3 استشهد حارثة بن سراقة، فجاءت أمه إلى النبي
+): "أوجنة واحدة( منزلة حارثة مني، فإن يك في الجنة أصبر وأحتسب، فقال النبي
+.((("هي، إنها جنان كثيرة، وإنه في جنة الفردوس
+) لا يستطيعان الخروج معا لاحتياج أسرتهما لبقاء( 4 كان سعد بن خيثمة ووالده
+:)، وكان من أدب سعد أن قال لأبيه( أحدهما، فاقترعا، فكان الخروج من نصيب سعد
+.)(يا أبت، لو كان غير الجنة لآثرتك به
+. قوله "بخ بخ" معناه تفخيم الأمر وتعظيمه في الخير(((
+. 1091:مسلم، باب: ثبوت الجنة للشهيد، رقم (((
+. 2893 :البخاري، باب: فضل من شهد بدرا، رقم (((
+التقويم
+.أعلل تسمية القرآن معركة بدر بيوم الفرقان :السؤال الأول
+:أوضح من أحداث غزوة بدر ما يدل على ما يأتي :السؤال الثاني
+.أهمية الشورى أ
+.الجمع بين التضرع إلى الله سبحانه، والأخذ بالأسباب ب
+:أوضح ما يلي :السؤال الثالث
+. حادثة استشهاد عمير بن الحمام-أ
+. حادثة مقتل ابي جهل-ب
+. موقف أم حارثه بن سراقة عند استشهاد ابنها-ج
+.أوضح درسين أستفيدهما من قصة سعد بن خيثمة مع أبيه :السؤال الرابع
+ما العبرة المستفادة من قصة عمير بن الحمام؟ :السؤال الخامس
+.أستنتج ثلاثة دروس أستفيدها من غزوة بدر :السؤال السادس
+.أستنتج ثلاثة من أسباب النصر، أستفيدها من غزوة بدر :السؤال السابع'),
+('الصف السابع','التربية الإسلامية','الوحدة الثالثة: السنة النبوية الشريفة','حق الجار في الإسلام',':يتوقع من الطلبة بعد نهاية هذا الدرس تحقيق الأهداف الآتية
+( 1 ترجمة حياة بلال بن رباح
+.) وعهد الخلفاء الراشدين( 2 بيان دور بلال بن رباح في عهد النبي
+( 3 استنتاج الدروس والعبر المستفادة من حياة بلال بن رباح
+.4 توضيح عظمة المعاني التي يتضمنها الأذان
+الأهداف
+بلال بن رباح مؤذن النبي
+الدرس الثالث عشر
+سورة القصص
+:قال تعاىل
+:حياته
+،)، من السابقين إلى الإ سلام، كان عبدا حبشيا مملوكا لأمية بن خلف( بلال بن رباح
+وعندما أظهر بلالإسلامه كان أمية يأخذه وينزع عنه ثيابه، ويلقيه على الرمال الملتهبة تحت أشعة
+الشمس الحارقة، ويأمر غلمانه أن يلهبوا ظهره بالسياط، وأن يضعوا صخرة كبيرة على صدره، وكان
+،) يواجه ذلك كله بالصبر والثبات، ولا يزيد على قوله: أحد أحد، وكلما قالها زادوا في تعذيبه(
+.)، وأعتقه لوجه الله تعالى( إلى أن اشتراه أبو بكر الصديق
+:)
+( بلال في عهد الرسول
+)، وشهد معه المعارك( ) إلى المدينة المنورة، وكان شديد الملازمة للنبي( هاجر بلال
+.كلها، وفي معركة بدر رأى أمية بن خلف، فقال: لا نجوت إن نجا، وهجم عليه، فقتله
+) بلالا أن يؤذن؛ لجمال صوته، فكان أول من أذن في( وعندما شرع الأذان، أمر النبي
+)، وفي فتح مكة أمره أن يصعد على ظهر الكعبة؛ ليرسل( الإ سلام، وظل يؤذن طيلة حياة النبي
+.صوته الندي العذب بالأذان
+،) أكثر من مؤذن، ومن أشهر مؤذنيه بلال بن رباح( اتخذ رسول الله
+.وعبد الله بن أم مكتوم رضي الله عنهما:أتعلم
+:بلال في عهد الصحابة
+)، انطلق بلال مجاهدا مرابطا في سبيل الله في بلاد الشام. وعندما قدم( وبعد وفاة النبي
+) بلاد الشام، لقي بلالا بعد غياب طويل، وطلب الصحابة من بلالأن يؤذن( عمر بن الخطاب
+في حضرة الفاروق عمر، فما أن ارتفع صوته بالأذان حتى بكى عمر، وبكى الصحابة، واخضلت
+.لحاهم بالدموع
+.توفي بلال في بلاد الشام، ودفن بالقرب من دمشق سنة 02 ه
+:إضاءة:)
+( من فضائل بلال بن رباح
+،): «يا بلال حدثني بأرجى عمل عملته في الإ سلام( 1 قال النبي
+فإني سمعت دف نعليك بين يدي في الجنة» قال: ما عملت عملا
+أرجى عندي: أني لم أتطهر طهورا، في ساعة ليل أو نهار، إلا صليت
+(البخاري: باب فضل الطهور في الليل .»بذلك الطهور ما كتب لي أن أصلي
+.، ومعنى قوله: «دف نعليك»: صوت مشيتك)9411 :والنهار، رقم
+») يقول: «أبو بكر سيدنا، واعتق سيدنا( 2 كان عمر بن الخطاب
+.)5473 :(البخاري، في باب مناقب بلال، رقم
+:نشاط.)
+( يقوم بعض الطلبة بتمثيل مواقف من سيرة بلال بن رباح
+التقويم
+) يمين العبارة غير( ) يمين العبارة الصحيحة، وإشارة( أضع إشارة :السؤال الأول
+:الصحيحة فيما يأتي
+.توفي بلال في المدينة المنورة ) ( 1
+.كان بلال من السابقين إلى الإ سلام ) ( 2
+.) لبلال بالجنة( شهد النبي ) ( 3
+.) بالقرب من دمشق( دفن بلال ) ( 4
+( أعدد ثلاثا من صور تعذيب بلال :السؤال الثاني
+.ا بلالا؛ ليكون مؤذن)
+( أعلل اختيار الرسول :السؤال الثالث
+.أصف حال الصحابة عندما سمعوا أذان بلال في بلاد الشام :السؤال الرابع
+: «أبو بكر سيدنا، وأعتق سيدنا»؟)
+( ماذا تستنتج من قول عمر :السؤال الخامس
+أسئلة الوحدة الرابعة
+:أضع دائرة حول رمز الإجابة الصحيحة فيما يلي
+:كان من أحكام الميراث المتصلة المؤاخاة 1
+.أن المهاجر يرث قريبه من قريش ولو كان كافرا ثم نسخ ذلك أ
+.أن المهاجر يرث قريبه من قريش بشرط أن يكون مسلما ب
+أن المهاجري والأنصاري المتآخيين يرث كل منهما الآخر، ثم صار الميراث بعد ذلك ج
+.على أساس القرابة
+أن المهاجري والأنصاري المتآخيين يرث كل منهما الآخر، واستمر هذا الحكم حتى د
+.نهاية العهد النبوي
+:كان من بنود الوثيقة «أن المسلمين يتعاقلون بينهم» ومعنى ذلك 2
+.أن كلا منهم يعلم الآخر أ
+.أن كلا منهم يساعد الآخر في تكاليف طلب العلم ب
+.أنهم يتعاونون في منع الظلم ودفع الظالم ج
+.أنهم يتعاونون في دفع الديات د
+(امض لما أردت، فوالذي بعثك في الحق لو استعرضت بنا هذا)
+( الصحابي الذي قال للنبي 3
+:البحر فخضته لخضناه معك) هو
+.سعد بن عبادة ب
+.سعد بن معاذ أ
+.أبو بكر الصديق د
+.المقداد بن عمرو ج
+:الصحابي الذي استشهد بعيد المبارزة في غزوة بدر 4
+.عبيدة بن الحارث ب
+.أنس بن النضر أ
+.المقداد بن عمرو د
+.عتبة بن ربيعة ج
+:كان من خسائر المشركين في غزوة بدر 5
+.قتل منهم سبعون وأسر سبعون ب
+.قتل منهم ثلاثون وأسر سبعون أ
+.قتل منهم سبعون وأسر ثلاثون د
+.قتل منهم ثلاثون وأسر ثلاثون ج
+الصحابي الذي قال: (لئن عشت حتى آكل ثمراتي هذه إنها لحياة طويلة) فرمى ما كان معه من 5
+:الثمر، وقاتل في غزوة بدر حتى استشهد
+.سعد بن خيثمة ب
+.معوذ بن عفراء أ
+.عمير بن الحمام د
+.أبو دجانة ج
+الفقه الإسلامي
+الوحدة الخامسة
+)301 :(النساء
+أهداف الوحدة
+:يتوقع من الطلبة بعد دراسة هذه الوحدة تحقيق الأهداف الآتية
+.بيان أحكام الجمع بين الصلاتين وصلاة المريض والمسافر والخائف 1
+.الاستدلال على يسر الإ سلام، وسماحته مع أهل الأعذار 2
+.3 استنتاج الأحكام المتعلقة بصلاة الاستسقاء من أدلتها'),
+('الصف السابع','التربية الإسلامية','الوحدة الرابعة: السيرة النبوية','الرسول القائد (تنظيم العلاقات في المدينة المنورة)',':يتوقع من الطلبة بعد دراسة هذا الدرس تحقيق الأهداف الآتية
+.1 ذكر الأقوام الذين كانوا يعيشون في المدينة المنورة بعد الهجرة
+.2 توضيح المؤاخاة بين المهاجرين والأنصار
+.3 تعداد بعض بنود الوثيقة التي نظمت العلاقة بين المسلمين
+.4 توضيح أهمية تنظيم العلاقة بين المسلمين، وغيرهم
+.5 استنتاج أثر تنظيم الرسول للعلاقات في المدينة المنورة
+الأهداف
+الرسول القائد
+) (تنظيم العلاقات في المدينة المنورة
+الدرس العاشر
+:نشاط نوضح التشبيه الوارد في حديث النبي صلى الله عليه وسلم: (مثل المؤمنين في
+توادهم، وتراحمهم، وتعاطفهم مثل الجسد إذا اشتكى منه عضو تداعى له سائر
+.8526 :رقم ،الجسد بالسهر والحمى) صحيح مسلم، باب تراحم المؤمنين
+) إلى المدينة أقام دولة الإ سلام فيها، وأراد أن ينظم العلاقات بين أهلها( بعد هجرة النبي
+من المهاجرين والأنصار واليهود، فآخى بين المهاجرين والأنصار، وكتب الوثيقة التي تعد دستورا
+.تضمن مبادئ عظيمة في علاقة المسلمين بعضهم ببعض وعلاقتهم بغيرهم
+:المؤاخاة بين المهاجرين والأنصار
+،ترك المهاجرون ديارهم وأموالهم في مكة المكرمة، وهاجروا فرارا بدينهم إلى المدينة المنورة
+،فكانوا في حاجة ماسة إلى من يقدم لهم العون، وقد استقبلهم إخوانهم الأنصار في المدينة بالترحاب
+فتسابقوا إلى استضافتهم، وأسكنوهم بينهم، وشاركوهم في أموالهم، وآثروهم على أنفسهم، وقد
+فج غم غج عم عج ظم طح ضم ضخ ٱ ٱضح : :وصف الله سبحانه تضحيتهم بقوله
+.]9 :[سورة الحشر لم لخ لح لج كم كل كخ كح كج قم قح فم فخ فح
+) بين المهاجرين والأنصار، فاجتمع بهم في دار أنس بن مالك، وآخى( وقد آخى النبي
+:بينهم اثنين اثنين، وكان من مقاصد المؤاخاة بين المهاجرين والأنصار أمور منها
+إقامة المجتمع الإ سلامي في المدينة على أسس المحبة الصادقة، والتكافل والتعاون، بعيدا:أول
+عن العصبية القبلية، فقد كانت المؤاخاة صورة رائعة تعبر عن وحدة المسلمين وتماسكهم
+.والأخوة التي تجمعهم
+. أن يجد المهاجرون ما يحتاجونه من عون ومساعدة بسبب ترك دورهم وأموالهم:اثاني
+ولقد ضرب الأنصار أروع الأمثلة في البذل والعطاء، فكان الواحد منهم يقدم لأخيه المهاجر
+أرضه، ويقاسمه ماله، وكان المهاجري والأنصاري يرث كل منهما الآخر، واستمر ذلك حتى نزل
+، فصار الميراث على أساس]57:[الأنفال مح مج له لم لخ لح لج ٱ ٱكم : :قوله تعالى
+.القرابة
+:كتابة الوثيقة لتنظيم العلاقات في المدينة
+تعد الوثيقة دستورا تضمن مبادئ عظيمة في تنظيم علاقة المسلمين بعضهم ببعض وعلاقتهم
+:بغيرهم، من المبادئ التي تضمنتها ما يأتي
+وكل الفوارق التي بينهم تذوب ضمن هذه الوحدة: فقد نصت،المسلمون أمة واحدة 1
+الوثيقة على أن المسلمين من المهاجرين والأنصار، ومن لحق بهم، وجاهد معهم أمة
+.واحدة من دون الناس
+فقد جاء في الوثيقة أن المسلمين،التكافل والتضامن بين أفراد المجتمع المسلم 2
+.جميعا يتعاونون في فداء أسراهم، ولا يتركون مدينا إلا أعانوه، وأعطوه
+فلو أن مسلما أجار شخصا، وأدخله في حمايته، فعلى المسلمين:المساواة بين المسلمين 3
+.كلهم أن يحترموا جواره، وليس لأحد أن ينتهكه، والمرأة في ذلك كالرجل
+:إضاءة )
+( روى الشيخان أن أم هانئ بنت أبي طالب ذهبت إلى رسول الله
+عام الفتح، فقالت: «يا رسول الله، زعم علي أنه قاتل رجلا أجرته، فقال رسول
+)1713 :(البخاري، باب إجارة النساء، رقم .»): قد أجرنا من أجرت يا أم هانئ(
+وليس لطائفة ،واجب الأمة أن تكون موحدة في مواجهة الظلم والعدوان والفساد 4
+.منها أن تعقد صلحا مع عدو من أعدائها
+. ووجوب الامتناع عن نصرتهم،مكافحة الخارجين عن الدولة ونظامها العام 5
+حتى غير المسلمين منهم: وظهر ذلك،تحقيق العدالة والأمن لأفراد المجتمع كلهم 6
+في البنود المتعلقة باليهود الذين كانوا يعيشون في المدينة، فقد نصت الوثيقة على أن
+ا، إلا من ظلم وأثم، فإنه ل(((اليهود أمة مع المؤمنين، لليهود دينهم، وللمسلمين دينهم
+،يهلك إلا نفسه. والوثيقة أعطت كل من يسكن في المدينة حقه دون ظلم، ولو كان يهوديا
+ولكن اليهود لم يحترموا العهد، ومارسوا كل صور الغدر والخيانة والعدوان، فاقتضى ذلك
+.من المسلمين أن يحاربوهم
+)305 /1( انظر سيرة ابن هشام
+الشريعة الإسلامية هي الحكم العدل الذي يلجأ إليه المسلمون في تسيير أمورهم 7
+وحل خلافاتهم، فقد نصت الوثيقة على أن السيادة في دولة المدينة المنورة للشريعة
+الإ سلامية، وأي خلاف أو شجار يحصل بين أهلها، فمرده إلى الله سبحانه وإلى رسوله عليه
+.الصلاة والسلام، وهو الذي يحكم فيه، باعتباره رئيسا أعلى للدولة الإ سلامية
+:نشاط:أوضح المقصود من بنود الوثيقة الآتية، مستعينا بشرح المفردات المذكورة
+1 المسلمون جميعا على اختلاف قبائلهم يتعاقلون بينهم، ويفدون عانيهم
+.بالمعروف والقسط، ولا يتركون مفرحا بينهم أن يعطوه
+2 إن المؤمنين المتقين على من بغى منهم، أو ابتغى دسيعة ظلم أو إثم أو عدوان
+.أو فساد بين المؤمنين، وإن أيديهم عليه جميعا، ولو كان ولد أحدهم
+3 ما كان بين أهل هذه الصحيفة من حدث أو اشتجار يخاف فساده، فإن مرده
+.إلى الله، وإلى محمد رسول الله صلى الله عليه وسلم
+. يدفعون الديات:يتعاقلون
+. الأسير:العاني
+. الذي أثقلته الديون:المفرح
+. الأمر العظيم:الدسيعة
+التقويم
+:السؤال الأول
+. بين المهاجرين والأنصار)
+( أوضح الظروف التي اقتضت أن يؤاخي الرسول أ
+.أستنتج ثلاثة دروس من المؤاخاة بين المهاجرين والأنصار ب
+. دستورا، أوضح ذلك)
+( تعد الوثيقة التي كتبها النبي :السؤال الثاني
+.أذكر الأقوام الذين كتبت الوثيقة؛ لتنظيم العلاقات بينهم :السؤال الثالث
+.أذكر ثلاثة مبادئ عامة تضمنتها الوثيقة :السؤال الرابع
+:أبين ما جاء في الوثيقة تجاه ما يأتي :السؤال الخامس
+.واجب الأمة عند حصول اعتداء عليها 1
+.واجب الأمة تجاه الفقراء الذين أثقلتهم الديون 2
+.التعامل مع غير المسلمين في المجتمع الإ سلامي 3
+:أوضح المبادئ التي تدل عليها البنود الآتية من بنود الوثيقة :السؤال السادس
+ما كان بين أهل هذه الصحيفة من حدث أو اشتجار يخاف فساده، فإن مرده 1
+.إلى الله، وإلى محمد رسول الله صلى الله عليه وسلم
+.أن بينهم النصر على من دهم يثرب 2
+.ذمة الله واحدة، يجير عليهم أدناهم 3
+:يتوقع من الطلبة بعد دراسة هذا الدرس تحقيق الأهداف الآتية
+.1 توضيح سبب حدوث غزوة بدر الكبرى
+.2 تحديد زمن وقوع الغزوة ومكانها
+.3 بيان نتيجة المبارزة في بداية غزوة بدر
+3 المقارنة بين المسلمين والمشركين، من حيث عدد
+.الجيشين، والهدف من القتال
+.4 الاستدلال على أهمية الشورى
+الأهداف
+2ه غزوة بدر الكبرى
+الدرس الحادي عشر
+:نشاط غج عم عج ظم طح ضم :نستنتج ثلاثة دروس نستفيدها من قوله تعالى
+مج لي لى لم لخ قم قح فم فخ فح فج غم
+.]46 – 54 :[الأنفال ني نى نم نخ نح مينج مممى مخ مح
+،تعرض المسلمون في مكة للاضطهاد الشديد، فخرجوا مهاجرين يريدون المحافظة على دينهم
+تاركين دورهم وأموالهم، فاستولى الكافرون عليها، وكان المهاجرون في فقر شديد، يعينهم إخوانهم
+.من الأنصار
+:سبب الغزوة
+أن قافلة لقريش يقودها أبو سفيان عائدة من الشام، محملة بثروة كبيرة، فأمر)
+( بلغ النبي
+) المسلمين بالخروج لملاقاتها والاستيلاء عليها، تعويضا عن أموالهم التي استولى عليها( النبي
+. (((.الكافرون، وكان عدد جيش المسلمين نحو ثلاثمئة وتسعة عشر رجلا
+:أبو سفيان يستنجد بقريش ويغير طريقه
+علم أبو سفيان بخروج المسلمين للاستيلاء على القافلة، فأرسل إلى قريش يستغيثهم، فخرجت
+.قريش مسرعة بجيش يزيد عدده عن ألف مقاتل
+وغير أبو سفيان طريقه، واستطاع أن ينجو بالقافلة، ثم أرسل إلى قريش يخبرهم بذلك، ويطلب
+.منهم الرجوع إلى مكة
+:أبو جهل يصر على الخروج إلى بدر
+عندما عرفت قريش بنجاة القافلة أرادت الرجوع إلى مكة، ولكن أبا جهل رفض ذلك، وأصر
+.كما ورد عند مسلم في صحيحه (((
+على الذهاب إلى بدر، والإ قامة بها ثلاثة أيام، يذبحون الإ بل، ويشربون الخمر، فتسمع العرب
+.بجمعهم ومسيرهم، فلا تزال تهابهم
+:) يستشير أصحابه(النبي
+، خبر خروج قريش إلى بدر، استشار أصحابه، فتكلم عدد من المهاجرين)
+( وعندما بلغ النبي
+وشجعوا على الخروج لقتال قريش، منهم المقداد بن عمرو الذي قال: «امض لما أراك الله، فنحن
+معك، ولا نقول لك كما قالت بنو إسرائيل: اذهب أنت وربك فقاتلا إنا ههنا قاعدون، ولكن اذهب
+.»أنت وربك فقاتلا إنا معكما مقاتلون
+يقول: «أشيروا علي أيها الناس» يريد بذلك أن يسمع رأي الأنصار، فتكلم)
+( وظل النبي
+سعد بن معاذ، وكان مما قاله: (امض يا رسول الله لما أردت، فوالذي بعثك بالحق، لو استعرضت
+،بنا هذا البحر فخضته لخضناه معك، ما تخلف منا رجل واحد، وما نكره أن تلقى بنا عدونا غدا
+.)إنا لصبر في الحرب، صدق عند اللقاء
+:) يدعو ربه سبحانه( النبي
+،لي ما وعدتني القبلة، ودعا الله سبحانه: «اللهم أنجز)
+( وقبل المعركة، استقبل النبي
+، وما(((»اللهم آت ما وعدتني، اللهم إن تهلك هذه العصابة من أهل الإ سلام لا تعبد في الأرض
+)، فأخذ( زال يدعو ربه، مادا يديه، مستقبل القبلة، حتى سقط رداؤه عن منكبيه، فأتاه أبو بكر
+.»رداءه، وألقاه على كتفيه، وقال: «يا نبي الله، كفاك مناشدتك ربك، فإنه سينجز لك ما وعدك
+.7163 :مسلم، باب: الإ مداد بالملائكة في غزوة بدر، رقم (((
+أقارن بين غايات الجهاد في الإ سلام كما برزت في دعاء النبي
+:أفكر.)، وغايات أبي جهل من الوصول إلى بدر والإ قامة فيها(
+ب
+:المبارزة
+بدأت الغزوة صباح يوم الجمعة في السابع عشر من رمضان في السنة الثانية للهجرة، وخرج
+عتبة وشيبة ابنا ربيعة والوليد بن عتبة يطلبون المبارزة، فخرج إليهم علي بن أبي طالب، وعبيدة
+،ابن الحارث، وحمزة، فقتل علي الوليد، وقتل حمزة شيبة، وجرح عبيدة وعتبة كل منهما الآخر
+فانقض علي وحمزة على عتبة فقتلاه، واحتملا عبيدة إلى معسكر المسلمين، وقد استشهد بعد
+.ذلك بسبب إصابته'),
+('الصف السابع','التربية الإسلامية','الوحدة الرابعة: السيرة النبوية','مواقف من غزوة بدر الكبرى',':يتوقع من الطلبة بعد دراسة هذا الدرس تحقيق
+.1 ذكر بعض صور البطولة والفداء في غزوة بدر
+.2 تعليل تسمية القرآن معركة بدر بيوم الفرقان
+.3 استنتاج الدروس والعبر المستفادة من غزوة بدر الكبرى
+.4 بيان أهمية الأخذ بالأسباب
+.5 تقدير تضحية الصحابة وجهادهم في سبيل الله سبحانه
+الأهداف
+مواقف من غزوة بدر الكبرى
+الدرس الثاني عشر
+:نشاط .نناقش: منزلة الشورى في الإ سلام، وأثرها في رقي المجتمعات والمؤسسات
+:أهمية غزوة بدر
+،كان انتصار المسلمين في بدر نقطة فاصلة وبداية لعهد جديد في تاريخ الدعوة الإ سلامية
+فهي بداية هزيمة قوى الكفر، وبناء قوة المسلمين وهيبتهم، ولأهمية هذه الغزوة سماها الله سبحانه
+ى ر ذ يي يى يم يخ يح يج هي هى هم ٱ ٱهج :بيوم الفرقان، فقال
+.]14 :[الأنفال
+:دروس من غزوة بدر
+:ايستفاد من غزوة بدر دروس كثيرة، منه
+) من الدعاء( 1 الأخذ بالأسباب مع الدعاء، والتضرع لله سبحانه، فقد أكثر النبي
+والابتهال، وفي الوقت نفسه كان يشاور أصحابه، وينظم الجيش، ويشجع المقاتلين على
+.القتال
+حريصا على مشاورة المسلمين وسماع )
+( 2 مكانة الشورى وأهميتها، فقد كان النبي
+.رأيهم
+3 النصر بيد الله وحده، ينصر عباده المؤمنين إذا تمسكوا بأسباب النصر، وإن كان عددهم
+.أقل من عدد عدوهم
+القيم الإ يمانية المتمثلة في التضحية في سبيل الله، ونصرة دينه مقدمة على
+:أفكر ئج يي ٱ :تحقيق المكاسب المادية، أوضح ذلك في ضوء قوله تعالى
+تم تخ تح تج به بم بخ بح بج ئه ئم ئخ ئح
+.]7 :[الأنفال خم خج حم حج جم جح ثم ته
+:من صور البطولة والفداء في غزوة بدر
+،") المؤمنين على القتال قائلا: "قوموا إلى جنة عرضها السموات والأرض( 1 حرض النبي
+، فقال رسول الله صلى الله عليه وسلم: "ما(((فقال عمير بن الحمام الأنصاري: بخ بخ
+،يحملك على قولك بخ بخ؟" قال: لا والله يا رسول الله، إلا رجاءة أن أكون من أهلها
+قال: "فإنك من أهلها"، فأخرج تمرات فجعل يأكل منهن، ثم قال: لئن أنا حييت حتى
+آكل تمراتي هذه إنها لحياة طويلة، قال: فرمى بما كان معه من التمر، ثم قاتلهم حتى
+.(((قتل
+بقتل أبي جهل، فقد سألا عبد الرحمن بن عوف-وهما شابان- 2 قام معوذ ومعاذ ابنا عفراء
+أن يدلهما عليه، فسألهما: وما تصنعان به؟ فقالأحدهما: عاهدت الله إن رأيته أن أقتله أو
+أموت دونه، وقال صاحبه مثله، فأشار لهما إليه، فشدا عليه مثل الصقرين. وهذه صورة
+.من صور البطولة التي تجلت في شباب الصحابة الكرام
+) فقالت: يا رسول الله، قد عرفت( 3 استشهد حارثة بن سراقة، فجاءت أمه إلى النبي
+): "أوجنة واحدة( منزلة حارثة مني، فإن يك في الجنة أصبر وأحتسب، فقال النبي
+.((("هي، إنها جنان كثيرة، وإنه في جنة الفردوس
+) لا يستطيعان الخروج معا لاحتياج أسرتهما لبقاء( 4 كان سعد بن خيثمة ووالده
+:)، وكان من أدب سعد أن قال لأبيه( أحدهما، فاقترعا، فكان الخروج من نصيب سعد
+.)(يا أبت، لو كان غير الجنة لآثرتك به
+. قوله "بخ بخ" معناه تفخيم الأمر وتعظيمه في الخير(((
+. 1091:مسلم، باب: ثبوت الجنة للشهيد، رقم (((
+. 2893 :البخاري، باب: فضل من شهد بدرا، رقم (((
+التقويم
+.أعلل تسمية القرآن معركة بدر بيوم الفرقان :السؤال الأول
+:أوضح من أحداث غزوة بدر ما يدل على ما يأتي :السؤال الثاني
+.أهمية الشورى أ
+.الجمع بين التضرع إلى الله سبحانه، والأخذ بالأسباب ب
+:أوضح ما يلي :السؤال الثالث
+. حادثة استشهاد عمير بن الحمام-أ
+. حادثة مقتل ابي جهل-ب
+. موقف أم حارثه بن سراقة عند استشهاد ابنها-ج
+.أوضح درسين أستفيدهما من قصة سعد بن خيثمة مع أبيه :السؤال الرابع
+ما العبرة المستفادة من قصة عمير بن الحمام؟ :السؤال الخامس
+.أستنتج ثلاثة دروس أستفيدها من غزوة بدر :السؤال السادس
+.أستنتج ثلاثة من أسباب النصر، أستفيدها من غزوة بدر :السؤال السابع'),
+('الصف السابع','التربية الإسلامية','الوحدة الرابعة: السيرة النبوية','بلال بن رباح مؤذن النبي ﷺ',':يتوقع من الطلبة بعد دراسة هذا الدرس تحقيق الأهداف الآتية
+.1 تعريف مفهوم الجمع بين الصلاتين
+.2 بيان أسباب الجمع بين الصلاتين
+.3 التفريق بين جمع التقديم وجمع التأخير
+.4 ذكر الصلوات التي يجوز الجمع بينها
+.5 استنتاج حكمة الجمع بين الصلاتين
+الأهداف
+الجمع بين الصلاتين
+الدرس الرابع عشر
+:نشاط من سمات الشريعة الإ سلامية التخفيف والتيسير على المكلفين، وذلك مصداق
+،]581 :[البقرة خم خج حم حج جم جح ثم ٱ ٱته:قوله تعالى
+.نناقش ذلك، ونذكر صوره من الشريعة الإ سلامية
+بالمحافظة عليها في كل-سبحانه وتعالى- الصلاة هي الركن الأعظم من الدين، أمرنا الله
+ئخ ئح ئج يي يى ٱ ٱين :الظروف، حتى في أوقات الشدة والخوف، قال تعالى
+.]301 :[سورة النساء ئم
+ولأن الإ سلام الحنيف دين اليسر، ومن قواعده التخفيف على الناس، فقد رخص في الجمع
+بين الصلاتين عند وجود السبب المبيح لذلك، فما الجمع بين الصلاتين؟ وما أقسامه؟ وما أسبابه؟
+:معنى الجمع بين الصلاتين
+هو أداء صلاتين في وقت أحدهما، وهو مختص بصلاتي الظهر والعصر معا، وصلاتي المغرب
+.والعشاء معا
+:أقسام الجمع بين الصلاتين
+:الاجمع بين الصلاتين قسمان، هم
+1 جمع تقديم: وهو أن يصلي المسلم صلاتي الظهر والعصر في وقت صلاة الظهر، وأن
+،يصلي صلاتي المغرب والعشاء في وقت صلاة المغرب، مع مراعاة ترتيب الصلوات
+.فيصلي الظهر قبل العصر، والمغرب قبل العشاء
+2 جمع تأخير: وهو أن يصلي المسلم صلاتي الظهر والعصر في وقت صلاة العصر، وأن
+يصلي المغرب والعشاء في وقت صلاة العشاء، مع مراعاة ترتيب الصلوات: فيصلي الظهر
+.قبل العصر، والمغرب قبل العشاء
+:إضاءة لا يجوز الجمع بين صلاتي الفجر والعشاء، وكذلك لا يجوز الجمع بين
+.صلاتي الفجر والظهر، ولا بين العصر والمغرب
+:أسباب الجمع بين الصلاتين
+. للمسلم أن يجمع بين الصلاتين جمع تقديم أو جمع تأخير في حال كونه مسافرا:السفر 1
+في حال نزول المطر الذي يبل الثياب، أو الثلج، أو البرد الشديد يجوز للمسلم:المطر 2
+.(((الجمع بين الصلاتين جمع تقديم فقط
+. يجوز للمصلي الخائف الجمع بين الصلاتين:الخوف 3
+يجوز للمريض الذي يشق عليه أداء الصلاة في وقتها أن يجمع تقديما:المرض الشديد 4
+.أو تأخيرا
+:الفرق بين الجمع بين الصلاتين في السفر والمطر
+1 يجوز الجمع بين الصلاتين في السفر جمع تقديم وجمع تأخير، ومنفردا
+وجماعة.
+2 أما في حال المطر فيجوز الجمع بين الصلاتين جمع تقديم فقط، ولا
+يكون الجمع إلا في جماعة.
+:أتعلم
+:حكمة الجمع بين الصلاتين
+شرع الإسلام الجمع بين الصلاتين تخفيفا على المسلمين، ومراعاة لظروفهم وأحوالهم، ومنعا لما
+)581 :(البقره .)ۡيريد ٱلل بكم ٱلۡيرۡ ول يريد بكم ٱلۡعر( :قد يلحق بهم من حرج أو ضرر. قال تعالى
+قال ابن قدامة في المغني: "فأما الجمع للمطر فإنما يجمع في وقت الأولى، لأن السلف إنما كانوا يجمعون في وقت الأولى، ولأن تأخير الأولى إلى وقت (((
+الثانية يفضي إلى لزوم المشقة، والخروج في الظلمة، أو طول الانتظار في المسجد إلى دخول وقت العشاء، ولأن العادة اجتماع الناس للمغرب". وذكر
+.النووي في المجموع أن وقت الجمع في وقت الأولى هو الراجح، ولا يجوز في وقت الثانية
+التقويم
+.أبين معنى الجمع بين الصلاتين :السؤال الأول
+.أوضح الفرق بين جمع التقديم وجمع التأخير :السؤال الثاني
+.أذكر أسباب الجمع بين الصلاتين :السؤال الثالث
+.أبين الصلوات التي يجوز الجمع بينه :السؤال الرابع
+.أقارن بين الجمع بعذر المطر والجمع بعذر السفر :السؤال الخامس
+.أوضح الحكمة من مشروعية الجمع :السؤال السادس
+:أوضح الحكم فيما يلي :السؤال السابع
+. جمع رجل بين صلاتي العصر والمغرب جمع تقديم بسبب المرض-أ
+. جمعت امرأة مريضة بين المغرب والعشاء جمع تأخير-ب
+. جمع أهل مسجد بين المغرب والعشاء جمع تأخير بسبب المطر-ج
+:نشاط صفي.يقوم الطلبة بتأدية صلاتي الظهر والعصر جمع تقديم'),
+('الصف السابع','التربية الإسلامية','الوحدة الخامسة: الفقه الإسلامي','الجمع بين الصلاتين','أسئلة الوحدة الخامسة
+:أضع دائرة حول رمز الإجابة الصحيحة فيما يلي
+:1 يجوز الجمع بين صلاتي
+.ب العشاء والفجر
+.أ الفجر والظهر
+.د المغرب والعشاء
+.ج العصر والمغرب
+:2 عند الجمع بين صلاتي الظهر والعصر جمع تأخير
+.أ نصلي العصر ثم الظهر في وقت الظهر
+.ب نصلي الظهر ثم العصر في وقت الظهر
+.ج نصلي العصر ثم الظهر في وقت العصر
+.د نصلي الظهر ثم العصر في وقت العصر
+:3 من لا يستطيع صلاة الفريضة قائما بسبب المرض
+.ب يقضيها بعد شفائه .أ تسقط الصلاة عنه بسبب عجزه
+.د يحمل نفسه على القيام ولو ألحق ذلك به الضرر
+.ج يصلي مضطجعا
+:4 إذا صلى المسافر جماعة
+.أ يجوز له أن يقصر إذا كان مقتديا بمقيم، ولا يجوز له القصر إذا كان إماما
+.ب يجوز له أن يقصر إذا صلى إماما، ولو اقتدى به مقيم
+.ج لا يجوز له القصر سواء أكان إماما أو مأموما
+.د يجوز له القصر في حالتي كونه إماما لمقيم أو مقتديا بإمام مقيم
+:5 في حال التحام جيش المسلمين مع جيش الكافرين
+.أ يسقط عن المسلمين أداء الصلاة بسبب الخوف الشديد
+.ب ينقسم جيش المسلمين إلى قسمين، قسم يصلي مع الإ مام، وقسم يخوض القتال
+.ج يصلي المسلم عل حسب حاله وهو ماش أو وهو راكب
+.د يقضي الجنود الصلاة بعد نهاية المعركة
+:5 النافلة هي
+.ب ما طلبه الشرع من غير إلزام
+.أ ما طلبه الشرع على سبيل الإ لزام
+.د ما يباح للمسلم فعله
+.ج ما خير الشارع بين فعله وتركه
+:5 المقصود بالسنن الرواتب
+.ب صلاة النافلة التابعة للفرض
+.أ الصلوات المفروضة
+.د السنن المؤكدة .ج صلاة النافلة المطلقة التي تصلى في أي وقت
+الفكر الإسلامي
+الوحدة السادسة
+أهداف الوحدة
+:يتوقع من الطلبة بعد دراسة هذه الوحدة تحقيق الأهداف الآتية
+.بيان مكانة التضحية والفداء في الإ سلام 1
+.تقدير قيمة الوقت 2
+.تمثل آداب الطريق 3
+.الالتزام بأحكام الشريعة الإ سلامية في اللباس والزينة 4
+.تجنب الغيبة والنميمة 5'),
+('الصف السابع','التربية الإسلامية','الوحدة الخامسة: الفقه الإسلامي','صلاة المريض والمسافر والخائف',':يتوقع من الطلبة بعد نهاية هذا الدرس تحقيق الأهداف الآتية
+.1 تعريف المرض والسفر اللذين يجيزان الأخذ بالرخصة في الصلاة
+.2 وصف كيفية أداء المريض والمسافر للصلاة
+.3 استنتاج حكمة مشروعية صلاة المريض والمسافر
+.4 توضيح كيفية صلاة الخوف
+.5 استشعار رحمة الله بعباده
+الأهداف
+صلاة المريض والمسافر والخائف
+الدرس الخامس عشر
+:قال تعاىل
+)(النساء
+:نشاط من القواعد المهمة في الشريعة الإ سلامية أن المشقة تجلب التيسير، نبين معنى
+.هذه القاعدة، ونمثل عليها
+بها في-سبحانه وتعالى- الصلاة عماد الدين، والركن الثاني من أركان الإ سلام، أمرنا الله
+الصحة والمرض، والإ قامة والسفر، والأمن والخوف، وبما أن الإ سلام دين سماحة ويسر، ومن
+مقاصده رفع الحرج والمشقة عن الناس، فقد خفف عن المرضى والمسافرين والخائفين، وطلب
+منهم أن يصلوا قدر طاقتهم. فكيف يصلي أصحاب هذه الأعذار؟
+: صلاة المريض-أول
+لا تسقط الصلاة عن المريض مهما كان مرضه ما دام محتفظا بوعيه وإدراكه، وللمريض
+:حالات، هي
+1 من لا يستطيع القيام يجوز له أن يصلي قاعدا، وعليه أن يأتي بالركوع والسجود، ويجوز
+.ذلك أيضا لمن يزيد القيام في مرضه أو يؤخر شفاءه
+2 من لا يستطيع الجلوس له أن يصلي مضطجعا، فإن لم يستطع، فعلى جنبه أو مستلقيا على
+ظهره، ورجلاه نحو القبلة إن أمكن، ويكون ركوعه وسجوده بالإ يماء، وذلك بتقريب وجهه
+.من الأرض قدر ما يستطيع، ويجعل إيماءه للسجود أخفض من إيمائه للركوع
+.3 من عجز عن ذلك أدى الصلاة إيماء بعينيه
+: «صل قائما، فإن لم تستطع فقاعدا، فإن)
+( والدليل على جواز صلاة المريض قول النبي
+. (((»لم تستطع فعلى جنب
+ويجوز للمريض أن يجمع بين صلاتي الظهر والعصر، وبين صلاتي المغرب والعشاء جمع تقديم
+.في وقت الأولى، وجمع تأخير في وقت الثانية
+. 7111 : البخاري، باب: إذا لم يطق قاعدا صلى على جنب، رقم(((
+:نشاط.يمثل بعض الطلبة صلاة المريض أمام زملائهم
+: صلاة المسافر-اثاني
+يجوز للمسافر أن يقصر الصلاة الرباعية، فيصلي كلا من الظهر والعصر والعشاء ركعتين بدلا من
+أربع ركعات، ولا يجوز القصر في صلاتي الفجر والمغرب. ويشترط لجواز القصر أن يكون المصلي
+.قد بدأ في سفره، وخرج من مكان إقامته
+وإذا اقتدى مسافر بمقيم أتم المسافر صلاته، وإذا اقتدى مقيم بمسافر صلى الإ مام المسافر
+.ركعتين وسلم، وأتم المقيم صلاته
+،كما رخص الإ سلام للمسافر مهما كانت وسيلة سفره: أن يجمع بين صلاتي الظهر والعصر
+وصلاتي المغرب والعشاء جمع تقديم في وقت الأولى، وجمع تأخير في وقت الثانية، وفي الحالتين
+.يصلي الظهر قبل العصر، والمغرب قبل العشاء
+،ويشترط لصحة الجمع والقصر أن يقطع المسافر مسافة تسمى سفرا في عرف الناس وعادتهم
+.18 كم وقدر بعض العلماء ذلك بنحو
+:نشاط نؤدي صلاتي الظهر والعصر قصرا وجمعا-أ
+نؤدي صلاتي المغرب والعشاء جمعا وقصرا-ب
+: صلاة الخائف-اثالث
+:تصلى في حال الخوف عند حضور العدو، ولصلاة الخوف حالتان، هما
+في حال الالتحام مع جيش العدو، أو شدة الخوف منه، وفي هذه الحالة يصلي:الحالة الأولى
+المسلم وهو ماش، أو وهو راكب في طائرته، أو دبابته على حسب حاله، إلى
+.القبلة إن تمكن، وإلا فإلى أي جهة كانت
+في حال مواجهة العدو: يجعل الإ مام الجيش طائفتين: طائفة تقوم تجاه العدو:الحالة الثانية
+تحرس جيش المسلمين، والطائفة الأخرى تصلي معه ركعة، فإذا قام الإ مام إلى
+الركعة الثانية نوت مفارقته، وأتمت لنفسها، وسلمت، ثم تذهب تجاه العدو
+للحراسة، وتأتي الطائفة الأولى فتصلي مع الإ مام الركعة الثانية، فإذا جلس للتشهد
+لما .قاموا، وأتموا لأنفسهم، والإ مام ينتظرهم، فإذا جلسوا، وتشهدوا سلم بهم
+:ورد عن رسول الله صلى الله عليه وسلم يوم ذات الرقاع أنه صلى صلاة الخوف
+وأن طائفة صفت معه، وطائفة وجاه العدو، فصلى بالتي معه ركعة، ثم ثبت
+قائما، وأتموا لأنفسهم ثم انصرفوا، فصفوا وجاه العدو، وجاءت الطائفة الأخرى
+فصلى بهم الركعة التي بقيت من صلاته ثم ثبت جالسا، وأتموا لأنفسهم، ثم
+)248 :9214، ومسلم باب صلاة الخوف رقم : (البخاري، بابغزوة ذات الرقاع ، رقم" سلم بهم
+:إضاءة يعد استقبال القبلة من شروط صحة الصلاة، ولا تصح الصلاة إلا به، إلا أن هذا
+:الشرط يستثنى في صلاة الخوف، وفي صلاة النوافل في السفر. قال تعالى
+)16 :(التغابن .)ۡفٱتقوا ٱلل ما ٱسۡتطعۡتم(
+:نشاط صفي.يؤدي الطلبة صلاة الخوف بصفتها الواردة في الحالة الثانية من حالاتها
+التقويم
+) يمين العبارة غير( ) يمين العبارة الصحيحة، وإشارة( أضع إشارة :السؤال الأول
+:الصحيحة فيما يأتي
+.تسقط الصلاة عن المريض في حال شدة مرضه ) ( 1
+يجوز للمسافر أن يجمع بين صلاتي الظهر والعصر، وبين صلاتي ) ( 2
+.المغرب والعشاء
+.إذا اقتدى مسافر بمقيم أتم المسافر صلاته ) ( 3
+.إذا جمع المسافر جمع تأخير بين الظهر والعصر صلى العصر قبل الظهر ) ( 4
+.يجوز للمسافر أن يقصر الصلاة في مكان إقامته إذا قصد السفر ) ( 5
+أبين المقصود بقصر الصلاة؟ :السؤال الثاني
+.أوضح كيفية صلاة المريض :السؤال الثالث
+.أصف كيفية الصلاة في حال الخوف الشديد :السؤال الرابع
+:أبين الحكم فيما يلي :السؤال الخامس
+. صلى رجل الظهر قاعدا لعجزه عن القيام بسبب المرض-أ
+. صلى مسافر المغرب والعشاء جمعا في وقت العشاء-ب
+. صلى مسافر صلاة المغرب ركعتين-ج'),
+('الصف السابع','التربية الإسلامية','الوحدة الخامسة: الفقه الإسلامي','صلاة الاستسقاء',':يتوقع من الطلبة في نهاية هذا الدرس تحقيق الأهداف الآتية
+.1 بيان مفهوم صلاة الاستسقاء
+.2 توضيح سبب صلاة الاستسقاء
+.3 بيان حكم صلاة الاستسقاء
+.4 الاستدلال على مشروعية صلاة الاستسقاء
+.5 المقارنة بين صلاة الاستسقاء والصلوات المفروضة
+. استنتاج الحكمة من مشروعية صلاة الاستسقاء6
+.7 أداء صلاة الاستسقاء
+الأهداف
+صلاة الاستسقاء
+الدرس السادس عشر
+:نشاط بالرجوع إلى المعجم المفهرس لألفاظ القرآن الكريم، أذكر ثلاث آيات
+.ذكرت فوائد الماء، وأبين ما تدل عليه
+رأت ليلى أمها تقرأ في كتاب، فاقتربت منها، وسألتها: ماذا تقرأين يا أمي؟ قالت الأم: أقرأ يا بنيتي
+.عن صلاة الاستسقاء، وهي صلاة مسنونة تصلى عند انحباس المطر، وسأبين لك حكمها وأحكامها
+هي الصلاة التي يؤديها المسلم لطلب الغيث من الله عز وجل عند :صلاة الاستسقاء
+.انحباس المطر
+:حكم صلاة الاستسقاء
+هي سنة مؤكدة، تصلى في كل وقت إلا في أوقات النهي، وتكرر حتى تمطر السماء بإذن الله
+تعالى، وتسن صلاة الاستسقاء جماعة ويصح أن يصليها المسلم منفردا، ويستحب أن تصلى خارج
+.العمران كصلاة العيد إلا لعذر من ريح أو خوف فتصلى في المسجد
+:أتذكر.أبين المقصود بالسنة المؤكدة، وأمثل عليه
+:حكمة مشروعية صلاة الاستسقاء
+يظهر المسلم من خلالها افتقاره وحاجته وانكساره إلى الله عز وجل، مستعينا به، فتقوى صلة
+.المسلم بربه، ويتذكر بها نعم الله عليه، ومنها إنزال الغيث
+:سبب صلاة الاستسقاء
+.تشرع صلاة الاستسقاء في القحط والجدب عند انحباس المطر والحاجة الملحة إليه
+:مشروعية صلاة الاستسقاء
+،الماء من أكبر نعم الله على خلقه، وتأخر نزول المطر من أشد أنواع الابتلاء من الله لعباده
+كح كج ٱ ٱقم :ليرجعوا عن الذنوب والمعاصي إلى الطاعات والتوبة والاستغفار لقوله تعالى
+.]11-01 [سورة نوح لي لى لم لخ لج كم كل كخ
+ومن رحمة الله سبحانه وتعالى أن شرع صلاة الاستسقاء لاستجلاب الغيث من الله سبحانه، فقد ثبت
+.((( أنه خرج إلى المصلى فاستسقى فاستقبل القبلة، وقلب رداءه، وصلى ركعتين)
+( عن النبي
+:أنواع الاستسقاء
+.أ الدعاء بطلب السقيا من الله، ويكون ذلك في خطبة الجمعة وفي غيرها
+.ب صلاة الاستسقاء جماعة مع الخطبة والدعاء وهذه أكملها
+:كيفية صلاة الاستسقاء
+.1 النية: ينوي المصلي صلاة ركعتين سنة صلاة الاستسقاء
+.2 تكبيرة الإ حرام ثم يقرأ دعاء الاستفتاح
+3 يكبر سبع مرات، يرفع يديه بمحاذاة أذنيه عند كل تكبيرة، فيقول بين كل تكبيرتين «سبحان
+.»الله، والحمد لله، ولا إله إلا الله
+4 يقرأ الفاتحة وما تيسر من القرآن الكريم جهرا، ويتم الركعة الأولى كما يفعل في سائر
+.الصلوات
+.5 يكبر تكبيرة القيام للركعة الثانية بعد الانتهاء من السجدة الثانية
+. يكبر خمس تكبيرات، ويقول بين التكبيرتين مثل ما يقول في الركعة الأولى6
+.7 يقرأ الفاتحة وما تيسر من القرآن الكريم جهرا، ويتم الركعة الثانية كما يفعل في سائر الصلوات
+2101 : رواه البخاري، باب: الاستسقاء رقم(((
+.8 يسلم عن اليمين واليسار
+9 إذا فرغ الإ مام من الصلاة خطب في الناس خطبتين يكثر فيهما من الاستغفار والدعاء، طالبا
+.الغيث من الله، ويستحب استقبال القبلة في الخطبة
+:نشاط.يصلي الطلاب مع معلمهم صلاة الاستسقاء
+:سنن صلاة الاستسقاء
+.1 صيام ثلاثة أيام قبل الخروج لصلاة الاستسقاء
+.2 التوبة عن المعاصي، والإ كثار من الاستغفار
+.3 الحث على الصدقة، لأنها سبب لنزول الرحمات
+.4 تحويل الرداء (قلب اللباس) والدعاء
+التقويم
+) يمين العبارة غير( ) يمين العبارة الصحيحة، وإشارة( أضع إشارة :السؤال الأول
+:الصحيحة فيما يأتي
+.1 ( ) يستحب أن يصلي المصلون صلاة الاستسقاء خارج العمران
+.2 ( ) يجهر الإ مام بالقراءة في صلاة الاستسقاء
+.3 ( ) صلاة الاستسقاء فرض كفاية
+.4 ( ) عدد تكبيرات الركعة الأولى في صلاة الاستسقاء سبع تكبيرات
+.أبين المقصود بصلاة الاستسقاء :السؤال الثاني
+.أشرح حكم صلاة الاستسقاء :السؤال الثالث
+.أوضح الحكمة من صلاة الاستسقاء :السؤال الرابع
+.أوضح كيفية أداء صلاة الاستسقاء :السؤال الخامس'),
+('الصف السابع','التربية الإسلامية','الوحدة السادسة: الفكر الإسلامي','التضحية والفداء',':يتوقع من الطلبة بعد دراسة هذا الدرس تحقيق الأهداف الآتية
+.1 تعريف مفهوم التضحية والفداء
+.2 بيان مكانة التضحية والفداء
+.3 ذكر صور للتضحية والفداء
+.4 استنتاج أهمية التضحية والفداء
+.5 تقدير قيمة التضحية والفداء
+الأهداف
+التضحية والفداء
+الدرس السابع عشر
+:نشاط لمفهوم التضحية والفداء معناه الواسع وصوره الكثيرة في حياة
+.الشعب الفلسطيني، نناقش ذلك
+حث الاسلام على التضحية والفداء في سبيل الله بالغالي والنفيس؛ لما في ذلك من نصرة
+للدين، وصيانة للأنفس والأموال والأعراض. فما مفهوم التضحية والفداء؟ وما مكانتهما؟ وما صورهما؟
+:مفهوم التضحية والفداء
+يقصد بالتضحية والفداء بذل النفس والمال والوقت والجهد في سبيل الله، نصرة لدينه، وإعزازا
+.لدعوته
+:مكانة التضحية والفداء في الإسلام
+:تتضح أهمية التضحية والفداء ومكانتهما في الإسلام من خلال ما يأتي
+،1 وعد الله سبحانه الصادقين من عباده الذين يضحون في سبيله بالنصر والتمكين في الدنيا
+يي يى ين يم يز ير ى ٱ ني :والفوز برضوان الله وجنته في الآخرة، قال تعالى
+حج جم جح ثم ته تختم تح تج به بم بخ بح بج ئه ئم ئخ ئح ئج
+عم ظمعج طح ضم ضخ ضح ضج صم صخ صح سم سخ سح سج خم خج حم
+.]31 – 01 : [الصف لح لج كم كخكل كح كج قم قح فخفم فح فج غم غج
+2 التضحية طريق الأمم للوصول إلى الكرامة والعزة والحرية، والأمة التي لا يضحي أبناؤها
+في سبيل حريتها وعزتها تعيش ضعيفة ذليلة، ولذا أوجب الإ سلام التضحية في سبيل
+.الله من أجل رد العدوان وتحرير الأوطان
+،3 يجب على المؤمنين والمؤمنات التضحية من أجل الحق، وتحمل الأذى في سبيل ذلك
+.وبذلك نعيش بكرامة وعزة
+:من صور التضحية والفداء
+حياة الصحابة مليئة بمواقف التضحية والفداء والبذل والعطاء من أجل نصرة دين الله، ومن صور
+:ذلك ما يأتي
+: التضحية بالنفس-أول
+ٱ ٱثم :وهي أعلى أنواع التضحية، وفيها يجود المسلم بنفسه لله سبحانه وتعالى، قال تعالى
+ضح ضج صم صخ صح سخسم سح سج خم خج حم حج جم جح
+كخ كجكح قم قح فم فخ فجفح غم غج عم عج ظم طح ضخضم
+.]111:[التوبة مح مج له لم لحلخ لج كم كل
+) في معركة( ومن الأمثلة على التضحية بالنفس ما فعله الصحابي الجليل البراء بن مالك
+اليمامة، عندما تحصن مسيلمة الكذاب وجنوده في حديقة عالية الأسوار، وأخذوا يمطرون المسلمين
+) أن يحملوه، ويقذفوه في الحديقة، فنزل( بنبالهم من داخل الحديقة، فطلب البراء بن مالك
+على جند مسيلمة كالصاعقة، وأعمل في رقابهم السيف، وفتح الباب، فتدفق المسلمون إلى
+.الحديقة، وقتلوا مسيلمة الكذاب، وعددا كبيرا من المرتدين معه
+: التضحية بالمال-اثاني
+) كان له نخل كثير في( ومن صور ذلك أن أبا طلحة
+،المدينة، وكان له بستان اسمه بيرحاء، هو أحب أمواله إليه
+[آل )لن تنالوا الر حى تنفقوا مما تبون( :فلما أنزلت الآية
+) فقال: يا( )إلى رسول الله( قام أبو طلحة]29 :عمران
+، وإن]29 :[آل عمران)ٱ ٻ ٻ ٻ ٻ پ پپ( :رسول الله، إن الله تبارك وتعالى يقول
+أحب أموالي إلي بيرحاء، وإنها صدقة لله، أرجو برها وذخرها عند الله، فضعها يا رسول الله حيث
+. (((أراك الله
+. 4161 :البخاري، باب: الزكاة على الأقارب، رقم (((
+: التضحية بالجهد والوقت-اثالث
+) في غزوة تبوك تضعف ناقته عن مواصلة السير، فحمل متاعه على( فها هو أبو ذر الغفاري
+( ظهره يقطع به الصحراء الحارقة وحده على قدميه، حتى لحق بالرسول
+:إضاءة الشجاعة خلق كريم، ووصف نبيل، يحمل النفس على الثبات عند
+.المخاوف، والإ قدام على المكاره، والاستهانة بالشدائد
+:)نشاط (1
+)، وأكتب عن موقف من مواقف( أتناول إحدى غزوات الرسول
+.التضحية والفداء تأثرت به
+:)نشاط (2.أذكر صورا للتضحية والفداء قدمها الشعب الفلسطيني
+التقويم
+العبارة غير ) يمين( ) يمين العبارة الصحيحة، وإشارة( أضع إشارة :السؤال الأول
+:الصحيحة فيما يأتي
+.1 ( ) أعلى أنواع التضحية في سبيل الله التضحية بالنفس
+.2 ( ) من صور التضحية أن يقدم الانسان جهده في سبيل الله
+.3 ( ) تصدق أبو ذر الغفاري ببستانه بيرحاء في سبيل الله
+.4 ( ) قصة الصحابي الجليل البراء بن مالك في حرب مسيلمة من صور التضحية بالمال
+.5 ( ) التضحية والفداء من أسباب عزة الأمم وحريتها
+.أوضح مفهوم التضحية والفداء :السؤال الثاني
+:أذكر صورة من حياة الصحابة لكل مما يأتي :السؤال الثالث
+.أ التضحية بالمال
+.ب التضحية بالنفس
+.ج التضحية بالجهد والوقت
+.أعلل حث الاسلام على التضحية والفداء في سبيل الله تعالى :السؤال الرابع
+.أوضح ما أستنتجه من قصة أبي طلحة المذكورة في الدرس :السؤال الخامس
+:أبين صور التضحية التي تدل عليها الآيات الكريمة الآتية :السؤال السادس
+نى نم نخ نح نج مي مممى مخ مح مج لي لى لم ٱ ٱلخ :1 قال تعالى
+.]32 [سورة الأحزاب: الآية هي هى هم نيهج
+.]01 :[الحديد فح فج غم غج عم عج ظم طح ضم ضخ ٱ ٱضح :2 قال تعالى
+نر مم ما لي لى لم كي كى كم كل كا قي ٱ ٱقى :3 قال تعالى
+ئج يي يى ين يم يز ير ى ني نى نن نم نز
+.]021 :[التوبة ئخ ئح
+:يتوقع من الطلبة بعد دراسة هذا الدرس تحقيق الأهداف الآتية
+.1 توضيح أهمية الوقت
+.2 استنتاج فوائد تنظيم الوقت في حياة الإ نسان والمجتمع
+.3 الاستدلال بالأدلة الشرعية على أهمية استثمار الوقت
+.4 تقدير قيمة الوقت في الحياة
+.5 شرح كيفية تنظيم الوقت والأمور المعينة عليه
+الأهداف
+تنظيم الوقت
+الدرس الثامن عشر
+:نشاط
+.نوضح ثلاث صفات مهمة للنجاح في الحياة
+الوقت عمر الإ نسان، وهو أغلى ما نملكه، وإضاعته خسارة عظيمة، فكل يوم يمضي يقربنا إلى
+.آجالنا، والواجب على المسلم أن يستغل وقته بما يرضي ربه سبحانه، وبما يحقق النفع له ولأمته
+:أهمية تنظيم الوقت
+مم مخ مح مج لي لى لم ٱ ٱلخ :أقسم الله بالوقت في آيات كثيرة، منها قوله تعالى
+يج ٱهي :، وقوله]3 – 1:[سورة العصر ني نى نم نخ نح نج مي مى
+.، والقسم بالوقت يدل على أهميته، وضرورة اغتنامه في طاعة الله]2 – 1 :[الفجر يخ يح
+،وقال رسول الله صلى الله عليه وسلم: "نعمتان مغبون فيهما كثير من الناس: الصحة
+ا على أن وقت المسلم أمانة يسأل عنها يوم القيامة، فقال: "ل . وأكد رسول الله((("والفراغ
+تزول قدما عبد يوم القيامة حتى يسأل عن عمره فيما أفناه، وعن علمه فيم فعل، وعن ماله من أين
+.((("اكتسبه وفيم أنفقه، وعن جسمه فيم أبلاه
+،الغبن: الخديعة التي تؤدي إلى الخسارة. ومن صوره: أن تبيع شيئا ثمينا بثمن بخس
+والمراد من الحديث أن من ضيع وقته فقد خسر خسارة كبيرة.
+:أتعلم
+:تقدير قيمة الوقت
+يعلمنا الإ سلام احترام الوقت، ومن صور ذلك أن الشريعة الإ سلامية جعلت للصلاة وقتا لا بد
+أن تؤدى فيه، فإخراج الصلاة عن وقتها بلا عذر من الكبائر، وكذلك الصوم، فلو أن الصائم تناول
+.6214 :البخاري، باب: لا عيش إلا عيش الآخرة، رقم (((
+.496 :7142، وصححه الألباني في الصحيحه، رقم :الترمذي، باب: في القيامة، رقم (((
+طعاما أو شرابا متعمدا قبل غروب الشمس ولو بوقت يسير بطل صومه، وكان مرتكبا لذنب من أكبر
+.الذنوب، ولو أن الحاج فاته الوقوف على عرفة في اليوم التاسع، فلا حج له
+:كيفية تنظيم الوقت
+.1 عدم التسويف، فالمسلم لا يؤجل عمل اليوم إلى الغد
+.2 تأدية كل عمل في وقته
+.3 تخصيص وقت للعمل ووقت للعبادة، كقراءة القرآن، والمطالعة
+4 تخصيص وقت للراحة والترويح عن النفس بالوسائل المشروعة؛ لأن النفس تمل طول
+.((("): "أحب الأعمالإلى الله تعالى أدومها، وإن قل( الاجتهاد والعمل؛ لقوله
+:الأمور المعينة على تنظيم الوقت
+.1 وضوح الغايات والأهداف
+.2 الابتعاد عن الملهيات والمغريات
+.3 الابتعاد عن رفقاء السوء؛ لأنهم مضيعة للوقت، ودمار لمستقبل الإ نسان
+فالحرص الحرص على الوقت، فحياتنا لا تقاس بسنوات أعمارنا، بل تقاس بما نؤديه من أعمال
+صالحة وخيرة، ننفع بها أنفسنا، وننفع بها الآخرين. وواجب على كل مسلم أن يستغل كل وقته
+.فيما يعود على نفسه، وعلى أمته بالخير والسعادة
+:أفكر.أذكر نشاطات مفيدة يقوم بها المسلم في أوقات فراغه
+. 387 :مسلم، باب: فضيلة العمل الدائم، رقم (((
+:فوائد تنظيم الوقت
+:من الفوائد التي يجنيها الفرد والمجتمع من تنظيم الوقت
+.1 استغلال الوقت بالطاعات يوصل إلى مرضاة الله سبحانه
+.2 هو أساس النجاح الذي يمكن من تحقيق الأهداف، والوصول إلى الطموحات
+.3 يشعر الإ نسان بالرضا عن حياته، والثقة بنفسه
+.4 يحسن من إنتاج المجتمع، ويزيد من تطوره ورقيه
+:نشاط. أذكر مواقف من حياة العلماء تبين حرصهم على الوقت-أ
+. يلقي بعض الطلبة كلمة في الإ ذاعة المدرسية حول أهمية الوقت وتنظيمه-ب
+التقويم
+.أذكر دليلا شرعيا يدل على أهمية الوقت :السؤال الأول
+.أوضح ثلاث فوائد لتنظيم الوقت :السؤال الثاني
+.أبين العوائق المانعة من تنظيم الوقت :السؤال الثالث
+.أقارن بين شخصين: الأول منهما ينظم وقته، والآخر لا يستفيد منه :السؤال الرابع
+.أبين أثر الصحبة الصالحة على استفادة الإنسان من وقته :السؤال الخامس
+.أرتب أعمالي اليومية في جدول :السؤال السادس'),
+('الصف السابع','التربية الإسلامية','الوحدة السادسة: الفكر الإسلامي','تنظيم الوقت','أسئلة الوحدة السادسة
+:أضع دائرة حول رمز الإجابة الصحيحة فيما يلي
+:تصرف أبي طلحة في بستانه بيرحاء 1
+.يدل على نهي الإ سلام عن الإ سراف ب
+.من صور التضحية بالنفس أ
+.يدل على أهمية الصدق د
+.من صور التضحية بالمال ج
+:) أن كثيرا من الناس مغبون فيها( النعمتان اللتان ذكر النبي 2
+.العلم والحكمة ب
+.المال والأصدقاء أ
+.الصدق والأمانة د
+.الصحة والفراغ ج
+:من الأمور المعينة على تنظيم الوقت 3
+.وضوح الغايات والأهداف ب
+.التسويف أ
+.الابتعاد عن الغيبة د
+.الملهيات ج
+:من أحكام الشريعة الإ سلامية في لباس المرأة 4
+.حدد له الإ سلام شكلا خاصا وثيابا معينة أ
+.أن يكون رقيقا ب
+.ألا يكون فضفاضا ج
+.أن يكون ساترا لكل الجسم عدا الوجه والكفين د
+:قوله تعالى (فلا تخضعن بالقول) معناه النهي عن 5
+.النميمة ب
+.الغيبة أ
+.الذل والخضوع د
+.ترقيق المرأة صوتها بقصد تحريك الغرائز ج
+:من الحالات التي تباح فيها الغيبة 5
+.عند التظلم ب
+.في الجوع الشديد أ
+.في المرض الشديد د
+.عند القتال ج
+المصادر والمراجع
+:كتب التفسير -أول
+.7991م /التفسير المنير، دار الفكر، ط1 : الزحيلي، وهبة-1
+.8991م /صفوة التفاسير، دار الفكر، ط2 ، الصابوني، محمد علي-2
+.0002م/جامع البيان في تأويل القرآن، مؤسسة الرسالة، ط1 : الطبري، محمد بن جرير-3
+.0002م /التحرير والتنوير، مؤسسة التاريخ العربي، ط1 : ابن عاشور، الطاهر-4
+.7891م /الجامع لأحكام القرآن، دار الكتب المصرية، ط3 : القرطبي، محمد بن أحمد-5
+.8991م /تفسير القرآن العظيم، دار طيبة، ط2 : ابن كثير، إسماعيل بن عمر-6
+.91م64 /تفسير المراغي، مكتبة مصطفى البابي الحلبي، ط1 : المراغي، أحمد بن مصطفى-7
+: كتب العقيدة-اثاني
+.9791م ،العقيدة الإسلامية، دار الاقلم : حبنكة، عبد الرحمن-1
+.0041ه /6شرح العقيدة الطحاوية، المكتب الإ سلامي، ط : ابن أبي العز، علي-2
+.7891م /الإيمان، جمعية عمال المطابع، ط1 : ياسين، محمد نعيم-3
+: كتب الحديث-اثالث
+.1891م /منهج النقد في علوم الحديث، دار الفكر، ط2 : عتر، نور الدين-1
+.9991م /فتح الباري بشرح صحيح البخاري، بيت الأفكار، ط1 : العسقلاني، أحمد بن علي بن حجر-2
+.5991م /شرح النووي على صحيح مسلم، دار المؤيد، ط1 : النووي، يحيى بن شرف-3
+.0991م / المكتبة الإ سلامية، ط4، النووي، يحيى بن شرف: رياض الصالحين-4
+: السيرة النبوية-ارابع
+.991م6 /6فقه السيرة، دار السلام، ط ، البوطي، محمد سعيد رمضان-1
+.2991م /السيرة النبوية في ضوء المصادر الأصلية، مركز الملك فيصل، ط1 : رزق الله، مهدي-2
+.4002م ،خاتم النبيين، دار الفكر العربي : أبو زهرة، محمد-3
+.8991م /الروض الأنف، دار الفكر، ط1 ، السهيلي، عبد الرحمن بن أبي الحسن-4
+.0991م /سير أعلام النبلاء، مؤسسة الرسالة، ط1 : الذهبي، محمد بن أحمد-5
+.5991م / دار النفائس، ط1،صحيح السيرة النبوية : العلي، إبراهيم-6
+.3002م /السيرة النبوية الصحيحة، مكتبة العبيكان، ط5 : العمري، أكرم ضياء-7
+: الفقه الإسلامي-اخامس
+.7791م /فقه السنة، دار الكتاب العربي، ط3 : سابق، سيد-1
+.9891م /الفقه الإسلامي وأدلته، دار الفكر، ط4 : الزحيلي، وهبة-2
+.3991م / ابن عبد البر، يوسف: الاستذكار، مؤسسة الرسالة، ط1-3
+.4991م /الفكر، ط2 دار ، ابن قدامة، عبد الله، المغني-4
+.5991م /المجموع شرح المهذب، دار إحياء التراث، ط1 : النووي، يحيى بن شرف-5
+: الأخلاق والتهذيب-اسادس
+.891م6 /أخلاقنا الاجتماعية، المكتب الإ سلامي، ط1 : السباعي، مصطفى-1
+.1002م /خلق المسلم، مؤسسة أخبار اليوم، ط2 : الغزالي، محمد-2
+.1002م /، دار القلم، ط2الاأخلاق الإسلامية وأسسه : الميداني، عبد الرحمن حبنكة-3
+لجنة المناهج الوزارية
+د. صبري صيدم
+د. بصري صالح
+م. فواز مجاهد
+أ. عزام أبو بكر
+أ. ثروت زيد
+أ. علي مناصرة
+د. شهناز الفار
+د. سمية النخالة
+م. جهاد دريدي
+لجنة الخطوط العريضة لمنهاج التربية الإسلامية
+)د. إياد جبور (منسقا
+أ.د.إسماعيل شندي
+أ. د. عبد السميع العرابيد
+أ. د. ماهر الحولي
+د. جمال الكيلاني
+د. حمزة ذيب
+د. محمد عساف
+تامر الرملاوي
+جمال زهير
+عمر غنيم
+عفاف طهبوب
+فريال الشواورة
+نبيل محفوظ
+المشاركون في ورشة العمل
+عمر غنيم
+يوسف تيم
+محمد جرادات
+إبراهيم سويدان
+رأفت داود
+معمر الحاج
+فايزة العكل
+مروة شيخ
+فريال الشواورة
+إنتصاف أقرع
+تسنيم صوص
+حنان العيدة
+محمد ديك
+عمر شتيه
+تميم شبير
+أحمد منصور
+سامي بارود
+محمد الفقي
+سعاد أبو ركبة
+آمال ظاهر
+نجاح الجعيدي
+أماني المغني
+منار حماد
+إبراهيم أبو شمالة
+تامر الرملاوي
+سماح أبو حطب
+عليا النجار
+نور ضابوس
+علا الآغا
+بلال عابدين
+رابح ظهير
+أشرف الشاعر
+صابر أبو لحية
+تم بحمد الله'),
+('الصف السابع','التربية الإسلامية','الوحدة السادسة: الفكر الإسلامي','آداب الطريق',':يتوقع من الطلبة بعد دراسة هذا الدرس تحقيق الأهداف الآتية
+.1 الاستدلال بالسنة النبوية على آداب الطرقات
+.2 ذكر بعض آداب الطريق
+.3 تعليل حرص الإ سلام على آداب الطريق
+.4 التمييز بين السلوك الإ يجابي والسلوك السلبي في الطرقات
+.5 استنتاج آثار مراعاة آداب الطرقات على الفرد والمجتمع
+. ذكر واجبات الدولة نحو الطرق6
+.7 الالتزام بآداب الجلوس على الطرقات
+الأهداف
+آداب الطريق
+الدرس التاسع عشر
+:نشاط
+.نصوغ عددا من الاقتراحات تجعل طرقاتنا أفضل مما هي عليه
+يرشد الإ سلام إلى الأخلاق الحميدة التي تقود إلى تقدم المجتمع والرقي به، وهذه الأخلاق
+تشمل حياة المسلم في جوانبها كلها، ومن هذه الأخلاق: آداب الطريق، فما آداب الطريق؟ وما
+آثارها على المجتمع؟
+يقصد بآداب الطرق أن يتحلى المسلم بالأخلاق الحميدة، وأن يلتزم الأدب، واحترام
+.الآخرين أثناء سيره في الطريق
+:ومن آداب الطريق التي حض الإسلام عليها ما يأتي
+1 يستحب للمسلم أن يحيي من يلقاه في طريقه
+بتحية الإ سلام، وهي: (السلام عليكم ورحمة
+الله وبركاته)، ويجب عليه أن يرد التحية بقوله
+.)(وعليكم السلام ورحمة الله وبركاته
+،2 غض البصر عن النظر إلى ما حرمه الله تعالى
+تز تر بي ٱ ٱبى :قال سبحانه وتعالى
+.]03 [سورة النور آية تم
+3 إزالة الأذى عن الطريق، فعن أبي هريرة: أن
+رسول الله صلى الله عليه وسلم قال: «بينما
+رجل يمشي بطريق وجد غصن شوك على
+. (((»الطريق فأخره، فشكر الله له، فغفر له
+،4 الأمر بالمعروف، والنهي عن المنكر، فمن واجب المسلم أن يرشد أخاه إلى فعل الخيرات
+.وينهاه عن المنكرات بالقول الحسن
+.5 إعانة المحتاجين، ومساعدتهم، كالمكفوفين، وكبار السن
+. الالتزام بقوانين المرور وإشاراته، حفاظا على حياة الناس، وسلامتهم6
+. 625 :البخاري، باب: فضل التهجير إلى الظهر، رقم (((
+:الاأمور التي ينبغي أن نجتنبه
+.1 كل ما يؤذي الآخرين، ويضايقهم
+يج ه هم ٱ ٱ :2 التحدث بصوت عال مزعج، أو الضحك بصوت مرتفع، قال تعالى
+.]91 [سورة لقمان آية يم يخ يح
+.3 رمي النفايات في الطريق
+.4 الاعتداء على الممتلكات الخاصة والعامة
+.5 إيقاف السيارات في أماكن يمنع الوقوف فيها، كمداخل المستشفيات، ومخارج الطوارئ
+، القيادة بسرعة لا سيما في الأماكن المزدحمة، وأماكن تجمع الأطفال؛ كالرياض، والمدارس6
+.والمساجد، والأسواق
+.7 الوقوف أمام المنازل، تجنبا لإ حراج أصحابها
+:آثار الالتزام بآداب الطريق
+:1 الفوز بالأجر العظيم من الله سبحانه وتعالى، قال رسول الله صلى الله عليه وسلم
+شعبة، فأفضلها قول لا إله إلا الله، وأدناها إماطة- أو بضع وستون- "الإ يمان بضع وسبعون
+.((("الأذى عن الطريق، والحياء شعبة من الإ يمان
+.2 شعور الناس بالراحة والأمن
+.3 رقي المجتمع، ورقي أفراده
+:واجبات الدولة نحو الطرق
+يقع على عاتق الدولة رصف الشوارع وتعبيدها، ومنع الاعتداء عليها، وتوفير إجراءات الأمن
+والسلامة، كإشارات المرور، واللوحات الإ رشادية، وتوفير أرصفة وممرات تخص ذوي الاحتياجات
+.الخاصة، وزراعة الأشجار والورود على جانبي الطريق
+53 مسلم باب: شعب الإ يمان رقم (((
+:إضاءة :)
+( قال: قال رسول الله)
+( عن أبي سعيد الخدري
+"إياكم والجلوس في الطرقات، قالوا: يا رسول الله، ما لنا من مجالسنا
+:بد نتحدث فيها، قال: فأما إذا أبيتم إلا المجلس، فأعطوا الطريق حقه، قالوا
+،يا رسول الله، فما حق الطريق؟ قال: غض البصر، وكف الأذى، ورد السلام
+،(صحيح البخاري، باب أفنية الدور والجلوس فيها "والأمر بالمعروف، والنهي عن المنكر
+.)4265 :والجلوس على الصعدات، رقم
+التقويم
+.أوضح المقصود مما يأتي: آداب الطريق، غض البصر، كف الأذى :السؤال الأول
+.أذكر دليلا شرعيا على ما يأتي: غض البصر، وخفض الصوت :السؤال الثاني
+أرسم جدولا، أذكر فيه ثلاثة أمور إيجابية، وثلاثة أمور سلبية تتعلق :السؤال الثالث
+.بالطريق
+.أوضح أهمية الالتزام بإشارات المرور :السؤال الرابع
+.أعدد أربعة آداب للطريق :السؤال الخامس
+.أبين ثلاثة أمور من واجبات الدولة نحو الطرق :السؤال السادس
+.أعلل: حرص الإسلام على آداب الطريق :السؤال السابع'),
+('الصف السابع','التربية الإسلامية','الوحدة السادسة: الفكر الإسلامي','الاحتشام',':يتوقع من الطلبة بعد دراسة هذا الدرس على تحقيق الأهداف الآتية
+.1 تعريف مفهوم الاحتشام
+.2 ذكر أنواع الاحتشام
+.3 الاستدلال على وجوب الاحتشام
+.4 استنتاج ثمار الاحتشام على الفرد والمجتمع
+.5 الحرص على الاحتشام
+توضيح معنى التبرج6
+الأهداف
+الاحتشام
+الدرس العشرون
+:نشاط حرص الإسلام على التربية على العفة والفضيلة، نوضح خمسة
+.آداب إسلامية تسهم في تحقيق ذلك
+حرص الإ سلام على إقامة مجتمع نظيف يقوم على الفضيلة والعفة، فدعا الرجال والنساء إلى
+.الاحتشام، حفاظا على كرامة الإ نسان، وصونا للمجتمع من الرذيلة والفساد
+:مفهوم الاحتشام
+هو الابتعاد عن كل ما يثير الشهوات، ويخدش
+.الحياء في الملبس، والكلام، والمشية، والتعامل
+:أنواع الاحتشام
+: الاحتشام في الملبس، ومن ذلك-أول
+يشترط في لباس المرأة أن يكون ساترا لكل جسمها عدا الوجه والكفين، لا يصف شيئا 1
+ٱ ٱيٓأيها ٱنلي قل لزۡوجك :منه، ليس بالضيق، ولا الرقيق الذي يظهر ما تحته. قال تعالى
+وبناتك ونسآء ٱلۡمؤۡمنن يدۡنن عليۡهن من جلبيبهنۚ ذلك أدۡنٓ أن يعۡرفۡن فا يؤۡذيۡنۗ وكن
+]95 : [الأحزاب 95 ٱلل غفورٗا رحيمٗا
+،لم يشترط الإ سلام في ثياب المرأة نوعا معينا، ولا شكلا خاصا، ولا لونا محددا
+فكل لباس يحقق الشروط السابقة يباح للمرأة أن تلبسه، إذا لم يكن مثيرا يلفت أنظار
+الرجال.
+:أتعلم
+.يشترط في لباس الرجل أن يكون ساترا موافقا لأحكام الشرع، منسجما مع عرف مجتمعه 2
+:)نشاط (1.أذكر صورا مخالفة للاحتشام تظهر في زي بعض شبابنا وشاباتنا
+: الاحتشام في الزينة-اثاني
+زوج، أب، أخ... إلخ، وحرم الإسلام التبرج- لقد أباح الإسلام للمرأة أن تظهر زينتها أمام محارمها
+:[الأحزاب بن بم بز بر ٱ ٱئي :على المرأة لما يؤدي إليه من فساد وفتنة، قال الله تعالى
+هو أن تبدي المرأة ما يجب إخفاؤه من محاسنها وزينتها، كشعرها، ورقبتها، لمن لا يحل:والتبرج ،]33
+.]13 :[النور نن نم نز نر مم ما ٱ ٱلي :لها أن تظهر زينتها أمامهم، قال الله سبحانه وتعالى
+:إضاءة ،1 كانت المرأة في الجاهلية تغطي رأسها على نحو يكشف رقبتها ونحرها
+، والخمار هو]13 : [النور يز ير ى ٱ ٱني :فنزل قوله تعالى
+غطاء الرأس، والجيب: هو الصدر والنحر، والمعنى أنه يجب على المرأة
+.أن تغطي رقبتها ونحرها
+2 يجوز للمرأة أن تخرج من بيتها للصلاة، وطلب العلم، وقضاء حوائجها
+.الدينية والدنيوية، شريطة الالتزام بالضوابط الشرعية
+:)نشاط (2 13) من سورة النور محارم المرأة التي يجوز أن تظهر( ذكرت الآية
+.زينتها أمامهم، أرجع إلى الآية الكريمة، وأوضح ما ذكرته
+: الاحتشام في الكلام: ومن ذلك-اثالث
+.تجنب الألفاظ الفاحشة القبيحة التي تخدش الحياء 1
+لا يجوز للمرأة أن تقصد في كلامها ترقيق صوتها على نحو يثير الفتنة، ويحرك الغرائز، قال 2
+.]23 :[الأحزاب ئز ئر ى ر ذ يي ٱ ٱ :تعالى
+: الاحتشام في المشية-ارابع
+ٱفم :فلا يجوز للمرأة أن تتعمد في مشيتها إبراز مفاتنها، ولفت أنظار الرجالإليها، قال تعالى
+.]13 :[النور كم كل كخ كح كج قم قح
+: غض البصر-اخامس
+،]03 :[النور تم تز تر بي ٱ ٱبى :فقد أمر الإ سلام الرجال والنساء به، قال تعالى
+.]13 :[النور كي كى كم كل ٱ كا :وقال
+والشريعة الإ سلامية، وإن أمرت بغض البصر، إلا أنها أباحت النظر عند الحاجة، ومن أمثلة
+.ذلك: النظر عند التداوي، والشهادة، والقضاء، والبيع والشراء
+:تحريم تشبه الرجال بالنساء، وتشبه النساء بالرجال
+فقد حرم الإ سلام ذلك؛ لما فيه من خروج عن الفطرة، وإفساد للأخلاق، فعن ابن عباس
+) المتشبهين من الرجال بالنساء، والمتشبهات من( قال: "لعن رسول الله-رضي الله عنهما-
+.((("النساء بالرجال
+التقويم
+.أوضح مفهوم الاحتشام :السؤال الأول
+.أبين الشروط التي لا بد منها في لباس المرأة :السؤال الثاني
+.أوضح معنى التبرج :السؤال الثالث
+ترتدي بعض النساء الزي الشرعي عند الصلاة فقط. أبين الحكم :السؤال الرابع
+في عدم التزامها باللباس الشرعي بعد الصلاة؟
+.أمر الإسلام بالاحتشام في الحديث، أذكر صورتين لذلك :السؤال الخامس
+أمر الإسلام الرجال والنساء بغض البصر. أوضح الحكمة في :السؤال السادس
+.ذلك
+. 5885 :البخاري، كتاب اللباس، باب: المتشبهون بالنساء والمتشبهات بالرجال، رقم ((('),
+('الصف السابع','التربية الإسلامية','الوحدة السادسة: الفكر الإسلامي','الغيبة والنميمة',':يتوقع من الطلبة بعد دراسة هذا الدرس تحقيق الأهداف الآتية
+.1 تعريف الغيبة والنميمة
+.2 استدلال على حرمة الغيبة والنميمة بالأدلة الشرعية
+.3 تمييز بين الغيبة والبهتان
+.4 بيان حالات تجوز فيها الغيبة
+.5 تعداد الآثار السلبية للغيبة والنميمة على الفرد والمجتمع
+. تجنب خلقي الغيبة والنميمة6
+.7 توضيح كيفية التوبة من الغيبة
+الأهداف
+الغيبة والنميمة
+الدرس الواحد والعشرون
+)1 :(سورة الهمزة
+:نشاط نناقش المستفاد من الحديث النبوي: (وهل يكب الناس في النار
+على وجوههم أو على مناخرهم إلا حصائد ألسنتهم) رواه الترمذي، باب
+.2616 :رقم ،ما جاء في حرمة الصلاة
+نظم الإ سلام علاقات الناس، وحرص على كل ما يزيد في قوة المجتمع وتماسكه، ونهى عن
+كل ما ينشر العداوة والبغضاء، لذا حرم الغيبة والنميمة، فما الغيبة؟ وما النميمة؟
+:مفهوم الغيبة
+هي أن تذكر أخاك بما يكره، تلميحا أو تصريحا، سواء أكان ذلك بالنطق، أم
+.بالكتابة بالإشارة، أم
+،) قال: أتدرون ما الغيبة؟ قالوا: الله ورسوله أعلم( ) أن رسول الله( فعن أبي هريرة
+،قال: ذكرك أخاك بما يكره، قيل: أفرأيت إن كان في أخي ما أقول؟ قال: "إن كان فيه ما تقول
+.((("فقد اغتبته، وإن لم يكن فيه فقد بهته
+.أستنتج الفرق بين الغيبة والبهتان في ضوء ما جاء في الحديث النبوي الشريف
+:حكم الغيبة
+يى يم يخ يح يج هي همهى هج ني نى ٱ ٱ :حرم الإ سلام الغيبة، قال سبحانه
+.]21 [سورة الحجرات: الآية ذ يي
+:أسباب تبيح الغيبة
+:تباح الغيبة لغرض صحيح شرعي لا يمكن الوصول إليه إلا بها، ومن هذه الحالات
+.تحذير المسلمين من الأشرار والمفسدين 1
+بأن يشكو ظالمه إلى السلطان أو القاضي، أو من له قدرة على إنصافه، ورفع:التظلم 2
+.الظلم عنه
+. 9852 :مسلم في باب: تحريم الغيبة، رقم (((
+، ورد العاصي إلى الصواب، ومثال ذلك أن يخبر المدرسالاستعانة على تغيير المنكر 3
+.ولي أمر طالب عن سلوك ابنه
+ويحرم ، فإذا كان الشخص معروفا بلقب، كالأعمش، والأعرج جاز تعريفه به:التعريف 4
+.ذكره بقصد التنقيص من شأنه
+وينبغي على المسلم في هذه الحالات أن يقصد تحقيق المصلحة دون إيذاء أو إفساد، وأن
+.يقتصر على ما تدعو الضرورة إلى ذكره
+:مفهوم النميمة
+السعي بالإفساد بين الناس، وإلقاء العداوة والبغضاء بينهم بنقل كلام بعضهم إلى
+.بعض
+:احكمه
+حرم الإ سلام النميمة، وعدها من كبائر الذنوب، ومن أسباب عذاب القبر ودخول النار، فعن
+. (((")، قال: قال رسول الله صلى الله عليه وسلم: "لا يدخل الجنة نمام( حذيفة بن اليمان
+:صفات النمام
+النمام لئيم ذو نفس مريضة، يزعجه أن يتفق الناس، وأن تسود المحبة بينهم، فيسعى في إثارة
+.المشكلات بينهم
+:)نشاط (1.31) من سورة القلم، وأذكر الصفات التي قرنت بالنميمة-01( أرجع للآيات
+:)نشاط (2
+أبين دوافع الغيبة والنميمة؟
+. 168 :مسلم في باب: غلظ تحريم النميمة، رقم (((
+:مضار الغيبة والنميمة على الفرد والمجتمع
+.1 نشر الفساد في المجتمع
+.2 انعدام الثقة بين الناس
+.3 تجعل المجتمع فريسة سهلة للإ شاعات المغرضة
+:التوبة من الغيبة والنميمة
+تكون التوبة بالاستغفار، والندم والعزم على عدم العودة إلى هذا الذنب، وبأن يذكر أخاه الذي
+.اغتابه بالخير في المجالس التي اغتابه فيها، وأن يسعى في الإ صلاح بين المتخاصمين
+:إضاءة على قبرين فقال: "إنهما)
+( عن ابن عباس رضي الله عنهما، مر النبي
+،ليعذبان، وما يعذبان من كبير، ثم قال: بلى، أما أحدهما فكان يسعى بالنميمة
+(صحيح البخاري، كتاب الجنائز، باب: عذاب القبر "وأما أحدهما فكان لا يستتر من بوله
+.)8731 من الغيبة والتبول، رقم
+التقويم
+.أفرق بين كل من: الغيبة، والبهتان، والنميمة :السؤال الأول
+:أبين المعاني المستفادة من النصوص الآتية :السؤال الثاني
+.)21 :(الحجرات ٿٿچ ٺ ٺ چٺ :1 قال سبحانه وتعالى
+.""لا يدخل الجنة نمام :)
+( 2 قال رسول الله
+ڳ ڳ گ گ گ گ ك چك :3 قال سبحانه وتعالى
+)85 :(الأحزاب ڱچ ڱ ڳ ڳ
+.أذكر ثلاث حالات تجوز الغيبة فيه :السؤال الثالث
+.أعدد الآثار السلبية للغيبة والنميمة :السؤال الرابع
+.أبين كيف تكون التوبة من الغيبة والنميمة :السؤال الخامس'),
 ('الصف السابع','التربية الإسلامية','الوحدة الأولى: القرآن الكريم وعلومه','سورة يس الآيات (1-19)',':يتوقع من الطلبة في نهاية هذا الدرس تحقيق الأهداف الآتية
 .تلاوة الآيات الكريمة تلاوة سليمة -1
 .بيان معاني المفردات والتراكيب في الآيات الكريمة -2
@@ -968,194 +3884,485 @@ insert into imp values
 )74-33( سورة يس الآيات
 الدرس الثالث'),
 ('الصف السابع','التربية الإسلامية','الفصل الثاني – الوحدة الثانية: العقيدة الإسلامية','الإيمان باليوم الآخر','أسئلة الوحدة الثانية
-:أضع دائرة حول رمز الإجابة الصحيحة فيما يلي
-:1 المقصود بالشفاعة العظمى
-.ب شفاعة الأنبياء والشهداء للمؤمنين
-.أ أن الله سبحانه يغفر للمؤمنين ذنوبهم
-.د شفاعة الإ يمان لصاحبه يوم القيامة .) يوم الحشر ليبدأ الحساب( ج شفاعة النبي
-:2 سمي يوم القيامة بالطامة
-.ب لخروج الناس من قبورهم فيه
-.أ لقرب حصوله
-.د لأن الناس يجمعون فيه للحساب
-.ج لأنه يفوق كل ما سواه من أحداث
-:3 اقترن في آيات كثيرة ذكر اليوم الآخر بالإ يمان بالله سبحانه، وهذا يدل على
-.ب أهميته
-.أ كمال قدرة الله عليه
-.د بيان تفاصيله
-.ج سرعة حصوله
-:)ٱ ٻ ٻ( :4 المراد بالصور في قوله تعالى
-.ب الحاجز بين أهل الجنة والنار
-.أ بوق ينفخ فيه إسرافيل
-.د الجزاء المحيط بصاحبه
-.ج إحاطة النار بالكافرين
-:5 الصراط هو
-.ب طريق الخير
-.أ سور بين الجنة والنار
-.د طريق منصوب فوق جهنم
-.ج طريق الشر
-:ئە ئە ئو) يدل على( :6 قوله تعالى
-.أ صبر المؤمنين بخلاف الكافرين الذين يجزعون عند المصائب
-.ب أن يوم القيامة لا بد منه ليتحقق العدل، فيثاب الصالحون ويعاقب المجرمون
-.ج هداية الله سبحانه للمؤمنين
-.د أن من أخلاق المؤمنين الترفع عن سفاهة الكافرين
-:نناقش
-الإ يمان باليوم الآخر يخفف عن المظلومين لعلمهم بأن الله سبحانه سينتقم لهم يوم القيامة، ولكن
-.ذلك لا يعني الاستسلام والذل والخنوع
-الحديث النبوي الشريف
+الجابة الصحيحة فيما يلي:
+أضع دائرة حول رمز إ
+١المقصود بالشفاعة العظمى:
+ب شفاعة الأنبياء والشهداء للمؤمنين.
+أ أن الله سبحانه يغفر للمؤمنين ذنوبهم.
+د شفاعة الإ يمان لصاحبه يوم القيامة.
+جشفاعة النبي ( ) يوم الحشر ليبدأ الحساب.
+2سمي يوم القيامة بالطامة:
+ب لخروج الناس من قبورهم فيه.
+أ لقرب حصوله.
+د ل أن الناسيجمعون فيه للحساب.
+جلأنه يفوق كل ما سواه من أحداث .
+3اقترن في آيات كثيرة ذكر اليوم الآخر بالإ يمان بالله سبحانه ،وهذا يدل على:
+ب أهميته.
+أ كمال قدرة الله عليه.
+د بيان تفاصيله.
+جسرعة حصوله.
+4المراد بالصور في قوله تعالى( :ٱ ٻ ٻ):
+ب الحاجز بين أهل الجنة والنار.
+أ بوقينفخ فيه إسرافيل.
+د الجزاء المحيط بصاحبه.
+جإحاطة النار بالكافرين.
+5الصراط هو:
+ب طريق الخير.
+أ سور بين الجنة والنار.
+د طريق منصوب فوق جهنم.
+جطريق الشر.
+6قوله تعالى( :ئە ئە ئو) يدل على:
+أ صبر المؤمنين بخلاف الكافرين الذين يجزعون عند المصائب.
+ب أن يوم القيامة لا بد منه ليتحقق العدل ،فيثاب الصالحون ويعاقب المجرمون.
+جهداية الله سبحانه للمؤمنين.
+د أن من أخلاق المؤمنين الترفع عن سفاهة الكافرين.
+نناقش:
+الإ يمان باليوم الآخر يخفف عن المظلومين لعلمهم بأن الله سبحانه سينتقم لهم يوم القيامة ،ولكن
+ذلك لا يعني الاستسلام والذل والخنوع.
 الوحدة الثالثة
+وي
+الشريف
+الحديث النب
 أهداف الوحدة
-:يتوقع من الطلبة بعد دراسة هذه الوحدة تحقيق الأهداف الآتية
-.تعريف الحديث القدسي 1
-.التمييز بين الحديث القدسي والحديث النبوي 2
-.بيان أهمية التعاون في الإ سلام 3
-.بيان صور التعاون ومجالاته في حياة المسلمين 4
-:يتوقع من الطلبة في نهاية هذا الدرس تحقيق الأهداف الآتية
-.1 التعرف إلى مفهوم الحديث القدسي
-.2 التفريق بين الحديث القدسي والقرآن الكريم
-.3 التفريق بين الحديث القدسي والحديث النبوي الشريف
-.4 التمثيل للحديث القدسي
-الأهداف
-الحديث القدسي
+تحقيق الأهداف الآتية:
+يتوقع من الطلبة بعد دراسة هذه الوحدة
+القدسي.
+الحديث
+تعريف
+والحديث النبوي.
+القدسي
+الحديث
+٢التمييز بين
+التعاون في الإ سلام.
+بيان أهمية
+التعاون ومجالاته في حياة المسلمين.
+٤بيان صور
 الدرس التاسع
-:نشاط
-هو أعظم)
-( يقاس نجاح المعلم بما يحدثه من أثر في المتعلمين، والنبي
-ٱ ٱصخ :معلم في تاريخ البشرية، نناقش ذلك من خلال ما جاء في قوله تعالى
-فخ فح فج غم غج عم عج ظم طح ضم ضخ ضح ضج صم
-.]461:[آل عمران لح لج كم كل كخ كح كج قم قح فم
-إن الحديث النبوي الشريف هو المعين الطيب والنبع الصافي، فهو المصدر الثاني بعد
-القرآن الكريم الذي يستقي منه المسلم ثقافته وقيمه، وهو الموجه إلى كل خير في مجالات الحياة
-المختلفة، فلا يمكن للمسلم أن يستغني عنه سواء أكان حديثا نبويا أم قدسيا. فما الحديث القدسي؟
-وما الفرق بين الحديث القدسي والقرآن الكريم؟ وما الفرق بين الحديث القدسي والحديث النبوي؟
-:تعريف الحديث القدسي
-الى ربه عز وجل، وسمي قدسيا تكريما له من حيث)
-( هو الحديث الذي ينسبه الرسول
-:إضافته إلى الله تعالى، والحديث القدسي يأتي في صيغ، منها
-فيما يرويه عن ربه، ومثال ذلك ما رواه أبو ذر)
-( أن يقول الراوي: « قال رسول الله 1
-: عن النبي صلى الله عليه وسلم، فيما روى عن الله تبارك وتعالى أنه قال)
-( الغفاري
-«يا عبادي إني حرمت الظلم على نفسي، وجعلته بينكم محرما، فلا تظالموا، يا عبادي
-،كلكم ضالإلا من هديته، فاستهدوني أهدكم، يا عبادي كلكم جائع، إلا من أطعمته
-.(((»فاستطعموني أطعمكم
-قال الله تعالى أو يقول الله تعالى»، ومثاله ما رواه)
-( أن يقول الراوي: «قال رسول الله 2
-أن رسول الله صلى الله عليه وسلم قال: « يقول الله تعالى: «ما لعبدي)
-( أبو هريرة
-.(((»المؤمن عندي جزاء، إذا قبضت صفيه من أهل الدنيا ثم احتسبه إلا الجنة
-:الفرق بين القرآن الكريم والحديث القدسي
-القرآن الكريم لفظه ومعناه من الله تعالى، أما الحديث القدسي فمعناه من الله ولفظه 1
-( من النبي
-.القرآن الكريم معجزة تحدى الله بها الناس أجمعين، والحديث القدسي ليس كذلك 2
-.7752 : رواه مسلم، باب تحريم الظلم، رقم(((
-.4246 :رواه البخاري، باب العمل الذي يبتغى به وجه الله، رقم (((
-نن نم نز نر مم ما ٱ ٱلي :القرآن الكريم محفوظ من الله تعالى لقوله 3
-.بخلاف الحديث القدسي ]9 :[الحجر
-التواتر: ما رواه جمع كثير
-.يؤمن تواطؤهم على الكذب
-:أتعلم
-القرآن الكريم لا شك في صحته، فكله 4
-منقول بالتواتر، أما الحديث القدسي
-.فمنه الصحيح ومنه الضعيف
-.لا تصح الصلاة إلا بالقرآن الكريم، أما الحديث القدسي فلا تجوز قراءته في الصلاة 5
-:الفرق بين الحديث القدسي والحديث النبوي
-:نشاط :نتدبر الحديثين الآتيين لنستنتج الفرق بين الحديث القدسي والحديث النبوي
-عن أبي هريرة رضي الله عنه، قال: قال رسول الله صلى الله عليه
-وسلم: قال الله «أعددت لعبادي الصالحين ما لا عين رأت، ولا أذن
-.)1(»سمعت، ولا خطر على قلب بشر
-عن ابن مسعود رضي الله عنه عن النبي صلى الله عليه وسلم قال: «إن
-الصدق يهدي إلى البر، وإن البر يهدي إلى الجنة، وإن الرجل ليصدق
-حتى يكون صديقا. وإن الكذب يهدي إلى الفجور، وإن الفجور يهدي
-)2(»إلى النار، وإن الرجل ليكذب حتى يكتب عند الله كذابا
-، فالله- عز وجل- ) إلى ربه( عند النظر إلى الحديثين نجد أن الحديث الأول نسبه النبي
-إلى الله، بل هو)
-( سبحانه هو الذي يقول: أعددت لعبادي، أما الحديث الثاني فلم ينسبه النبي
-يوجه الناس فيه إلى الصدق؛ ولذا فالحديث الأول حديث قدسي والثاني حديث)
-( من كلامه
-.نبوي
-.4423 :رواه البخاري، باب ما جاء في صفة الجنة، رقم (((
-0694 :رواه البخاري، باب قول الله تعالى {يا أيها الذين آمنوا اتقوا الله وكونوا مع الصادقين}، رقم (((
-:إضاءة ني نى نم نخ نح ٱ ٱنج :السنة النبوية مرجعها الوحي من الله سبحانه، قال تعالى
-.]4-3 :[النجم هي هى هم هج
-:وهناك فروق أخرى بين الحديث القدسي والحديث النبوي
-.عدد الأحاديث القدسية قليل إذا ما قورن بعدد الأحاديث النبوية الشريفة 1
-يغلب على الأحاديث القدسية أنها تتعلق بالخوف والرجاء والترغيب والترهيب، بينما 2
-.الأحاديث النبوية تشمل أمور الدين كلها
-.الأحاديث القدسية قولية، بينما الأحاديث النبوية قولية وفعلية وتقريرية 3
-التقويم
-) يمين العبارة غير( ) يمين العبارة الصحيحة، وإشارة( أضع إشارة :السؤال الأول
-:الصحيحة فيما يأتي
-.ينسب الحديث القدسي إلى الله تعالى ) ( 1
-.»من صيغ الحديث القدسي «يقول الله تعالى ) ( 2
-.فيما يرويه عن ربه» في الحديث النبوي )
-( يرد لفظ: «يقول النبي ) ( 3
-.تبطل الصلاة بقراءة الحديث القدسي ) ( 4
-.أعرف الحديث القدسي :السؤال الثاني
-.أوضح فرقين بين القرآن الكريم والحديث القدسي :السؤال الثالث
-.أشرح ثلاثة فروق بين الحديث القدسي والحديث النبوي الشريف :السؤال الرابع
-:يتوقع من الطلبة في نهاية هذا الدرس تحقيق الأهداف الآتية
-.1 قراءة الحديث الشريف قراءة سليمة
-.2 توضيح المعاني المستفادة من الحديث الشريف
-.3 تعريف معنى التعاون
-.4 توضيح أهمية التعاون في الحياة
-.5 ذكر صور للتعاون على البر والتقوى
-.6 حفظ الحديث الشريف غيبا
+سي
+الحديث القد
+نشاط:
+اح المعلم بمايحدثه من أثر في المتعلمين ،والنبي ( ) هو أعظم
+اس نج
+يق
+معلم في تاريخ البشرية ،نناقش ذلك من خلال ما جاء في قوله تعالى :ٱٱصخ
+صمضجضحضخضمطحظمعجعمغجغمفجفحفخ
+فم قح قم كج كح كخ كل كم لج لح [آل عمران.]164:
 الأهداف
-شرح وحفظ )التعاون (حديث شريف
+س تحقيق الأهداف الآتية:
+يتوقع من الطلبة في نهاية هذا الدر
+سي.
+١التعرف إلى مفهوم
+الحديث القد
+سي والقرآن الكريم.
+٢التفريق بين الحديث القد
+سي والحديث النبوي الشريف.
+٣التفريق بين الحديث القد
+سي.
+٤التمثيل
+للحديث القد
+ب والنبع الصافي ،فهو المصدر الثاني بعد
+الحديث النبوي
+إن
+الشريف هو المعين الطي
+وجه إلى كل خير في مج
+الات الحياة
+القرآن الكريم الذي يستقي منه المسلم ثقافتهوقيمه ،وهو الم
+ث القدسي؟
+واء أكان حديثا نبويا أم قدسيا .فما الحدي
+تغني عنه س
+المختلفة ،فلايمكن للمسلم أن يس
+ث القدسي والحدي
+ث القدسي والقرآن الكريم؟ وما الفرق بين الحدي
+وما الفرق بين الحدي
+ث النبوي؟
+تعريف الحديث القدسي:
+وسمي قدسيا تكريما له من حيث
+هو الحدي
+ث الذيينسبه الرسول ( ) الى ربه عز وجل ،
+ث القدسي يأتي في صيغ ،منها:
+إضافته إلى الله تعالى ،والحدي
+١أن يقول الراوي « :قال رسول الله ( ) فيما يرويه عن ربه ،ومثال ذلك ما رواه أبو ذر
+الغفاري ( )عن النبيصلى اللهعليهوسلم ،فيماروىعن اللهتباركوتعالى أنهقال:
+ت الظلمعلى نفسي ،وجعلتهبينكممحرما ،فلاتظالموا ،ياعبادي
+«ياعبادي إنيحرم
+كلكمضال إلامنهديته ،فاستهدوني أهدكم ،ياعبادي كلكمجائع ،إلامن أطعمته،
+فاستطعموني أطعمكم»(((.
+٢أن يقول الراوي« :قال رسول الله ( ) قال الله تعالى أو يقول الله تعالى» ،ومثاله ما رواه
+أبو هريرة ( ) أنرسول اللهصلى اللهعليهوسلمقال « :يقول اللهتعالى « :ما لعبدي
+الجنة»(((.
+المؤمنعنديجزاء ،إذاقبض
+تصفيهمن أهل الدنيا ثماحتسبه إلا
+سي:
+الفرق بين القر آن الكريم
+والحديث القد
+ث القدسي فمعناه من الله ولفظه
+١القرآن الكريم لفظه ومعناه من الله تعالى ،أما الحدي
+من النبي ( ).
+القدسي ليس كذلك.
+والحديث
+الناس أجمعين،
+٢القرآن الكريم معجزة تحدى الله بها
+((( رواه مسلم ،باب تحريم الظلم ،رقم.2577 :
+((( رواه البخاري ،باب العمل الذييبتغى به وجه الله ،رقم.6424 :
+ٱلي ما مم نر نز نم نن
+محفوظ من الله تعالى لقوله :ٱ
+القرآن الكريم
+[الحجر ]٩ :بخ
+لاف الحدي
+ث القدسي.
+٤القرآن الكريم لا شك فيصحته ،فكله
+أتعلم:
+التواتر :ما رواه جمع كثير
+يؤمن تواطؤهم على الكذب.
+ث القدسي
+منقول بالتواتر ،أما الحدي
+فمنه الصحيح ومنه الضعيف.
+القدسي فلا تجوز قراءته في الصلاة.
+الحديث
+٥لاتصح الصلاة إلا بالقرآن الكريم ،أما
+النبوي:
+والحديث
+القدسي
+الحديث
+الفرق بين
+نشاط:
+والحديث النبوي:
+القدسي
+الحديث
+لنستنتج الفرق بين
+نتدبر الحديثين الآتيين
+عن أبيهريرةرضي اللهعنه ،قال :قالرسول اللهصلى اللهعليه
+ينما لاعينرأت ،ولا أذن
+وسلم :قال الله «أعددت لعبادي
+الصالح
+سمعت ،ولاخطرعلىقل
+ببشر»(.)١
+وسلم قال« :إن
+عن ابنمسعود رضي الله عنه عن النبيصلى اللهعليه
+الجنة ،وإن الرجل ليصدق
+الصدقيهدي إلى البر ،وإن البريهدي إلى
+حتىيكونصديقا .وإن الكذبيهدي إلى الفجور ،وإن الفجوريهدي
+بعند اللهكذابا»
+إلى النار ،وإن الرجل ليكذبحتىيكت
+ث ال أول نسبه النبي ( ) إلى ربه -عز وجل ،-فالله
+عند النظر إلى الحديثين نجد أن الحدي
+ث الثاني فلم ينسبه النبي ( ) إلى الله ،بل هو
+سبحانه هو الذي يقول :أعددت لعبادي ،أما الحدي
+من
+ث
+ث قدسي والثاني حدي
+ث ال أول حدي
+اس فيه إلى الصدق؛ ولذا فالحدي
+كلامه ( )ي
+وجه الن
+نبوي .
+((( رواه البخاري ،باب ما جاء في صفة الجنة ،رقم.3244 :
+((( رواه البخاري ،باب قول الله تعالى {يا أيها الذين آمنوا اتقوا الله وكونوا مع الصادقين} ،رقم6094 :
+إضاءة:
+السنة النبوية
+ٱنج نح نخ نم نى ني
+الوحي من الله سبحانه ،قال تعالى :ٱ
+مرجعها
+هج هم هى هي [النجم.]4-3 :
+وهناك
+النبوي:
+والحديث
+القدسي
+الحديث
+فروق أخرى بين
+حاديث القدسية قليل إذا ما قورن بعدد ال أ
+١عدد ال أ
+حاديث النبوية الشريفة.
+ث القدسية أنها تتعلق بالخ
+ب على الأحادي
+ب والترهي
+وف والرجاء والترغي
+ب ،بينما
+٢يغل
+ث النبوية تشمل أمور الدين كلها.
+الأحادي
+حاديث القدسية قولية ،بينما ال أ
+٣ال أ
+حاديث النبوية قولية وفعلية وتقريرية.
+التقويم
+ن العبارةغير
+ن العبارة الص
+السؤال الأول :أض
+حيحة ،و إشارة ( ) يمي
+حيحة فيماي أتي:
+الص
+القدسي إلى الله تعالى.
+الحديث
+نسب
+)ي
+سي «يقول الله تعالى».
+)منصيغ
+الحديث القد
+)يرد
+النبي (
+لفظ« :يقول
+القدسي.
+الحديث
+)تبطل الصلاة بقراءة
+) فيما يرويه عن ربه» في الحديث النبوي.
+القدسي.
+الحديث
+ف
+السؤال الثاني :أعر
+القدسي.
+والحديث
+وضح فرقين بين القرآن الكريم
+السؤال الثالث :أ
+شرح ثلاثة
+والحديث النبوي الشريف.
+القدسي
+الحديث
+فروق بين
+السؤال الرابع :أ
 الدرس العاشر
-:نشاط التعاون من الأخلاق التي حض عليها الإ سلام، نوضح بعض صور
-التعاون التي لا بد منها في مجتمعنا الفلسطيني في ضوء ما يعانيه من ظلم
-.الاحتلال
-: «من)
-( قال: قال رسول الله)
-( عن أبي هريرة
-نفس عن مؤمن كربة من كرب الدنيا، نفس الله عنه
-كربة من كرب يوم القيامة، ومن يسر على معسر، يسر
-الله عليه في الدنيا والآخرة، ومن ستر مسلما، ستره الله
-في الدنيا والآخرة، والله في عون العبد ما كان العبد في
-.9962 رواه مسلم، باب فضل الاجتماع، رقم »عون أخيه
-:المفردات والتراكيب
-.خفف وأزال :نفس
-.شدة عظيمة :كربة
-:راوي الحديث الشريف
-هو الصحابي الجليل أبو هريرة عبد الرحمن بن صخر الدوسي، نسبة إلى قبيلة دوس ، كناه
-7ه)، كان أكثر الصحابة رواية( أبا هريرة لأجل هرة كان يعتني بها، أسلم سنة)
-( الرسول
-وقوة حفظه، توفي في المدينة المنورة سنة)
-( وذلك لملازمته للنبي)
-( للحديث عن النبي
-.75ه) ، ودفن في البقيع(
-:شرح الحديث الشريف
-،يرشد هذا الحديث الشريف إلى خلق التعاون، وهو مبدأ من مبادئ الإ سلام العظيمة
-فج غم غج :وفضيلة من فضائله التي حث عليها، أمر بها الله سبحانه وتعالى في كتابه فقال
-.]2:[المائدة له لم لخ لح كملج كل كحكخ كج قم قح فم فحفخ
-فما التعاون؟ وما أهميته؟ وما صوره؟
-:معنى التعاون
-.هو مساعدة الناس في تلبية حاجاتهم والتزاماتهم الدينية والاقتصادية والاجتماعية
-:من صور التعاون التي ذكرها الحديث الشريف
-1 تنفيس الكرب عن المسلمين: فمن حق المسلم على أخيه أن يسارع إلى التخفيف عنه
-.وقت الشدة، ومن خفف عن أخيه وفرج عنه خفف الله عنه وفرج كربته يوم القيامة
-2 التيسير على المدين المعسر: وذلك بإمهاله حتى يجد ما يفي به دينه، أو بإعفائه من
-جزء من الدين، أو مسامحته بالدين كله، ومن يسر على أخيه يسر الله عليه في الدنيا
-.والآخرة
-3 ستر العيوب: فمن رأى من أخيه هفوة أو زلة فعليه أن يستره ولا يفضحه، دون أن يهمل
-.واجب النصح والتذكير، ومن ستر على مسلم ستره الله يوم القيامة أمام الخلائق
-ې ى ى ئا ئا ئە ئەئو ئو ئۇ ئۇ :المعنى المستفاد من قوله تعالى :نناقش
-]082:[البقرة ئۆئۆ ئۈ ئۈ ئې ئې
-:) ( من صور التعاون في حياة الصحابة
-.1 المؤاخاة بين المهاجرين والأنصار بعد الهجرة إلى المدينة المنورة
-.2 التعاون في بناء المسجد النبوي
-.3 التعاون في حفر الخندق في غزوة الأحزاب
-:من مجالات التعاون
-.1 التعاون في الإ صلاح بين المتخاصمين
-.2 التعاون في الأمر بالمعروف والنهي عن المنكر
-.3 التعاون بين الناس في الأفراح والأتراح
-.4 تعاون أفراد الأسرة في أعمال المنزل
-:فوائد التعاون
-.ينال المسلم رضا الله سبحانه وتعالى 1
-.يؤدي إلى المحبة والألفة بين أفراد المجتمع، ويخلصهم من الأنانية وحب الذات 2
-.ييسر على المسلمين حياتهم 3
-.يسهم في نهضة الأمة الإ سلامية ورقيها 4'),
+التعاون (حديث شريف)
+نشاط:
+شرح وحفظ
+التعاون من الأخ
+ض صور
+لاق التي ح
+ض عليها الإ سلام ،نوضح بع
+التع
+طيني فيضوء ما يعانيه من ظلم
+اون التي لا بد منها في مجتمعنا الفلس
+الاحتلال.
+الأهداف
+س تحقيق الأهداف الآتية:
+يتوقع من الطلبة في نهاية هذا الدر
+١قراءة الحديث الشريف قراءة سليمة.
+توضيح المعاني المستفادة من الحديث الشريف.
+تعريف معنى التعاون.
+توضيح أهمية التعاون في الحياة.
+٥ذكر صور للتعاون على البر والتقوى.
+حفظ الحديث الشريف غيبا.
+ن
+عن أبي هريرة ( ) قال :قال رسول الله ( ) « :م
+س اللهعنه
+نمؤم
+نكربةم
+س ع
+ن كرب الدنيا ،نف
+نف
+نيسرعلىمعسر ،يسر
+نكربيوم القيامة ،وم
+كربةم
+نسترمسلما ،ستره الله
+اللهعليه في الدنياوالآخرة ،وم
+في الدنياوالآخرة ،والله فيعون العبدما كان العبد في
+المفردات والتراكيب:
+نفس :خفف وأزال.
+كربة :شدة عظيمة.
+عون أخيه» رواه مسلم ،باب فضل الاجتماع ،رقم .٢٦٩٩
+راوي الحديث الشريف:
+هو الصحابي الجليل أبو هريرة عبد الرحمن بن صخر الدوسي ،نسبة إلى قبيلةدوس ،كناه
+الرسول ( ) أبا هريرة ل أجلهرة كان يعتني بها ،أسلم سنة (7ه) ،كان أكثر الصحابة رواية
+للحدي
+ث عن النبي ( ) وذلك لملازمته للنبي ( ) وقوةحفظه ،توفي في المدينة المنورة سنة
+(57ه) ،ودفن في البقيع.
+شرح الحديث الشريف:
+التعاون ،وهو مبدأ من مبادئ الإ سلام العظيمة،
+الحديث
+يرشد هذا
+الشريف إلىخلق
+ث عليها ،أمر بها الله سبحانه وتعالى في كتابه فقال : غج غم فج
+وفضيلة من فضائله التي ح
+فحفخ فم قح قم كج كحكخ كل كملج لح لخ لم له [المائدة.]٢:
+فما التعاون؟ وما أهميته؟ وماصوره؟
+عاون:
+معنى الت
+س في تلبية حاجاتهم والتزاماتهم الدينية والاقتصادية والاجتماعية.
+هو مساعدة النا
+من صور التعاون التي ذكرها الحديث الشريف:
+س الكرب عن المسلمين :فمنحق المسلم على أخيه أنيسارع إلى التخفي
+ف عنه
+١تنفي
+ف عن أخيه وفرج عنه خفف الله عنه وفرج كربته يوم القيامة.
+وق
+ت الشدة ،ومن خف
+ير على المدين المعسر :وذلك ب إمهاله حتىيجد مايفي به دينه ،أو ب إعفائه من
+٢التيس
+جزء من الدين ،أو مسامحته بالدين كله ،ومنيسر على أخيه يسر الله عليه في الدنيا
+والآخرة.
+٣ستر العيوب :فمن رأى من أخيههفوة أوزلة فعليه أنيستره ولا يفضحه ،دون أنيهمل
+ب النصح والتذكير ،ومنستر علىمسلمستره الله يوم القيامة أمام الخلائق.
+واج
+نناقش :المعنى المستفاد من قوله تعالى :ې ى ى ئا ئا ئە ئەئو ئو ئۇ ئۇ
+ئۆئۆ ئۈ ئۈ ئې ئې [البقرة]٢٨٠:
+عاون في حياة الصحابة ( ):
+منصور الت
+١المؤاخاةبين المهاجرين والأنصار بعد الهجرة إلى المدينة المنورة.
+٢التعاون في بناء المسجد النبوي.
+الخ
+ندق في غزوة الأحزاب.
+التعاون فيحفر
+التعاون:
+من مجالات
+التعاون في الإ صلاح بين المتخاصمين.
+والنهي عن المنكر.
+بالمعروف
+التعاون في الأمر
+التعاون بين الناس في الأفراح والأتراح.
+٤تعاون أفراد الأسرة في أعمال المنزل.
+عاون:
+فوائد الت
+١ينال المسلم رضا الله سبحانه وتعالى.
+وحب الذات.
+٢يؤدي إلى المحبة والألفة
+بين أفراد المجتمع ،ويخلصهم من الأنانية
+٣ييسر على المسلمين حياتهم.
+٤يسهم في نهضة ال أمة الإ سلامية ورقيها.
+أنشطة:
+١أذكر صورا للتعاون ينبغي أن نحرص عليها في حياتنا.
+٢تقسيم الطلبة إلى مجموع
+ات ،وتختار كل مجموعة نشاطا تعاونيا تنفذه داخل
+المدرسة.
+٣أرجع إلى أحد معاجم اللغة ،وأبين معنى كل من نفس وفرج.
+التقويم
+السؤال الأول :أعرف براوي الحديث الشريف.
+السؤال الثاني :أكتب ما تدل عليه الآية الكريمة:غج غم فج فحفخ فم قح قم كج
+كحكخ كل كملج لح لخ لم له) [المائدة.]٢:
+وضح ذلك.
+التعاون
+السؤال الثالث :منصور
+التيسير على المعسر ،أ
+التعاون على البر والتقوى.
+السؤال الرابع :أذكر ثلاثا من صور
+صلاح
+ذاتالبين.
+السؤال الخامس :أبين كيفية
+التعاون في إ
+الشريف غيبا.
+الحديث
+السادس :أكتب
+السؤال
+الدرس الحادي عشر
+حق المسلم على المسلم
+حديث شريف (شرح وحفظ)
+التزام المسلم بتعاليم الإ سلام يقتضي منه الإ حسان إلى الناس ،والتخلق
+بالأخ
+لاق الفاضلة في التعامل معهم ،نذكرصورا لذلك فيضوء قول النبي
+( )( :إنمنخياركم أحسنكم أخ لاقا) وقوله( :إنمن أحبكم إليوأقربكم
+منيمجلسايوم القيامة أحاسنكم أخ لاقا).
+نشاط:
+الأهداف
+س تحقيق الأهداف الآتية:
+يتوقع من الطلبة في نهاية هذا الدر
+١قراءة الحديث الشريف قراءة سليمة.
+شرح الحديث الشريف.
+توضيح المعاني المستفادة من الحديث الشريف.
+٤التعرف إلى معنى حق المسلم على المسلم.
+٥بيان حقوق المسلم على المسلم.
+حفظ الحديث الشريف غيبا.
+ن أبيهريرة ( ) أنرسول اللهصلى اللهعليه
+ع
+ق المسلمعلى المسلمس
+ت ،قيل:
+«ح
+وسلمقال :
+نيارسول الله؟قال :إذالقيتهفسلمعليه ،و إذا
+ماه
+س
+دعاكفأجبه ،و إذا
+استنصحكفانصحله ،و إذاعط
+اتفاتبعه»
+ضفعده ،و إذام
+فحمد اللهفسمته ،و إذامر
+المفردات والتراكيب:
+عيادة المريض :زيارة المريض.
+فسمته :ادع له بالخير.
+رواه مسلم ،باب حق المسلم على المسلم ،رقم .٢١٦٢
+شرح الحديث الشريف:
+ريف حقوقا للمسلم على أخيه المسلميقصد منها تحقيق الألفة والمحبة بين
+ذكر الحدي
+ث الش
+اء التقاطع والتدابر بينهم ،والحقوق التي ذكرها الحديث هي:
+الناس ،وإنه
+١إلقاء السلام :فمن حق المسلم على أخيه المسلم إذا لقيه أنيسلم عليه بتحية الإ سلام،
+الجنة ،قال تعالى :ٱبن بى بي تر [سورة
+وهي السلام عليكم ،وهذهتحية أهل
+يونس :الآية .]10
+ب ،قال تعالى :مج مح مخ
+داء بالسلامسنة ،وردها بمثلها أو أحسن منها واج
+والابت
+مم نج نح نخ نم نه [سورة النساء :الآية.]٨٦
+أتعلم:
+الصغيرعلى الكبير،
+)قال « :يسلم
+عن أبي هريرة ( )عن النبي (
+والمارعلى الق
+اعد ،والقليلعلى ال
+كثير» .رواه البخاري في باب :تسليم القليل
+على الكثير ،رقم6231 :
+ث الإ سلام المسلم على إجابة دعوة أخيه المسلم ما لم يكن فيها
+٢إجابة الدعوة :ح
+معصية ،وفي إجابة الدعوة تحقيق الألفة والمحبة بين المسلمين ،وإدخال السرور عليهم.
+٣إسداء النصح :من حق المسلم على أخيه المسلم إذا استنصحه في أمر من الأمور أن
+يضره في دينه ودنياه.
+لاح ،وأنيحذره مما
+ينصح له ،وأنيدله على ما فيه الخير والص
+س أن يقول« :الحمد لله» ،ويستحب لمنسمعه
+٤تس
+ميت العاطس :يستحب للمسلم إذاعط
+«يرحمكم الله» ،فيرد عليه أخوه بقوله« :يهديكم الله ويصلح بالكم»(((.
+أن يقول له :
+آداب منها:
+٥عيادة المريض :
+حث الإ سلام على زيارة المريض ،ولزيارة المري
+ض
+أولا :الاستئذان قبل الزيارة ،واختيار
+الوقت المناسب ،مع عدم الإ طالة فيها.
+ث الأمل في نفسه ،وأن يدعو له بالدعاء المأثور عن النبي
+ض وأنيب
+ثانيا :أنيدعو للمري
+ت الش
+اسرب الناس ،اش
+عليه الصلاة والسلام« :أذه
+افي ،لاشفاء إلا
+فوأن
+بالب
+شفاؤك ،شفاءلايغادرسقما»(((.
+الصبر ،وأنيذكره بأجر الصابرين.
+ثالثا :أنيحثه على
+((( التشميت والتسميت بالسين والشين لغتان والمعنى الدعاء للعاطس بالهدى والسمت المستقيم.
+((( رواه البخاري في باب :دعاء العائد للمريض ،رقم.5675 :
+٦اتباع الجنائز :من حق المسلم على أخيه المسلم إذا مات أنيشهد جنازته ،وأنيصلي
+عليه ،وأن يدعو له ،وأني
+ف عنهم ،وقد وعد الرسول ( )من حضر
+واسي أهله وأنيخف
+الجنازة وصلى عليها بالأجر العظيم ،وحضور الجنازة فيهعظة للحي؛ لأنهيذكر بالم
+وت،
+ض على الاستعداد لليوم الآخر.
+ويح
+نشاط (:)١
+ب الحدي
+أرجع الى أحد كت
+ث الذييبين أجر حضور
+ب الحدي
+ث وأكت
+صلاة الجنازة وتشييعها.
+نشاط (:)2
+وتكتب كل مجموعة حقوقا أخرى
+مجموعات،
+ينقسم الطلبة إلى
+للمسلم على أخيه المسلم.
+التقويم
+السؤال الأول :أعدد ثلاثة منح
+قوق المسلم على أخيه المسلم.
+وضح معنى قوله تعالى :مج مح مخ مم نج نح نخ نم نه
+السؤال الثاني :أ
+آداب زيارة المريض.
+السؤال الثالث :أ
+ذكر
+تسميت العاطس.
+السؤال الرابع :أبين كيفية
+الحديث الشريف غيبا.
+كتب
+السؤال الخامس :أ'),
 ('الصف السابع','التربية الإسلامية','الفصل الثاني – الوحدة الثانية: العقيدة الإسلامية','الحساب والجزاء',':يتوقع من الطلبة في نهاية هذا الدرس تحقيق الأهداف الآتية
 .1 التعريف بمفهوم الحساب والجزاء
 .2 الاستدلال على الحساب والجزاء من القرآن الكريم
@@ -4891,174 +8098,285 @@ Grades 6-8. NCTM. RESTON, VIRGINIA
 .)Blocks Area( منطقة لبنات الأوامر
 .)Stage( )، وتمثل موضع الكائن على المنصةx,y( نقطة
 .أيقونة اختيار لغة واجهة العرض'),
-('الصف السابع','البرمجة','الوحدة الأولى: برمجة الرسومات','القلم','القلم
-تأمل الزخرف المجاور، ثم أجب عن التساؤلات الآتية:
-ما عدد الألوان المستخدمة؟-
-ما الأشكال الهندسية التي تكررت؟-
-هل يمكن استخدام برنامج سكراتش في رسم زخارف مشابهة لزخارف المسجد الأقصى؟-
-الرسم باستخدام القلم أول
-.): رسم قطعة مستقيمة باستخدام لبنات الأمر تحرك، وأنزل القلم1( نشاط
-أفتح منصة برنامج سكراتش، ثم أنفذ ما يأتي:
-)، ثم أختار المقطع script( أذهب إلى المقاطع البرمجية-
-.البرمجي الحركة، كما في الشكل المجاور
-ثم أسحبها بالفأرة ، أختار لبنة الأمر تحرك-
-. خطوة70 إلى منطقة البرمجة، وأحدد عدد الخطوات بقيمة
+('الصف السابع','البرمجة','الوحدة الأولى: برمجة الرسومات','القلم','أهداف الوحدة
+يتوقع منك بعد دراسة هذه الوحدة ،والتفاعل مع أنشطتها أن تكون قادرا على:
+1 -1التعرف إلى أهمية لغة سكراتش في تعلم أساسيات البرمجة.
+منصة العمل ،وتحديد مكوناتها.
+2 -2تنصيب
+3 -3رسم خطوط وأشكال باستخدام أوامر القلم.
+منصة العمل ،وحدودها.
+4 -4تحديد خصائص
+5 -5التحكم بموقع كائن في المنصة.
+6 -6التحكم بحركة كائن من خلال قيمة الخطوات.
+7 -7التحكم باتجاه الكائن على المنصة من خلال اللبنة البرمجية.
+8 -8التعرف إلى الحلقات الدورانية ،واستخدامها في الرسم.
+9 -9إجراء بعض العمليات المهمة على الملفات في بيئة سكراتش.
+1010تنفيذ تطبيقات متنوعة حياتية.
+الدرس الأول
+منص ة العمل سكراتش ()Scratch
+تعد سكراتش ( )Scratchأحد بيئات البرمجة الرسومية مفتوحة المصدر
+( ،)Open Sourceالتي تسمح ب إنشاء الألعاب ،ونسج القصص والحكايات
+التفاعلية ،والرسوم المتحركة ،وحل المشكلات الحياتية ،من خلال مفاهيم
+برمجية بسيطة ،وبطريقة شائقة وممتعة ،مفعمة بالألوان والحركات والأصوات
+والصور والرسومات المختلفة ،حيث تظهر البرمجة خلالها على شكل
+والنصوص
+لبنات ( )Blocksتمثل أوامر مجمعة ،كتركيب قطع الليجو ( )Puzzleالتي
+يستخدمها الأطفال في ألعابهم.
+أولا تنصيب منص ة العمل سكراتش
+جماعي ضمن (مجتمع
+تمكننا بيئة العمل سكراتش من تصميم المشاريع البرمجية وبنائها في إطار فردي أو
+سكراتش) الافتراضي عبر الإ نترنت ( ،)Onlineأما إذا لم تكن تمتلك اتصالا مباشرا ودائما بالإ نترنت،
+فيمكن تنصيب ( )Scratch Offline Editorإلى جهازك الحاسوبي من خلال الموقع//:https( :
+)download/edu.mit.scratch
+نشاط ( :)1تنصيب بيئة عمل سكراتش ()Offline
+بمساعدة معلمي ،أقوم بتنصيب بيئة العمل سكراتش المتوافقة مع نظام التشغيل لجهازك الحاسوبي
+من خلال الموقع ( ،)download/edu.mit.scratch//:httpsمع ضرورة التنصيب المسبق لبرنامج
+موضح في الش كل الآتي:
+( )Adobe AIRالمتوفر في الموقع ،كما هو
+ثانيا واجهة منص ة العمل سكراتش
+تقسم الواجهة الرئيسة لبرنامج سكراتش ( )Scratchإلى عدة مناطق ،كما هو مبين في الش كل الآتي:
+1 -1شريط القوائم.
+2 -2شريط الأدوات.
+3 -3منطقة المنصة ( :)Stageمساحة العمل التي تضم الكائنات المستخدمة في المشروع.
+4 -4الكائن (.)Sprite
+5 -5خلفية المنصة (.)Background
+6 -6منطقة الكائنات ( ،)Spritesوتحوي جميع الكائنات المستخدمة في المشروع.
+7 -7شريط التبويبات (.)Script-Costumes-Sound
+8 -8منطقة البرمجة (( :)Script Areaالمساحة التي تتجمع بها المقاطع البرمجية).
+9 -9منطقة لبنات الأوامر (.)Blocks Area
+1010نقطة ( ،)x,yوتمثل موضع الكائن على المنصة (.)Stage
+1111أيقونة اختيار لغة واجهة العرض.
 الدرس الثاني
-أضغط بزر الفأرة الأيسر على لبنة الأمر السابقة لمرة واحدة، ماذا حدث؟-
-أستمر بضغط زر الفأرة الأيسر على لبنة الأمر السابقة، ماذا حدث؟-
-أسحب كائن «القط» إلى منتصف الشاشة باستخدام الفأرة، ثم-
-، من المقطع البرمجي القلم أضيف لبنة الأمر أنزل القلم
-:لتصبح كالآتي
-أضغط بزر الفأرة الأيسر على لبنات الأوامر السابقة في منطقة البرمجة، وأصف ماذا حدث؟-
-في المقطع البرمجي حركة لانتقال الكائنات من تستخدم لبنة الأمر تحرك
-موضع لآخر على المنصة مباشرة، وبعدد خطوات مساو للقيمة المدخلة.
-الموجودة في المقطع البرمجي قلم لرسم خطوط، كما تستخدم لبنة الأمر أنزل القلم
+القلم
+ت أمل الزخرف المجاور ،ثم أجب عن التساؤلات الآتية:
+ما عدد الألوان المستخدمة؟ ما الأشكال الهندسية التي تكررت؟ -هل يمكن استخدام برنامج سكراتش في رسم زخارف مشابهة لزخارف المسجد الأقصى؟
+أولا الرسم باستخدام القلم
+نشاط ( :)1رسم قطعة مستقيمة باستخدام لبنات الأمر تحرك ،و أنزل القلم.
+منصة برنامج سكراتش ،ثم أنفذ ما يأتي:
+أفتح
+أذهب إلى المقاطع البرمجية ( ،)scriptثم أختار المقطعالبرمجي الحركة ،كما في الش كل المجاور.
+أختار لبنة الأمر تحرك،ثم أسحبها بالفأرة
+إلى منطقة البرمجة ،وأحدد عدد الخطوات بقيمة 70خطوة.
+السابقة لمرة واحدة ،ماذا حدث؟
+أضغط بزر الفأرة الأيسر على لبنة الأمر أستمر بضغط زر الفأرة الأيسر على لبنة الأمر السابقة ،ماذا حدث؟ أسحب كائن «القط» إلى منتصف الش اشة باستخدام الفأرة ،ثمأضيف لبنة الأمر أنزل القلم
+البرمجي القلم،
+من المقطع
+لتصبح كالآتي:
+أضغط بزر الفأرة الأيسر على لبنات الأوامر السابقة في منطقة البرمجة ،وأصف ماذا حدث؟أتعلم:
+البرمجي حركة لانتقال الكائنات من
+في المقطع
+1-1تستخدم لبنة الأمر تحرك
+خطوات مساو للقيمة المدخلة.
+المنصة مباشرة ،وبعدد
+موضع لآخر على
+2-2تستخدم لبنة الأمر أنزل القلم
+الموجودة في المقطع البرمجي قلم لرسم خطوط ،كما
 يفعل قلمك عند إنزاله على ورقة.
-:أتعلم
-.): التخلص من أثر القلم2( نشاط
-، من المقطع البرمجي القلم، إلى منطقة برمجة الكائن منفردة دون أضيف لبنة الأمر امسح-
-.إلصاقها بلبنات الأوامر السابقة
-، ماذا ألاحظ؟ أضغط بزر الفأرة الأيسر على لبنة الأمر امسح-
-، إلى بداية لبنات الأوامر في النشاط السابق، ماذا ألاحظ؟ أركب لبنة الأمر امسح-
-. تزيل كل آثار القلم على المنصة عدا الكائنات لبنة الأمر امسح
-:أتعلم
-.): رفع القلم وإنزاله3( نشاط
-أركب لبنات الأوامر البرمجية المجاورة في منطقة برمجة كائن القط.-
-ماذا تتوقع أن يكون ناتج البرنامج؟-
-. أنفذ البرنامج، وأفسر ما حدث-
+نشاط ( :)2التخلص من أثر القلم.
+أضيف لبنة الأمر امسحالسابقة.
+إلصاقها بلبنات الأوامر
+أضغط بزر الفأرة الأيسر على لبنة الأمر امسح ،ماذا ألاحظ؟
+أركب لبنة الأمر امسح ،إلى بداية لبنات الأوامر في النشاط السابق ،ماذا ألاحظ؟
+البرمجي القلم ،إلى منطقة برمجة الكائن منفردة دون
+،من المقطع
+أتعلم:
+لبنة الأمر امسح
+المنصة عدا الكائنات.
+تزيل كل آثار القلم على
+نشاط ( :)3رفع القلم و إنزاله.
+أركب لبنات الأوامر البرمجية المجاورة في منطقة برمجة كائن القط. ماذا تتوقع أن يكون ناتج البرنامج؟ أنفذ البرنامج ،وأفسر ما حدث.أفكر:
 أين يمكن رؤية ناتج شبيه بناتج البرنامج في الحياة؟
-:أفكر
-يحمل الكائن قلما، يخط به خط سيره إذا كان القلم نازلا، ولا يظهر خط سير الكائن إذا كان
+أتعلم:
+1-1يحمل الكائن قلما ،يخط به خط سيره إذا كان القلم نازلا ،ولا يظهرخط سير الكائن إذا كان
 القلم مرفوعا.
-. تعملان بصورة عكسية وارفع القلم لبنتا الأمر البرمجي أنزل القلم
-:أتعلم
-.): حدود المنصة4( نشاط
-تشبه منصة سكراتش ورقة الرسم البياني، حيث تمتد حدودها كما يأتي:
-المسافة من نقطة المنتصف إلى أقصى اليمين -
-. خطوة240 تساوي
-المسافة من نقطة المنتصف إلى أقصى اليسار -
-. خطوة240 تساوي
-المسافة من نقطة المنتصف إلى الأعلى -
-. خطوة180 تساوي
-المسافة من نقطة المنتصف إلى الأسفل -
-. خطوة180 تساوي
-ومن أجل استكشاف حركة كائن القط داخل المنصة، أنفذ ما يأتي:
-. أمسح المنصة بإدراج لبنة الأمر امسح-
-، ثم أنفذ )0=، ص0= أركب لبنة الأمر اذهب إلى الموضع (س-
-.البرنامج بالضغط عليه، وأصف ما حدث
-أغير موضع كائن القط باستخدام الفأرة إلى أي مكان على منصة سكراتش، ثم أنفذ البرنامج. -
-. أصف ما حدث-
-؛ للانتقال )0=، ص0=أستخدم لبنة الأمر اذهب إلى الموضع (س
-إلى نقطة مركز المنصة (نقطة الأصل) دائما.
-:أتعلم
-.): انتقال الكائن بين مواقع مختلفة5( نشاط
-هل انتقلت أو سافرت يوما مع والديك، أو أحد من أقربائك إلى بلد ما، أو دولة ما؟ هل قمت باستخدام
-الخريطة أثناء السفر؟ للخرائط أنواع واستخدامات مختلفة، لكنها عادة ما تستخدم للتعرف إلى طرق
-الوصول الممكنة بين موقعك الحالي والموقع المراد الذهاب أو السفر إليه، كما يمكن حساب المسافة بين
+وارفع القلم
+2-2لبنتا الأمر البرمجي أنزل القلم
+تعملان بصورة عكسية.
+نشاط ( :)4حدود المنص ة.
+البياني ،حيث تمتد حدودها كما يأتي:
+منصة سكراتش ورقة الرسم
+تشبه
+المسافة من نقطة المنتصف إلى أقصى اليمينتساوي 240خطوة.
+المسافة من نقطة المنتصف إلى أقصى اليسارتساوي 240خطوة.
+المسافة من نقطة المنتصف إلى الأعلىتساوي 180خطوة.
+-المسافة من نقطة المنتصف إلى الأسفل
+تساوي 180خطوة.
+المنصة ،أنفذ ما يأتي:
+ومن أجل استكشاف حركة كائن القط داخل
+المنصة ب إدراج لبنة الأمر امسح
+أمسح.
+أركب لبنة الأمر اذهب إلى الموضع (س= ،0ص=)0 ،ثم أنفذ
+بالضغط عليه ،وأصف ما حدث.
+البرنامج
+منصة سكراتش ،ثم أنفذ البرنامج.
+أغير موضع كائن القط باستخدام الفأرة إلى أي مكان على أصف ما حدث.أتعلم:
+أستخدم لبنة الأمر اذهب إلى الموضع (س= ،0ص=)0
+المنصة (نقطة الأصل) دائما.
+إلى نقطة مركز
+؛ للانتقال
+نشاط ( :)5انتقال الكائن بين مواقع مختلفة.
+هل انتقلت أو سافرت يوما مع والديك ،أو أحد من أقربائك إلى بلد ما ،أو دولة ما؟ هل قمت باستخدام
+الخريطة أثناء السفر؟ للخرائط أنواع واستخدامات مختلفة ،لكنها عادة ما تستخدم للتعرف إلى طرق
+السفر إليه ،كما يمكن حساب المسافة بين
+الوصول الممكنة بين موقعك
+الحالي والموقع المراد الذهاب أو
 موقعين بسهولة ويسر إن أردت ذلك.
-أركب اللبنات البرمجية المجاورة في منطقة البرمجة لكائن القط.-
-أنفذ البرنامج، وأصف ماذا حدث؟-
-ما الموضع الأول لكائن القط عند بداية تنفيذ البرنامج؟-
-............... : موضع س: ........... موضع ص
-ما الموقع الذي انتقل إليه كائن القط؟ موضع س: ........... موضع ص: ...............-
-أغير قيمة (الموضع س)، وقيمة (الموضع ص) في اللبنات البرمجية (الثالثة) و(الخامسة) بقيم مناسبة-
-.ضمن حدود المنصة التي تعلمتها سابقا، وأصف ما حدث
-،ينتقل الكائن من موقعه الحالي لموقع آخر على المنصة، من خلال تحديد قيمة الموضع س
-من وقيمة الموضع ص في لبنة الأمر اذهب إلى الموضع
+أركب اللبنات البرمجية المجاورة في منطقة البرمجة لكائن القط. أنفذ البرنامج ،وأصف ماذا حدث؟ ما الموضع ال أول لكائن القط عند بداية تنفيذ البرنامج؟موضع س ........... :موضع ص............... :
+ما الموقع الذي انتقل إليه كائن القط؟ موضع س ........... :موضع ص............... : أغير قيمة (الموضع س) ،وقيمة (الموضع ص) في اللبنات البرمجية (الثالثة) و(الخامسة) بقيم مناسبةالمنصة التي تعلمتها سابقا ،وأصف ما حدث.
+ضمن حدود
+أتعلم:
+المنصة ،من خلال تحديد قيمة الموضع س،
+1-1ينتقل الكائن من موقعه الحالي لموقع آخر على
+وقيمة الموضع ص في لبنة الأمر اذهب إلى الموضع
+من
 المقطع البرمجي حركة.
-.ليس شرطا أن يكون موقع الكائن نقطة مركز المنصة دائما
-:أتعلم
-.ا): التحرك على المنصة، والعودة للمنتصفه6( نشاط
-إلى منطقة )0=، ص0= أدرج لبنة الأمر اذهب الى الموضع (س-
-.البرمجة لكائن القط
-. خطوة240 أركب لبنة الأمر تحرك-
-أنفذ لبنات الأمر السابقة، ماذا ألاحظ؟-
-)-240( ) بلبنة الأمر تحرك إلى القيمة240( أكرر النشاط بتغيير القيمة-
-. أصف ما حدث، ثم أفسر علاقة الإ شارة السالبة بحركة كائن القط-
-.): اتجاهات الكائن7( نشاط
-في منطقة البرمجة لكائن القط. )0( أدرج لبنة الأمر اتجه نحو الاتجاه-
-. إلى اللبنة السابقة )0=، ص0= أركب لبنة الأمر اذهب إلى (س-
-. إلى اللبنات السابقة خطوة100 أركب لبنة الأمر تحرك-
-. أنفذ البرنامج، ثم أصف ما ألاحظ-
-ألاحظ أن اتجاه كائن القط داخل المنصة يعتمد على القيمة المحددة
-.بلبنة الأمر اتجه نحو الاتجاه المجاورة
-)) في لبنة الأمر اتجه نحو الاتجاه-90( بالقيمة0( أكرر النشاط بتغيير القيمة-
-.وأفسر ما حدث
-.): ارتداد الكائن8( نشاط
-بمنطقة البرمجة لكائن القط. أدرج لبنة الأمر امسح-
-. في اللبنة السابقة خطوة500 أذهب إلى المنصة، وأركب لبنة الأمر تحرك-
-. أنفذ البرنامج، ثم أصف ما حدث-
-.ألاحظ أن الكائن خرج عن حدود المنصة، ولم يعد ظاهرا
-إذن، كيف أمنع خروج الكائن عن حدود الحافة؟
-باللبنات أركب لبنة الأمر ارتد إذا كنت عند الحافة-
-.البرمجية السابقة، ليصبح البرنامج كما في الشكل المجاور
-أنفذ البرنامج، ثم أصف ما ألاحظ.-
-.ألاحظ أن الكائن لم يخرج عن حدود المنصة، لكن الارتداد أظهر كائن القط مقلوبا
-!كيف يمكن إظهار الكائن معتدلا عند الارتداد عن الحافة؟
-:أفكر
-إلى اللبنات البرمجية )يسار- أركب لبنة الأمر اجعل نمط الدوران (يمين-
-.السابقة، كما في الشكل المجاور
-أنفذ البرنامج، ثم أصف ما ألاحظ.-
-.ألاحظ أن الكائن ظهر معتدلا، ودون الخروج عن حدود المنصة
-يرتد الكائن عن حدود المنصة من خلال لبنة الأمر ارتد إذا كنت عند الحافة
-يظهر الكائن مقلوبا بعد الارتداد عن حافة المنصة، إلا إذا اقترنت
-يسار) بلبنة الأمر ارتد إذا -لبنة الأمر اجعل نمط الدوران (يمين
-كنت عند الحافة، كما في الشكل المجاور.
-:أتعلم
-في سباق السباحة، ما الحركة التي يقوم بها السباح عند حافة المسبح، في حالأراد أن يكرر عددا
+المنصة دائما.
+2-2ليس شرطا أن يكون موقع الكائن نقطة مركز
+نشاط ( :)6التحرك على المنص ة ،والعودة للمنتصفها.
+أدرج لبنة الأمر اذهب الى الموضع (س= ،0ص=)0البرمجة لكائن القط.
+-أركب لبنة الأمر تحرك 240خطوة
+إلى منطقة
+السابقة ،ماذا ألاحظ؟
+-أنفذ لبنات الأمر
+-أكرر النشاط بتغيير القيمة ( )240بلبنة الأمر تحرك إلى القيمة ()-240
+السالبة بحركة كائن القط.
+فسر علاقة الإ شارة
+أصف ما حدث ،ثم أنشاط ( :)7اتجاهات الكائن.
+أدرج لبنة الأمر اتجه نحو الاتجاه ()0 أركب لبنة الأمر اذهب إلى (س= ،0ص=)0 أركب لبنة الأمر تحرك 100خطوة -أنفذ البرنامج ،ثم أصف ما ألاحظ.
+في منطقة البرمجة لكائن القط.
+السابقة.
+إلى اللبنة
+إلى اللبنات السابقة.
+المنصة يعتمد على القيمة المحددة
+ألاحظ أن اتجاه كائن القط داخل
+بلبنة الأمر اتجه نحو الاتجاه المجاورة.
+أكرر النشاط بتغيير القيمة ( 0بالقيمة ( ))-90في لبنة الأمر اتجه نحو الاتجاهفسر ما حدث.
+وأ
+نشاط ( :)8ارتداد الكائن.
+أدرج لبنة الأمر امسحبمنطقة البرمجة لكائن القط.
+المنصة ،وأركب لبنة الأمر تحرك 500خطوة
+أذهب إلى
+-أنفذ البرنامج ،ثم أصف ما حدث.
+السابقة.
+في اللبنة
+المنصة ،ولميعد ظاهرا.
+ألاحظ أن الكائن خرج عن حدود
+إذن ،كيف أمنع خروج الكائن عن حدود الحافة؟
+أركب لبنة الأمر ارتد إذا كنت عند الحافةالسابقة ،ليصبح البرنامج كما في الش كل المجاور.
+البرمجية
+باللبنات
+-أنفذ البرنامج ،ثم أصف ما ألاحظ.
+المنصة ،لكن الارتداد أظهر كائن القط مقلوبا.
+ألاحظ أن الكائن لم يخرج عن حدود
+أفكر:
+كيف يمكن إظهار الكائن معتدلا عند الارتداد عن الحافة؟!
+أركب لبنة الأمر اجعل نمط الدوران (يمين-يسار)السابقة ،كما في الش كل المجاور.
+إلى اللبنات البرمجية
+-أنفذ البرنامج ،ثم أصف ما ألاحظ.
+المنصة.
+ألاحظ أن الكائن ظهر معتدلا ،ودون الخروج عن حدود
+أتعلم:
+المنصة من خلال لبنة الأمر ارتد إذا كنت عند الحافة
+1 -1يرتد الكائن عن حدود
+المنصة ،إلا إذا اقترنت
+2-2يظهر الكائن مقلوبا بعد الارتداد عن حافة
+لبنة الأمر اجعل نمط الدوران (يمين-يسار) بلبنة الأمر ارتد إذا
+كنت عند الحافة ،كما في الش كل المجاور.
+أفكر:
+في سباق السباحة ،ما الحركة التي يقوم بها السباح عند حافة المسبح ،في حال أراد أن يكرر عددا
 من الأشواط؟
-:أفكر
-خصائص القلم اثاني
-.): حجم القلم9( نشاط
-في المنطقة البرمجية لكائن القط، أركب اللبنات البرمجية الآتية:-
-. أنفذ البرنامج، ثم أصف ما ألاحظ-
-ا أستبدل قيمة حجم القلم السابقة في لبنة الأمر اجعل حجم القلم مساوي-
-.100 ،77 ،50 ،12 :بقيم أحجام مختلفة للقلم، مثل
-هل تغيرت نتيجة البرنامج؟ كيف ذلك؟-
-. ألاحظ أنه كلما زادت قيمة حجم القلم زاد سمك الخط الذي يرسمه القلم
-ا يتغير حجم القلم بتغير القيمة في لبنة الأمر اجعل حجم القلم مساوي-
-في المقطع البرمجي ا يمكن استخدام لبنة الأمر اجعل حجم القلم مساوي-
-.قلم لرسم خط بأحجام مختلفة
-:أتعلم
-.): تطبيقات حجم القلم10( نشاط
-لرسم ثلاث قطع مستقيمة غير متصلة، ومختلفة السماكة، كما في الشكل أدناه، أقوم بما يأتي:
-. أركب لبنات الأوامر البرمجية، كما في الشكل المجاور-
-. أنفذ البرنامج، وأصف خطوات التنفيذ-
-، أحدد لبنات الأوامر البرمجية التي رسمت القطع المستقيمة (الرفيعة، والوسطى-
-.)والسميكة
-ما لون الخطوط المرسومة؟ وهل يمكن تغيير لونها؟ لتقم بذلك.-
-.): التلوين11( نشاط
-وفرت منصة سكراتش ميزة تلوين الرسم بطرق جميلة؛ لعمل زخارف، ورسومات ملونة.
-. أركب لبنات البرنامج المجاور في منطقة البرمجة لكائن القط-
-أنفذ البرنامج، ثم أحدد: ما الرسم الناتج؟، وما الألوان الظاهرة في المنصة؟-
-. أوفق بين اللون الظاهر في المنصة، واللبنة البرمجية المسؤولة عن لونه في البرنامج-
-، ثم أنفذ ا الآن، أغير قيمة اللبنة البرمجية إلى اجعل لون القلم مساوي-
-البرنامج. ما الألوان الناتجة؟
-ايتغير لون القلم بتغير القيمة عدديا في لبنة الأمر اجعل لون القلم مساوي
-. لونا256 يبلغ عدد الألوان ودرجاتها اللونية المختلفة التي تدعمها منصة سكراتش
-:أتعلم
-.): التلوين بطرق أخرى12( نشاط
-من الصعب على الإ نسان حفظ جميع قيم الألوان الرقمية المتوفرة في منصة برنامج سكراتش، لذا؛ أوجدت
+ثانيا خصائص القلم
+نشاط ( :)9حجم القلم.
+-في المنطقة البرمجية لكائن القط ،أركب اللبنات البرمجية الآتية:
+أنفذ البرنامج ،ثم أصف ما ألاحظ. أستبدل قيمة حجم القلم السابقة في لبنة الأمر اجعل حجم القلم مساويابقيم أحجام مختلفة للقلم ،مثل.100 ،77 ،50 ،12 :
+-هل تغيرت نتيجة البرنامج؟ كيف ذلك؟
+ألاحظ أنه كلما زادت قيمة حجم القلم زادسمك الخط الذي يرسمه القلم.
+أتعلم:
+يتغير حجم القلم بتغير القيمة في لبنة الأمر اجعل حجم القلم مساويا يمكن استخدام لبنة الأمر اجعل حجم القلم مساوياقلم لرسم خط بأحجام مختلفة.
+البرمجي
+في المقطع
+نشاط ( :)10تطبيقات حجم القلم.
+لرسم ثلاث قطع مستقيمة غير متصلة ،ومختلفة السماكة ،كما في الش كل أدناه ،أقوم بما يأتي:
+أركب لبنات الأوامر البرمجية ،كما في الش كل المجاور. أنفذ البرنامج ،وأصف خطوات التنفيذ. أحدد لبنات الأوامر البرمجية التي رسمت القطع المستقيمة (الرفيعة ،والوسطى،والسميكة).
+-ما لون الخطوط المرسومة؟ وهل يمكن تغيير لونها؟ لتقم بذلك.
+نشاط ( :)11التلوين.
+منصة سكراتش ميزة تلوين الرسم بطرق جميلة؛ لعمل زخارف ،ورسومات ملونة.
+وفرت
+أركب لبنات البرنامج المجاور في منطقة البرمجة لكائن القط.المنصة؟
+أنفذ البرنامج ،ثم أحدد :ما الرسم الناتج؟ ،وما الألوان الظاهرة في
+المنصة ،واللبنة البرمجية المسؤولة عن لونه في البرنامج.
+أوفق بين اللون الظاهر في
+الآن ،أغير قيمة اللبنة البرمجية إلى اجعل لون القلم مساوياالبرنامج .ما الألوان الناتجة؟
+أتعلم:
+1-1يتغير لون القلم بتغير القيمة عدديا في لبنة الأمر اجعل لون القلم مساويا
+،ثم أنفذ
+منصة سكراتش 256لونا.
+2-2يبلغ عدد الألوان ودرجاتها اللونية المختلفة التيتدعمها
+نشاط ( :)12التلوين بطرق أخرى.
+منصة برنامج سكراتش ،لذا؛ أوجدت
+الصعب على الإ نسان حفظ جميع قيم الألوان الرقمية المتوفرة في
+من
 منصة سكراتش طريقة يسيرة لاختيار الألوان وتغييرها من خلال لبنة الأمر اجعل لون القلم مساويا
-: ملحوظة
-يمكن الحصول على تشكيلة من الألوان الموجودة في قوائم المقاطع البرمجية، من خلال
-ملامسة اللون المطلوب، حيث يتم الضغط على المربع الملون، فيظهر مؤشر الفأرة على شكل يد،
-لحين اختيار أي لون على المنصة، فيظهر اللون المختار في اللبنة البرمجية اجعل لون القلم مساويا
-في المقطع البرمجي القلم، ويعود مؤشر الفأرة إلى شكله السهمي كما كان بداية.
-. أركب لبنات الأمر في الشكل المجاور-
-. أنفذ البرنامج، وألاحظ الناتج-
-: أغير اللون في اللبنة البرمجية الثالثة من البرنامج أعلاه إلى الألوان الآتية على التوالي-
-. أنفذ البرنامج في كل مرة باللون الجديد، وألاحظ الناتج-
-ايتغير لون القلم بتغيير اللون في لبنة الأمر اجعل لون القلم مساوي
-:أتعلم
-. أركب اللبنات البرمجية المجاورة- :سؤالأنفذ البرنامج، ما الذي حدث؟-
-أركب لبنات الأوامر- :سؤال
+ملحوظة:
+يمكن الحصول على تشكيلة من الألوان الموجودة في قوائم المقاطع البرمجية ،من خلال
+الضغط على المربع الملون ،فيظهر
+مؤشر الفأرة على شكل يد،
+ملامسة اللون المطلوب ،حيث يتم
+المنصة ،فيظهر اللون المختار في اللبنة البرمجية اجعل لون القلم مساويا
+لحين اختيار أي لون على
+البرمجي القلم ،ويعود
+السهمي كما كان بداية.
+في المقطع
+مؤشر الفأرة إلى شكله
+أركب لبنات الأمر في الش كل المجاور. أنفذ البرنامج ،وألاحظ الناتج. -أغير اللون في اللبنة البرمجية الثالثة من البرنامج أعلاه إلى الألوان الآتية على التوالي:
+أنفذ البرنامج في كل مرة باللون الجديد ،وألاحظ الناتج.أتعلم:
+يتغير لون القلم بتغيير اللون في لبنة الأمر اجعل لون القلم مساويا
+سؤال:
+أركب اللبنات البرمجية المجاورة. -أنفذ البرنامج ،ما الذي حدث؟
+سؤال - :أركب لبنات الأوامر
 البرمجية المناسبة لرسم مسار بين
-موقعين (نقطة حمراء، ونقطة خضراء)
-على المنصة، بحيث أساعد القط في
+موقعين (نقطة حمراء ،ونقطة خضراء)
+المنصة ،بحيث أساعد القط في
+على
 رسم مسار انتقاله من النقطة الحمراء إلى
-النقطة الخضراء، كما في الشكل أدناه.
-.): رسم قطع مستقيمة ملونة13( نشاط'),
+النقطة الخضراء ،كما في الش كل أدناه.
+نشاط ( :)13رسم قطع مستقيمة ملونة.
+أساعد ليلى في ترتيب وتركيب مجموعة المقاطع البرمجية؛ ليرسم القط الخط الملون المتقطع الظاهر على
+المنصة ،كما في الش كل أدناه.
+نشاط ( :)14رسم أشكال هندسية.
+أركب لبنات الأوامر البرمجية الظاهرة ،ثم أنفذها للإ جابة عن التساؤلات الآتية:
+ما اسم الش كل الذي رسمه كائن القط؟ يتكون الش كل الناتج من قطعتين مستقيمتين وزاوية ،ما قيمة الزاوية؟ أي لبنات الأمررسمت القطع المستقيمة؟ وأي لبنات الأمر استداربسببها كائن القط؟
+-ما الترتيب الذيرسم به كائن القط الش كل؟
+المنصة عند تنفيذ لبنات الأمر المجاورة.
+ب -أحدد الش كل الناتج على
+-ما الفرق بين ناتج تنفيذ البرنامج السابق وهذا البرنامج؟
+أتعلم:
+،أو يمينا (مع
+يمكن ل أي كائن الاستدارة يسارا (عكس حركة عقارب الساعة)
+حركة عقارب الساعة)
+بعدد الدرجات المدخلة في أوامر الحركة.
+نشاط ( :)15رسم زوايا مختلفة.
+أركب لبنات الأوامر البرمجية المناسبة في منطقة برمجة كائن القط لرسم ما يأتي:زاوية حادة (قيمة الاستدارة أقل من 90درجة).
+زاوية منفرجة (قيمة الاستدارة أكبر من 90درجة).
+زاوية قائمة (قيمة الاستدارة تساوي 90درجة).
+صحة إجابتي.
+-أنفذ البرنامج في كل مرة؛ للتأكد من
+أتعلم:
+لبنة الأمرالساعة.
+عقارب
+لبنة الأمرالساعة.
+حركة عقارب
+تجعل الكائن يتجه يمينا بقيمة محددة على شكل زاوية مع حركة
+تجعل الكائن يتجه يسارا بقيمة محددة على شكل زاوية عكس
+أفكر:
+ما ناتج تنفيذ كل من لبنات الأوامر الآتية على حركة الكائن:
+نشاط ( :)16رسم متوازي الأضلاع.
+أركب لبنات أوامر مناسبة لرسم متوازي أضلاع ،طول ضلعه الأول 100خطوة ،وطول ضلعه الثاني 60وسماكة القلم ،ومختلفين عن سماكة
+خطوة ،بحيث يكون كل ضلعين متقابلين متساويين في اللون ،
+خرين ،ولونهما.
+الضلعين ال آ
+أعيد تركيب لبنات الأوامر البرمجية لجعل كل ضلع من الأضلاع الأربعة في متوازي الأضلاع لونا مختلفاعن بقية الأضلاع.
+سؤال :أركب لبنات برمجية لرسم برامجترسم كلا من الأشكال الآتية:'),
 ('الصف السابع','البرمجة','الوحدة الأولى: برمجة الرسومات','التعامل مع الملفات في سكراتش','التعامل مع الملفات في سكراتش
 يعد تخزين الملفات وحفظها من العمليات المهمة؛ فهي تحفظ البرامج؛ لكي يتسنى للمستخدم أو المبرمج
 استخدامها أكثر من مرة، أو التعديل عليها، أو حتى إرسالها عبر الإ نترنت؛ من أجل مشاهدتها، أو طلب
@@ -7202,186 +10520,266 @@ B12 فيتامين- أ
 نتروجين
 ٪78
 ٪أكسجين12'),
-('الصف السابع','العلوم والحياة','الوحدة الرابعة: عناصر الحالة الجوية','الغلاف الجوي','5 -ماذا تتوقع أن يحدث لنسب الغازات الأخرى عندما ترتفع نسبة بخار الماء في الغلاف الجوي؟
-6 -ماذا تتوقع أن يحدث على الأرض في حال اختلاف نسب الغازات المكونة للغلاف الجوي؟
-يعد غازا الأكسجين والنيتروجين من المكونات الأساسية للغلاف الجوي، وبالإ ضافة إلى مجموعة
-من الغازات الأخرى التي تتواجد بنسب ضئيلة، مثل: بخار الماء وثاني أكسيد الكربون، بالإ ضافة
-إلى الغازات السابقة، فإن الغلاف الجوي يحوي نسبة من الغبار العالق المكون في الغالب من
-المعادن والمركبات العضوية الموجودة على سطح الأرض، أو تلك الناتجة عن النيازك.
-الأجسام في طبقات الغلاف الجوي)3( نشاط
-،خلال مشاهدة منى لأحد البرامج الوثائقية على شاشة التلفاز، قامت بتمثيل ما تم عرضه في الشكل الآتي
-تأمله جيدا، ثم أجب عن الأسئلة الآتية:
-ما الأساس الذي تم اعتماده في تقسيم الغلاف الجوي إلى طبقات؟
-2 2-ما أسماء هذه الطبقات، مبينا ارتفاع كل منها؟
-3 3-في أية طبقة تحدث التقلبات المناخية؟ ولماذا؟
-4 4-في أي طبقات الغلاف الجوي تقع طبقة الأوزون؟
-في أي طبقات الغلاف الجوي تدور الأقمار الصناعية؟
+('الصف السابع','العلوم والحياة','الوحدة الرابعة: عناصر الحالة الجوية','الغلاف الجوي','الدرس الأول
+نشاط ()١
+الغلاف الجوي
+عصفور الشمس الفلسطيني
+اكتشف عصفور الشمس في فلسطين لأول مرة عام 1865م ،وقد
+تمكن من الحصول على هويته الوطنية الفلسطينية بمصادقة مجلس
+الوطني لفلسطين.
+الوزراء بتاريخ 2015/2/25م بوصفه الطائر
+أثناء عودة سالم من المدرسة شاهد هذا العصفور محلقا في
+الهواء يتنقل من زهرة إلى أخرى ،فخطرت بباله الأسئلة
+الآتية :ساعد سالما في الإ جابة عنها.
+1-1كيف استطاع هذا العصفور التحليق إلى هذا الارتفاع؟
+2-2ماذا يحدث لهذا العصفور لو وصل إلى منطقة انعدم فيها الهواء؟
+3-3ما أهمية وجود الهواء في حياتنا؟
+4-4كيف نحافظ عليه من التلوث؟
+5-5ما الذي يمنع الهواء المحيط بالأرض من الانفلات منها؟
+يحيط بالأرض التي نعيش عليها مجموعة من الغازات التي تكون جزيئاتها في حركة دائمة ،وتنجذب هذه
+الغازات نحو الأرض بفعل الجاذبية الأرضية؛ لتشكل غلافا غازيا يحيط بالأرض يعرف بالغلاف الجوي.
+نشاط ()٢
+مكونات الغلاف الجوي
+تأمل الشكل المقابل الذي يبين تركيب الغلاف الجوي،
+ثم أجب عن الأسئلة الآتية:
+1 -1ما أكثر الغازات انتشارا في الغلاف الجوي؟
+2 -2اختر ثلاثة غازات من الغازات المكونة للغلاف الجوي
+مبينا أهمية كل منها للمكونات الحية وغير الحية.
+3 -3اكتب رمز عنصرين من العناصر المكونة للغلاف الجوي.
+4 -4ما الصيغة الجزيئية لمركب بخار الماء؟
+غازات أخرى ٪١
+أكسجين٪21
+نتروجين
+٪٧٨
+5 -5ماذا تتوقع أن يحدث لنسب الغازات الأخرى عندما ترتفع نسبة بخار الماء في الغلاف الجوي؟
+6 -6ماذا تتوقع أن يحدث على الأرض في حال اختلاف نسب الغازات المكونة للغلاف الجوي؟
+يعد غازا الأكسجين والنيتروجين من المكونات الأساسية للغلاف الجوي ،وبالإ ضافة إلى مجموعة
+من الغازات الأخرى التي تتواجد بنسب ضئيلة ،مثل :بخار الماء وثاني أكسيد الكربون ،بالإ ضافة
+إلى الغازات السابقة ،فإن الغلاف الجوي يحوي نسبة من الغبار العالق المكون في الغالب من
+المعادن والمركبات العضوية الموجودة على سطح الأرض ،أو تلك الناتجة عن النيازك.
+نشاط ()٣
+الأجسام في طبقات الغلاف الجوي
+خلال مشاهدةمنى لأحد البرامج الوثائقية على شاشة التلفاز ،قامت بتمثيل ما تم عرضه في الشكل الآتي،
+تأمله جيدا ،ثم أجب عن الأسئلة الآتية:
+1 -1ما الأساس الذي تم اعتماده في تقسيم الغلاف الجوي إلى طبقات؟
+2 -2ما أسماء هذه الطبقات ،مبينا ارتفاع كل منها؟
+3 -3في أية طبقة تحدث التقلبات المناخية؟ ولماذا؟
+الغلاف الجوي تقع طبقة الأوزون؟
+4 -4في أي طبقات
+5 -5في أي طبقات الغلاف الجوي تدور الأقمار الصناعية؟
 وهل يمكن للقمر الصناعي الدروان خارج نطاق الغلاف الجوي؟
-6 -ما أهمية طبقة الأوزون للكائنات الحية؟
-7 7-ما أبرز خصائص الطبقة الحرارية؟
-ماذا يحدث للنيازك عند مرورها في الغلاف الجوي؟
-:طبقات الغلاف الجوي
-الطبقة المناخية (التروبوسفير):-أول
-) من الهواء الجوي، وتحمل %75( أقرب طبقات الغلاف الجوي إلى سطح الأرض، تحتوي على
-جميع بخار الماء الموجود في الغلاف الجوي، تحدث التقلبات الجوية فيها بسبب الهبوط التدريجي
-س، كلما ارتفعنا 1 كم إلى الأعلى.6,5 لدرجة الحرارة، حيث تتناقص درجة الحرارة فيها بمعدل
-الغلاف الطبقي (الستراتوسفير):-ثانيا
-تتميز هذه الطبقة بالاستقرار التام في جوها ، حيث ينعدم فيها بخار الماء وتكون جافة، وتزداد درجة
-الحرارة فيها كلما ارتفعنا إلى الأعلى، كما تخلو من الظواهر الجوية كالغيوم، والضباب، والأمطار.
-الغلاف المتوسط (الميزوسفير):-ثالثا
-تقل درجات الحرارة فيها كلما زاد الارتفاع عن سطح الأرض ، وتعد من أبرد طبقات الغلاف
-الجوي؛ إذ تقل فيها درجة الحرارة عن طبقة الستراتوسفير بنحو 001 درجة سلسيوس.
-الغلاف الحراري (الثيرموسفير): -رابعا
-يعد غلافا خارجيا خاصا يغطي كوكب الأرض، تزداد درجة حرارة هذه الطبقة تدريجيا بالارتفاع إلى
-أعلى بما يزيد عن 0001 درجة سلسيوس؛ لأن الجزيئات الموجودة في هذه الطبقة تمتص حرارة
+6 -6ما أهمية طبقة الأوزون للكائنات الحية؟
+7 -7ما أبرز خصائص الطبقة الحرارية؟
+يحدث للنيازك عند مرورها في الغلاف الجوي؟
+8 -8ماذا
+طبقات الغلاف الجوي:
+أولا -الطبقة المناخية (التروبوسفير):
+أقرب طبقات الغلاف الجوي إلى سطح الأرض ،تحتوي على ( )%75من الهواء الجوي ،وتحمل
+جميع بخار الماء الموجود في الغلاف الجوي ،تحدث التقلبات الجوية فيها بسبب الهبوط التدريجي
+لدرجة الحرارة ،حيث تتناقص درجة الحرارة فيها بمعدل 6,5س ،كلما ارتفعنا 1كم إلى الأعلى.
+ثانيا -الغلاف الطبقي (الستراتوسفير):
+تتميز هذه الطبقة بالاستقرار التام في جوها ،حيث ينعدم فيها بخار الماء وتكون جافة ،وتزداد درجة
+الحرارة فيها كلما ارتفعنا إلى الأعلى ،كما تخلو من الظواهر الجوية كالغيوم ،والضباب ،والأمطار.
+ثالثا -الغلاف المتوسط (الميزوسفير):
+تقل درجات الحرارة فيها كلما زاد الارتفاع عن سطح الأرض ،وتعد من أبرد طبقات الغلاف
+الجوي؛ إذ تقل فيها درجة الحرارة عن طبقة الستراتوسفير بنحو 100درجة سلسيوس.
+رابعا -الغلاف الحراري (الثيرموسفير) :
+يعد غلافا خارجيا خاصا يغطي كوكب الأرض ،تزداد درجة حرارة هذه الطبقة تدريجيا بالارتفاع إلى
+ص حرارة
+أعلى بما يزيد عن 1000درجة سلسيوس؛ لأن الجزيئات الموجودة في هذه الطبقة تمت
 من الشمس مباشرة.
-:) الغلاف الخارجي (طبقة الإكسوسفير-خامسا
-الطبقة الأخيرة من الغلاف الجوي، وتحتوي على القليل من الذرات، وتمتد من أعلى طبقة التيرموسفير إلى
-أن تتلاشى في الفضاء الخارجي، حيث لا يوجد فاصل واضح بين نهايتها والفضاء الخارجي.
+الكسوسفير) :
+خامسا -الغلاف الخارجي (طبقة إ
+الطبقة الأخيرة من الغلاف الجوي ،وتحتوي على القليل من الذرات ،وتمتد من أعلى طبقة التيرموسفير إلى
+أن تتلاشى في الفضاء الخارجي ،حيث لا يوجد فاصل واضح بين نهايتها والفضاء الخارجي.
 فكر
-•
-ماذا تتوقع أن يحدث لو كانت الأرض دون غلاف جوي؟
-•
-يؤدي تآكل طبقة الأوزون إلى زيادة احتمالية الإصابة بسرطان الجلد.
-ندى والبحر)نشاط (4
+نشاط ()٤
+•ماذا تتوقع أن يحدث لو كانت الأرض دون غلاف جوي؟
+•يؤدي تآكل طبقة الأوزون إلى زيادة احتمالية الإصابة بسرطان الجلد.
+ندى والبحر
 تجلس ندى على رمال شاطئ البحر المتوسط في مدينة غزة
-صباحا؛ لمشاهدة والدها الذي يصطاد السمك، لاحظت
+السمك ،لاحظت
+صباحا؛ لمشاهدة والدها الذي يصطاد
 خروج ما يشبه الدخان من فمها مع هواء الزفير أثناء تنفسها،
-فتساءلت كثيرا. ساعد ندى في الإجابة عن تساؤلاتها الآتية:
-1 1-لماذا لم أشاهد هذا الدخان في كل لحظة زفير؟
-2 2-أين يذهب هذا الدخان بعد أن خرج من فمي؟
-ما طبيعة هذا الدخان؟ هل هو ماء في حالته الغازية؟
-4 4-ما العملية التي يتحول فيها الماء من الحالة السائلة إلى الحالة الغازية؟
-5 -ما العملية التي يتحول فيها الماء من الحالة الغازية إلى الحالة السائلة؟
-إن أحد مكونات الغلاف الجوي هو الماء في حالته الغازية، أو ما يعرف ببخار الماء، ومصدره
-المياه الموجودة على سطح الأرض في حالاتها الفيزيائية الثلاث: الصلبة والسائلة والغازية ليشكل
-الماء ثلاثة أرباع مساحة سطح الأرض.
-مصادر بخار الماء)5( نشاط
-:تأمل الشكل أدناه، ثم أجب عن الأسئلة التي تليه
-٪97 محيطات وبحار
-كتل جليدية
-٪2
-مياه سطحية
-٪0,3 مياه عذبة
+فتساءلت كثيرا .ساعد ندى في الإ جابة عن تساؤلاتها الآتية:
+1 -1لماذا لم أشاهد هذا الدخان في كل لحظة زفير؟
+2 -2أين يذهب هذا الدخان بعد أن خرج من فمي؟
+3 -3ما طبيعة هذا الدخان؟ هل هو ماء في حالته الغازية؟
+4 -4ما العملية التي يتحول فيها الماء من الحالة السائلة إلى الحالة الغازية؟
+5 -5ما العملية التي يتحول فيها الماء من الحالة الغازية إلى الحالة السائلة؟
+إن أحد مكونات الغلاف الجوي هو الماء في حالته الغازية ،أو ما يعرف ببخار الماء ،ومصدره
+والسائلة والغازية ليشكل
+المياه الموجودة على سطح الأرض في حالاتها الفيزيائية الثلاث :الصلبة
+اء ثلاثة أرباعمساحة سطح الأرض.
+الم
+نشاط ()5
+مصادر بخار الماء
+تأمل الشكل أدناه ،ثم أجب عن الأسئلة التي تليه:
 مياه مالحة
+محيطات وبحار ٪٩٧
+مياه سطحية
+٪0,٣
+مياه عذبة
+كتل جليدية
+٪٢
 مياه جوفية
-٪0,7
-مانسبة الماء على سطح الأرض مقارنة باليابسة؟-1
-ماحالات الماء عليها؟-2
-من أي أجزاء ورقة النبات يخرج الماء أثناء عملية النتح؟-3
-أي أجزاء جسم الانسان هو المسؤول عن التخلص من بخار الماء؟ -4
-ما المصدر الرئيس لبخار الماء في الجو؟-5
-ما مصير مياه الأمطار في كل من الصحراء والجبل؟-6
-كيف يمكن المحافظة على المياه الجوفية من التلوث؟-7
-،يصل بخار الماء إلى الغلاف الجوي من مصادر متعددة منها: مياه المحيطات والبحار والأنهار
-والغطاء الجليدي، وعملية النتح في النباتات، وعملية التنفس.
-الرطوبة ودرجة الحرارة)نشاط (6
+٪0,٧
+-1مانسبة الماء على سطح الأرض مقارنة باليابسة؟
+-٢ماحالات الماء عليها؟
+-٣من أي أجزاء ورقة النبات يخرج الماء أثناء عملية النتح؟
+-٤أي أجزاء جسم الانسان هو المسؤول عن التخلص من بخار الماء؟
+-٥ما المصدر الرئيس لبخار الماء في الجو؟
+-٦ما مصير مياه الأمطار في كل من الصحراء والجبل؟
+-٧كيف يمكن المحافظة على المياه الجوفية من التلوث؟
+يصل بخار الماء إلى الغلاف الجوي من مصادر متعددة منها :مياه المحيط
+ات والبحار والأنهار،
+والغطاء الجليدي ،وعملية النتح في النباتات ،وعملية التنفس.
+نشاط ()6
+الرطوبة ودرجة الحرارة
 تأمل الشكل المجاور والذي يبين العلاقة بين درجة الحرارة
-والرطوبة النسبية، ثم أجب عن الأسئلة الآتية:
-في أية ساعة كانت الرطوبة النسبية أعلى ما يكون؟
-.تقل الرطوبة النسبية مع ارتفاع درجة الحرارة. فسر ذلك
-لماذا يحرص المزارعون على ري المزروعات في ساعات
+والرطوبة النسبية ،ثم أجب عن الأسئلة الآتية:
+1 -1في أية ساعة كانت الرطوبة النسبية أعلى ما يكون؟
+فسر ذلك.
+2 -2تقل الرطوبة النسبية مع ارتفاع درجة الحرارة .
+3 -3لماذا يحرص المزارعون على ري المزروعات في ساعات
 الصباح الباكر أو بعد الغروب؟
-لماذا تقل قدرة الهواء على حمل بخار الماء عند
+4 -4لماذا تقل قدرة الهواء على حمل بخار الماء عند
 انخفاض درجة الحرارة؟
-تعرف الرطوبة بأنها كمية بخار الماء الموجودة في الهواء الجوي ، وتتشكل نتيجة تبخر الماء من
-مصادره المختلفة. ولحساب الرطوبة النسبية يجب معرفة الكمية القصوى من بخار الماء التي
-يستطيع الهواء حملها عند درجة حرارة معينة (الإ شباع)، والكمية الفعلية لبخار الماء الموجود في
-نفس الحجم من الهواء عند نفس درجة الحرارة حسب العلاقة الآتية:
-٪ 001xكتلة بخار الماء الموجود فعليا في حجم معين من الهواء
-كتلة البخار اللازم لاشباع الحجم نفسه عند درجة الحرارة نفسها
-= الرطوبة النسبية
-ويمكن قياسها مباشرة باستخدام جهاز الهيجروميتر.
-1 غم من بخار الماء، وأن أقصى كمية 8 مثالإذا علمت أن مترا مكعبا من الهواء يحتوي على
-يمكن لهذا الحجم من الهواء حملها هي 42 غم من بخار الماء عند درجة الحرارة
-نفسها ، احسب الرطوبة النسبية.
-٪ 001x
-3المحتوى الفعلي لبخار الماء غم/ م
-3محتوى الإشباع لبخار الماء غم/ م
-= الرطوبة النسبية
-%75 = ٪ 001x
-24 = الرطوبة النسبية
 درجات الحرارة وقيمة الرطوبة النسبية
 الغروب
 الشروق
 درجة الحرارة
 الرطوبة النسبية
-إذا علمت أن مترا مكعبا من الهواء يحتوي على 21 غم من بخار الماء، وأن
+تعرف الرطوبة بأنها كمية بخار الماء الموجودة في الهواء الجوي ،وتتشكل نتيجة تبخر الماء من
+مصادره المختلفة .ولحساب الرطوبة النسبية يجب معرفة الكمية القصوى من بخار الماء التي
+يستطيع الهواء حملها عند درجة حرارة معينة (الإ شباع) ،والكمية الفعلية لبخار الماء الموجود في
+نفس الحجم من الهواء عند نفس درجة الحرارة حسب العلاقة الآتية:
+كتلة بخار الماء الموجود فعليا في حجم معين من الهواء
+الرطوبة النسبية =
+كتلة البخار اللازم لاشباع الحجم نفسه عند درجة الحرارة نفسها
+٪١٠٠ x
+ويمكن قياسها مباشرة باستخدام جهاز الهيجروميتر.
+مثال إذا علمت أن مترا مكعبا من الهواء يحتوي على 18غم من بخار الماء ،وأن أقصى كمية
+يمكن لهذا الحجم من الهواء حملها هي 24غم من بخار الماء عند درجة الحرارة
+نفسها ،احسب الرطوبة النسبية.
+الرطوبة النسبية =
+المحتوى الفعلي لبخار الماء غم /م
+محتوى إالشباع لبخار الماء غم /م
+الرطوبة النسبية =
+%75 = ٪١٠٠ x
+٪١٠٠ x
 سؤال:
-أقصى كمية يمكن لهذا الحجم من الهواء حملها هي 42 غم من بخار الماء عند درجة الحرارة
-نفسها، احسب الرطوبة النسبية.
+إذا علمت أن مترا مكعبا من الهواء يحتوي على 12غم من بخار الماء ،وأن
+أقصى كمية يمكن لهذا الحجم من الهواء حملها هي 24غم من بخار الماء عند درجة الحرارة
+نفسها ،احسب الرطوبة النسبية.
 فكر
-•
-يؤدي الهواء الجاف إلى حدوث تشققات جلدية وجفاف في البشرة بشكل عام،
+نشاط ()7
+•يؤدي الهواء الجاف إلى حدوث تشققات جلدية وجفاف في البشرة بشكل عام،
 ما اقتراحاتك العملية للتخلص من ذلك؟
-•
-يحتوي هواء المناطق الاستوائية على كتلة من بخار الماء تعادل (01) أضعاف كتلة
+•يحتوي هواء المناطق الاستوائية على كتلة من بخار الماء تعادل ( )10أضعاف كتلة
 بخار الماء الموجودة في هواء المناطق القطبية المقابلة لها.
-•
-يشعر الشخص بضيق في حركات التنفس عندما تكون الرطوبة النسبية مرتفعة عن
+•يشعر الش خص بضيق في حركات التنفس عندما تكون الرطوبة النسبية مرتفعة عن
 الوضع الطبيعي في بيئته.
-أشكال تكاثف بخار الماء في الغلاف الجوي)7( نشاط
+أشكال تكاثف بخار الماء في الغلاف الجوي
 لعلك لاحظت في الصباح الباكر وجود قطرات مائية
-على زجاج النوافذ والسيارات ، وكذلك على الحشائش
+على زجاج النوافذ والسيارات ،وكذلك على الحشائش
 والأعشاب على جنبات الطرق وفي الحقول.
-ما مصدر قطرات الماء المتكاثفة على زجاج
+1 -1ما مصدر قطرات الماء المتكاثفة على زجاج
 النوافذ في الصباح الباكر؟
-ما اسم العملية التي أدت إلى تكاثق قطرات بخار
+2 -2ما اسم العملية التي أدت إلى تكاثق قطرات بخار
 الماء؟
-3 3-ما شروط حدوث هذه العملية؟
-هناك أشكالأخرى لتكاثف بخار الماء في الغلاف الجوي ، مثل التي في الصور ة أعلاه. سم
+3 -3ما شروط حدوث هذه العملية؟
+4 -4هناك أشكال أخرى لتكاثف بخار الماء في الغلاف الجوي ،مثل التي في الصور ة أعلاه .سم
 ثلاثة منها.
-.وضح طرق الاستفادة من أشكال التكاثف
-ما إجراءات السلامة التي يجب أن يتخذها كل من: السائق، والطالب، وربة البيت، والمواطن
-العادي، والمزارع في حال تكون أشكال التكاثف المختلفة؟
-يتكاثف بخار الماء الزائد عن إشباع الهواء في حال توفر عدد من الشروط وهي: أن يكون الهواء
-، وانخفاض درجة الحرارة، ووجود نوى تكاثف %مشبعا، وهذا يعني أن تكون الرطوبة النسبية 001
+وضح طرق الاستفادة من أشكال التكاثف.
+السلامة التي يجب أن يتخذها كل من :السائق ،والطالب ،وربة البيت ،والمواطن
+6 -6ما إجراءات
+العادي ،والمزارع في حال تكون أشكال التكاثف المختلفة؟
+يتكاثف بخار الماء الزائد عن إشباع الهواء في حال توفر عدد من الشروط وهي :أن يكون الهواء
+مشبعا ،وهذا يعني أن تكون الرطوبة النسبية ،%100وانخفاض درجة الحرارة ،ووجود نوى تكاثف
 وهي دقائق معظمها من الأملاح العالقة في الهواء.
 فكر
-•
-يحدث التكاثف بالقرب من سطح الأرض، أو بعيدا عنها.
-•
-وجود فروق بين أشكال التكاثف الآتية:
-•
-الضباب والسحاب.
-•
-الندى والصقيع .
-•
-يكثر تشكل الضباب في المناطق الصناعية وفي مكبات النفايات.
-رطوبة المنزل)8( نشاط
-طلبت معلمة العلوم والحياة من سامية قياس الرطوبة النسبية في
-بيتها، فقامت بتصميم مقياس الحرارة الجاف والمبلل. ساعد
-سامية في تنفيذ هذا النشاط للإجابة على الأسئلة الواردة فيه.
+نشاط ()٨
+•يحدث التكاثف بالقرب من سطح الأرض ،أو بعيدا عنها.
+•وجود فروق بين أشكال التكاثف الآتية:
+•الضباب والسحاب.
+•الندى والصقيع .
+•يكثر تشكل الضباب في المناطق الصناعية وفي مكبات النفايات.
+رطوبة المنزل
+قياس الرطوبة النسبية في
+طلبت معلمة العلوم والحياة من سامية
+بيتها ،فقامت بتصميم مقياس الحرارة الجاف والمبلل .ساعد
+سامية في تنفيذ هذا النشاط للإ جابة على الأسئلة الواردة فيه.
 المواد والأدوات:
-ميزان حرارة زئبقي عدد 2، وقطعة قماش، وكاس ماء،
+ميزان حرارة زئبقي عدد ،2وقطعة قماش ،وكاس ماء،
 وحامل خشبي.
 خطوات العمل:
-ثبت ميزاني الحرارة على الحامل الخشبي على بعد 01 -1
+-1ثبت ميزاني الحرارة على الحامل الخشبي على بعد 10
 سم من بعضهما على أن يكون مستودع كل منهما بعيدا
-عن حافة الحامل الخشبي، ومعرضا للهواء الجوي.
-ثبت عبوة ماء على الحامل بحيث تكون فوهتها أخفض قليلا من مستودع أحد الميزانين.-2
-لف قطعة القماش حول مستودع ميزان الحرارة القريب من العبوة، وأدخل باقي قطعة القماش في العبوة. ولماذا؟-3
-املأ القنينة بالماء.-4
-علق الجهاز في مكان معرض للهواء الجوي بعيدا عن أشعة الشمس. ولماذا؟-5
-. سجل ملاحظاتك-6
-: أجب عن الأسئلة الآتية-7
-1. ماذا تتوقع أن يكون معدل التبخر من قطعة القماش المبللة في الحالات الآتية:
-إذا كان الجهاز موضوعا في هواء مشبع ببخار الماء؟-
-إذا كان الجهاز موضوعا في هواء غير مشبع ببخار الماء؟-
-.2. قارن بين الفرق في قراءتي الميزانين في الحالتين السابقتين
-3. يقل الفرق بين قراءتي الميزانين بزيادة الرطوبة النسبية في الهواء الجوي، فسر ذلك.
+عن حافة الحامل الخشبي ،ومعرضا للهواء الجوي.
+-2ثبت عبوة ماء على الحامل بحيث تكون فوهتها أخفض قليلا من مستودع أحد الميزانين.
+ف قطعة القماش حول مستودع ميزان الحرارة القريب من العبوة ،وأدخل باقي قطعة القماش في العبوة .ولماذا؟
+-3ل
+-4امل أ القنينة بالماء.
+-5علق الجهاز في مكان معرض للهواء الجوي بعيدا عن أشعة الشمس .ولماذا؟
+-6سجل ملاحظاتك.
+-7أجب عن الأسئلة الآتية:
+ش المبللة في الحالات الآتية:
+.1ماذا تتوقع أن يكون معدل التبخر من قطعة القما
+إذا كان الجهاز موضوعا في هواء مشبع ببخار الماء؟ إذا كان الجهاز موضوعا في هواء غير مشبع ببخار الماء؟ .2قارن بين الفرق في قراءتي الميزانين في الحالتين السابقتين.
+فسر ذلك.
+.3يقل الفرق بين قراءتي الميزانين بزيادة الرطوبة النسبية في الهواء الجوي ،
 فكر
-•
-يعمل ارتفاع الرطوبة النسبية على توفير بيئة مناسبة لتكاثر الكائنات الحية الدقيقة.
-هيا نحسب)9( نشاط
+•يعمل ارتفاع الرطوبة النسبية على توفير بيئة مناسبة لتكاثر الكائنات الحية الدقيقة.
+نشاط ()٩
+هيا نحسب
 قام سعيد بتصميم جدول لحساب قيم الرطوبة
 النسبية باستخدام مقياس الحرارة الجاف والمبلل،
 الذي صممه في مدرسته الواقعة في مدينة يافا،
-فإذا كانت قراءة الميزان الجاف في أحد الأيام
-، فكم °، وقراءة الميزان المبلل 12 س°2 س6
+ف إذا كانت قراءة الميزان الجاف في أحد الأيام
+26س ،°وقراءة الميزان المبلل 21س ،°فكم
 تبلغ الرطوبة النسبية في ذلك المكان؟
 الحل:
-، وقراءة °2 س6 = قراءة الميزان الجاف-1'),
+-1قراءة الميزان الجاف = 26س ،°وقراءة
+الميزان المبلل 21س.°
+بين قراءة الميزان الجاف وقراءة الميزان المبلل = 5 = 21 – 26س.°
+-2الفرق
+-3بالاستعانة بالجدول نجد أن :الرطوبة النسبية = .%64
+سؤال:
+،احسب قيمة الرطوبة النسبية.
+إذا كانت قراءة الميزان الجاف 14س °والمبلل 8س°
+فكر
+•أفضل مدى لقيم الرطوبة النسبية لصحة الإنسان تقع بين (.)%75 -%65
+•تزداد الرطوبة النسبية للهواء بزيادة كمية بخار الماء عند ثبوت
+درجة الحرارة والضغط الجوي.
+•يفضل استخدام زير الفخ ار كإناء للماء المخصص للشرب.
+نشاط ()١٠
+دورة الماء في الطبيعة
+المواد والأدوات:
+كأس زجاجي شفاف ،وماء دافئ ،ووعاء بلاستيكي ،ونايلون خاص بتغليف الأطعمة ،وقلم فلوماستر.
+خطوات العمل:
+-1امل أ الكأس بالماء إلى منتصفه محددا مستوى الماء بالقلم.
+-2ضع الكأس في الوعاء البلاستيكي.
+-3غط الوعاء البلاستيكي ب إحكام بالنايلون ،وضعه في مكان مشمس .ولماذا؟
+-4انتظر فترة مناسبة من الزمن.
+سجل ملاحظتك.
+-6أجب عن الأسئلة الآتية:
+•ما سبب انخفاض مستوى سطح الماء في الكأس؟
+•ما اسم العملية التي يتم فيها تحول الماء من الحالة السائلة إلى الحالة الغازية؟
+•ما مصدر قطرات الماء المتجمعة في الوعاء البلاستيكي؟
+•ما اسم العملية التي يتم فيها تحول الماء من الحالة الغازية إلى الحالة السائلة؟
+فكر
+برش الشوارع بالماء في أيام الصيف الحارة.
+•تقوم سيارات الدفاع المدني الفلسطيني
+عندما ترسل الشمس أشعتها إلى سطح الأرض،
+تسخن المياه السطحية وتتبخر من البحار
+والمحيطات ،فتحمله تيارات الهواء الساخنة
+الملامسة لسطح الأرض إلى طبقات الجو العليا،
+حيث يتكاثف متحولا إلى قطرات ماء صغيرة
+تتجمع في الغيوم ،وعندما يكبر حجمها ويزداد
+وزنها تتساقط على سطح الأرض بأحد أشكال
+الهطول ( :المطر ،البرد ،والثلج).
+دورة الماء في الطبيعة'),
 ('الصف السابع','العلوم والحياة','الوحدة الرابعة: عناصر الحالة الجوية','الضغط الجوي','. قارن بين قراءات باروميتر المدرسة وقراءات الجهاز الذي صممته-ج
 يقاس الضغط الجوي بوساطة أجهزة تسمى البارومترات، منها:
 الزئبقي، والمعدني.
@@ -8641,47 +12039,55 @@ B12 فيتامين- أ
 استخدام نماذج المستقبلات الحسية لتفسير آلية عمل كل منها.
 •
 تصميم نماذج ذات علاقة بالجهازين العصبي والغدد الصماء.'),
-('الصف السابع','العلوم والحياة','الوحدة السابعة: أجهزة جسم الإنسان','الجهاز العصبي','في صباح أحد الأيام سمعت إحدى المعلمات صراخا
-منبعثا من غرفة الصف السابع، وبعد الاستفسار عن ذلك
+('الصف السابع','العلوم والحياة','الوحدة السابعة: أجهزة جسم الإنسان','الجهاز العصبي','الدرس الأول
+نشاط ()1
+الجهاز العصبي
+صراخ في الصف
+في صباح أحد الأيام سمعت إحدى المعلمات صراخا
+منبعثا من غرفة الصف السابع ،وبعد الاستفسار عن ذلك
 تبين أن السبب يعود لوجود سحلية على نافذة الصف.
 أجب عن الأسئلة الآتية:
-•
-لماذا صرخت الطالبات؟
-•
-ما نوع المؤثر الذي سبب الصراخ ؟
-•
-لماذا تعد عملية التعبير عن الخوف استجابة سريعة؟
-تمثل الاستجابة رد فعل لمثير ما، تكون هذه الاستجابة إما تغيرات جسمية مثل الانفعال عند رؤية كائن
-مخيف، أو سلوكا بسيطا كالحركة. ويعد الجهاز العصبي أحد أجهزة جسم الإنسان الذي يحتوي على مجموعة
-من الخلايا العصبية التي تساهم في تأثر الجسم بالظروف البيئية الخارجية والداخلية، من حرارة، وضغط وضوضاء.
-الدرس الأول
-الجهاز العصبي
-)1( نشاط
-صراخ في الصف
-) أنواع الخلايا العصبية2( نشاط
-وظف المجهر المركب في مشاهدة شرائح جاهزة لخلايا عصبيه ثم تأمل الشكل أدناه للإجابة عن الأسئلة الآتية:
-•
-صف ما تشاهده؟
-•
-ما أسماء الخلايا العصبية الموضحة في الشكل؟
-•
-تتشابه الخلايا العصبية في التركيب، وتختلف في الوظيفة، فسر إجابتك.
-تمثل الخلايا العصبية (العصبونات) وحدة البناء والوظيفة في الجهاز العصبي، وتختلف في وظائفها؛ فمنها
-الحسية التي تنقل المؤثرات من عضو الاستقبالإلى الجهاز العصبي المركزي (الدماغ والحبل الشوكي)،
-والخلايا الحركية التي تنقل أوامر الجهاز العصبي المركزي إلى عضو الاستجابة (غدة، أو عضلة)، والخلايا
-الموصلة التي تصل بين الخلايا الحسية والخلايا الحركية. كذلك تختلف الخلايا في أطوالها فمنها ما لا
-يتجاوز طوله بضع سنتمترات، ومنها ما يزيد طوله عن المتر، إلا أنها تتشابه في تراكيبها الأساسية؛ حيث
+•لماذا صرخت الطالبات؟
+•ما نوع المؤثر الذي سبب الصراخ ؟
+• لماذا تعد عملية التعبير عن الخوف استجابة سريعة؟
+تمثل الاستجابة رد فعل لمثير ما ،تكون هذه الاستجابة إما تغيرات جسمية مثل الانفعال عند رؤية كائن
+مخيف ،أو سلوكا بسيطا كالحركة .ويعد الجهاز العصبي أحد أجهزة جسم الإ نسان الذي يحتوي على مجموعة
+من الخلايا العصبية التي تساهم في تأثر الجسم بالظروف البيئية الخارجية والداخلية ،من حرارة ،وضغط وضوضاء.
+أنواع الخلايا العصبية
+نشاط ()٢
+وظف المجهر المركب في مشاهدة شرائح جاهزة لخلايا عصبيه ثم تأمل الشكل أدناه للإ جابة عن الأسئلة الآتية:
+•صف ما تشاهده؟
+•ما أسماء الخلايا العصبية الموضحة في الشكل؟
+فسر إجابتك.
+•تتشابه الخلايا العصبية في التركيب ،وتختلف في الوظيفة ،
+تمثل الخلايا العصبية (العصبونات) وحدة البناء والوظيفة في الجهاز العصبي ،وتختلف في وظائفها؛ فمنها
+الحسية التي تنقل المؤثرات من عضو الاستقبال إلى الجهاز العصبي المركزي (الدماغ والحبل الشوكي)،
+والخلايا الحركية التي تنقل أوامر الجهاز العصبي المركزي إلى عضو الاستجابة (غدة ،أو عضلة) ،والخلايا
+الموصلة التي تصل بين الخلايا الحسية والخلايا الحركية .كذلك تختلف الخلايا في أطوالها فمنها ما لا
+يتجاوز طوله بضع سنتمترات ،ومنها ما يزيد طوله عن المتر ،إلا أنها تتشابه في تراكيبها الأساسية؛ حيث
+زوائد شجرية
 تتكون الخلية العصبية من الأجزاء الأساسية
 الآتية:
-زوائد شجرية قصيرة ورفيعة ومتفرعة.-
-. جسم الخلية الذي يحتوي على نواة-
-محور أسطواني طويل سميك وغير متفرع-
-.غالبا
-) جهازي العصبي3( نشاط
+زوائد شجرية قصيرة ورفيعة ومتفرعة. جسم الخلية الذي يحتوي على نواة. محور أسطواني طويل سميك وغير متفرعغالبا.
+جسم
+العصبون
+جسم العصبون
+الموصل
+مستقبلات حسية في
+عضو استقبال (جلد)
+نشاط ()3
+جسم العصبون
+زوائد شجرية
+محور اسطواني
+لعصبون حركي
+تشعبات نهائية لعصبون حركي
+في عضو استجابة (عضلة)
+جهازي العصبي
 تعد وزارة التربية والتعليم العالي الفلسطينية من أكبر الوزارات الفلسطينية وأهمها من حيث عدد العاملين
-فيها، حيث يتبع لها عدد من مديريات التربية، وكل مديرية تدير عددا من المدارس التي ينتمي الإيها الآف
-الطلبة، وكذلك الجهاز العصبي في الإ نسان يتكون من جهاز عصبي مركزي (الدماغ، والحبل الشوكي)،
+فيها ،حيث يتبع لها عدد من مديريات التربية ،وكل مديرية تدير عددا من المدارس التي ينتمي الإيها الآف
+الطلبة ،وكذلك الجهاز العصبي في الإ نسان يتكون من جهاز عصبي مركزي (الدماغ ،والحبل الشوكي)،
 وجهاز عصبي طرفي (الأعصاب الصادرة
+جهاز الأعصاب الطرفية
 والواردة) التي تشمل ملايين الخلايا
 العصبية التي تربط الجهاز العصبي
 المركزي مع خلايا الجسم المختلفة.
@@ -8691,189 +12097,175 @@ B12 فيتامين- أ
 مم يتكون الجهاز العصبي الطرفي؟
 وما وظيفة كل منها؟
 يمثل الجهاز العصبي المركزي الجزء
-جهاز الأعصاب الطرفية
-جسم العصبون
-جسم العصبون
-الموصل
-جسم
-العصبون
-محور اسطواني
-زوائد شجرية
-زوائد شجرية
-لعصبون حركي
-مستقبلات حسية في
-عضو استقبال (جلد)
-تشعبات نهائية لعصبون حركي
-في عضو استجابة (عضلة)
 الأكبر من الجهاز العصبي؛ حيث يقوم بتنظيم جميع أنشطة أجهزة وخلايا الجسم عن طريق مجموعة من
 الأعصاب المتصلة به والمنتشرة في أنحاء الجسم المختلفة والتي يطلق عليها الجهاز العصبي الطرفي الذي
 يشكل حلقة وصل بين الجهاز العصبي المركزي وباقي أجزاء الجسم.
 الجهاز العصبي المركزي:
-) دماغ خروف4( نشاط
+نشاط ()٤
+دماغ خروف
 المواد والأدوات:
-دماغ خروف، وطقم تشريح، وحوض تشريح، وعدسة مكبرة، وقفازات، وفورمالين مخفف، وكمامة.
+دماغ خروف ،وطقم تشريح ،وحوض تشريح ،وعدسة مكبرة ،وقفازات ،وفورمالين مخفف ،وكمامة.
 خطوات العمل:
-1 1-اغمر الدماغ في الفورمالين لمدة يوم كامل، ما أهمية ذلك؟
-2 2-ارتد القفازات والكمامة، واغسل الدماغ بالماء عدة مرات. ما أهمية ذلك؟
-قص الأغشية المحيطة بالدماغ، ولاحظ الانثناءات
-الموجودة على سطحه الخارجي. ما اسمها؟ وما أهميتها؟
-افحص السطحين الظهري والبطني، ولاحظ الشق
+1 -1اغمر الدماغ في الفورمالين لمدة يوم كامل ،ما أهمية ذلك؟
+2 -2ارتد القفازات والكمامة ،واغسل الدماغ بالماء عدة مرات .ما أهمية ذلك؟
+ص الأغشية المحيطة بالدماغ ،ولاحظ الانثناءات
+3 -3ق
+الموجودة على سطحه الخارجي .ما اسمها؟ وما أهميتها؟
+4 -4افحص السطحين الظهري والبطني ،ولاحظ الشق
 الطولي الذي يقسم الدماغ إلى نصفين.
-،ضع الدماغ على سطحه البطني في حوض التشريح
+5 -5ضع الدماغ على سطحه البطني في حوض التشريح،
 وقم بشد النصفين قليلا كل إلى جانب ولاحظ الجزء
-الذي يربط نصفي الدماغ معا. ما اسمه؟
-اعمل مقطعا طوليا وسطيا في الدماغ، وسجل
+الذي يربط نصفي الدماغ معا .ما اسمه؟
+6 -6اعمل مقطعا طوليا وسطيا في الدماغ ،وسجل
 ملاحظاتك مبينا إجراءات السلامة الواجب مراعاتها.
 يقع الدماغ داخل تجويف الجمجمة ويتكون من
 عدد هائل من الخلايا العصبية ولأهمية الدماغ فقد
 حماه الله من المؤثرات الخارجية بوسائل مختلفة
-مرتبة من الخارج إلى الداخل وهي: الشعر، والجلد،
-والجمجمة، وأغشية السحايا، والسائل المخي.
-) الكتابة بطريقة غريبة5( نشاط
-من طرق الكتابة غير المألوفة قيام الشخص بالكتابة كما في الصور الموضحة، تأمل هذه الصورة، ثم أجب عن
+مرتبة من الخارج إلى الداخل وهي :الشعر ،والجلد،
+والجمجمة ،وأغشية السحايا ،والسائل المخي.
+نشاط ()٥
+الكتابة بطريقة غريبة
+من طرق الكتابة غير المألوفة قيام الشخص بالكتابة كما في الصور الموضحة ،تأمل هذه الصورة ،ثم أجب عن
 الأسئلة الآتية:
-ما سبب الكتابة بهذه الطريقة؟ -
-هل تتوقع وجود أقارب لهذا الشاب يكتبون بالطريقة نفسها؟ ولماذا؟-
-يعد المخ أكبر أجزاء الدماغ، ويتكون من نصفين متماثلين
+ما سبب الكتابة بهذه الطريقة؟ هل تتوقع وجود أقارب لهذا الشاب يكتبون بالطريقة نفسها؟ ولماذا؟يعد المخ أكبر أجزاء الدماغ ،ويتكون من نصفين متماثلين
 يفصل بينهما شق طولي ويتصلان معا بجسر من الألياف
-العصبية يسمى الجسر الجاسئ، ويحتوي الجزء الخارجي من
-المخ على انثناءات عديدة تسمى التلافيف، ومن وظائف
+العصبية يسمى الجسر الجاسئ ،ويحتوي الجزء الخارجي من
+المخ على انثناءات عديدة تسمى التلافيف ،ومن وظائف
 المخ ما يلي:
-استقبال المعلومات الحسية من -أ
-الحواس المختلفة وإدراكها.
-تنظيم حركة العضلات الإ رادية في -ب
-الجسم مثل التحكم بآلية الكتابة،
-فالجزء الأيسر من المخ يتحكم باليد
-اليمنى للكتابة بعكس الجزء الأيمن
-الذي يتحكم باليد اليسرى للكتابة.
-القيام بالعمليات العقلية المختلفة -ج
-مثل تذكر، وفهم، وتفكير، وابتكار.
-فكر:
-لتلافيف المخ أهمية كبيرة للإ نسان.
 تصالب المعلومات
+أ -استقبال المعلومات الحسية من
+الحواس المختلفة وإدراكها.
+ب -تنظيم حركة العضلات الإ رادية في
 مركز تحليل
+الجسم مثل التحكم بآلية الكتابة،
+مركز النطق
 المعلومات الحسية
+مركز الكتابة
+فالجزء الأيسر من المخ يتحكم باليد
+مركز السمع
+اليمنى للكتابة بعكس الجزء الأيمن
 مركز السمع
 (أذن يسرى)
-مركز السمع
 (أذن يمنى)
-مركز الكتابة
-مركز النطق
+الذي يتحكم باليد اليسرى للكتابة.
 مركز تحليل الحيز
-المكاني والزماني
 مركز التفكير الرياضي
+الجسم
+ج -القيام بالعمليات العقلية المختلفة
+المكاني والزماني
 والتفسير المنطقي
+الجاسئ
+مثل تذكر ،وفهم ،وتفكير ،وابتكار.
+مركز الرؤيا
 مركز الرؤيا
 (حقل الرؤيا الأيسر)
-مركز الرؤيا
+فكر:
+لتلافيف المخ أهمية كبيرة للإ نسان.
 (حقل الرؤيا الأيمن)
-الجسم
-الجاسئ
-) دفع الجلة6( نشاط
+دفع الجلة
+نشاط ()٦
 المواد والأدوات:
-جلة، شريط متري (كركر).
+جلة ،شريط متري (كركر).
 خطوات العمل:
-امسك بالجلة وتنفيذ الخطوات كما هي موضحة في الشكل
-المجاور مع الدوران ثلاث مرات، مع تكرار المحاولة.
-.قم بقياس المسافة التي تصل إليها الجلة في كل محاولة
-رصد الرميات غير المقبولة مع تصنيف الأخطاء إلى( وقوع
-على الأرض، فقدان توازن، دوخة).
+1 -1امسك بالجلة وتنفيذ الخطوات كما هي موضحة في الشكل
+المجاور مع الدوران ثلاث مرات ،مع تكرار المحاولة.
+2 -2قم بقياس المسافة التي تصل إليها الجلة في كل محاولة.
+3 -3رصد الرميات غير المقبولة مع تصنيف الأخطاء إلى( وقوع
+على الأرض ،فقدان توازن ،دوخة).
 أجب عن الأسئلة الآتية:
-•
-ما نوع المادة التي تصنع منها الجلة؟
-•
-ما أكثر أنواع الأخطاء تكرارا؟ ولماذا؟
-•
-ما سبب فقدان الشخص لتوازنه أحيانا عند رمي الجلة؟ وأي
+•ما نوع المادة التي تصنع منها الجلة؟
+•ما أكثر أنواع الأخطاء تكرارا؟ ولماذا؟
+•ما سبب فقدان الشخص لتوازنه أحيانا عند رمي الجلة؟ وأي
 أجزاء الدماغ مسؤول عن ذلك؟
-•
-ما إجراءات السلامة الواجب مراعاتها خلال تنفيذ هذا النشاط؟
-للبحث:
-ابحث في مصادر المعلومات المختلفة عن القوانين التي تحكم لعبة رمي الجلة.
-يعد المخيخ ثاني أكبر أجزاء الدماغ، ويقع أسفل المخ، ويتكون من ثلاثة فصوص، وينتشر على سطحه
-الخارجي تلافيف. يعمل المخيخ على معالجة المعلومات الحسية الواردة إليه، وينسق بينها للمحافظة على
-توازن الجسم وإدراك الحركات التي يقوم بها الجسم.
-المخيخ
+•ما إجراءات السلامة الواجب مراعاتها خلال تنفيذ هذا النشاط؟
 دفع الجلة
 طريقة أداء دفع الجلة
 بأسلوب زحف وهبوط أوبرين
-: فكر
-يوصف المخيخ بأنه شجرة الحياة.
-) بيئة جسمي الداخلية متوازنة7( نشاط
-تأمل الصورة المجاورة، وأجب عن الأسئلة الآتية:
-•
-حدد موقع جذع الدماغ بالنسبة للدماغ.
-•
-ما الأجزاء الرئيسة له؟
-•
-ما وسائل الحماية له؟
-•
-ما وظائف جذع الدماغ؟
-•
-ما الآثار المتوقع حدوثها للجسم في حال تلف النخاع
-المستطيل؟
-يتمثل جذع الدماغ في كتلة دماغية تتكون من النخاع المستطيل الذي يتصل مباشرة بالحبل
-الشوكي، والدماغ المتوسط، والقنطرة ومن وظائف جذع الدماغ ما يلي:
-ينقل المعلومات الحسية من أعضاء الحس المختلفة إلى الدماغ، وينقل الأوامر من الدماغ -1
-إلى أعضاء الاستجابة المختلفة ( عضلة، غدة).
-يسيطر على الكثير من الأفعال اللإرادية في الجسم مثل: تحريك العين والرأس، والمضغ، -2
-والبلع، وإفراز اللعاب، والهضم، وحركات التنفس، ونبض القلب، وبالتالي المحافظة على اتزان
-البيئة الداخلية للجسم.
-المخ
 المخيخ
-حبل شوكي
+للبحث:
+ابحث في مصادر المعلومات المختلفة عن القوانين التي تحكم لعبة رمي الجلة.
+يعد المخيخ ثاني أكبر أجزاء الدماغ ،ويقع أسفل المخ ،ويتكون من ثلاثة فصوص ،وينتشر على سطحه
+الخارجي تلافيف .يعمل المخيخ على معالجة المعلومات الحسية الواردة إليه ،وينسق بينها للمحافظة على
+توازن الجسم وإدراك الحركات التي يقوم بها الجسم.
+فكر:
+يوصف المخيخ بأنه شجرة الحياة.
+بيئة جسمي الداخلية متوازنة
+نشاط ()7
+تأمل الصورة المجاورة ،وأجب عن الأسئلة الآتية:
+المخ
+•حدد موقع جذع الدماغ بالنسبة للدماغ.
 المهاد
+•ما الأجزاء الرئيسة له؟
+•ما وسائل الحماية له؟
 الدماغ المتوسط
+•ما وظائف جذع الدماغ؟
+المخيخ
 القنطرة
-النخاع
+•ما الآثار المتوقع حدوثها للجسم في حال تلف النخاع
+حبل
+ش
+وكي النخاع
+المستطيل؟
 المستطيل
+يتمثل جذع الدماغ في كتلة دماغية تتكون من النخاع المستطيل الذي يتصل مباشرة بالحبل
+الشوكي ،والدماغ المتوسط ،والقنطرة ومن وظائف جذع الدماغ ما يلي:
+-1ينقل المعلومات الحسية من أعضاء الحس المختلفة إلى الدماغ ،وينقل الأوامر من الدماغ
+إلى أعضاء الاستجابة المختلفة ( عضلة ،غدة).
+-2يسيطر على الكثير من الأفعال اللإرادية في الجسم مثل :تحريك العين والرأس ،والمضغ،
+والبلع ،وإفراز اللعاب ،والهضم ،وحركات التنفس ،ونبض القلب ،وبالتالي المحافظة على اتزان
+البيئة الداخلية للجسم.
+نشاط ()8
+حذر وقدر
 تغيب علي عن المدرسة نتيجة إصابة عموده الفقري الذي
 أدى إلى شلله إثر عبثه بجسم مشبوه من مخلفات العدوان
-الصهيوني على غزة. فقرر زملاؤه زيارته للاطمئنان على
-صحته. أجب عن الأسئلة الآتية:
-•
-ما الأعضاء المتضررة عند علي؟ ولماذا؟
-•
-ما أهمية الحبل الشوكي بالنسبة للجسم؟
-•
-ما الآثار المتوقع حدوثها للجسم في حال حدوث تلف
+الصهيوني على غزة .فقرر زملاؤه زيارته للاطمئنان على
+صحته .أجب عن الأسئلة الآتية:
+•ما الأعضاء المتضررة عند علي؟ ولماذا؟
+•ما أهمية الحبل الشوكي بالنسبة للجسم؟
+•ما الآثار المتوقع حدوثها للجسم في حال حدوث تلف
 في الحبل الشوكي؟
-•
-ما أثر العدوان الصهيوني على كل من البيئة والصحة؟
-•
-ما احتياطات السلامة الواجب مراعاتها عند مشاهدة
+•ما أثر العدوان الصهيوني على كل من البيئة والصحة؟
+•ما احتياطات السلامة الواجب مراعاتها عند مشاهدة
 جسم مشبوه؟
-•
-ما طرق المحافظة على صحة الحبل الشوكي وسلامته؟
-يتصل الحبل الشوكي بالنخاع المستطيل، ويمتد داخل قناة العمود الفقري، تخرج من الحبل الشوكي
-مجموعة من الأعصاب الشوكية تربطه والدماغ مع جميع أجزاء الجسم. ومن وظائفه ما يلي:
-ينقل المعلومات الحسية من أعضاء الحس إلى الدماغ، وينقل أوامر الدماغ إلى أعضاء الاستجابة.-
-تصدر عنه أحيانا أوامر إلى العضلات الهيكلية كرد فعل سريع للمؤثرات الخارجية دون الرجوع إلى الدماغ-
-.وهو ما يسمى بالفعل المنعكس كما يحدث عند التعرض لوخزة دبوس
-)8( نشاط
-حذر وقدر
+•ما طرق المحافظة على صحة الحبل الشوكي وسلامته؟
 نخاع مستطيل
 حبل شوكي
+يتصل الحبل الشوكي بالنخاع المستطيل ،ويمتد داخل قناة العمود الفقري ،تخرج من الحبل الشوكي
+مجموعة من الأعصاب الشوكية تربطه والدماغ مع جميع أجزاء الجسم .ومن وظائفه ما يلي:
+ينقل المعلومات الحسية من أعضاء الحس إلى الدماغ ،وينقل أوامر الدماغ إلى أعضاء الاستجابة. تصدر عنه أحيانا أوامر إلى العضلات الهيكلية كرد فعل سريع للمؤثرات الخارجية دون الرجوع إلى الدماغوهو ما يسمى بالفعل المنعكس كما يحدث عند التعرض لوخزة دبوس.
+نشاط ()9
 جسمي والخطر
-608 102 نحو5 شهدت الضفة الغربية خلال العام
-إصابة داخل سوق العمل الفلسطيني منها 12 قاتلة
+شهدت الضفة الغربية خلال العام 2015نحو 608
+إصابة داخل سوق العمل الفلسطيني منها 21قاتلة
 معظمها أثناء العمل في قطاع البناء.
 أجب عن الأسئلة الآتية:
-•
-ما السلوكات الخاطئة التي يقوم بها العمال في هذا
+•ما السلوكات الخاطئة التي يقوم بها العمال في هذا
 الشكل؟
-•
-ما أسباب الإ صابات الأكثر شيوعا في قطاع البناء؟
-•
-ما الأضرار المتوقع حدوثها عند السقوط من مكان مرتفع؟
-•
-ما احتياطات السلامة الواجب مراعاتها خلال العمل في قطاع البناء؟
+•ما أسباب الإ صابات الأكثر شيوعا في قطاع البناء؟
+•ما الأضرار المتوقع حدوثها عند السقوط من مكان مرتفع؟
+•ما احتياطات السلامة الواجب مراعاتها خلال العمل في قطاع البناء؟
 يعد الجهاز العصبي من أهم أجهزة جسم الإ نسان؛ فهو الذي ينظم عمل أجهزة وأعضاء الجسم المختلفة،
-وأي ضرر يلحق به سيؤدي إلى حدوث خلل في قدرة الجسم على أداء وظائفه، وقد يؤدي في بعض
-الحالات إلى إعاقة في عمل عضو معين أو حدوث شلل كامل للجسم. ومن طرق المحافظة على صحة
-الجهاز العصبي وسلامته تناول الغذاء الصحي، واتخاذ التدابير التي تقي الجسم من الإ صابات، والحصول
-على قدر كاف من النوم والراحة، والابتعاد عن ملوثات البيئة.
-فكر:'),
+وأي ضرر يلحق به سيؤدي إلى حدوث خلل في قدرة الجسم على أداء وظائفه ،وقد يؤدي في بعض
+الحالات إلى إعاقة في عمل عضو معين أو حدوث شلل كامل للجسم .ومن طرق المحافظة على صحة
+الجهاز العصبي وسلامته تناول الغذاء الصحي ،واتخاذ التدابير التي تقي الجسم من الإ صابات ،والحصول
+على قدر
+كاف من النوم والراحة ،والابتعاد عن ملوثات البيئة.
+فكر:
+يعد التدخين ،وتعاطي المخدرات من مسببات المشاكل الصحية للجهاز العصبي.
+الجهاز العصبي الطرفي:
+يتكون الجهاز العصبي الطرفي من مجموعة من الأعصاب تقوم
+بربط الجهاز العصبي المركزي وكافة أجهزة وأعضاء الجسم
+وهذه الأعصاب على نوعين:
+أعصاب دماغية :وعددها ١٢زوجا تصل الإى الرأس والعنقما عدا زوج العصب العاشر الذي يصل الإى الأحشاء الداخلية
+في الصدر والبطن.
+أعصاب شوكية :وعددها 3١زوجا تتفرع الإى أعضاء الجسمالمختلفة ،يتكون كل عصب من الأياف عصبية على شكل
+حزم محاطة بنسيج ضام ،وهذه الألياف العصبية على نوعين:
+حزمة عصبية
+أ -الأياف عصبية حسية تنقل الإ حساسات من أعضاء الحس
+المختلفة الإى الجهاز العصبي المركزي (الدماغ والحبل
+الشوكي).
+ب -الأياف عصبية حركية :تنقل أوامر الجهاز العصبي المركزي
+الإى أعضاء الستجابة ( عضلة ،أو غدة).'),
 ('الصف السابع','العلوم والحياة','الوحدة السابعة: أجهزة جسم الإنسان','جهاز الغدد الصماء',':تأمل الصورة الآتية، ثم أكمل الجدول المجاور
 يوجد في جسم الإ نسان غدد مختلفة تفرز
 مواد معينة ومهمة للجسم، وتعرف الغدة بأنها
@@ -9302,226 +12694,394 @@ B12 فيتامين- أ
 ) 3( نشاط
 أبني معرفتي
 المواد والأدوات:'),
-('الصف السابع','العلوم والحياة','الوحدة الثامنة: الحرارة وأثرها على الأجسام','الحرارة',':المواد والأدوات
-كأس شاي ساخن، ثلج، حجر، قطعة إسفنج، قطن.
+('الصف السابع','العلوم والحياة','الوحدة الثامنة: الحرارة وأثرها على الأجسام','الحرارة','الحساس في الجلد
+مستودع إ
+نشاط ()8
+المواد والأدوات:
+كأس شاي ساخن ،ثلج ،حجر ،قطعة إسفنج ،قطن.
 خطوات العمل:
-أمسك المواد السابقة كل على حدة، وسجل ملاحظاتك في الجدول الآتي: -1
+وسجل ملاحظاتك في الجدول الآتي:
+-1أمسك المواد السابقة كل على حدة ،
+المادة
 الخاصية
+ك أس شاي ساخن
+الثلج
+حجر
+إسفنج
+قطن
 ناعم
 خشن
 لين
 قاس
 ساخن
 بارد
-كأس شاي ساخن
-الثلج
-حجر
-إسفنج
-قطن
-أجب عن الأسئلة الآتية:-2
-•
-أي المواد قد يشكل الإ مساك بها خطرا؟ ولماذا؟
-•
-ما الذي جعلك تشعر ببرودة الثلج، أو حرارة الشاي؟
-•
-حدد حالة كل منها.
-)8( نشاط
-مستودع الإحساس في الجلد
-:فكر
+-2أجب عن الأسئلة الآتية:
+•أي المواد قد يشكل الإ مساك بها خطرا؟ ولماذا؟
+•ما الذي جعلك تشعر ببرودة الثلج ،أو حرارة الشاي؟
+•حدد حالة كل منها.
+فكر:
 يعد الجلد جهاز إنذار مبكر للجسم.
-المادة
-يتكون الجلد من طبقتين رئيستين هما: البشرة وهي طبقة
-خارجية طلائية تتكون من عدة طبقات، والأدمة وهي طبقة
-داخلية تتكون من نسيج ضام غني بالأوعية الدموية، ونهايات
+يتكون الجلد من طبقتين رئيستين هما :البشرة وهي طبقة
+خارجية طلائية تتكون من عدة طبقات ،والأدمة وهي طبقة
+داخلية تتكون من نسيج ضام غني بالأوعية الدموية ،ونهايات
 عصبية لمستقبلات حسية آلية متنوعة لاستقبال المؤثرات
-المختلفة مثل الحرارة، الألم، الضغط وتحويلها إلى إشارات
+المختلفة مثل الحرارة ،الألم ،الضغط وتحويلها إلى إشارات
 عصبية تنقل بالأعصاب إلى مراكز عصبية في الدماغ الذي
 يعمل على تحليلها وتفسيرها وإدراكها.
-)9( نشاط
+نشاط ()9
 تذوق واحكم
 المواد والأدوات:
-ملح، سكر، عصير ليمون، شطة حارة، قهوة، أطباق زجاجية.
+ملح ،سكر ،عصير ليمون ،شطة حارة ،قهوة ،أطباق زجاجية.
 خطوات العمل:
-ضع كل مادة في طبق على الطاولة ورقمها. -1
-أغمض عينيك، وتذوق كمية صغيرة من كل مادة على حدة بشكل عشوائي. وسجل ملاحظاتك.-2
-كرر الخطوة السابقة مع زملائك، وسجل ملاحظاتك في كل مرة.-3
-: أجب عن الأسئلة الآتية-4
-•
-صنف المواد السابقة حسب مذاق كل منها.
-•
-صنف المواد حسب درجة تقبلها من زملائك.
-•
-أي المواد شعرت بمذاقها أسرع من غيرها؟ ولماذا؟
-•
-اذكر أمثلة أخرى على كل مادة من المواد السابقة تشترك معها في المذاق.
-•
-ينصح بعدم تذوق المواد الكيميائية غير المعروفة. فسر إجابتك.
+-1ضع كل مادة في طبق على الطاولة ورقمها.
+وسجل ملاحظاتك.
+-2أغمض عينيك ،وتذوق كمية صغيرة من كل مادة على حدة بشكل عشوائي .
+-3كرر الخطوة السابقة مع زملائك ،وسجل ملاحظاتك في كل مرة.
+-4أجب عن الأسئلة الآتية:
+•صنف المواد السابقة حسب مذاق كل منها.
+•صنف المواد حسب درجة تقبلها من زملائك.
+•أي المواد شعرت بمذاقها أسرع من غيرها؟ ولماذا؟
+•اذكر أمثلة أخرى على كل مادة من المواد السابقة تشترك معها في المذاق.
+•ينصح بعدم تذوق المواد الكيميائية غير المعروفة .فسر إجابتك.
 يوجد على سطح اللسان خلايا تذوق (براعم) ذات أشكال
-مختلفة، تستقبل المؤثرات الكيميائية الذائبة في اللعاب،
+مختلفة ،تستقبل المؤثرات الكيميائية الذائبة في اللعاب،
 وتكون إشارات عصبية يحملها العصب الذوقي إلى مراكز
 الإ حساس بالتذوق في المخ الذي يقوم بتفسير وتمييز
-المذاق إلى (حلو، مالح، حامض، مر)، وعلى الترتيب من
+المذاق إلى (حلو ،مالح ،حامض ،مر) ،وعلى الترتيب من
 مقدمة اللسان إلى الخلف.
-يستطيع الإ نسان التمييز والتعرف إلى أكثر من 00001 رائحة متعددة، وقدرة المرأة على التمييز بين الروائح
-تفوق قدرة الرجل. ترتبط حاسة الشم بحاسة التذوق ارتباطا وثيقا؛ حيث يعد فقدان القدرة على تذوق
-الطعام، وعدم القدرة على تميز الأطعمة من أول علامات وجود مشاكل في حاسة الشم، كما وترتبط
-بشكل مباشر بالعواطف إيجابا مثل شم رائحة الأزهار صباحا؛ حيث تبث فيه الحيوية والنشاط، وسلبا مثل
+تمتع في حديقة المنزل
+نشاط ()10
+يستطيع الإ نسان التمييز والتعرف إلى أكثر من 10000رائحة متعددة ،وقدرة المرأة على التمييز بين الروائح
+تفوق قدرة الرجل .ترتبط حاسة الشم بحاسة التذوق ارتباطا وثيقا؛ حيث يعد فقدان القدرة على تذوق
+الطعام ،وعدم القدرة على تميز الأطعمة من أول علامات وجود مشاكل في حاسة الشم ،كما وترتبط
+بشكل مباشر بالعواطف إيجابا مثل شم رائحة الأزهار صباحا؛ حيث تبث فيه الحيوية والنشاط ،وسلبا مثل
 شم رائحة الحرائق التي تؤثر على المزاج العام ونفسية الإ نسان.
 أجب عن الأسئلة الآتية:
-•
-ما عضو الاستقبال الشمي في الإ نسان؟ وأين يقع؟
-•
-ينصح بعدم شم رائحة مادة غير معروفة. فسر إجابتك؟
-•
-ما أثر شم الروائح المختلفة على نفسية الفرد؟
-•
-ما طرق المحافظة على صحة الأنف وسلامته؟
+•ما عضو الاستقبال الشمي في الإ نسان؟ وأين يقع؟
+•ينصح بعدم شم رائحة مادة غير معروفة .فسر إجابتك؟
+•ما أثر شم الروائح المختلفة على نفسية الفرد؟
+•ما طرق المحافظة على صحة الأنف وسلامته؟
 يمثل الأنف عضو الاستقبال الشمي حيث يحتوي على المستقبلات
-الشمية الموجودة داخل الوجه، وتحت العينين، تقوم باستقبال
-جزيئات المادة ذات الرائحة المحمولة بالهواء. فعند وصول جزيئات هذه المادة كالعطر مثلا إلى تجويف
-الأنف تذوب في الغشاء المخاطي المبطن لتجويف الأنف، فيتولد إشارة عصبية في الخلايا الشمية ثم تنقله
-عبر العصب الشمي إلى مراكز الشم في المخ، الذي بدوره يميز ويفسر الرائحة ويدركها.
-:فكر
-تقل حاستا التذوق والشم عند الإ صابة بالرشح أو الزكام.-
+الشمية الموجودة داخل الوجه ،وتحت العينين ،تقوم باستقبال
+جزيئات المادة ذات الرائحة المحمولة بالهواء .فعند وصول جزيئات هذه المادة كالعطر مثلا إلى تجويف
+الأنف تذوب في الغشاء المخاطي المبطن لتجويف الأنف ،فيتولد إشارة عصبية في الخلايا الشمية ثم تنقله
+عبر العصب الشمي إلى مراكز الشم في المخ ،الذي بدوره يميز ويفسر الرائحة ويدركها.
+فكر:
+-تقل حاستا التذوق والشم عند الإ صابة بالرشح أو الزكام.
+حزمة عصبية
 مشروع الوحدة
 مستعينا بخامات البيئة المختلفة صمم أحد المشاريع الآتية:
-نموذج عصب شوكي يتضمن مجسما لخلية عصبية مستعينا -1
+-1نموذج عصب شوكي يتضمن مجسما لخلية عصبية مستعينا
 بالشكل المجاور.
-أذنا داخلية للإ نسان. -2
-حزمة عصبية
-)10( نشاط
-تمتع في حديقة المنزل
-: ضع دائرة حول رمز الإ جابة الصحيحة لكل فقرة من الفقرات الآتية- السؤال الأول
-ما اسم الوحدة البنائية للجهاز العصبي؟ -1
-خلية طلائية.- خلية ضامة. د- خلية عصبية. ج- خلية عضلية. ب-أ
-ما اسم الجزء من الدماغ الذي يحتوي على مركز الشم؟ -2
-تحت المهاد.- المخ. د- النخاع المستطيل. ج- المخيخ. ب-أ
-أي أجزاء العين يحتوي على أوعية دموية لتغذية أنسجة العين؟-3
-. القزحية- الشبكية. د- الصلبة. ج- القرنية. ب-أ
-أي الغدد الآتية تفرز هرمون الأدرينالين؟-4
-البنكرياس.- الدرقية. د- الكظرية. ج- النخامية. ب- أ
-أي أجزاء الأذن يقوم بتجميع الموجات الصوتية؟-5
-. القناة السمعية- القوقعة. د- المطرقة. ج- صيوان الأذن. ب-أ
-أصيب خالد بضربة على خده الأيمن، فشعر بحالة من فقدان التوازن، أي أجزاء الأذن يكون -6
-قد تأثر بالضربة؟
-القوقعة والقنوات الهلالية. - الدهليز والقوقعة. ب-أ
-الدهليز والقنوات الهلالية. - القنوات الهلالية والقناة السمعية. د-ج
-في أي جزء من الجسم تقع الخلايا الشمية؟-7
-. داخل الوجه وتحت العينين- داخل الوجه وفوق العينين. ب-أ
-المخ.- في فتحة الأنف. د-ج
-قفز أحمد فجأة عند رؤيته أفعى، فأي أجزاء الجهاز العصبي يعد مسؤولا عن هذه الاستجابة؟-8
-. جذع الدماغ- المخيخ. د- المخ. ج- الحبل الشوكي. ب-أ
-أي الغدد الآتية يختلف عن الغدد الأخرى؟-9
-. اللعابية- الكظرية. د- الدمعية. ج- العرقية. ب-أ
-ما اسم الجزء من العين الذي يسمح بمرور الأشعة الضوئية المارة إلى داخلها؟-01
-القزحية.- الشبكية. د- القرنية. ج- العدسة. ب-أ
+-2أذنا داخلية للإ نسان.
 أسئلة الوحدة
-ضع رقم العبارة من القائمة الأولى داخل القوسين أمام ما يناسبها من القائمة- السؤال الثاني
+السؤال الأول -ضع دائرة حول رمز الإ جابة الصحيحة لكل فقرة من الفقرات الآتية:
+-1ما اسم الوحدة البنائية للجهاز العصبي؟
+د -خلية طلائية.
+ج -خلية ضامة.
+ب -خلية عصبية.
+أ -خلية عضلية.
+-2ما اسم الجزء من الدماغ الذي يحتوي على مركز الشم؟
+د -تحت المهاد.
+ب -النخاع المستطيل .ج -المخ.
+أ -المخيخ.
+-3أي أجزاء العين يحتوي على أوعية دموية لتغذية أنسجة العين؟
+د -القزحية.
+ج -الشبكية.
+ب -الصلبة.
+أ -القرنية.
+-4أي الغدد الآتية تفرز هرمون الأدرينالين؟
+د -البنكرياس.
+ج -الدرقية.
+ب -الكظرية.
+أ -النخامية.
+-5أي أجزاء الأذن يقوم بتجميع الموجات الصوتية؟
+د -القناة السمعية.
+ج -القوقعة.
+ب -المطرقة.
+أ -صيوان الأذن.
+-6أصيب خالد بضربة على خده الأيمن ،فشعر بحالة من فقدان التوازن ،أي أجزاء الأذن يكون
+قد تأثر بالضربة؟
+ب -القوقعة والقنوات الهلالية.
+أ -الدهليز والقوقعة.
+د -الدهليز والقنوات الهلالية.
+ج -القنوات الهلالية والقناة السمعية.
+-7في أي جزء من الجسم تقع الخلايا الشمية؟
+ب -داخل الوجه وتحت العينين.
+أ -داخل الوجه وفوق العينين.
+د -المخ.
+ج -في فتحة الأنف.
+-8قفز أحمد فجأة عند رؤيته أفعى ،فأي أجزاء الجهاز العصبي يعد مسؤولا عن هذه الاستجابة؟
+د -جذع الدماغ.
+ج -المخيخ.
+ب -المخ.
+أ -الحبل الشوكي.
+-9أي الغدد الآتية يختلف عن الغدد الأخرى؟
+د -اللعابية.
+ج -الكظرية.
+ب -الدمعية.
+أ -العرقية.
+-10ما اسم الجزء من العين الذي يسمح بمرور الأشعة الضوئية المارة إلى داخلها؟
+د -القزحية.
+ج -الشبكية.
+ب -القرنية.
+أ -العدسة.
+السؤال الثاني -ضع رقم العبارة من القائمة الأولى داخل القوسين أمام ما يناسبها من القائمة
 الثانية.
 القائمة الأولى
 القائمة الثانية
-يتكون من مجموعات من الخلايا العصبية على شكل -1
+-1يتكون من مجموعات من الخلايا العصبية على شكل
 حزم.
 ( ) العصبون الحركي
-يحافظ على معدل نمو جسم الإ نسان.-2
+-2يحافظ على معدل نمو جسم الإ نسان.
 ( ) العصبون الحسي
-يقوم بالعمليات العقلية من تذكر وتفكير وغيرها.-3
+-3يقوم بالعمليات العقلية من تذكر وتفكير وغيرها.
 ( ) العصب
-ينقل أوامر الجهاز العصبي المركزي إلى أعضاء الاستجابة.-4
+-4ينقل أوامر الجهاز العصبي المركزي إلى أعضاء الاستجابة.
 ( ) البنكرياس
-ينقل المؤثرات من عضو الاستقبالإلى الجهاز العصبي -5
-.المركزي
+-5ينقل المؤثرات من عضو الاستقبال إلى الجهاز العصبي
+المركزي.
 ( ) الثيروكسين
-يفرز هرمون الأنسولين.-6
+-6يفرز هرمون الأنسولين.
 ( ) البؤبؤ
-يقوم بتنظيم كمية الضوء الداخلة إلى العين.-7
+-7يقوم بتنظيم كمية الضوء الداخلة إلى العين.
 ( ) المخ
-ينشط عملية أكسدة الغذاء وإنتاج الطاقة على شكل -8
-.حرارة
-: علل ما يلي- السؤال الثالث
-يلعب جذع الدماغ دورا أساسيا في المحافظة على اتزان البيئة الداخلية للجسم.-1
-وجود عدة أنواع من الخلايا العصبية في جسم الإ نسان.-2
-للغدة النخامية دور أساسي في نمو الطفل.-3
-. قدرة الشخص على القيام بعمل فوق قدرته أحيانا-4
-: تمعن الشكل المجاور، ثم أجب عن الأسئلة الآتية- السؤال الرابع
-إلى أي الأجهزة ينتمي الجزء رقم (4) ؟ -أ
-ما رقم الجزء الذي يحتوي على مراكز السمع-ب
+-8ينشط عملية أكسدة الغذاء وإنتاج الطاقة على شكل
+حرارة.
+السؤال الثالث -علل ما يلي:
+-1يلعب جذع الدماغ دورا أساسيا في المحافظة على اتزان البيئة الداخلية للجسم.
+-2وجود عدة أنواع من الخلايا العصبية في جسم الإ نسان.
+ساسي في نمو الطفل.
+-3للغدة النخامية دور أ
+-4قدرة الشخص على القيام بعمل فوق قدرته أحيانا.
+السؤال الرابع -تمعن الشكل المجاور ،ثم أجب عن الأسئلة الآتية:
+أ -إلى أي الأجهزة ينتمي الجزء رقم ( )4؟
+ب -ما رقم الجزء الذي يحتوي على مراكز السمع
 والتذوق؟
-ما الأرقام التي تمثل الأجزاء الموجود على سطحها -ج
+ج -ما الأرقام التي تمثل الأجزاء الموجود على سطحها
 تلافيف؟
-ما رقم الجزء الممتد في قناة العمود الفقري؟-د
-بالرقم 2؟ 5 ما اسم الجزء الذي يربط الرقم-ه
-تفرز غدة البنكرياس هرمونين يعملان على ثبات تركيز السكر في الدم:- السؤال الخامس
-أ. سم هذين الهرمونين.
-ب. ما اسم الجزء من البنكرياس الذي يفرز هذين الهرمونين؟
-ج. وضح دور كل منهما في تنظيم تركيز السكر في الدم.
-يوضح الرسم البياني المقابل - السؤال السادس
+د -ما رقم الجزء الممتد في قناة العمود الفقري؟
+ه-ما اسم الجزء الذي يربط الرقم 5بالرقم 2؟
+السؤال الخامس -تفرز غدة البنكرياس هرمونين يعملان على ثبات تركيز السكر في الدم:
+أ .سم هذين الهرمونين.
+ب .ما اسم الجزء من البنكرياس الذي يفرز هذين الهرمونين؟
+ج .وضح دور كل منهما في تنظيم تركيز السكر في الدم.
+السؤال السادس -يوضح الرسم البياني المقابل
 نسب استيعاب الطلبة تبعا للحواس المستخدمة في
 الحصة.
-صف الرسم. -أ
-أي الحواس يتم توظيفه بشكل أكبر؟-ب
-ناقش الرسم، وأسقطه على مايحدث داخل الغرفة -ج
+أ -صف الرسم.
+ب -أي الحواس يتم توظيفه بشكل أكبر؟
+ج -ناقش الرسم ،وأسقطه على مايحدث داخل الغرفة
 الصفية.
-ما أثر توظيف جميع هذه الحواس في حصة على مستوى التحصيل للطلبة.-د
-: يمثل الشكل المجاور أذن الإ نسان- السؤال السابع
-. 3، سم الأجزاء المرقمة 1،2-أ
-ما رقم الجزء الذي يحتوي مستقبلات الصوت؟-ب
-ما رقم الجزء الذي ينقل الموجات الصوتية إلى سائل القوقعة؟-ج
-؟6 ما أهمية الجزء رقم-د
-:) في المكان المناسب( أقرأ كل عبارة من العبارات الآتية، ثم أضع إشارة- السؤال الثامن
+د -ما أثر توظيف جميع هذه الحواس في حصة على مستوى التحصيل للطلبة.
+السؤال السابع -يمثل الشكل المجاور أذن الإ نسان:
+أ -سم الأجزاء المرقمة .3،2،1
+ب -ما رقم الجزء الذي يحتوي مستقبلات الصوت؟
+ج -ما رقم الجزء الذي ينقل الموجات الصوتية إلى سائل القوقعة؟
+د -ما أهمية الجزء رقم 6؟
+السؤال الثامن -أقرأ كل عبارة من العبارات الآتية ،ثم أضع إشارة ( ) في المكان المناسب:
 الرقم
 العبارة
-دائما
-أحيانا
-نادرا
 أستطيع التمييز بين أنواع الخلايا العصبية من حيث الشكل.
 أستطيع تحديد مواقع بعض الغدد الصماء في جسم الإ نسان
 بشكل صحيح.
-.يمكنني أن أربط بين أهم الهرمونات ووظيفة كل منها
+يمكنني أن أربط بين أهم الهرمونات ووظيفة كل منها.
 يمكنني توظيف نماذج المستقبلات الحسية لتفسير آلية عمل
 كل منها.
 أقوم ببعض الممارسات الصحية للمحافظة على صحة
 وسلامة الجهاز العصبي.
-8 الوحدة
-الحرارة وأثرها على الأجسام
-تأمل وفكر
+دائما
+أحيانا
+نادرا
+الوحدة ٨
+ت أمل وفكر
+الحرارة و أثرها على الأجسام
 تطورت أدوات استخدام الحرارة وأجهزتها في حياتنا ما بين الماضي والحاضر.
 يتوقع من الطلبة بعد الإ نتهاء من دراسة هذه الوحدة والتفاعل مع أنشطتها أن
 يكونوا قادرين على توظيف المهارات المتعلقة بالحرارة وأثرها في الأجسام في
 سياقات حياتية مختلفة من خلال تحقيق الآتي:
-•
-توضيح طرق انتقال الحرارة في المواد المختلفة عمليا.
-•
-تصنيف بعض المواد إلى مواد جيدة التوصيل ورديئة التوصيل للحرارة عمليا.
-•
-تصميم تطبيقات عملية على الحرارة وأثرها في الأجسام.
+•توضيح طرق انتقال الحرارة في المواد المختلفة عمليا.
+•تصنيف بعض المواد إلى مواد جيدة التوصيل ورديئة التوصيل للحرارة عمليا.
+•تصميم تطبيقات عملية على الحرارة وأثرها في الأجسام.
+الدرس الأول
+نشاط ()1
+الحرارة
+أاحمي ولدي
 فوجئت أم ياسر في أحد أيام الشتاء الباردة بخروج طفلها خليل البالغ من العمر ست سنوات مباشرة من
-المنزل بعد استحمامه، ودون تفكير منها تبعته وأمرته بالعوده الإى الداخل. أجب عن الأسئلة الآتية:
+المنزل بعد استحمامه ،ودون تفكير منها تبعته وأمرته بالعوده الإى الداخل .أجب عن الأسئلة الآتية:
 ما أهمية الستحمام؟
 ما رأيك في الستحمام في أيام الشتاء الباردة؟ ولماذا؟
 هل تؤيد الستحمام بالماء البارد أم الدافئ؟ ولماذا؟
 ما دللة الإ حساس بسخونة الماء أو برودته عند الستحمام به؟
-اذكر بعض الأمراض التي يمكن الإصابة بها عند النتقال المفاجئ بين وسطين مختلفين في درجة الحرارة.
+اذكر بعض الأمراض التي يمكن الإ صابة بها عند النتقال المفاجئ بين وسطين مختلفين في درجة الحرارة.
 ما إجراءات السلامة الواجب مراعاتها عند الستحمام في أيام الشتاء الباردة؟
-الدرس الأول
-الحرارة
-)1( نشاط
-أحمي ولدي
-:فكر
+فكر:
 يقوم بعض الأشخاص بشرب كمية من الماء قبل النتقال من وسط دافئ الإى وسط أقل حرارة
 أو بالعكس.
+نشاط ()2
+الحساس بسخونة الأجسام
+إ
 بعد تنظيف خولة للسمك المجمد الذي ستعده على الغداء
-قامت بغسل يديها وهي مبتسمة قائلة: ما أدفأ ماء الصنبور! بينما
+قامت بغسل يديها وهي مبتسمة قائلة :ما أدفأ ماء الصنبور! بينما
 قامت أختها مروة التي كانت تشعر بالحر الشديد بغسل يديها
-بماء نفس الصنبور وقالت مبتسمة: ما أبرد ماء الصنبور!
+بماء نفس الصنبور وقالت مبتسمة :ما أبرد ماء الصنبور!
 أجب عن الأسئلة الآتية:
 ما سر ابتسامة كل منهما بعد استخدام ماء الصنبور؟
 ما رأيك في رد فعل كل منها؟ ولماذا؟
-)2( نشاط
-الإحساس بسخونة الأجسام
-) 3( نشاط
+نشاط ()3
 أبني معرفتي
-المواد والأدوات:'),
+المواد والأدوات:
+وعاء عدد ،3وماء دافئ ،وماء بارد ،وماء صنبور ،وثلج ،وميزان حرارة.
+خطوات العمل:
+-١ضع كمية من الثلج في الوعاء الأول وضع عليه كمية من الماء
+البارد.
+-٢ضع كمية من ماء الصنبور في الوعاء الثاني.
+-3ضع كمية من الماء الدافىء في الوعاء الثالث.
+-٤ضع يدك اليمنى في وعاء الماء الدافئ ،واليد اليسرى في وعاء
+وسجل ملاحظاتك.
+الماء البارد ،
+-5ضع يديك في الوعاء الذي يحتوي على ماء الصنبور ،وسجل
+ملاحظاتك.
+-6ضع ميزان الحرارة في الأوعية الثلاثة على التوالي ،وسجل
+قراءاتك.
+أجب عن الأسئلة الآتية:
+في البند ٤في أي من الوعاءين شعرت بسخونة أكبر للماء؟ فسر إجابتك.
+هل هناك علاقة بين درجة حرارة الماء في كل من الوعاءين وإحساسنا بسخونة كل منهما؟
+في البند ،5أي يديك ش عرت بسخونة ماء الصنبور؟ وأيهما ش عرت ببرودته؟ ولماذا؟
+ما سبب استخدام ميزان الحرارة؟ وما أهمية ذلك؟
+ما الخطوات الواجب اتباعها عند قياس درجة حرارة سائل ما؟
+نشعر بسخونة الجسم أو برودته عند لمسه اعتمادا على الفرق في درجة الحرارة بينه وبين درجة حرارة اليد؛
+فعند لمس جسم درجة حرارته أعلى من درجة حرارة اليد نشعر بسخونته ،في حين عند لمس جسم درجة
+حرارته أقل من درجة حرارة اليد نشعر ببرودته.
+تعرف درجة الحرارة بأنها صفة للمادة تحدد اتجاه انتقال الطاقة الحرارية بين الأجسام عند تلامسها؛ حيث
+تنتقل هذه الطاقة من الأجسام الساخنة الإى الأجسام الأقل سخونة.
+نشاط ()4
+الطاقة ودرجة الحرارة
+المواد والأدوات:
+كأسان زجاجيتان متماثلتان ،وماء ،ولهب بنسن ،ومنصب ثلاثي،
+وشبكة تسخين ،وميزان حرارة عدد .٢
+خطوات العمل:
+-١ضع ٢٠٠سم 3ماء في كل من الكأسين.
+وسجل قراءته.
+-٢ضع في كل كأس ميزان حرارة ،
+-3ضع الكأسين فوق شبكة التسخين على المنصب الثلاثي.
+وسجل قراءة كل من الميزانين في الجدول أدناه.
+-٤أشعل اللهب ،
+-5ارفع إحدى الكأسين عن اللهب بعد مرور 6٠ثانية ،وضعه فوق
+الطاولة مع مراعاة قواعد السلامة العامة ،وقم بقياس درجة حرارة الماء في كل منهما ،وأكمل الجدول
+الآتي:
+الزمن (بالثانية)
+درجة حرارة الماء في الك أس الأول درجة حرارة الماء في الك أس الثاني
+6 -6أجب عن الأسئلة الآتية:
+فسر إجابتك.
+•قارن بين درجة حرارة الماء في كل من الكأسين عند الأزمان المحددة في الجدول أعلاه .
+•ما شكل طاقة اللهب؟
+•ما إجراءات السلامة الواجب مراعاتها أثناء تنفيذ النشاط؟
+•ما العلاقة بين كمية الحرارة والارتفاع في درجة الحرارة؟ فسر إجابتك.
+عند تعريض جسم لمصدر حراري ف إن الطاقة الحرارية التي يكتسبها تزداد بمرور الزمن ،وتبعا لذلك ترتفع
+درجة حرارته تدريجيا ما دام محافظا على حالته من حيث الصلابة أو السيولة ،فكمية الحرارة التي تكتسبها
+الأجسام أو تفقدها تسبب ارتفاع درجة حرارتها أو انخفاضها ،فكلما كان التغير في درجة حرارة جسم ما
+أكبر كانت كمية الحرارة اللازمة لإ حداث هذا التغير أكبر.
+فكر:
+يتعرض الجلد للاحمرار والالتهابات التي تؤدي إلى الإ صابة بالحروق عند التعرض
+لدرجات حرارة مرتفعة أحيانا.
+نشاط ()5
+الطاقة والكتلة
+المواد والأدوات:
+مكعبا جليد متماثلان ،ماء حجمه لتر بدرجة حرارة °7٠س ،دورقان زجاجيان.
+خطوات العمل:
+-١ضع مكعب جليد في كل دورق.
+-٢اسكب ١٠٠مل من الماء في الدورق الأول ،و 5٠٠مل في الدورق الثاني.
+وسجل ملاحظاتك.
+-3راقب ما يحدث لمكعب الجليد في كل من الدورقين
+أجب عن الأسئلة الآتية:
+فسر إجابتك.
+صف ما يحدث لمكعب الجليد في كل من الدورقين .
+فسر إجابتك.
+في أي الدورقين كان انصهار مكعب الجليد أسرع؟
+ما سبب انصهار مكعب الجليد؟
+لعلك توصلت في هذا النشاط الإى أن الطاقة الحرارية التي يمتلكها جسم ما تعتمد على كتلته عند درجة حرارة معينة،
+فعلى الرغم من تساوي درجة حرارة الماء في الدورقين الإ أن مكعب الجليد قد انصهر بشكل أسرع في الدورق الذي
+يحتوي كمية أكبر من الماء ،مما يدل على أن الطاقة الحرارية التي يمتلكها الماء تناسبت طرديا مع كتلته.
+نشاط ()6
+العلاقة بين كمية الحرارة ونوع المادة
+المواد والأدوات:
+كأسان زجاجيتان متماثلتان ،وماء ،وزيت ،ولهب بنسن ،ومنصب
+ثلاثي ،وشبكة تسخين ،وميزان ،وميزان حرارة عدد .٢
+خطوات العمل:
+-١ضع ١5٠غم ماء في الكأس الأولى ،و ١5٠غم زيت في الكأس الثانية.
+-٢ضع الكأسين فوق شبكة التسخين على المنصب الثلاثي.
+وسجل قراءته.
+-3ضع ميزان حرارة في كل كأس ،
+وسجل قراءة الميزانين.
+-٤أشعل اللهب ،وانتظر مدة دقيقتين ،
+5 -5أجب عن الأسئلة الآتية:
+•قارن بين درجة حرارة الماء والزيت.
+•قارن بين كمية الحرارة التي اكتسبها كل من الماء والزيت.
+فسر إجابتك.
+•هل تعتمد كمية الحرارة التي يكتسبها جسم ما على نوع مادته؟
+تعتمد كمية الحرارة اللازمة لرفع درجة حرارة جسم
+الحرارة النوعية بوحدة جول/كغم .سO
+المادة
+الذهب
+ما على نوع مادته المرتبطة بحرارته النوعية .والحرارة
+النحاس
+النوعية تعرف على أنها كمية الحرارة اللازمة لرفع
+الحديد
+درجة حرارة وحدة الكتل من المادة درجة سلسيوس
+الالومنيوم
+واحدة؛ فعند تزويد جسمين مختلفين بالكمية نفسها
+الفضة
+من الطاقة الحرارية يتفاوت الجسمان في مقدار
+الماء
+ارتفاع درجة حرارة كل منهما .ويمكن التعبير عن
+السيليكون
+زيت الزيتون
+هذه العلاقة رياضيا على النحو الآتي:
+كمية الحرارة المكتسبة أو المفقودة = كتلة
+الجسم × حرارته النوعية × التغير في درجة الحرارة
+ويعبر عنها بالرموز على النحو الآتي :ك ح = ك × ح × ( د − ٢د) ١
+ويعبر عن حاصل ضرب كتلة الجسم في حرارته النوعية بالسعة الحرارية التي تعرف بأنها كمية الطاقة
+الحرارية اللازمة لرفع درجة حرارة الجسم كله درجة سلسيوس واحدة.
+كمية الحرارة المكتسبة أو المفقودة = السعة الحرارية × التغير في درجة الحرارة
+مثال (:)1
+وضع خاتم من الذهب كتلته 20غم ودرجة حرارته 25س ،°في وعاء به ماء له درجة الحرارة نفسها،
+تم تسخين الماء حتى درجة الغليان .ما كمية الحرارة التي اكتسبها الخاتم إذا علمت أن الحرارة النوعية
+للذهب 125جول /كغم .س °؟
+كيلو غرام
+= 0,02كغم
+الحل :كتلة الخاتم = 20غم = 20غم ×
+1000غرام
+د
+= ) 25 – 100( × 125 × 0,02
+= 187,5جول.
+سؤال:
+بالعتماد على معطيات المثال السابق احسب السعة الحرارية لخاتم الذهب.
+مثال ( :)2احسب السعة الحرارية لقطعة خشب كتلتها ١٠٠غم وحرارتها النوعية ١67٢جول /كغم س.°
+الحل :السعة الحرارية = ك × ح
+= ١67٢ × ٠,١
+= ١67,٢جول /س°
+التزان الحراري
+نشاط ()7
+المواد والأدوات:
+كأس زجاجية عدد ( ،)٢وماء ،ولهب بنسن ،وحامل ،وشبكة تسخين ،وميزان حرارة عدد .٢
+خطوات العمل:
+-١ضع في الكأس الأولى ١٠٠غم ماء ،ثم ضعه على اللهب وابدأ بتسخينه لمدة 3دقائق ،ثم قم بقياس
+وسجلها.
+درجة حرارته ،
+-٢ضع 5٠غم من الماء البارد في الكأس الثانية ،وسجل درجة حرارة الماء.
+-3أضف محتويات الكأس الثاني الإى محتويات الكأس الأول ،ثم ضع ميزان الحرارة ،ثمقس درجة حرارة المزيج.
+-٤أجب عن الأسئلة الآتية:
+ما إجراءات السلامة الواجب مراعاتها أثناء تنفيذ النشاط؟
+قارن درجة حرارة المزيج بدرجة حرارة الماء في كل من الكأسين قبل المزج.
+أي ماء الكأسين اكتسب حرارة؟ ولماذا؟
+ما دللة ثبات قراءة ميزان الحرارة؟
+ما العلاقة بين كمية الحرارة المكتسبة وكمية الحرارة المفقودة؟
+عند اتصال جسمين مختلفين في درجة حرارتهما تنتقل الطاقة الحرارية من الجسم الساخن الإى الجسم
+البارد ،الإى أن تتساوي درجة حرارتيهما عندما يكونان في حالة اتزان حراري.
+فكر:
+تستخدم كمادات الماء في حال ارتفاع درجة حرارة الجسم مع مراعاة عدم
+وضعها على جبهة المريض.'),
 ('الصف السابع','العلوم والحياة','الوحدة الثامنة: الحرارة وأثرها على الأجسام','المواد الموصلة والمواد العازلة للحرارة','تعد صناعة السجاد اليدوي من الحرف والصناعات التقليدية العريقة في فلسطين التي نبعت من واقع الحياة
 البدوية والريفية، وارتبطت دوما بمهنة الرعي والزراعة. تتركز هذه الحرفة في منطقة السموع جنوب الخليل،
 2 كم 5 1 مع هجرة أبناء مدينة المجدل الواقعة على بعد948 وفي غزة حيث انتقلت الإيها بعد نكبة عام
@@ -10612,138 +14172,227 @@ O2 .ج
 السؤال السابع: أبين أسباب قيام الدولة الإسلامية ببناء المدن.'),
 ('الصف السابع','الدراسات الاجتماعية','الوحدة الثانية: إنجازات الدولة الإسلامية','نماذج من الإنجازات المعمارية الإسلامية في فلسطين','الدرس
 الثالث
-نماذج من الإنجازات المعمارية
-الإسلامية في فلسطين
-:يتوقع من الطلبة بعد نهاية الدرس أن يكونوا قادرين على
-ذكر أهم الإ نجازات المعمارية للدولة الإ سلامية في فلسطين.
-تعريف مدينة الرملة، من حيث الموقع، والتسمية، ودوافع البناء، وأهم الآثار.
-تبيان مظاهر اهتمام الأمويين والعباسيين بالقدس.
-توضيح الأخطار التي تتعرض لها الآثار الإ سلامية في فلسطين.
-أ): نلاحظ الخريطة، ثم نجيب عن الأسئلة المجاورة لها: -نشاط (1
-نذكر أسماء مدن فلسطينية بنيت في العصر الإ سلامي.
+النجازات المعمارية
+نماذج من إ
+السلامية في فلسطين
+إ
+يتوقع من الطلبة بعد نهاية الدرس أن يكونوا قادرين على:
+1 .1ذكر أهم الإ نجازات المعمارية للدولة الإ سلامية في فلسطين.
+2 .2تعريف مدينة الرملة ،من حيث الموقع ،والتسمية ،ودوافع البناء ،وأهم الآثار.
+3 .3تبيان مظاهر اهتمام الأمويين والعباسيين بالقدس.
+4 .4توضيح الأخطار التي تتعرض لها الآثار الإ سلامية في فلسطين.
+السلامية في فلسطين:
+النجازات المعمارية للدولة إ
+إ
+.١المدن:
+نلاحظ الخريطة ،ثم نجيب عن الأسئلة المجاورة لها:
+نشاط ( -1أ):
+1.1نذكر أسماء مدن فلسطينيةبنيت في العصر الإ سلامي.
 نستنتج كثرة المدن في وسط فلسطين وشمالها وقلتها في
 جنوبها.
-نذكر أسماء مدن جديدة بنيت في فلسطين.
-الإنجازات المعمارية للدولة الإسلامية في فلسطين:
-1. المدن:
 البحر
 المتوسط
+3.3نذكر أسماء مدن جديدةبنيت في فلسطين.
 خريطة فلسطين
-:أنا تعلمت
-وجدت المدن الكنعانية في فلسطين منذ أقدم العصور التاريخية، وعندما فتح المسلمون فلسطين،
-بدأت الدولة الإ سلامية بالاهتمام بترميم المدن القديمة، وصيانتها؛ لذا عمل الخليفة الأموي معاوية بن
-أبي سفيان على ترميم أسوار مدينة القدس، وأعادت الدولة الأموية بناء مدينة عسقلان، وقاموا بتحصينها،
-ووسعوا قيسارية، وعكا، ورمموا منشآتها، واهتموا بحيفا، وأريحا، وأنشأ الوليد بن عبد الملك قرية كفر لام
-بالقرب من حيفا، ويبقى الإ نجاز الأكبر للدولة الأموية في فلسطين في مجال عمارة المدن أنها قامت ببناء
+أنا تعلمت:
+وجدت المدن الكنعانية في فلسطين منذ أقدم العصور التاريخية ،وعندما فتح المسلمونفلسطين،
+بدأت الدولة الإ سلامية بالاهتمام بترميم المدن القديمة ،وصيانتها؛ لذا عمل الخليفة الأموي معاوية بن
+أبي سفيان على ترميم أسوار مدينة القدس ،وأعادت الدولة الأموية بناء مدينة عسقلان ،وقاموا بتحصينها،
+ووسعوا قيسارية ،وعكا ،ورمموا منشآتها ،واهتموا بحيفا ،وأريحا ،وأنشأ الوليد بن عبد الملك قرية كفر لام
+بالقرب من حيفا ،ويبقى الإ نجاز الأكبر للدولة الأموية في فلسطين في مجالعمارة المدن أنها قامت ببناء
 مدينة الرملة التي بناها الخليفة الأموي سليمان بن عبد الملك.
-ب): نلاحظ الصور الأتية، ونستنتج، ثم نجيب عن الأسئلة التي تليها:-نشاط (1
-لماذا بنيت القلاع في العصر الإ سلامي؟
-كيف أثر بناء القلاع والأبراج على تطور التجارة وازدهارها في العصر الإ سلامي؟
-أنا تعلمت:
-القلاع: هي أبنية محصنة، أقيمت من الحجارة القوية على رأس جبل مشرف، أو طريق
-تجارية، أو حتى داخل المدن، وقد اختلفت أسباب بنائها، فمنها ما أقيم للمراقبة، والحراسة،
-وتسهيل السيطرة على المناطق المجاورة، ومنها ما أقيم كقواعد هجومية، ومراكز انطلاق للحملات
-العسكرية، والفتوحات، والبعض الآخر بني لإ قامة الولاة والحكام والجيوش؛ للدفاع عن المدن
-والحدود، وقسم رابع لضبط الخطوط التجارية، وتأمين البريد، وسفر الحجاج والمسافرين.
-2. القلاع والأبراج:
-قلعة القدس الشريف
-قلعة شفا عمرو
+.٢القلاع والأبراج:
+ونستنتج ،ثم نجيب عن الأسئلة التي تليها:
+نلاحظ الصور الأتية،
+نشاط (-١ب):
 قلعة خان يونس
-ومن أهم القلاع في فلسطين قلعة القدس الشريف، وقلعة مراد بالقرب من برك سليمان إلى الجنوب
-الغربي من مدينة بيت لحم، وقلعة شفا عمرو التي بناها ظاهر العمر الزيداني.
-أما فيما يتعلق بالأبراج، فإن معظم القلاع والأسوار التي بنيت حول المدن الفلسطينية، رافقها إنشاء
-الأبراج، فقد اشتملت قلعة القدس على برج بناه الملك المعظم عيسى بالقرب من باب الخليل، وهنالك
-برج واحد على الأقل بني خلف السور الخارجي لمدينة عكا.
-ج): نقرأ النص، ونلاحظ الصورة، ثم نقوم بما يأتي:-نشاط (1
+قلعة شفا عمرو
+قلعة القدس الشريف
+1.1لماذا بنيت القلاع في العصر الإ سلامي؟
+2.2كيف أثر بناء القلاع والأبراج على تطور التجارة وازدهارها في العصر الإ سلامي؟
+أنا تعلمت:
+محصنة ،أقيمت من الحجارة القوية على رأس جبل مشرف ،أو طريق
+القلاع :هي أبنية
+تجارية ،أو حتى داخل المدن ،وقد اختلفت أسباب بنائها ،فمنها ما أقيم للمراقبة ،والحراسة،
+وتسهيل السيطرة على المناطق المجاورة ،ومنها ما أقيم كقواعد هجومية ،ومراكز انطلاق للحملات
+العسكرية ،والفتوحات ،والبعض الآخر بني لإ قامة الولاة والحكام والجيوش؛ للدفاع عن المدن
+الحجاج والمسافرين.
+والحدود ،وقسم رابع لضبط الخطوط التجارية ،وتأمين البريد ،وسفر
+ومن أهم القلاع في فلسطين قلعة القدس الشريف ،وقلعة مراد بالقرب من برك سليمان إلى الجنوب
+الغربي من مدينة بيت لحم ،وقلعة شفا عمرو التي بناها ظاهر العمر الزيداني.
+أما فيما يتعلق بالأبراج ،ف إن معظم القلاع والأسوار التيبنيت حول المدن الفلسطينية ،رافقها إنشاء
+الأبراج ،فقد اشتملت قلعة القدس على برج بناه الملك المعظم عيسى بالقرب من باب الخليل ،وهنالك
+برج واحد على الأقلبني خلف السور الخارجي لمدينة عكا.
+.٣القصور:
+ونلاحظ الص ورة ،ثم نقوم بما ي أتي:
+ص،
+نشاط (-١ج) :نقرأ الن
 لم تقتصر عناية الخلفاء المسلمين على بناء
-المدن فحسب، بل اهتموا ببناء القصور، وقد امتازت
-بدقة الزخارف التي تزين بها الأعمدة، وتيجانها،
-وكانت الأرضيات تزين بالفسيفساء، والسقوف من
+المدن فحسب ،بل اهتموا ببناء القصور ،وقد امتازت
+بدقة الزخارف التي تزين بها الأعمدة ،وتيجانها،
+وكانت الأرضيات تزين بالفسيفساء ،والسقوف من
 الخشب المحفور والمزين بالنقوش البديعة.
-نبين ميزات القصور الإ سلامية.
-نستنتج دور العمارة في الحفاظ على كيان الدولة، واستقلالها.
-أنا تعلمت:
-اهتم خلفاء الدولة الأموية بفلسطين؛ بسبب مكانتها الدينية المقدسة، لذا سارعوا إلى زيارة فلسطين،
-وبناء القصور التي عثر على عدد من بقاياها، منها قصر الصنبرة بالقرب من بحيرة طبرية، وهنالك ثلاثة
-قصور بنيت في عهد الوليد بن عبد الملك في مدينة القدس، وقصر المنية في طبرية الذي بناه الوليد بن
-عبد الملك، وقصر سليمان بن عبد الملك في مدينة الرملة، وقصر هشام بن عبد الملك في مدينة أريحا.
-نشاط تطبيقي: ننظم زيارة إلى قصر هشام في مدينة أريحا، ونعد تقريرا عن أقسام
-القصر، وفنونه المعمارية.
-. القصور:3
 فسيفساء قصر هشام بن عبد الملك في أريحا
-:نشاط (2): نلاحظ الصورة الآتية، ونستنتج، ثم نجيب عن الأسئلة التي تليها
-سنة 3491م- الرملة.. ومنارتها.. وأهلها
-نناقش ما نشاهده في الصورة أعلاه.
-نعين موقع مدينة الرملة على خريطة فلسطين.
-.نشاط تطبيقي: نشاهد فيلما وثائقيا عن مدينة الرملة، ونكتب تقريرا عنه
+1.1نبين ميزات القصور الإ سلامية.
+نستنتج دور العمارة في الحفاظ على كيان الدولة ،واستقلالها.
 أنا تعلمت:
-بنى سليمان بن عبد الملك مدينة الرملة أثناء ولايته على فلسطين في خلافة أخيه الوليد بن عبد الملك،
-وقد اختلفت الروايات في سبب التسمية، ودوافع البناء، لكن الراجح أن الاسم جاء من الرمال التي تحيط
-بالمدينة، وأنها سميت رملة في البداية. أما دوافع البناء، فتعود إلى الاحتكاك اليومي بين الجنود والسكان
-المحليين في اللد؛ لذا فضل سليمان إخراج جنوده من المدينة إلى منطقة الرملة خاصة؛ لأنه كان يميل إلى
-الهدوء، والراحة، بعيدا عن الضجيج اليومي الذي انتشر في مدينة اللد.
-أقيم في مدينة الرملة عدد من المنشآت العمرانية، منها قصر سليمان بن عبد الملك الذي لا تزال بعض
-جدرانه موجودة حتى الآن، وقد حول الإنجليز مكان القصر إلى حديقة تعرف اليوم بحديقة البلدية، وهنالك
-الجامع الأبيض الذي بناه سليمان، ودمره الإفرنج، ثم أعاده صلاح الدين الأيوبي، وجدده الظاهر بيبرس،
-وأضاف إليه السلطان محمد بن قلاوون المئذنة في القرن الرابع عشر الميلادي، ولم يبق منه إلا بقايا جدران.
-احتلت العصابات الصهيونية مدينة الرملة بتاريخ 21/7/8491م، فقامت بتهجير سكانها تحت تهديد
-السلاح، على الرغم من أن اتفاق تسليم المدينة نص على السماح للأهالي البقاء في مدينتهم، إلا أن
-العصابات الصهيونية لم تلتزم بهذا الاتفاق، وما زالت المدينة ترزح تحت نير الاحتلال الصهيوني.
+اهتم خلفاء الدولة الأموية بفلسطين؛ بسبب مكانتها الدينية المقدسة ،لذا سارعوا إلى زيارةفلسطين،
+وبناء القصور التيعثر على عدد من بقاياها ،منها قصر الصنبرة بالقرب من بحيرة طبرية ،وهنالك ثلاثة
+قصور بنيت في عهد الوليد بن عبد الملك في مدينة القدس ،وقصر المنية في طبرية الذي بناه الوليد بن
+عبد الملك ،وقصر سليمان بن عبد الملك في مدينة الرملة ،وقصر هشام بن عبد الملك في مدينة أريحا.
+تقريرا عن أقسام
+نشاط تطبيقي :ننظم زيارة إلى قصر هشام في مدينة أريحا ،ونعد
+القصر ،وفنونه المعمارية.
 مدينة الرملة:
-:أ): نلاحظ الصور الآتية، ونستنتج، ثم نجيب عن السؤالين اللذين يليها-3( نشاط
-نعلل سبب بناء الأسوار للمدن في العصور الماضية.
-نسمي أبوابا أخرى لمدينة القدس.
+ونستنتج ،ثم نجيب عن الأسئلة التي تليها:
+نلاحظ الصورة الآتية،
+نشاط (:)٢
+الرملة ..ومنارتها ..وأهلها -سنة ١٩٤٣م
+الصورة أعلاه.
+ناقش ما نشاهده في
+1.1ن
+2.2نعين موقع مدينة الرملة على خريطة فلسطين.
+نشاط تطبيقي :نشاهد فيلما وثائقيا عن مدينة الرملة ،ونكتب تقريرا عنه.
 أنا تعلمت:
-بنيت الأسوار حول مدينة القدس منذ أقدم العصور، وتعرض سور القدس للهدم والبناء مرات
-عديدة، وكانت آخر مرة تم فيها ترميمه في العصر العثماني، في فترة السلطان سليمان القانوني
-1451م)، والسور مبني بالشيد، والحجر المنحوت، ويبلغ طول السور حوالي -بين الأعوام (6351
-0004 متر، وارتفاعه يتراوح بين 5,21 مترا، و5,31 مترا، ويتخلل السور سبع أبواب، هي: باب
-الخليل، والجديد، والعامود، والساهرة، والأسباط، والمغاربة، والنبي داود.
+بنى سليمان بن عبد الملك مدينة الرملة أثناء ولايته علىفلسطين في خلافة أخيه الوليد بن عبد الملك،
+وقد اختلفت الروايات في سبب التسمية ،ودوافع البناء ،لكن الراجح أن الاسم جاء من الرمال التي تحيط
+بالمدينة ،وأنها سميت رملة في البداية .أما دوافع البناء ،فتعود إلى الاحتكاك اليومي بين الجنود والسكان
+فضل سليمان إخراج جنوده من المدينة إلى منطقة الرملة خاصة؛ لأنه كان يميل إلى
+المحليين في اللد؛ لذا
+الهدوء ،والراحة ،بعيدا عن الضجيج اليومي الذي انتشر في مدينة اللد.
+أقيم في مدينة الرملة عدد من المنشآت العمرانية ،منها قصر سليمان بن عبد الملك الذي لا تزال بعض
+جدرانه موجودة حتى الآن ،وقد حول الإ نجليز مكان القصر إلى حديقة تعرف اليوم بحديقة البلدية ،وهنالك
+الجامع الأبيض الذي بناه سليمان ،ودمره الإ فرنج ،ثم أعاده صلاح الدين الأيوبي ،وجدده الظاهر بيبرس،
+وأضاف إليه السلطان محمد بن قلاوون المئذنة في القرن الرابع عشر الميلادي ،ولم يبق منه إلا بقايا جدران.
+احتلت العصابات الصهيونية مدينة الرملة بتاريخ ١٩٤٨/7/١٢م ،فقامت بتهجير سكانها تحت تهديد
+نص على السماح للأهالي البقاء في مدينتهم ،إلا أن
+السلاح ،على الرغم من أن اتفاق تسليم المدينة
+العصابات الصهيونية لم تلتزم بهذا الاتفاق ،وما زالت المدينة ترزح تحت نير الاحتلال الصهيوني.
 مظاهر اهتمام الأمويين والعباسيين بمدينة القدس:
-باب الجديد
+السؤالين اللذين يليها:
+نلاحظ الصور الآتية،
+نشاط ( -٣أ):
+ونستنتج ،ثم نجيب عن
 باب العامود
+باب الجديد
 باب الخليل
-:ب): نلاحظ الصورتين، ثم نقوم بما يأتي-3( نشاط
-نستنتج الفرق بين المسجد الأقصى والمسجد القبلي.
-نناقش مكانة المسجد الأقصى عند المسلمين.
-.نشاط تطبيقي: نبحث عن عدد أبواب المسجد الأقصى وأسمائها مع صورة لكل منها
+1.1نعلل سبب بناء الأسوار للمدن في العصور الماضية.
+2.2نسمي أبوابا أخرى لمدينة القدس.
 أنا تعلمت:
-لقيت مدينة القدس اهتماما كبيرا من الدولتين الأموية والعباسية، فقد أكثر خلفاء الدولة
-الأموية من زيارتها، فنشطوا الحركة العلمية، وبنوا فيها القصور، واهتموا بترميم أسوارها، وأوجدوا
-فيها دارا لضرب النقود (سك النقود) التي حملت بداية اسم إيلياء، كما عبدوا الطرق من دمشق إلى
-القدس؛ لتسهيل سفر التجار والزوار، ويبقى الإ نجاز الخالد للدولة الأموية أنها قامت ببناء مسجد قبة
-الصخرة في عهد عبد الملك بن مروان، وأشرف على عملية البناء يزيد بن سلام المقدسي، ورجاء
-بن حيوة الكندي البيساني الفلسطينيين، وبعد سنوات من العمل، اكتمل بناء القبة، أما المسجد
-القبلي، فقد بناه الخليلفة الأموي عبد الملك وابنه الخليفة الوليد بن عبد الملك.
-اهتمت الدولة العباسية بمدينة القدس، فقد زارها خلفاء الدولة، أمثال أبي جعفر المنصور الذي أمر
-بترميم المسجد القبلي، كذلك زارها المهدي، والمأمون الذي قام بترميم مسجد قبة الصخرة، وضرب
-النقود في القدس.
+بني
+ت الأسوار حول مدينة القدس منذ أقدم العصور ،وتعرض سور القدس للهدم والبناء مرات
+عديدة ،وكانت آخر مرة تم فيها ترميمه في العصر العثماني ،في فترة السلطان سليمان القانوني
+مبني بالشيد ،والحجر المنحوت ،ويبلغ طول السور حوالي
+بين الأعوام (1541 -1536م) ،والسور
+مترا ،ويتخلل السور سبع أبواب ،هي :باب
+مترا ،و 13,5
+4000متر ،وارتفاعه يتراوح بين 12,5
+الخليل ،والجديد ،والعامود ،والساهرة ،والأسباط ،والمغاربة ،والنبي داود.
+نلاحظ الص ورتين ،ثم نقوم بما ي أتي:
+نشاط (-٣ب):
 المسجد القبلي
 مسجد قبة الصخرة المشرفة
-:نشاط (4): نقرأ النص، ونستنتج، ثم نجيب عن السؤالين اللذين يليه
-تمكنت العصابات الصهيونية سنة 8491م من الاستيلاء على الجزء الأكبر من فلسطين،
-وأكملت سيطرتها عليها سنة 7691م، ودخلت القوات الصهيونية القدس، ومنذ ذلك الوقت، بدأ
-الصهاينة في انتهاج سياسة قائمة على طمس المعالم العربية والإ سلامية في فلسطين، خاصة في
-مدينة القدس، وعلى الرغم من صدور قرار مجلس الأمن الدولي (252) بتاريخ 12/5/8691م
-والذي يعتبر أن كل الإ جراءات الصهيونية في مدينة القدس باطلة، إلا أن الاحتلال الصهيوني
-استمر في سياسته حتى الآن.
-نعطي أمثلة على محاولات الاحتلال الصهيوني طمس المعالم العربية والإسلامية في مدينة القدس.
-نعدد الأماكن الدينية المقدسة المسيحية في مدينة القدس.
-:نبحث، ونكتب
-تقريرا عن أحد الأماكن الدينية المقدسة الإسلامية والمسيحية في مدينة القدس.
+1.1نستنتج الفرق بين المسجد الأقصى والمسجد القبلي.
+ناقش مكانة المسجد الأقصى عند المسلمين.
+2.2ن
+نشاط تطبيقي :نبحث عن عدد أبواب المسجد الأقصى و أسمائها مع صورة لكل منها.
 أنا تعلمت:
-انتهج الاحتلال الصهيوني سياسة طمس المعالم العربية والإ سلامية لفلسطين بشكل عام، وفي القدس
-بشكل خاص، وبدأ الصهاينة في تغيير هوية المدينة العربية الإ سلامية، وتحويلها للطابع الصهيوني، فقد
-صادرت الأرض الفلسطينية، وقامت ببناء المستوطنات عليها، وضيقت على السكان الفلسطينيين؛ لإ رغامهم
-على ترك القدس، وإحلال المستوطنين مكانهم، فهدمت المنازل، وهجرت السكان، وسحبت هوياتهم،
-وفصلت القدس عن محيطها العربي. وضمت المعالم الإ سلامية إلى قائمة التراث الصهيوني، فحولت
-حائط البراق إلى حائط (المبكى)، وهدمت حي المغاربة، وغيرت طابعه العربي الإ سلامي، وأزالت بعض
-الحجارة من سور القدس، واستبدلتها بأخرى عليها رسومات وأشكال صهيونية، وافتتحت الكنس الصهيونية
-في البلدة القديمة من مدينة القدس، وقامت بعدد من الحفريات تحت المسجد الأقصى، وتحاول جاهدة
-في هذه الأيام السيطرة على الحرم القدسي الشريف، من خلال السماح للمستوطنين الصهاينة بالدخول
-إليه يوميا، تمهيدا للسيطرة الكاملة عليه، ومنع أي ارتباط إسلامي بهذا المكان المقدس عند المسلمين.
-الأخطار التي تتعرض لها الآثار الإسلامية في القدس:
-:أختبر نفسي'),
+لقي
+ت مدينة القدس اهتماما كبيرا من الدولتين الأموية والعباسية ،فقد أكثر خلفاء الدولة
+الأموية من زيارتها ،فنشطوا الحركة العلمية ،وبنوا فيها القصور ،واهتموا بترميم أسوارها ،وأوجدوا
+فيها دارا لضرب النقود (س
+ك النقود) التي حملت بداية اسم إيلياء ،كما عبدوا الطرق من دمشق إلى
+القدس؛ لتسهيل سفر التجار والزوار ،ويبقى الإ نجاز الخالد للدولة الأموية أنها قامت ببناء مسجد قبة
+الصخرة في عهد عبد الملك بن مروان ،وأشرف على عملية البناء يزيد بن سلام المقدسي ،ورجاء
+بن حيوة الكندي البيساني الفلسطينيين ،وبعد سنوات من العمل ،اكتمل بناء القبة ،أما المسجد
+القبلي ،فقد بناه الخليلفة الأموي عبد الملك وابنه الخليفة الوليد بن عبد الملك.
+اهتمت الدولة العباسية بمدينة القدس ،فقد زارها خلفاء الدولة ،أمثال أبي جعفر المنصور الذي أمر
+وضرب
+بترميم المسجد القبلي ،كذلك زارها المهدي ،والمأمون الذي قام بترميم مسجد قبة الصخرة ،
+النقود في القدس.
+السلامية في القدس:
+الأخطار التي تتعرض لها الآثار إ
+السؤالين اللذين يليه:
+ص،
+ونستنتج ،ثم نجيب عن
+نشاط ( :)٤نقرأ الن
+الصهيونية سنة 1948م من الاستيلاء على الجزء الأكبر منفلسطين،
+تمكنت العصابات
+الصهيونية القدس ،ومنذ ذلك الوقت ،بدأ
+وأكملت سيطرتها عليها سنة 1967م ،ودخلت القوات
+الصهاينة في انتهاج سياسة قائمة على طمس المعالم العربية والإ سلامية فيفلسطين ،خاصة في
+مدينة القدس ،وعلى الرغم من صدور قرار مجلس الأمن الدولي ( )252بتاريخ 1968/5/21م
+الصهيوني
+الصهيونية في مدينة القدس باطلة ،إلا أن الاحتلال
+يعتبر أن كل الإ جراءات
+والذي
+استمر في سياسته حتى الآن.
+الصهيوني طمس المعالم العربية والإ سلامية في مدينة القدس.
+1 .1نعطي أمثلة على محاولات الاحتلال
+2.2نعدد الأماكن الدينية المقدسة المسيحية في مدينة القدس.
+نبحث ،ونكتب:
+السلامية والمسيحية في مدينة القدس.
+تقريرا عن أحد الأماكن الدينية المقدسة إ
+أنا تعلمت:
+الصهيوني سياسة طمس المعالم العربية والإ سلامية لفلسطين بشكل عام ،وفي القدس
+انتهج الاحتلال
+الصهيوني ،فقد
+بشكل
+الصهاينة في تغييرهوية المدينة العربية الإ سلامية ،وتحويلها للطابع
+خاص ،وبدأ
+صادرت الأرض الفلسطينية ،وقامت ببناء المستوطنات عليها ،وضيقت على السكان الفلسطينيين؛ لإ رغامهم
+وسحبتهوياتهم،
+على ترك القدس ،وإحلال المستوطنين مكانهم ،فهدمت المنازل ،وهجرت السكان،
+فحولت
+محيطها
+وفصلت القدس عن
+العربي .وضمت المعالم الإ سلامية إلى قائمة التراث
+الصهيوني ،
+حي المغاربة ،وغيرت طابعه العربي الإ سلامي ،وأزالت بعض
+حائط البراق إلى حائط (المبكى) ،وهدمت
+الصهيونية
+س
+الحجارة من سور القدس ،واستبدلتها بأخرى عليها رسومات وأشكال صهيونية ،وافتتحت الكن
+في البلدة القديمة من مدينة القدس ،وقامت بعدد من الحفريات تحت المسجد الأقصى ،وتحاول جاهدة
+الصهاينة بالدخول
+في هذه الأيام السيطرة على الحرم القدسي الشريف ،من خلال السماح للمستوطنين
+سلامي بهذا المكان المقدس عند المسلمين.
+إليه يوميا ،تمهيدا للسيطرة الكاملة عليه ،ومنع أي ارتباط إ
+أختبر نفسي:
+ضع إشارة ( ) أمام العبارة الص حيحة ،و إشارة ( ) أمام العبارة غير الص حيحة
+السؤال الأول :أ
+فيما ي أتي:
+1 -1يبلغ طول سور القدس حوالي 4000متر.
+2 -2بنيت قبة الصخرة أيام الدولة العباسية.
+3 -3صدر قرار مجلس الأمن الدولي 252عام 1968م.
+الصهيوني اسم حائط البراق إلى حائط (المبكى)( .
+4 -4حول الاحتلال
+الجابة الص حيحة فيما ي أتي:
+السؤال الثاني :أختار رمز إ
+1 -1ماذايحدفلسطين من الجهة الشرقية؟
+د -الأردن.
+ج -مصر.
+ب -اليمن.
+أ -العراق.
+2 -2من السلطان العثماني الذي رمم سور القدس الحالي؟
+د -عبد الحميد الأول.
+أ -سليمان القانوني .ب -سليم الأول .ج -مراد الرابع.
+3في أي عصربنيت مدينة الرملة؟د -العثماني.
+ج -المملوكي.
+ب -الأموي.
+أ -العباسي.
+4 -4أي المواقع الآتية يقع بالقرب منها قصر الصنبرة؟
+ج -بحيرة طبرية .د -بحيرة ناصر.
+أ -بحيرة الحولة .ب -البحر الميت.
+السؤال الثالث :أعلل ما ي أتي:
+أ -اهتمام الدولة الأموية بفلسطين.
+ب -قدسية أرضفلسطين عند المسلمين.
+السؤال الرابع :أعدد أبواب مدينة القدس.
+السؤال الخامس :أسمي مدنا فلسطينية تقع في السهل الساحلي الفلسطيني.
+السلامية
+الجراءات الص هيونية الهادفة إلى طمس المعالم العربية إ
+السؤال السادس :أبين بعض إ
+في مدينة القدس.'),
 ('الصف السابع','الدراسات الاجتماعية','الوحدة الثانية: إنجازات الدولة الإسلامية','الإنجازات العلمية في الدولة الإسلامية','الدرس
 الرابع
 الإنجازات العلمية في الدولة
@@ -11352,469 +15001,682 @@ O2 .ج
 اختبر نفسي
 :نبحث، ونعد تقريرا
 .نشأة الدولة الفاطمية، وإنجازاتها'),
-('الصف السابع','الدراسات الاجتماعية','الوحدة الرابعة: تراجع الدولة الإسلامية','العوامل الخارجية لضعف الدولة الإسلامية في الفترة العباسية',':يتوقع من الطلبة في نهاية الدرس أن يكونوا قادرين على
-معرفة مفهوم الفرنجة، وأسباب غزوهم للمشرق الإ سلامي.
-بيان عدد الحملات الفرنجية، وسياسة الفرنجة تجاه سكان البلاد التي احتلوها.
-معرفة مفهوم المغول (التتار)، وأسباب غزوهم للمشرق الإ سلامي.
-استنتاج دور المغول في الحضارة الإ سلامية.
-توضيح دور المماليك في الدفاع عن الدولة الإ سلامية.
-الفرنجة وأسباب غزوهم للمشرق الإسلامي:
-الحركة الفرنجية (الصليبية) هي حركة ظهرت في الغرب الأوروبي خلال فترة العصور الوسطى،
-واتخذت شكل هجوم حربي على بلاد المسلمين، وبخاصة في بلاد الشام ومصر، بقصد احتلالها
-وامتلاكها، وقد ساعد في ظهورها الأوضاع الجتماعية، القتصادية، والدينية التي سادت أوروبا
-في القرن الحادي عشر الميلادي.
-نبين مفهوم الحركة الفرنجية.
-نذكر أسباب الحملات الفرنجية.
-:): نقرأ النص، ونستنتج، ثم نجيب عن الأسئلة التي تليه1( نشاط
-العوامل الخارجية لضعف الدولة
-الإسلامية
-الدرس
+('الصف السابع','الدراسات الاجتماعية','الوحدة الرابعة: تراجع الدولة الإسلامية','العوامل الخارجية لضعف الدولة الإسلامية في الفترة العباسية','الدرس
 الثاني
-: أنا تعلمت
-الفرنجة اسم أطلقه المؤرخون المسلمون على الأوروبيين القادمين من أوروبا، وبالأخص من فرنسا، أما الحروب
-الفرنجية فقد أطلقت على الحملات العسكرية التي شنتها أوروبا على المشرق الإسلامي في العصور الوسطى.
+العوامل الخارجية لضعف الدولة
+الاسلامية
+إ
+يتوقع من الطلبة في نهاية الدرس أان يكونوا قادرين على:
+.١معرفة مفهوم الفرنجة ،وأسباب غزوهم للمشرق الإ
+سلامي.
+.٢بيان عدد الحملات الفرنجية ،وسياسة الفرنجة تجاه سكان البلاد التي احتلوها.
+.٣معرفة مفهوم المغول (التتار) ،وأسباب غزوهم للمشرق الإ
+سلامي.
+.٤استنتاج دور المغول في الحضارة الإ سلامية.
+.٥توضيح دور المماليك في الدفاع عن الدولة الإ سلامية.
+سلامي:
+الا
+الفرنجة و أاسباب غزوهم للمشرق إ
+ص ،ونستنتج ،ثم نجيب عن الأسئلة التي تليه:
+نشاط ( :)1نقر أا الن
+(الصليبية) هي حركة ظهرت في الغرب الأوروبي خلال فترة العصور الوسطى،
+الحركة الفرنجية
+وبخاصة في بلاد الشام ومصر ،بقصد احتلالها
+واتخذت شكل هجوم حربي على بلاد المسلمين،
+وامتلاكها ،وقد ساعد في ظهورها الأوضاع الجتماعية ،القتصادية ،والدينية التي سادت أوروبا
+في القرن الحادي عشر الميلادي.
+.١نبين مفهوم الحركة الفرنجية.
+.٢نذكر أسباب الحملات الفرنجية.
+أانا تعلمت:
+الفرنجة اسم أطلقه المؤرخون المسلمون على الأوروبيين القادمين من أوروبا ،وبالأخص من فرنسا ،أاما الحروب
+الفرنجية فقد أطلقت على الحملات العسكرية التي شنتها أوروبا على المشرق الإ
+سلامي في العصور الوسطى.
 أدى الوضع القتصادي السيىء في أوروبا ورغبة التجار الأوروبيين في السيطرة على تجارة الشرق،
-والصراع الطبقي القائم في الغرب بين الأمراء الإقطاعيين والفلاحين، ورغبة هؤلء الأمراء في تأسيس
-ممالك وإمارات لهم في الشرق، وتوجه رجال الدين المسيحي في أوروبا لتوحيد الكنيستين الغربية
-والشرقية في كنيسة واحدة تحت قيادة الكنيسة الغربية، كل ذلك أدى الإى قيام أوروبا بإرسال
-الحملات العسكرية باتجاه المشرق الإسلامي، ونجحت في احتلال بعض المناطق في بلاد الشام.
-أثر تجارة الشرق على الحملات الفرنجية.
+والصراع الطبقي القائم في الغرب بين الأمراء الإ قطاعيين والفلاحين ،ورغبة هؤلء الأمراء في تأسيس
+ممالك وإمارات لهم في الشرق ،وتوجه رجال الدين المسيحي في أوروبا لتوحيد الكنيستين الغربية
+والشرقية في كنيسة واحدة تحت قيادة الكنيسة الغربية ،كل ذلك أدى إالى قيام أاوروبا ب إارسال
+لامي ،ونجحت في احتلال بعض المناطق في بلاد الشام.
+الحملات العسكرية باتجاه المشرق إ
+الاس
+نفكر ،ونناقش:
+أاثر تجارة الشرق على الحملات الفرنجية.
 الحملات الفرنجية وسياسة الفرنجة تجاه سكان البلاد التي احتلوها:
-:نفكر، ونناقش
-:): نلاحظ الخريطة، ونقرأ الجدول، ثم نجيب عن الأسئلة التي تليهما2( نشاط
-خريطة (3): الحملات الفرنجية على العالم الإ سلامي
+نشاط ( :)2نلاحظ الخريطة ،ونقر أا الجدول ،ثم نجيب عن الأسئلة التي تليهما:
 ش
-الحملة
-السنة
+خريطة ( :)٣الحملات الفرنجية على العالم الإ
+سلامي
 المنطقة التي قدمت منها
 المنطقة المستهدفة
-الأولى
-6901م
 فرنسا
+فرنسا ،ألمانيا
 بلاد الشام (القدس)
-الثانية
-7411م
-فرنسا، ألمانيا
 بلاد الشام (دمشق)
-الثالثة
-1911م
-بريطانيا، فرنسا، ألمانيا
 بلاد الشام (عكا والقدس)
-الرابعة
-2021م
-فرنسا
 القسطنطينية
-الخامسة
-9121م
+الحملة
+الأولى
+السنة
+109٦م
+الثانية
+١١٤٧م
+١١٩١م
+بريطانيا ،فرنسا ،ألمانيا
+الرابعة
+١٢٠٢م
 فرنسا
-مصر (القاهرة)
+الخامسة
+١٢١٩م
 السادسة
-9221م
+1229م
+فرنسا
 ألمانيا
 بلاد الشام (القدس)
 السابعة
-8421م
+1248م
 فرنسا
 مصر وبلاد الشام
 الثامنة
-0721م
+1270م
 فرنسا
 تونس
-نسمي الحملات الفرنجية التي توجهت إلى بلاد الشام.
-نبين الدول الأوروبية التي شاركت في إرسال الحملات الفرنجية.
+الثالثة
+جدول ( :)١الحملات الفرنجية على العالم الإ
+سلامي
+مصر (القاهرة)
+توجهت إلى بلاد الشام.
+1.1نسمي الحملات الفرنجية التي
+2.2نبين الدول الأوروبية التي شاركت في إرسال الحملات الفرنجية.
 أنا تعلمت:
-،بلغ عدد الحملات الفرنجية ثماني حملات
+بلغ عدد الحملات الفرنجية ثماني حملات،
 منها ما اتجه إلى بلاد الشام كالحملة الفرنجية الأولى،
-التي نجحت في احتلال القدس، وإقامة مملكة بيت
-المقدس، والثانية جاءت إلى بلاد الشام على أثر استعادة
-عماد الدين زنكي لإ مارة الرها، والثالثة إلى فلسطين بعد
-معركة حطين، وتحرير صلاح الدين الأيوبي لمدينة القدس.
+التي نجحت في احتلال القدس ،وإقامة مملكة بيت
+المقدس ،والثانية جاءت إلى بلاد الشام على أثر استعادة
+عماد الدين زنكي لإ مارة الرها ،والثالثة إلى فلسطين بعد
+معركة حطين ،وتحرير صلاح الدين الأيوبي لمدينة القدس.
 انتهج الفرنجة سياسة عدائية تجاه سكان البلاد
-الأصليين فعندما دخلوا مدينة القدس، ارتكبوا المجازر ضد
-سكانها، وأرغموا سكان القرى على ترك قراهم إلى مناطق
-أخرى في فلسطين وخارجها، وأجبروا من بقي من سكان
-البلاد في العمل لديهم، بعد أن صادروا أراضيهم، ومنعوا
-المسلمين من السكن في مدينة القدس، وحتى عدم دخولها إلا بموجب إذن يسمح لهم بذلك.
-خريطة (4): الإ مارات الفرنجية في بلاد الشام
-جدول (1): الحملات الفرنجية على العالم الإ سلامي
-:المغول وأسباب غزوهم للمشرق الإسلامي
-:): نقرأ النص، ونلاحظ الخريطة، ثم نجيب عن الأسئلة التي تليهما3( نشاط
-. 1. نحدد على الخريطة المنطقة التي نشأ فيها المغول
-2. نبين امتداد دولة المغول بعد توحيدها.
-:نبحث، ونعد تقريرا
-.النتائج القتصادية والحضارية المترتبة عن الحملات الفرنجية على المشرق العربي
-نشأت قبائل المغول (التتار) في الهضبة المعروفة باسم هضبة منغوليا، الممتدة في أواسط
-اآسيا جنوبي سهول سيبيريا وشمالي هضبة التبت وغرب منشوريا وشرق تركستان، وقد استطاع
+الأصليين فعندما دخلوا مدينة القدس ،ارتكبوا المجازر ضد
+سكانها ،وأرغموا سكان القرى على ترك قراهم إلى مناطق
+أخرى في فلسطين وخارجها ،وأجبروا من بقي من سكان
+خريطة ( :)٤الإ مارات الفرنجية في بلاد الشام
+البلاد في العمل لديهم ،بعد أن صادروا أراضيهم ،ومنعوا
+المسلمين من السكن في مدينة القدس ،وحتى عدم دخولها إلا بموجب إذن يسمح لهم بذلك.
+نبحث ،ونعد تقريرا:
+النتائج القتصادية والحضارية المترتبة عن الحملات الفرنجية على المشرق العربي.
+سلامي:
+الا
+المغول و أاسباب غزوهم للمشرق إ
+ص ،ونلاحظ الخريطة ،ثم نجيب عن الأسئلة التي تليهما:
+نشاط ( :)3نقر أا الن
+نشأت قبائل المغول (التتار) في الهضبة المعروفة باسم هضبة منغوليا ،الممتدة في أواسط
+اآسيا جنوبي سهول سيبيريا وشمالي هضبة التبت وغرب منشوريا وشرق تركستان ،وقد استطاع
 جنكيزخان توحيد هذه القبائل تحت قيادته؛ ليبني إمبراطورية كبيرة امتدت من حوض نهر
-الدانوب غربا الإى اليابان شرقا، ومن الحدود الروسية شمال حتى كمبوديا جنوبا.
-خريطة (5): امتداد الدولة المغولية
+الدانوب غربا الإى اليابان شرقا ،ومن الحدود الروسية شمال حتى كمبوديا جنوبا.
 امتداد الدولة المغولية
-أنا تعلمت:
-المغول (التتار): مجموعة من القبائل الرحل كانت تسكن في هضبة منغوليا في اآسيا الواقعة بين
-روسيا والصين، أما التتار فهي كلمة جاءت من اللغة الصينية، ومعناها: البرابرة المتوحشين الهمجيين.
-تعددت الروايات التاريخية حول أسباب الغزو المغولي للدولة الإسلامية، فتشير بعضها
-الإى أن الهجوم المغولي على الدولة الإ سلامية لم يكن الإ من أجل التوسع والسيطرة، ونهب خيرات
-البلاد ومقدراتها، وإخضاع مناطق الدولة الإ سلامية، ومما يدلل على ذلك أن المغول كانوا قد اجتاحوا
-الصين قبل الدولة الإ سلامية (216ه/5121م)، كما أن الهجوم على بغداد عام (656ه/ 8521م)، لم
-يكن الأول، فقد سبق للمغول أن حاولوا السيطرة عليها أكثر من مرة، وبخاصة عام (536ه /8321م)
-لكنهم هزموا ولم يصلوا الإيها، ثم إن الهجوم على الدولة الإ سلامية رافقه هجوم اآخر باتجاه أوروبا؛ ما
-يثبت الرغبة التوسعية.
-قامت سياسة المغول ومنذ البداية على القتل والتدمير والتخريب، ونشر الذعر والرعب في نفوس
-سكان البلاد التي احتلوها لتسهيل عملية سيطرتهم عليها، وارتكبوا المجازر في المدن الإ سلامية التي
-احتلوها وهدموا دور العبادة وأحرقوها، وعندما احتلوا بغداد عاصمة الخلافة الإ سلامية قتلوا الخليفة
-العباسي المستعصم بالله، وأحرقوا المكتبات وخربوا المدارس، والمعاهد، ودمروا الآثار الإ سلامية، وبعد
-سيطرتهم على بغداد بدؤوا بالستعداد لحتلال بلاد الشام وبقية المشرق الإ سلامي.
-ممارسات الاحتلال الصهيوني في طمس الثقافة الوطنية في المناطق المحتلة.
-:نفكر، ونناقش
-:إسلام المغول ودورهم في الحضارة الإسلامية
-تحول قسم كبير من المغول إلى الإ سلام، فقد كانت
-القبيلة الذهبية أول من اعتنق الإ سلام من المغول، وتبعتها كثير
-من القبائل الأخرى، التي لعبت دورا مهما في الدفاع عن
-العالم الإ سلامي، وأقامت عددا من المعالم الدينية والحضارية
+خريطة ( :)٥امتداد الدولة المغولية
+.١نحدد على الخريطة المنطقة التي نشأ فيها المغول.
+.٢نبين امتداد دولة المغول بعد توحيدها.
+أانا تعلمت:
+المغول (التتار) :مجموعة من القبائلالرحل كانت تسكن في هضبة منغوليا في اآسيا الواقعة بين
+روسيا والصين ،أما التتار فهي كلمة جاءت من اللغة الصينية ،ومعناها :البرابرة المتوحشين الهمجيين.
+الاسلامية ،فتشير بعضها
+ي للدولة إ
+تعددت الروايات التاريخية حول أاسباب الغزو المغول
+التوسع والسيطرة ،ونهب خيرات
+الإى أن الهجوم المغولي على الدولة الإ سلامية لم يكن الإ من أجل
+البلاد ومقدراتها ،وإخضاع مناطق الدولة الإ سلامية ،ومما يدلل على ذلك أن المغول كانوا قد اجتاحوا
+الصين قبل الدولة الإ سلامية (٦١٢ه١٢١٥/م) ،كما أن الهجوم على بغداد عام (٦٥٦ه١٢٥٨ /م) ،لم
+وبخاصة عام (٦٣٥ه١٢٣٨/م)
+يكن ال أول ،فقد سبق للمغول أن حاولوا السيطرة عليها أكثر من مرة،
+لكنهم هزموا ولم يصلوا الإيها ،ثم إن الهجوم على الدولة الإ سلامية رافقه هجوم اآخر باتجاه أوروبا؛ ما
+التوسعية.
+يثبت الرغبة
+قامت سياسة المغول ومنذ البداية على القتل والتدمير والتخريب ،ونشر الذعر والرعب في نفوس
+سكان البلاد التي احتلوها لتسهيل عملية سيطرتهم عليها ،وارتكبوا المجازر في المدن الإ سلامية التي
+احتلوها وهدموا دور العبادة وأحرقوها ،وعندما احتلوا بغداد عاصمة الخلافة الإ سلامية قتلوا الخليفة
+العباسي المستعصم بالله ،وأحرقوا المكتبات وخربوا المدارس ،والمعاهد ،ودمروا الآثار الإ سلامية ،وبعد
+لامي.
+سيطرتهم على بغداد بدؤوا بالستعداد لحتلال بلاد الشام وبقية المشرق الإ س
+نفكر ،ونناقش:
+الصهيوني في طمس الثقافة الوطنية في المناطق المحتلة.
+ممارسات الاحتلال
+السلامية:
+إسلام المغول ودورهم في الحضارة إ
+ص ،نلاحظ الصورة ،ونستنتج ،ثم نجيب عن الأسئلة التي تليهما:
+نشاط ( :)٤نقر أ الن
+تحول قسم كبير من المغول إلى الإ سلام ،فقد كانت
+القبيلة الذهبية أول من اعتنق الإ سلام من المغول ،وتبعتها كثير
+من القبائل الأخرى ،التي لعبت دورا مهما في الدفاع عن
+لامي ،وأقامت عددا من المعالم الدينية والحضارية
+العالم الإ س
 الإ سلامية كتاج محل في الهند.
-نصف ما نشاهده في الصورة.
-نسمي أول قبيلة مغولية اعتنقت الإ سلام.
-نستخلص دور المغول في الحضارة الإ سلامية بعد اعتناقهم الإ سلام.
+1.1نصف ما نشاهده في الصورة.
+2.2نسمي أول قبيلة مغولية اعتنقت الإ سلام.
+3.3نستخلص دور المغول في الحضارة الإ سلامية بعد اعتناقهم الإ سلام.
+تاج محل (الهند)
 أنا تعلمت:
-كان بركة خان أول حاكم مغولي يعتنق الديانة الإ سلامية، وقد عمل على نشر الإ سلام
-بين المغول، وأقام في بلاده عددا من المدارس لتعليم القرآن الكريم، وأعلن نفسه حاميا للمسلمين
-لاضطهاد هولاكو الذي دمر كثيرا من مناطق الشرق الإ سلامي، كالعراق، وبلاد الشام، وحاول التعاون
-مع الظاهر بيبرس ضد مغول بلاد فارس، الذين لم يكونوا قد أسلموا بعد.
-أما السلطان محمود أوزبك الذي كان يحكم مناطق واسعة من روسيا، فقد عمل على بناء
-المساجد والمنشآت المعمارية الأخرى، واجتهد في جهاد أعداء الإ سلام.
-:نشاط (4): نقرأ النص، نلاحظ الصورة، ونستنتج، ثم نجيب عن الأسئلة التي تليهما
-)تاج محل (الهند
-:دور المماليك في الدفاع عن الدولة الإسلامية
-:نشاط (5): نقرأ النص، ثم نجيب عن الأسئلة التي تليه
-المماليك مفردها مملوك، وهم فئة من الرقيق الأبيض كان يشتريهم الحكام من أسواق النخاسة
-(العبيد)، وكانوا من العناصر التي اعتمد عليها حكام الشرق الإ سلامي، ولا سيما في مصر والشام
-في منافساتهم وصراعاتهم الداخلية، فقد أكثر السلاطين الأيوبيين من شرائهم من تجار الرقيق
-الذين حصلوا عليهم كأسرى من الحروب وهم في سن صغيرة، ثم يعلمونهم اللغة العربية والدين
-الإ سلامي ويدربونهم على الحياة العسكرية؛ ما يضمن الولاء الشخصي لسيدهم؛ ولهذا برزت
-أهميتهم العسكرية والسياسية في إدارة الأمور في مصر والشام، حتى استطاعوا الوصول إلى الحكم
-بعد وفاة الملك الصالح نجم الدين أيوب 746ه/9421م.
-1. نوضح المقصود بالمماليك.
-2. نستنتج العوامل التي ساعدت المماليك في الوصول إلى الحكم.
+كان بركة خان أول حاكم مغولي يعتنق الديانة الإ سلامية ،وقد عمل على نشر الإ سلام
+بين المغول ،وأقام في بلاده عددا من المدارس لتعليم القرآن الكريم ،وأعلن نفسه حاميا للمسلمين
+لامي ،كالعراق ،وبلاد الشام ،وحاول التعاون
+لاضطهاد هولاكو الذي دمر كثيرا من مناطق الشرق الإ س
+مع الظاهر بيبرس ضد مغول بلاد فارس ،الذين لم يكونوا قد أسلموا بعد.
+أما السلطان محمود أوزبك الذي كان يحكم مناطق واسعة من روسيا ،فقد عمل على بناء
+المساجد والمنشآت المعمارية الأخرى ،واجتهد في جهاد أعداء الإ سلام.
+السلامية:
+دور المماليك في الدفاع عن الدولة إ
+ص ،ثم نجيب عن الأسئلة التي تليه:
+نشاط ( :)٥نقر أ الن
+المماليك مفردها مملوك ،وهم فئة من الرقيق الأبيض كان يشتريهم الحكام من أسواق النخاسة
+لامي ،ولا سيما في مصر والشام
+(العبيد) ،وكانوا من العناصر التي اعتمد عليها حكام الشرق الإ س
+في منافساتهم وصراعاتهم الداخلية ،فقد أكثر السلاطين الأيوبيين من شرائهم من تجار الرقيق
+الذين حصلوا عليهم كأسرى من الحروب وهم في سن صغيرة ،ثم يعلمونهم اللغة العربية والدين
+لامي ويدربونهم على الحياة العسكرية؛ ما يضمن الولاء الشخصي لسيدهم؛ ولهذا برزت
+الإ س
+أهميتهم العسكرية والسياسية في إدارة الأمور في مصر والشام ،حتى استطاعوا الوصول إلى الحكم
+بعد وفاة الملك الصالح نجم الدين أيوب 647ه1249/م.
+وضح المقصود بالمماليك.
+.١ن
+.٢نستنتج العوامل التي ساعدت المماليك في الوصول إلى الحكم.
 أنا تعلمت:
-م بعد وفاة الملك الصالح نجم الدين1250/ه648 قامت دولة المماليك في مصر عام
-أيوب، وغياب ابنه وولي عهده توران شاه بتولية شجرة الدر الحكم في وقت كانت فيه مصر
-تتعرض لخطر المغول القادمين من الشرق، وترقب الفرنجة للفرص لزيادة رقعة البلاد التي يحتلوها.
-وبعد أن اضطرت شجرة الدر التنازل عن السلطة، تم تولية عز الدين أيبك سلطانا على مصر،
+قامت دولة المماليك في مصر عام 648ه1250/م بعد وفاة الملك الصالح نجم الدين
+أيوب ،وغياب ابنه وولي عهده توران شاه بتولية شجرة الدر الحكم في وقت كانت فيه مصر
+تتعرض لخطر المغول القادمين من الشرق ،وترقب الفرنجة للفرص لزيادة رقعة البلاد التي يحتلوها.
+وبعد أن اضطرت شجرة الدر التنازل عن السلطة ،تم تولية عز الدين أيبك سلطانا على مصر،
 فكان ذلك إيذانا بنهاية الدولة الأيوبية وقيام الدولة المملوكية.
-لعبت الدولة المملوكية الناشئة دورا مهما في الدفاع عن الدولة الإ سلامية، فبعد
+السلامية ،فبعد
+لعبت الدولة المملوكية الناشئة دورامهما في الدفاع عن الدولة إ
 تقدم المغول من العراق إلى بلاد الشام أرسل هولاكو قائد المغول إلى سلطان مصر المملوكي
-قطز، يطالبه بالخضوع والاستسلام له، فكان رد السلطان بتجهيز الجيوش التي هزمت المغول
-في معركة عين جالوت على أرض فلسطين عام 856 ه/0621م، وأنقذت المشرق الإ سلامي من
+قطز ،يطالبه بالخضوع والاستسلام له ،فكان رد السلطان بتجهيز الجيوش التي هزمت المغول
+لامي من
+في معركة عين جالوت على أرض فلسطين عام 658ه1260/م ،وأنقذت المشرق الإ س
 خطرهم.
-قام المماليك بإحياء الخلافة العباسية في مصر بعد أن سقطت في بغداد، وأعطى
-الخليفة العباسي الجديد الشرعية لدولة المماليك بحكم مصر وبلاد الشام، فتمكن المماليك من
-تحرير كثير من المناطق من الفرنجة، حتى تمكن السلطان الأشرف خليل بن قلاوون من طرد
-بقاياهم نهائيا من بلادنا عام 096ه / 1921م من عكا التي سقط بعدها بقية المعاقل الصليبية
-في بلاد الشام، وبذلك تم تخليصها بشكل عام وفلسطين بشكل خاص من الاحتلال الفرنجي،
-الذي استمر لمدة قرنيين من الزمان تقريبا، وعادت للسيادة العربية الإ سلامية مرة أخرى.
-:أختبر نفسي
-:السؤال الأول: أنقل إلى دفتري، وأختار رمز الإجابة الصحيحة فيما يأتي
-من الذي طهر بلادنا نهائيا من الفرنجة؟-1'),
-('الصف السابع','الدراسات الاجتماعية','الوحدة الرابعة: تراجع الدولة الإسلامية','معارك فاصلة على أرض فلسطين','معارك فاصلة على أرض فلسطين
-الدرس
+قام المماليك ب إحياء الخلافة العباسية في مصر بعد أن سقطت في بغداد ،وأعطى
+الخليفة العباسي الجديد الشرعية لدولة المماليك بحكم مصر وبلاد الشام ،فتمكن المماليك من
+تحرير كثير من المناطق من الفرنجة ،حتى تمكن السلطان الأشرف خليل بن قلاوون من طرد
+الصليبية
+بقاياهم نهائيا من بلادنا عام 690ه1291 /م من عكا التي سقط بعدها بقية المعاقل
+في بلاد الشام ،وبذلك تم تخليصها بشكل عام وفلسطين بشكل خاص من الاحتلال الفرنجي،
+الذي استمر لمدة قرنيين من الزمان تقريبا ،وعادت للسيادة العربية الإ سلامية مرة أخرى.
+أختبر نفسي:
+الجابة الصحيحة فيما ي أتي:
+السؤال الأول :أنقل إلى دفتري ،و أختار رمز إ
+-1من الذي طهر بلادنا نهائيا من الفرنجة؟
+أ -الظاهر بيبرس.
+ب -قطز.
+المغولي الذي دمر بغداد؟
+-2من القائد
+أ -كتبغا.
+ب -جنكيز خان.
+ج -عز الدين أيبك.
+ج -هولاكو.
+د -الأشرف خليل بن قلاوون.
+د -جغتاي.
+-3متى دمر المغول مدينة بغداد؟
+أ1260 -م.
+ب1258 -م.
+ج1291-م.
+د1229 -م.
+-4كم بلغ عدد الحملات الفرنجية على الدولة الإ سلامية؟
+أ -خمس.
+ب -ست.
+ج -سبع.
+د -ثماني.
+-٥من الحاكم المغولي الذي اعتنق الإ سلام؟
+أ -هولاكو.
+ب -كتبغا.
+ج -جنكيز خان.
+د -بركة خان.
+السؤال الثاني :أضع إشارة (✓) أمام العبارة الصحيحة ،و إشارة (×) أمام العبارة غير
+الصحيحة:
+-1قدمت الحملات الفرنجية للشرق الإ
+سلامي من أجل تطويره.
+-٢سيطر المماليك على الحكم في مصر بعد وفاة الملك الصالح نجم الدين أيوب( .
+-٣سيطر المغول على بغداد ،ثم انتقلوا للسيطرة على الصين.
+السؤال الثالث :أ
+سلامي.
+ال
+وضح السياسة التي انتهجها الفرنجة في الشرق إ
+السلامية.
+السؤال الرابع :أعدد أسباب الحملات الفرنجية على الدولة إ
+السلامية.
+فسر أسباب غزو المغول للدولة إ
+السؤال الخامس :أ
+السلامية.
+السؤال السادس :أوازن بين دور كل من بركة خان ومحمود أوزبك في الحضارة إ'),
+('الصف السابع','الدراسات الاجتماعية','الوحدة الرابعة: تراجع الدولة الإسلامية','معارك فاصلة على أرض فلسطين','الدرس
 الثالث
-:يتوقع من الطلبة في نهاية الدرس أن يكونوا قادرين على
-توضيح أعمال صلاح الدين الأيوبي قبل مواجهة الفرنجة.
-معرفة دوافع، وأحداث، ونتائج معركة حطين.
-تتبع تحرير صلاح الدين الأيوبي لبيت المقدس.
-تفسير دوافع، وأحداث، ونتائج معركة عين جالوت.
-أعمال صلاح الدين الأيوبي قبل مواجهة الفرنجة:
-:):نقرأ النص، ونلاحظ الخريطة، ثم نقوم بما يأتي1( نشاط
+معارك فاصلة على أارض فلسطين
+يتوقع من الطلبة في نهاية الدرس أان يكونوا قادرين على:
+وبي قبل مواجهة الفرنجة.
+.١توضيح أعمال صلاح الدين الأي
+.٢معرفة دوافع ،وأحداث ،ونتائج معركة حطين.
+وبي لبيت المقدس.
+.٣تتبع تحرير صلاح الدين الأي
+.٤تفسير دوافع ،وأحداث ،ونتائج معركة عين جالوت.
+وبي قبل مواجهة الفرنجة:
+أاعمال صلاح الدين الأي
+ص ،ونلاحظ الخريطة ،ثم نقوم بما ي أاتي:
+نشاط (:)1نقر أا الن
 أسس صلاح الدين يوسف بن أيوب الدولة الأيوبية
-في مصر، بعد أن وصل الإيها في جيش أرسله نور الدين
-زنكي من الشام لمنع الفرنجة من الستيلاء عليها، وبعد
+في مصر ،بعد أن وصل الإيها في جيش أرسله نور الدين
+زنكي من الشام لمنع الفرنجة من الستيلاء عليها ،وبعد
 وفاة قائد الجيش الزنكي في مصر (أسد الدين شيركوه)
 تولى صلاح الدين منصب الوزارة لآخر خليفة فاطمي
-(العاضد) الذي لم يلبث أن توفي، فأصبح حاكما لمصر
-وتابعا لنور الدين زنكي، ثم حاكما فعليا لها بعد وفاة
-نور الدين زنكي سنة 765ه/1711م.
-كيف وصل صلاح الدين الأيوبي الإى السلطة في مصر؟
-نعين مناطق امتداد الدولة الأيوبية في عهد صلاح
-الدين الأيوبي.
-خريطة (6): الدولة الأيوبية
-: أنا تعلمت
+(العاضد) الذي لم يلبث أن توفي ،فأصبح حاكما لمصر
+وتابعا لنور الدين زنكي ،ثم حاكما فعليا لها بعد وفاة
+نور الدين زنكي سنة ٥٦٧ه١١٧١/م.
+.١كيف وصل صلاح الدين الأيوبي الإى السلطة في مصر؟
+.٢نعين مناطق امتداد الدولة الأيوبية في عهد صلاح
+وبي.
+الدين الأي
+خريطة ( :)٦الدولة الأيوبية
+أنا تعلمت:
 عمل صلاح الدين الأيوبي بعد توليه السلطة في مصر على تحقيق الوحدة بين مصر وبلاد
-الشام والموصل في العراق، بعد أن انقسم البيت الزنكي على نفسه إثر وفاة السلطان نور الدين
-زنكي، واستقل كل أمير منهم في المنطقة التي كان واليا عليها. ولم يتمكن صلاح الدين من
-توحيدها إلا بعد ما يزيد على عشر سنوات، تجنب خلالها الدخول في معارك كبرى مع الفرنجة،
-وانصب جهده على تحقيق الوحدة، وعلى تحصين مصر وبلاد الشام.
-حقق صلاح الدين الأيوبي إنجازات عديدة، منها: تحقيق الوحدة، فعمل على بث روح
-الجهاد، وتطوير صناعة السفن وصناعة الأسلحة، وبنى الثغور والقلاع، واعتنى بالحجاج والأماكن
-المقدسة بالحجاز، وطور الزراعة والصناعة والتجارة الداخلية والخارجية، وأعفى السكان من الضرائب،
-واهتم بالناحية العلمية، الأمر الذي نتج عنه قيام جبهة إسلامية قوية موحدة قادرة على مواجهة
+الشام والموصل في العراق ،بعد أن انقسم البيت الزنكي على نفسه إثر وفاة السلطان نور الدين
+زنكي ،واستقل كل أمير منهم في المنطقة التي كان واليا عليها .ولم يتمكن صلاح الدين من
+توحيدها إلا بعد ما يزيد على عشر سنوات ،تجنب خلالها الدخول في معارك كبرى مع الفرنجة،
+ب جهده على تحقيق الوحدة ،وعلى تحصين مصر وبلاد الشام.
+وانص
+ث روح
+حقق صلاح الدين الأيوبي إنجازات عديدة ،منها :تحقيق الوحدة ،فعمل علىب
+الجهاد ،وتطوير صناعة السفن وصناعة الأسلحة ،وبنى الثغور والقلاع ،واعتنى بالحجاج والأماكن
+المقدسة بالحجاز ،وطور الزراعة والصناعة والتجارة الداخلية والخارجية ،وأعفى السكان من الضرائب،
+واهتم بالناحية العلمية ،الأمر الذي نتج عنه قيام جبهة إسلامية قويةموحدة قادرة على مواجهة
 الفرنجة.
 معركة حطين:
-كانت الظروف قد تهيأت للسلطان صلاح الدين الأيوبي في بداية عام 385ه/7811م، وقد
-كان ينتظر الفرصة لإ علان الجهاد ضد الفرنجة ومحاربتهم. وعندما نقض أرناط أمير الكرك
-والشوبك معاهدة عام085 ه/4811م التي تنص على عدم الاعتداء على القوافل التجارية
-والحجاج، مستغلا موقع إمارته على خط التجارة بين مصر والشام والحجاز، فاستولى على قافلة
+ص ،ثم نناقش:
+نشاط ( - ٢أ) :نقر أ الن
+كانت الظروف قد تهيأت للسلطان صلاح الدين الأيوبي في بداية عام 583ه1187/م ،وقد
+كان ينتظر الفرصة لإ علان الجهاد ضد الفرنجة ومحاربتهم .وعندما نقض أرناط أمير الكرك
+تنص على عدم الاعتداء على القوافل التجارية
+والشوبك معاهدة عام 580ه1184/م التي
+والحجاج ،مستغلا موقع إمارته على خ
+ط التجارة بين مصر والشام والحجاز ،فاستولى على قافلة
 تجارية قادمة من القاهرة إلى دمشق ورفض إعادتها.
-السبب المباشر لإ علان صلاح الدين الأيوبي الجهاد ضد الفرنجة.-
-: أ): نقرأ النص، ثم نناقش- 2( نشاط
-: أنا تعلمت
-أدى استيلاء أرناط حاكم الكرك
-على قافلة تجارية للمسلمين، ورفضه إعادتها
+-السبب المباشر لإ علان صلاح الدين الأيوبي الجهاد ضد الفرنجة.
+أانا تعلمت:
+أادى استيلاء أارناط حاكم الكرك
+على قافلة تجارية للمسلمين ،ورفضه إعادتها
 للمسلمين سلما الإى قيام صلاح الدين
-الأيوبي بإعلان الجهاد ضد الفرنجة، فخرج
-من دمشق قاصدا الكرك، وأغار عليها، ثم
+الأيوبي ب إاعلان الجهاد ضد الفرنجة ،فخرج
+من دمشق قاصدا الكرك ،وأغار عليها ،ثم
 عاد ليلتقي بابنه الأفضل بالقرب من دمشق،
-وقاد القوات باتجاه شمال فلسطين، واستطلع
-أخبار الفرنجة، وعبر نهر الأردن، ثم عسكر
+وقاد القوات باتجاه شمال فلسطين ،واستطلع
+أخبار الفرنجة ،وعبر نهر الأردن ،ثم عسكر
 بقواته بالقرب من بحيرة طبرية تمهيدا للمعركة
 الفاصلة مع الفرنجة.
-كيف عبر صلاح الدين الأيوبي بجيوشه نهر الأردن الإى فلسطين؟
-: ب): نقرأ النص الاآتي، ثم نناقش- 2( نشاط
-،سار صلاح الدين الأيوبي بقواته الإى قرية حطين، وهي قرية صغيرة قرب طبرية في فلسطين
-غنية ووفيرة الماء، وقد حرص أن يمنع الفرنجة من الوصول الإى عيون الماء، في الوقت الذي
-اشتد فيه الحر، ووصل الفرنجة الإى منطقة طبرية فوجدوا أنهم ل يقوون على السير لشدة الإ نهاك
-والعطش الذي أصاب جنودهم، فقرروا المبيت فوق الهضبة بعيدا عن خطر المسلمين.
-الخطة العسكرية التي انتهجها صلاح الدين الأيوبي في معركة حطين.-
 قلعة الكرك
-:نفكر، ونناقش
+نفكر ،ونناقش:
+كيف عبر صلاح الدين الأيوبي بجيوشه نهر الأردن إالى فلسطين؟
+ص الاآتي ،ثم نناقش:
+نشاط ( - 2ب) :نقر أا الن
+رب طبرية في فلسطين،
+سار صلاح الدين الأيوبي بقواته الإى قرية حطين ،وهي قرية صغيرة ق
+غنية ووفيرة الماء ،وقد حرص أن يمنع الفرنجة من الوصول الإى عيون الماء ،في الوقت الذي
+اشتد فيه الحر ،ووصل الفرنجة الإى منطقة طبرية فوجدوا أنهم ليقوون على السير لشدة الإ نهاك
+والعطش الذي أصاب جنودهم ،فقرروا المبيت فوق الهضبة بعيدا عن خطر المسلمين.
+وبي في معركة حطين.
+-الخطة العسكرية التي انتهجها صلاح الدين الأي
 أنا تعلمت
-: معركة حطين
-علم الفرنجة بتجمع جيش المسلمين قرب طبرية، فجمعوا
-قواتهم في صفورية الواقعة على بعد 7 كم إلى الشمال الغربي من
-مدينة الناصرة؛ نظرا لموقعها الجغرافي المهم، حيث تتوافر فيها
-المياه والمراعي، وقريبة من البحر المتوسط الذي تأتيهم منه المؤن
-والإ مدادات، لكن صلاح الدين تحاشى مهاجمتهم فيها، وهاجم
-طبرية وأجبر الفرنجة على السير إليه، فتعرضوا إلى كمائن المسلمين
-الخاطفة، وعانوا من وعورة الطريق وحرارة الصيف، وأجهدوا من
-حمل الأسلحة، فاطمأن صلاح الدين لنجاح خطته في استدراج
-جيش الفرنجة قائلا: (جاءنا ما نريد).
-استغل المسلمون عتمة الليل، للإحاطة بالجيش الفرنجي،
-26 وعندما أشرقت الشمس دارت المعركة في سهل حطين في
-م، وبدأ القتال، 1185 ه / 4 تموز عام 783 ربيع الآخر
+معركة حطين:
+علم الفرنجة بتجمع جيش المسلمين قرب طبرية ،فجمعوا ش
+قواتهم في صفورية الواقعة على بعد 7كم إلى الشمال الغربي من
+مدينة الناصرة؛ نظرا لموقعها الجغرافي المهم ،حيث تتوافر فيها
+المياه والمراعي ،وقريبة من البحر المتوسط الذي تأتيهم منه المؤن
+والإ مدادات ،لكن صلاح الدين تحاشى مهاجمتهم فيها ،وهاجم
+طبرية وأجبر الفرنجة على السير إليه ،فتعرضوا إلى كمائن المسلمين
+الخاطفة ،وعانوا من وعورة الطريق وحرارة الصيف ،وأجهدوا من
+حمل الأسلحة ،فاطمأن صلاح الدين لنجاح خطته في استدراج
+جيش الفرنجة قائلا( :جاءنا ما نريد).
+استغل المسلمون عتمة الليل ،للإ حاطة بالجيش الفرنجي،
+وعندما أشرقت الشمس دارت المعركة في سهل حطين في 26
+ربيع الآخر 583ه4 /تموز عام 1187م ،وبدأ القتال،
 وأشعلت النيران في الأعشاب والأشواك المحيطة بالجيش
-الفرنجي، وكانت الرياح باتجاه الفرنجة، فحملت حر النار
-والدخان إليهم، فاجتمع على الفرنجة حر الصيف والنار والعطش
-والقتال، وبذلك تمكن المسلمون من هزيمتهم.
-وترتب على ذلك عدة نتائج: هزيمة الفرنجة، ومقتل أعداد كبيرة منهم، وأسر وفرار
-الباقين، وعلى رأسهم قادتهم بمن فيهم ملك مملكة بيت المقدس وأرناط، الذين عفا عنهم بعد
-ذلك، باستثناء أرناط الذي قام صلاح الدين بقتله؛ لأنه كان قد أقسم أن يقتله إن ظفر به؛ لأنه
-غدر بالمسلمين، إضافة إلى ذلك، فقد تم تحرير بعض القلاع والحصون من الفرنجة، ومهدت
+الفرنجي ،وكانت الرياح باتجاه الفرنجة ،فحملتحر النار
+خريطة ( :)٧معركة حطين
+والدخان إليهم ،فاجتمع على الفرنجة حر الصيف والنار والعطش
+والقتال ،وبذلك تمكن المسلمون من هزيمتهم.
+وترتب على ذلك عدة نتائج :هزيمة الفرنجة ،ومقتل أعداد كبيرة منهم ،وأسر وفرار
+الباقين ،وعلى رأسهم قادتهم بمن فيهم ملك مملكة بيت المقدس وأرناط ،الذين عفا عنهم بعد
+ذلك ،باستثناء أرناط الذي قام صلاح الدين بقتله؛ لأنه كان قد أقسم أن يقتله إن ظفر به؛ لأنه
+غدر بالمسلمين ،إضافة إلى ذلك ،فقد تم تحرير بعض القلاع والحصون من الفرنجة ،ومهدت
 هذه المعركة لتحرير بيت المقدس.
-خريطة (7): معركة حطين
-ش
-:تحرير بيت المقدس
-:): نقرأ النص الآتي، ثم نجيب عن الأسئلة التي تليه3( نشاط
-، بعد أن حرر المسلمون معظم مدن الساحل الفلسطيني (عكا، ويافا، وأرسوف، والرملة
-والناصرة وعسقلان، وغزة) توجهوا إلى بيت المقدس وحاصروها، ثم بدأ الهجوم من الجهة الشمالية
-بالقرب من باب العامود، فأقيمت الأبراج، ونصبت المجانيق، وهوجمت الأسوار، واشتبك الطرفان،
-وعندما رأى الفرنجة أنهم منهزمون ولا يقوون على الصمود، أرسلوا إلى صلاح الدين يعرضون تسليم
-المدينة مقابل منحهم الأمان، لكن صلاح الدين رفض ذلك؛ لأنه أراد أن يحررها كما احتلها الفرنجة
-بالقوة، وبعد استشارة أصحابه وافق المسلمون على أن يغادر الفرنجة المدينة مقابل فدية يدفعونها،
-قدرها عشرة دنانير للرجل، وخمسة للمرأة، وديناران لكل طفل، أما الفقراء فقرر إعفاءهم من الدفع.
-نوضح خط سير المسلمين لتحرير بيت المقدس.
-نستنتج قيام المسلمين بتحرير معظم مناطق الساحل الفلسطيني قبل توجههم لتحرير بيت المقدس.
-نلخص مشهد تحرير بيت المقدس.
+تحرير بيت المقدس:
+ص الآتي ،ثم نجيب عن الأسئلة التي تليه:
+نشاط ( :)3نقر أ الن
+الفلسطيني (عكا ،ويافا ،وأرسوف ،والرملة،
+بعد أن حرر المسلمون معظم مدن الساحل
+والناصرة وعسقلان ،وغزة) توجهوا إلى بيت المقدس وحاصروها ،ثم بدأ الهجوم من الجهة الشمالية
+بالقرب من باب العامود ،فأقيمت الأبراج ،ونصبت المجانيق ،وهوجمت الأسوار ،واشتبك الطرفان،
+وعندما رأى الفرنجة أنهم منهزمون ولا يقوون على الصمود ،أرسلوا إلى صلاح الدين يعرضون تسليم
+المدينة مقابل منحهم الأمان ،لكن صلاح الدين رفض ذلك؛ لأنه أراد أن يحررها كما احتلها الفرنجة
+بالقوة ،وبعد استشارة أصحابه وافق المسلمون على أن يغادر الفرنجة المدينة مقابل فدية يدفعونها،
+قدرها عشرة دنانير للرجل ،وخمسة للمرأة ،وديناران لكل طفل ،أما الفقراء فقرر إعفاءهم من الدفع.
+وضح خط سير المسلمين لتحرير بيت المقدس.
+1.1ن
+توجههم لتحرير بيت المقدس.
+2.2نستنتج قيام المسلمين بتحرير معظم مناطق الساحل
+الفلسطيني قبل
+3.3نلخص مشهد تحرير بيت المقدس.
 أنا تعلمت:
 بعد تحرير المسلمين بيت المقدس (يوم الجمعة
-2 تشرين الأول/ 7811م) وصادف ذلك - 72 رجب/ 385ه
-يوم الإ سراء والمعراج، عملوا على إعادة الطابع العربي
-الإ سلامي إلى المدينة بإزالة التعديات التي أحدثها الفرنجة
-على المسجد القبلي وقبة الصخرة المشرفة، فتم تطهيرهما،
+27رجب583 /ه2-تشرين ال أول1187 /م) وصادف ذلك
+العربي
+يوم الإ سراء والمعراج ،عملوا على إعادة الطابع
+لامي إلى المدينة ب إزالة التعديات التي أحدثها الفرنجة
+الإ س
+على المسجد القبلي وقبة الصخرة المشرفة ،فتم تطهيرهما،
 وغسلهما بماء الورد.
 أحضر المسلمون منبرين من حلب كان نور الدين
-زنكي قد أمر بصنعهما، فنصب أحدهما في المسجد القبلي
-في المسجد الأقصى، والآخر نصب في الحرم الإ براهيمي
-في الخليل، ولا يزال قائما. منبر نور الدين زنكي في المسجد القبلي
-، اهتم المسلمين بالناحية العلمية فأنشأ صلاح الدين المدرسة الصلاحية والخانقاه الصلاحية
-والبيمارستان (المستشفى) الصلاحي، ومن الناحية الاجتماعية عمل على إعادة السكان المسلمين الإى
-المدينة، ونشر الأمن والسلام في بيت المقدس؛ الأمر الذي ترتب عليه ازدهار الحياة الاقتصادية،
-فقصدها الزوار من مختلف البلاد، وغدا المسجد الأقصى مقصد الفقهاء والعلماء ورجال الدين من
-جميع أرجاء الدولة الإ سلامية، وعامل المسيحيين بالأخلاق الإ سلامية، فسمح للفرنجة بمغادرة المدينة
-طوعا، والمسيحيين العرب المحليين بالبقاء فيها، ولم يتعرض لمقدساتهم بالأذى.
+زنكي قد أمر بصنعهما ،فنصب أحدهما في المسجد القبلي
+في المسجد الأقصى ،والآخر نصب في الحرم الإ براهيمي
+القبلي
+منبر نور الدين زنكي في المسجد
+في الخليل ،ولا يزال قائما.
+اهتم المسلمين بالناحية العلمية فأنشأ صلاح الدين المدرسة الصلاحية والخانقاه الصلاحية،
+والبيمارستان (المستشفى) الصلاحي ،ومن الناحية الاجتماعية عمل على إعادة السكان المسلمين الإى
+المدينة ،ونشر الأمن والسلام في بيت المقدس؛ الأمر الذي ترتب عليه ازدهار الحياة الاقتصادية،
+فقصدها الزوار من مختلف البلاد ،وغدا المسجد الأقصى مقصد الفقهاء والعلماء ورجال الدين من
+جميع أرجاء الدولة الإ سلامية ،وعامل المسيحيين بالأخلاق الإ سلامية ،فسمح للفرنجة بمغادرة المدينة
+طوعا ،والمسيحيين العرب المحليين بالبقاء فيها ،ولم يتعرض لمقدساتهم بالأذى.
+نفكر ،ونناقش:
 مظاهر التسامح الديني عند المسلمين بعد تحرير بيت المقدس.
 معركة عين جالوت:
-نحدد موقع عين جالوت.
-نذكر الأطراف المشاركة في معركة عين جالوت.
-نتتبع خط سير المسلمين والمغول الإى موقع عين جالوت.
-:نفكر، ونناقش
-:نشاط (4): نلاحظ الخريطة، ونستنتج، ثم نجيب عن الأسئلة المجاورة
-خريطة (8): معركة عين جالوت
+نشاط ( :)٤نلاحظ الخريطة ،ونستنتج ،ثم نجيب عن الأسئلة المجاورة:
 ش
-: أنا تعلمت
-،احتل المغول معظم مدن الشام كدمشق وحلب وحماه حتى وصلوا الإى شمال فلسطين
-وأرسل هولكو تهديدا الإى المماليك في مصر، فأعلن المسلمون بقيادة السلطان سيف الدين
-قطز الستعداد لحربهم، وأمر الأمير الظاهر ركن الدين بيبرس، ومعه جماعة من العساكر
-باستطلاع أخبار المغول في فلسطين، وقرر المسلمون مواجهة المغول قبل وصولهم الأراضي
-المصرية، واختاروا منطقة عين جالوت الواقعة الإى الشمال الغربي من مدينة بيسان، والإى الجنوب
-الغربي من طبريا، التي تتنوع تضاريسها ما بين السهل والجبل؛ الأمر الذي مكن قوات المسلمين
+.١نحدد موقع عين جالوت.
+.٢نذكر الأطراف المشاركة في معركة عين جالوت.
+.٣نتتبع خط سير المسلمين والمغول الإى موقع عين جالوت.
+خريطة ( :)٨معركة عين جالوت
+أانا تعلمت:
+احتل المغول معظم مدن الشام كدمشق وحلب وحماه حتى وصلوا الإى شمال فلسطين،
+وأرسل هولكو تهديدا الإى المماليك في مصر ،فأعلن المسلمون بقيادة السلطان سيف الدين
+قطز الستعداد لحربهم ،وأمر الأمير الظاهر ركن الدين بيبرس ،ومعه جماعة من العساكر
+باستطلاع أخبار المغول في فلسطين ،وقرر المسلمون مواجهة المغول قبل وصولهم الأراضي
+المصرية ،واختاروا منطقة عين جالوت الواقعة الإى الشمال الغربي من مدينة بيسان ،والإى الجنوب
+الغربي من طبريا ،التي تتنوع تضاريسها ما بين السهل والجبل؛ الأمر الذي مكن قوات المسلمين
 من مواجهة المغول في كل الظروف.
-التقى الجيشان في عين جالوت يوم الجمعة 52 رمضان 856ه/ 3 أيلول0621م، واعتمد
-المسلمون في خطتهم على التمويه والخداع، فعملوا على إخفاء قواتهم الرئيسة في التلال
-القريبة، وأظهروا مقدمة الجيش بقيادة بيبرس، وعندما دارت المعركة انسحبت المقدمة، فاعتقد
-كتبغا قائد المغول أن قواته انتصرت، فوقع جيشه في الكمائن التي أعدت لهم، فقتل كتبغا وكثير
-من قواته، وانتصر المسلمون، وقد شارك معهم المتطوعون من فلسطين، الذين جاؤوا من القرى
+التقى الجيشان في عين جالوت يوم الجمعة ٢٥رمضان ٦٥٨ه٣ /أيلول١٢٦٠م ،واعتمد
+المسلمون في خطتهم على التمويه والخداع ،فعملوا على إخفاء قواتهم الرئيسة في التلال
+القريبة ،وأظهروا مقدمة الجيش بقيادة بيبرس ،وعندما دارت المعركة انسحبت المقدمة ،فاعتقد
+كتبغا قائد المغول أن قواته انتصرت ،فوقع جيشه في الكمائن التي أعدت لهم ،فقتل كتبغا وكثير
+من قواته ،وانتصر المسلمون ،وقد شارك معهم المتطوعون من فلسطين ،الذين جاؤوا من القرى
 والمدن المجاورة ليلتحقوا بالجيش.
-يعود انتصار المسلمين في المعركة الإى دور العلماء المسلمين في حث المماليك على
-خوض المعركة، وتوحيد الصفوف ونشر العدل، تبيان أن النصر من عند الله؛ وأن النصر يحتاج الإى
-إعداد وتجهيز مادي ومعنوي، ومن هؤلء العلماء الشيخ عز الدين بن عبد السلام واستبسال جيش
-(المماليك) في القتال وصموده، وتضامنهم ووحدتهم، فتم القضاء على أسطورة الجيش المغولي
-الذي ل يقهر، وترتب عليها إنقاذ بلاد الشام ومصر من الدمار الذي الأحقه المغول بالمشرق
-الإ سلامي والعراق، ووحدوا مصر وبلاد الشام.
+ث المماليك على
+يعود انتصار المسلمين في المعركة الإى دور العلماء المسلمين في ح
+خوض المعركة ،وتوحيد الصفوف ونشر العدل ،تبيان أن النصر من عند الله؛ وأن النصر يحتاج الإى
+إعداد وتجهيز مادي ومعنوي ،ومن هؤلء العلماء الشيخ عز الدين بن عبد السلام واستبسال جيش
+(المماليك) في القتال وصموده ،وتضامنهم ووحدتهم ،فتم القضاء على أسطورة الجيش المغولي
+الذي ليقهر ،وترتب عليها إنقاذ بلاد الشام ومصر من الدمار الذي الأحقه المغول بالمشرق
+ووحدوا مصر وبلاد الشام.
+لامي والعراق ،
+الإ س
+نفكر ،ونناقش:
 سبب اختيار المماليك لفلسطين (عين جالوت) مكانا لقتال المغول.
-:نفكر، ونناقش'),
-('الصف السابع','الدراسات الاجتماعية','الوحدة الرابعة: تراجع الدولة الإسلامية','انهيار الدولة الإسلامية في الأندلس',':يتوقع من الطلبة في نهاية الدرس أن يكونوا قادرين على
-الموقع الجغرافي للأندلس، وأهميته:
-تعيين موقع الأندلس على الخريطة.
-تفسير أسباب ضعف الحكم العربي الإ سلامي في الأندلس وانهياره.
-توضيح سياسة الإ سبان تجاه المسلمين بعد سقوط الأندلس.
-:): نلاحظ الخريطة، ونحدد عليها الموقع الجغرافي للأندلس1( نشاط
-انهيار الدولة الإسلامية
-في الأندلس
-الدرس
+أختبر نفسي
+الجابة الصحيحة فيما ي أتي:
+السؤال الأول :أنقل إلى دفتري ،و أختار رمز إ
+وبي قبل مواجهة الفرنجة؟
+1 .1ما الصناعة التي طورها صلاح الدين الأي
+أ -الزجاج.
+ب -الأصباغ.
+ج -التحف.
+د -الأسلحة.
+2 .2متى وقعت معركة حطين؟
+أ1١8٥ -م.
+ب1186 -م.
+ج1187 -م .
+د1188 -م.
+وبي منبر المسجد الأقصى؟
+3 .3من أين أحضر صلاح الدين الأي
+أ -دمشق.
+ب -بيروت.
+ج -حلب.
+د -القاهرة.
+4 .4من قائد جيش المسلمين في معركة عين جالوت؟
+أ -هولاكو.
+ب -السلطان قطز.
+ج -الظاهر بيبرس.
+د -كتبغا.
+وبي استعدادا لحرب الفرنجة.
+السؤال الثاني :أبين الأعمال التي قام بها صلاح الدين الأي
+لمعركتي حطين وعين جالوت ،أوازن بينهما من حيث:
+السؤال الثالث :في ضوء دراستنا
+1.الموقع.
+2.الأطراف المشاركة.
+3.الأسباب.
+4.4النتائج.
+السؤال الرابع :نستنتج العوامل الرئيسة التي أسهمت في انتصار المسلمين في معركتي
+حطين وعين جالوت.'),
+('الصف السابع','الدراسات الاجتماعية','الوحدة الرابعة: تراجع الدولة الإسلامية','انهيار الدولة الإسلامية في الأندلس','الدرس
 الرابع
-خريطة (9): الموقع الجغرافي للأندلس
-: أنا تعلمت
+الاسلامية
+انهيار الدولة إ
+في الأندلس
+يتوقع من الطلبة في نهاية الدرس أان يكونوا قادرين على:
+.١تعيين موقع الأندلس على الخريطة.
+.٢تفسير أسباب ضعف الحكم العربي الإ
+سلامي في الأندلس وانهياره.
+.٣توضيح سياسة الإ سبان تجاه المسلمين بعد سقوط الأندلس.
+الموقع الجغرافي للأندلس ،و أاهميته:
+نشاط ( :)1نلاحظ الخريطة ،ونحدد عليها الموقع الجغرافي للأندلس:
+خريطة ( :)٩الموقع الجغرافي للأندلس
+أنا تعلمت:
 يطلق اسم الأندلس على شبه جزيرة إييبريا التي تضم دولتي إسبانيا والبرتغال؛
 حيث تتمتع الأندلس بموقع جغرافي مهم؛ بسبب إشرافها على البحر المتوسط من الشرق
-والجنوب، والمحيط الأطلسي من الغرب، وخليج البسكاي وجبال البرانس من الشمال التي
-تفصلها عن فرنسا، كما أنها أقرب دول أوروبا إلى الدول العربية في شمال غرب إفريقيا، فلا
-يفصلها عن المملكة المغربية سوى مضيق جبل طارق، الذي لا يتجاوز عرضه 52 كم.
-أشهر المدن الإسبانية: مدريد وهي عاصمة الدولة، وتشكل المركز الثقافي والتجاري فيها،
-وبرشلونة وهي الميناء الرئيس لها على البحر المتوسط في الشمال الشرقي، وتشتهر بصناعة السفن،
-وبلباو وهي ميناء رئيسي على خليج البسكاي (المحيط الأطلسي)، وتشتهر بتصدير الحديد.
-ضعف الدولة الإسلامية في الأندلس:
-:): نلاحظ الخريطة، ونقرأ النص، ثم نجيب عن الأسئلة التي تليهما2( نشاط
+والجنوب ،والمحيط الأطلسي من الغرب ،وخليج البسكاي وجبال البرانس من الشمال التي
+تفصلها عن فرنسا ،كما أنها أقرب دول أوروبا إلى الدول العربية في شمال غرب إفريقيا ،فلا
+يفصلها عن المملكة المغربية سوى مضيق جبل طارق ،الذي لا يتجاوز عرضه 25كم.
+السبانية :مدريد وهي عاصمة الدولة ،وتشكل المركز الثقافي والتجاري فيها،
+أشهر المدن إ
+وبرشلونة وهي الميناء الرئيس لها على البحر المتوسط في الشمال الشرقي ،وتشتهر بصناعة السفن،
+وبلباو وهي ميناء رئيسي على خليج البسكاي (المحيط الأطلسي) ،وتشتهر بتصدير الحديد.
+السلامية في الأندلس:
+ضعف الدولة إ
+ص ،ثم نجيب عن الأسئلة التي تليهما:
+نشاط ( :)٢نلاحظ الخريطة ،ونقر أ الن
 كان ملوك الطوائف يتقربون إلى ألفونسو
-السادس ملك ليون الإسباني بالعطايا والإتاوات،
-يطلبون حمايته، فكان يجمع منهم ما يعد به
-العدة للقضاء عليهم. وينتهز كل فرصة ليستولي
-على الحصون والقلاع، واستولى على مدينة
-طليطلة سنة 874ه/5801م، ومنها أخذ يغير
-على المناطق الإسلامية الأخرى في الأندلس.
-نحدد مناطق سلطة ملوك الطوائف.
-نستنتج مظاهر ضعف الدولة الإ سلامية في الأندلس.
-خريطة (01): إسبانيا في عهد ملوك الطوائف
-: أنا تعلمت
-استمر الحكم الإسلامي في الأندلس قرابة ثمانية قرون (من نهاية القرن السابع الميلادي إلى
-نهاية القرن الخامس عشر الميلادي)، مرت فيها البلاد بفترات من التقدم والازدهار، ولكن انغماس الحكام
-والأمراء المسلمين في الترف وحياة القصور واللهو، والصراع فيما بينهم على السلطة؛ أدى إلى انقسام
-الأندلس إلى مجموعة من الدويلات (22 دولة)، أطلق عليها (دول الطوائف)، الأمر الذي ترتب عليه عدم
-قدرتهم على الدفاع عن الأندلس، وسقوط هذه الدول تباعا بيد الإسبان.
-ترتب على حالة الضعف والتفكك التي وصل إليها حال المسلمين في الأندلس، أن
-أخذ ملوك الطوائف يتصارعون فيما بينهم، ويتحالفون مع الممالك الإ سبانية في الشمال الإ سباني،
+السادس ملك ليون الإ سباني بالعطايا والإ تاوات،
+يطلبون حمايته ،فكان يجمع منهم ما يعد به
+العدة للقضاء عليهم .وينتهز كل فرصة ليستولي
+على الحصون والقلاع ،واستولى على مدينة
+طليطلة سنة 4٧٨ه108٥/م ،ومنها أخذيغير
+على المناطق الإ سلامية الأخرى في الأندلس.
+خريطة ( :)١٠إسبانيا في عهد ملوك الطوائف
+1.1نحدد مناطق سلطة ملوك الطوائف.
+2.2نستنتج مظاهر ضعف الدولة الإ سلامية في الأندلس.
+أنا تعلمت:
+لامي في الأندلس قرابة ثمانية قرون (من نهاية القرن السابع الميلادي إلى
+استمر الحكم إ
+الس
+نهاية القرن الخامس عشر الميلادي) ،مرت فيها البلاد بفترات من التقدم والازدهار ،ولكن انغماس الحكام
+والأمراء المسلمين في الترف وحياة القصور واللهو ،والصراع فيما بينهم على السلطة؛ أدى إلى انقسام
+الأندلس إلى مجموعة من الدويلات ( ٢٢دولة) ،أطلق عليها (دول الطوائف) ،الأمر الذي ترتب عليه عدم
+قدرتهم على الدفاع عن الأندلس ،وسقوط هذه الدول تباعا بيد الإ سبان.
+ترتب على حالة الضعف والتفكك التي وصل إليها حال المسلمين في الأندلس ،أن
+أخذ ملوك الطوائف يتصارعون فيما بينهم ،ويتحالفون مع الممالك الإ سبانية في الشمال الإ سباني،
 وكانوا يدفعون لها مبالغ مالية لمساعدتهم ضد بعضهم البعض.
-في مقابل ذلك، كانت الممالك الإ سبانية في شمال الأندلس تزداد قوة وتماسكا ووحدة،
-فاستولوا على قرطبة، وعلى كثير من الحصون، والمدن، والقلاع، وبعد تحالف مملكتي قشتالة
-وأرغون أخذوا يكثفون هجماتهم على المدن الأندلسية، التي بدأت بالسقوط تباعا بيد الإ سبان،
-وانتهى الأمر بخروج المسلمين من أخر معاقلهم في غرناطة سنة 798 ه/2941م.
-سياسة الإسبان تجاه المسلمين بعد سقوط الأندلس:
-م: 1491 ه/تشرين ثاني89تضمنت اتفاقية تسليم غرناطة الموقعة في محرم7
-تأمين المسلمين على أنفسهم وأهلهم وأموالهم وأملاكهم، وإبقاء الناس في أماكنهم ودورهم
-وعقارهم، وأن تبقى المساجد كما كانت، ولا يجبر أحد على ترك دينه، وأن يتنقل المسلم
-في بلاد النصارى آمنا على نفسه وماله، وأن يطلق سراح أسرى المسلمين، ويحق لهم
+في مقابل ذلك ،كانت الممالك الإ سبانية في شمال الأندلس تزداد قوة وتماسكا ووحدة،
+فاستولوا على قرطبة ،وعلى كثير من الحصون ،والمدن ،والقلاع ،وبعد تحالف مملكتي قشتالة
+وأرغون أخذوا يكثفون هجماتهم على المدن الأندلسية ،التي بدأت بالسقوط تباعا بيد الإ سبان،
+وانتهى الأمر بخروج المسلمين من أخر معاقلهم في غرناطة سنة 897ه1492/م.
+السبان تجاه المسلمين بعد سقوط الأندلس:
+سياسة إ
+ص الآتي ،ثم نجيب عن الأسئلة التي تليه:
+نشاط ( :)٣نقر أ الن
+تضمنت اتفاقية تسليم غرناطة الموقعة في محرم 897ه/تشرين ثاني1491م:
+تأمين المسلمين على أنفسهم وأهلهم وأموالهم وأملاكهم ،وإبقاء الناس في أماكنهم ودورهم
+وعقارهم ،وأن تبقى المساجد كما كانت ،ولايجبر أحد على ترك دينه ،وأن يتنقل المسلم
+في بلاد النصارى آمنا على نفسه وماله ،وأن يطلق سراح أسرى المسلمين ،ويحق لهم
 الخروج إلى إفريقيا بأموالهم وأولادهم متى شاؤوا.
 نوضح بنود اتفاقية تسليم غرناطة.
 نفسر عدم التزام الإ سبان ببنود معاهدة غرناطة.
-نعطي أمثلة على سياسة الاحتلال الصهيوني في تهجير الفلسطينيين.
-:): نقرأ النص الآتي، ثم نجيب عن الأسئلة التي تليه3( نشاط
-: أنا تعلمت
-لم يترك الإ سبان المسلمين في حالهم بعد سقوط الأندلس، فلم يلتزموا بما جاء في معاهدة
-تسليم غرناطة، فهجروا مئات الآلاف من السكان، ومارسوا سياسة العنف والاضطهاد، وأغلقوا المساجد،
-كما منعوهم من الاتصال بعضهم ببعض، وصدرت مراسيم كثيرة تهدف إلى محو الآثار الإ سلامية في
-العادات والتقاليد والزواج، ومنع تداول الكتب العربية وحرقها، ومن أبى يصبح عبدا رقيقا مدى الحياة،
-وأنشؤوا محاكم التفتيش، التي حملت الاسم ذاته للمحاكم التي أنشئت في أوروبا لمحاربة الخروج عن
-المسيحية، من خلال البحث عمن لم يتنصر وبقي من المسلمين في الأندلس.
-السؤال الأول: أنقل إلى دفتري، وأختار رمز الإجابة الصحيحة فيما يأتي:
-1 1-كم استمر الحكم الإ سلامي للأندلس؟
-أحد عشر قرنا.- عشرة قرون. د- ج
-تسعة قرون. - ب
-ثمانية قرون.-أ
-2 2-ما آخر مدينة إسلامية سقطت في الأندلس؟
-غرناطة.- برشلونة. د- طليطلة. ج- ب
-قرطبة. -أ
-3 3-إلى كم منطقة انقسمت الأندلس قبيل سقوطها؟
-02 منطقة. - د
-91منطقة. - ج
-81 منطقة. - ب
-71منطقة. -أ
-من بنى مدينة الزهراء في الأندلس؟
-طارق بن زياد.- موسى بن نصير. د- عبد الرحمن الناصر. ج- عبد الرحمن الداخل. ب-أ
-السؤال الثاني: أعلل: سقوط الحكم العربي الإسلامي في الأندلس.
-السؤال الثالث: أذكر شروط تسليم غرناطة.
-السؤال الرابع: أناقش سياسة الإسبان تجاه المسلمين بعد سقوط الأندلس.
-السؤال الخامس: أوضح الهدف من تأسيس محاكم التفتيش في الأندلس.
+3.نعطي أمثلة على سياسة الاحتلال الصهيوني في تهجير الفلسطينيين.
+أنا تعلمت:
+لم يترك الإ سبان المسلمين في حالهم بعد سقوط الأندلس ،فلم يلتزموا بما جاء في معاهدة
+تسليم غرناطة ،فهجروا مئات الآلاف من السكان ،ومارسوا سياسة العنف والاضطهاد ،وأغلقوا المساجد،
+كما منعوهم من الاتصال بعضهم ببعض ،وصدرت مراسيم كثيرة تهدف إلى محو الآثار الإ سلامية في
+العادات والتقاليد والزواج ،ومنع تداول الكتب العربية وحرقها ،ومن أبى يصبح عبدا رقيقا مدى الحياة،
+وأنشؤوا محاكم التفتيش ،التي حملت الاسم ذاته للمحاكم التي أ
+نشئت في أوروبا لمحاربة الخروج عن
+يتنصر وبقي من المسلمين في الأندلس.
+المسيحية ،من خلال البحث عمن لم
 أختبر نفسي
-•
-.أثر الانقسام والتجزئة على وحدة الدولة وقوتها
-:مشروع الوحدة
-العالم الإسلامي
+الجابة الصحيحة فيما ي أتي:
+السؤال الأول :أنقل إلى دفتري ،و أختار رمز إ
+1-1كم استمر الحكم الإ
+سلامي للأندلس؟
+د -أحد عشر قرنا.
+ج -عشرة قرون.
+ب -تسعة قرون.
+أ -ثمانية قرون.
+2-2ما آخر مدينة إسلامية سقطت في الأندلس؟
+د -غرناطة.
+ج -برشلونة.
+ب -طليطلة.
+أ -قرطبة.
+3-3إلى كم منطقة انقسمت الأندلس قبيل سقوطها؟
+د 20 -منطقة.
+ج19 -منطقة.
+ب 18 -منطقة.
+أ17 -منطقة.
+4-4من بنى مدينة الزهراء في الأندلس؟
+أ -عبد الرحمن الداخل .ب -عبد الرحمن الناصر .ج -موسى بن نصير .د -طارق بن زياد.
+سلامي في الأندلس.
+ال
+السؤال الثاني :أعلل :سقوط الحكم العربي إ
+السؤال الثالث :أذكر شروط تسليم غرناطة.
+السبان تجاه المسلمين بعد سقوط الأندلس.
+ناقش سياسة إ
+السؤال الرابع :أ
+السؤال الخامس :أ
+وضح الهدف من ت أسيس محاكم التفتيش في الأندلس.
+مشروع الوحدة:
+•أثر الانقسام والتجزئة على وحدة الدولة وقوتها.
 الوحدة
 الخامسة
-:نتأمل، ونفكر
-رقعة جغرافية وحضارية جمعت شعوبا عديدة من أعراق وأجناس مختلفة، وحدها
-الدين الإسلامي لكنها مقسمة الإى وحدات سياسية.
-،يتوقع من الطلبة بعد دراسة هذه الوحدة أن يكونوا قادرين على تعريف العالم الإ سلامي
-وتحديد موقعه فلكيا وجغرافيا، واستنتاج أهميته بالنسبة للعالم، وتحديد التوزيع الجغرافي
-لسكانه، وتحديد مظاهر الاهتمام الإ سلامي بفلسطين، ويتم ذلك من خلال تحقيق الآتي:
-تعيين المواقع الجغرافية الواردة في الوحدة على خرائط جغرافية وتاريخية.
-رسم خريطة فلسطين، وتعيين المواقع عليها.
-عمل مجسمات لمظاهر السطح (التضاريس) في فلسطين.
-تنظيم معارض صور ورسومات حول موضوعات المادة الدراسية.
-توظيف مهارات التعاون والعمل الجماعي، والحوار والنقاش، واحترام الرأي الآخر في
+سلامي
+الا
+العالم إ
+نت أامل ،ونفكر:
+رقعة جغرافية وحضارية جمعت شعوبا عديدة من أاعراق و أاجناس مختلفة ،وحدها
+مقسمة إالى وحدات سياسية.
+الا
+الدين إ
+سلامي لكنها
+لامي،
+يتوقع من الطلبة بعد دراسة هذه الوحدة أن يكونوا قادرين على تعريف العالم الإ س
+وتحديد موقعه فلكيا وجغرافيا ،واستنتاج أهميته بالنسبة للعالم ،وتحديد التوزيع الجغرافي
+لامي بفلسطين ،ويتم ذلك من خلال تحقيق الآتي:
+لسكانه ،وتحديد مظاهر الاهتمام الإ س
+1.1تعيين المواقع الجغرافية الواردة في الوحدة على خرائط جغرافية وتاريخية.
+2.2رسم خريطة فلسطين ،وتعيين المواقع عليها.
+3.3عمل مجسمات لمظاهر السطح (التضاريس) في فلسطين.
+4.4تنظيم معارض صور ورسومات حول موضوعات المادة الدراسية.
+5.5توظيف مهارات التعاون والعمل الجماعي ،والحوار والنقاش ،واحترام الرأي الآخر في
 قضايا حياتية.
-كتابة تقارير وأبحاث علمية جغرافية وتاريخية حول موضوعات المادة الدراسية.
-عمل مقاطع فيديو وأفلام تعليمية عن فلسطين.
-:يتوقع من الطلبة في نهاية الدرس أن يكونوا قادرين على
-الموقع الفلكي والجغرافي للعالم الإسلامي:
-:): نلاحظ الخريطة، ثم نجيب عن الأسئلة التي تليها1( نشاط
-نحدد الموقعين الفلكي والجغرافي للعالم الإ سلامي.
-نسمي بعض الدول في العالم الإ سلامي.
-نستنتج المقصود بالعالم الإ سلامي.
-تحديد الموقع الفلكي والجغرافي للعالم الإ سلامي.
-بيان أهمية موقع العالم الإ سلامي.
-استنتاج مدى التكامل القتصادي بين دول العالم الإ سلامي.
-موقع العالم الإسلامي وأهميته
+6.6كتابة تقارير وأبحاث علمية جغرافية وتاريخية حول موضوعات المادة الدراسية.
+7.7عمل مقاطع فيديو وأفلام تعليمية عن فلسطين.
 الدرس
 الأول
-خريطة (11): العالم الإ سلامي
-: أنا تعلمت
-العالم الإسلامي رقعة جغرافية حضارية يقع معظمه في قارتي آسيا وإفريقيا، وجزء منه في قارة
-أوروبا، وشاركت في تكوينه مجموعة من الشعوب، تعيش في وحدات سياسية مستقلة، دينها الرسمي
-الإ سلام، ويضم الدول العربية، وأخرى إسلامية غير عربية.
-) °يقع العالم الإسلامي في معظمه في نصف الكرة الشمالي، يمتد بين دائرتي عرض (01
-) شرق غرينتش.°) غرب غرينتش (041°) شماله، وبين خطي طول (81°جنوب خط الاستواء إلى (05
-يشغل العالم الإ سلامي موقعا جغرافيا مهما بالنسبة لقارات العالم، والبحار والمحيطات المجاورة،
-فهو يطل بواجهات بحرية واسعة على كل من المحيط الهندي والأطلسي، والبحر المتوسط، ويتحكم
-في العبور إلى هذه المسطحات المائية عبر مضائق وممرات مائية مهمة، منها ممر ملقا في جنوب
-شرق آسيا، ومضيق باب المندب، ومضيق جبل طارق، وقناة السويس.
-أهمية العالم الإسلامي:
-:): نلاحظ الصور، ثم نجيب عن السؤالين اللذين يليها2( نشاط
-نستنتج أهمية العالم الإ سلامي.
-نعطي أسماء دول إسلامية توضح أهميته في المجالات الدينية والاقتصادية.
-: أنا تعلمت
-تبرز أهمية العالم الإسلامي من خلال امتداده الواسع على ما يزيد عن 86 دائرة عرض
+سلامي و أاهميته
+الا
+موقع العالم إ
+يتوقع من الطلبة في نهاية الدرس أان يكونوا قادرين على:
+.١تحديد الموقع الفلكي والجغرافي للعالم الإ سلامي.
+.٢بيان أهمية موقع العالم الإ
+سلامي.
+.٣استنتاج مدى التكامل القتصادي بين دول العالم الإ
+سلامي.
+سلامي:
+الا
+الموقع الفلكي والجغرافي للعالم إ
+نشاط ( :)1نلاحظ الخريطة ،ثم نجيب عن الأسئلة التي تليها:
+خريطة ( :)١١العالم الإ سلامي
+.١نحدد الموقعين الفلكي والجغرافي للعالم الإ
+سلامي.
+.٢نسمي بعض الدول في العالم الإ
+سلامي.
+.٣نستنتج المقصود بالعالم الإ
+سلامي.
+أنا تعلمت:
+لامي رقعة جغرافية حضارية يقع معظمه في قارتي آسيا وإفريقيا ،وجزء منه في قارة
+العالم إ
+الس
+أوروبا ،وشاركت في تكوينه مجموعة من الشعوب ،تعيش في وحدات سياسية مستقلة ،دينها الرسمي
+الإ سلام ،ويضم الدول العربية ،وأخرى إسلامية غير عربية.
+لامي في معظمه في نصف الكرة الشمالي ،يمتد بين دائرتي عرض ()°١٠
+يقع العالم إ
+الس
+جنوب خط الاستواء إلى ( )°5٠شماله ،وبين خطي طول ( )°١٨غرب غرينتش ( )°140شرق غرينتش.
+لامي موقعا جغرافيا مهما بالنسبة لقارات العالم ،والبحار والمحيطات المجاورة،
+يشغل العالم الإ س
+فهويطل بواجهات بحرية واسعة على كل من المحيط الهندي والأطلسي ،والبحر المتوسط ،ويتحكم
+في العبور إلى هذه المسطحات المائية عبر مضائق وممرات مائيةمهمة ،منها ممر ملقا في جنوب
+شرق آسيا ،ومضيق باب المندب ،ومضيق جبل طارق ،وقناة السويس.
+سلامي:
+ال
+أهمية العالم إ
+نشاط ( :)٢نلاحظ الصور ،ثم نجيب عن السؤالين اللذين يليها:
+1.1نستنتج أهمية العالم الإ
+سلامي.
+2.2نعطي أسماء دول إسلامية توضح أهميته في المجالات الدينية والاقتصادية.
+أنا تعلمت:
+لامي من خلال امتداده الواسع على ما يزيد عن 68دائرة عرض
+تبرز أهمية العالم إ
+الس
 بين الشمال والجنوب؛ ما أسهم في تنوع أقاليمه المناخية وموارده الاقتصادية الطبيعية والبشرية،
-وإشرافه على مسطحات مائية مهمة أدى إلى تعزيز صلاته وعلاقاته السياسية والتجارية والثقافية بدول
-العالم قديما وحديثا، وأدى تحكمه في عدد من المضائق والممرات المائية المهمة في دعم مكانته
-الإ ستراتيجية، كما أن اتساع مساحته على شكل كتلة متجانسة من حيث مظاهر السطح دون عوائق
-طبيعية، ساهم في تطور التواصل بين دوله.
-التكامل الاقتصادي بين دول العالم الإسلامي:
+وإشرافه على مسطحات مائيةمهمة أدى إلى تعزيز صلاته وعلاقاته السياسية والتجارية والثقافية بدول
+العالم قديما وحديثا ،وأدى تحكمه في عدد من المضائق والممرات المائية المهمة في دعم مكانته
+الإ ستراتيجية ،كما أن اتساع مساحته على شكل كتلة متجانسة من حيث مظاهر السطح دون عوائق
+طبيعية ،ساهم في تطور التواصل بين دوله.
+سلامي:
+ال
+التكامل
+الاقتصادي بين دول العالم إ
+نشاط ( :)٣نلاحظ الص ور ،ثم نستنتج:
+صناعة الصابون
+صناعة تكنولوجية
+غابات إندونيسيا
 استخراج النفط في الخليج العربي
 صيد الأسماك في غزه
 برتقال يافا
-صناعة الصابون
-غابات إندونيسيا
-صناعة تكنولوجية
-تعدد الثروات الاقتصادية في العالم الإ سلامي.
-ثروات اقتصادية أخرى في العالم الإ سلامي.
-:): نلاحظ الصور، ثم نستنتج3( نشاط
-أنا تعلمت:
-تشكل الثروات الاقتصادية دعامة أساسية لتطوير العالم الإ سلامي، وتتفاوت في حجمها
-وتوزيعها بين دولة وأخرى، ويصنف اقتصاد العالم الإ سلامي ضمن اقتصاديات الدول النامية؛ ما
-يحتم العمل على تحقيق التكامل القتصادي بين دوله لإ برازها كقوة اقتصادية مهمة بين التكتلات
-القتصادية العالمية، ومن أبرز الثروات الاقتصادية الزراعة، التي تعد من بين الأنشطة القتصادية
-التقليدية القديمة، وتتصدر قائمة الأنشطة نظرا لتوفر المقومات من تنوع الأقاليم المناخية، وتنوع
-التربة وأشكالها وخصائصها، وتوافر موارد المياه، والمقومات البشرية اللازمة للزراعة.
-ونظرا لتوافر مساحات شاسعة من المراعي، فقد حققت بعض دول العالم الإ سلامي فائضا في'),
+1.1تعدد الثروات الاقتصادية في العالم الإ
+سلامي.
+2.2ثروات اقتصادية أخرى في العالم الإ
+سلامي.
+أانا تعلمت:
+تشكل الثروات الاقتصادية دعامة أساسية لتطوير العالم الإ
+سلامي ،وتتفاوت في حجمها
+لامي ضمن اقتصاديات الدول النامية؛ ما
+وتوزيعها بين دولة وأخرى ،ويصنف اقتصاد العالم الإ س
+يحتم العمل على تحقيق التكامل القتصادي بين دوله لإ برازها كقوة اقتصاديةمهمة بين التكتلات
+القتصادية العالمية ،ومن أابرز الثروات الاقتصادية الزراعة ،التيتعد من بين الأنشطة القتصادية
+التقليدية القديمة ،وتتصدر قائمة الأنشطة نظرا لتوفر المقومات من تنوع الأقاليم المناخية ،وتنوع
+التربة وأشكالها وخصائصها ،وتوافر موارد المياه ،والمقومات البشرية اللازمة للزراعة.
+لامي فائضا في
+ونظرا لتوافر مساحات شاسعة من المراعي ،فقد حققت بعض دول العالم الإ س
+الإ نتاج الحيواني ،كما في السودان وتشاد.
+ويمارس سكان العالم الإ
+سلامي مهنة صيد الأسماك في المحيطات والبحار والبحيرات والأنهار،
+حيث يصل الإ نتاج الإى حوالي ( ) %١٥من الإ نتاج العالمي .ومن أهم الدول الإ سلامية في إنتاج الأسماك
+إندونيسيا ،والمغرب ،كما يمتلك ثروات مائية أخرى مثل اللؤلؤ ،والإ سفنج ،وملح الطعام.
+لامي ،كما في دول الخليج
+ويعد البترول من الموارد القتصادية المهمة في دول العالم الإ س
+العربي ،وإيران ،والعراق ،ودول المغرب العربي.
+لامي بتنوع ثرواته المعدنية نظرا لمتداده على مساحات واسعة ،ومن
+ويتميز العالم إ
+الاس
+أهم معادنه الحديد ،والمنجنيز ،والفوسفات ،والنحاس كما في دول المغرب العربي.
+لامي من مواد خام ،ومصادر الطاقة ،إضافة لوفرة
+إن تنوع الموارد القتصادية في العالم الإ س
+رؤوس الأموال ،والأيدي العاملة ،والأسواق ،أدى الإى تطور الصناعات التجميعية ،والغذائية ،والمعدنية،
+والكيميائية.
+نفكر ونناقش:
+سلامي.
+الا
+أاثر الثروات الاقتصادية وتوزيعها على تحقيق التكامل
+الاقتصادي بين دول العالم إ'),
 ('الصف السابع','الدراسات الاجتماعية','الوحدة الخامسة: العالم الإسلامي','الموقع الجغرافي للعالم الإسلامي وأهميته',':السؤال الأول: أنقل إلى دفتري، وأختار رمز الإجابة الصحيحة فيما يأتي
 ما امتداد العالم الإ سلامي فلكيا؟
 شماله. ° جنوب خط الاستواء إلى 75° من 21-أ
@@ -11939,202 +15801,395 @@ O2 .ج
 مسطحات مائية: المحيط الأطلسي، والمحيط الهندي، والبحر المتوسط، والبحر الأحمر، ومضيق جبل طارق.
 دول: فلسطين، وإندونسيا، ونيجيريا، وماليزيا، وباكستان، وألبانيا، وسورينام.
 :أختبر نفسي'),
-('الصف السابع','الدراسات الاجتماعية','الوحدة الخامسة: العالم الإسلامي','فلسطين والعالم الإسلامي',':يتوقع من الطلبة في نهاية الدرس أن يكونوا قادرين على
-موقع فلسطين الفلكي والجغرافي:
-:): نلاحظ خريطتي الوطن العربي وفلسطين، ثم نقوم بما يأتي1( نشاط
-خريطة (31): الموقع الجغرافي والفلكي لفلسطين
-1. نبين موقع فلسطين بالنسبة للوطن العربي.
-2. نحدد الموقع الفلكي لفلسطين.
-3. نحدد الموقع الجغرافي لفلسطين.
-فلسطين والعالم الإسلامي
-الدرس
+('الصف السابع','الدراسات الاجتماعية','الوحدة الخامسة: العالم الإسلامي','فلسطين والعالم الإسلامي','الدرس
 الثالث
-المحيط الأطلسي
-البحر المتوسط
-ليبيا
-مصر
+سلامي
+الا
+فلسطين والعالم إ
+يتوقع من الطلبة في نهاية الدرس أان يكونوا قادرين على:
+.١تحديد الموقع الفلكي والجغرافي لفلسطين.
+.٣وصف مناخ فلسطين.
+.٥ذكر أسباب نشأةمنظمة التعاون الإ
+سلامي.
+الخاصة بالقضية الفلسطينية.
+.٧تقييم قرارات المنظمة
+.٢بيان مظاهر التضاريس في فلسطين.
+.٤تفسير اهتمام العالم الإ
+سلامي بفلسطين.
+.٦تحديد أهدافمنظمة التعاون الإ
+سلامي.
+موقع فلسطين الفلكي والجغرافي:
+خريطتي الوطن العربي وفلسطين ،ثم نقوم بما ي أاتي:
+نشاط ( :)1نلاحظ
+ال
+بحر ال
+متوسط
+ات
+مار
+الإ
+قطر
+ال
+يافا
+الب
+الميت
+حر
+عسقلان
+غزة
+بئر السبع
+خليج العقبة
+ع
+الخليل
+مان
+رام الله
+القدس
+بيت لحم
 السعودية
-بحر العرب
-اليمن
-السودان
-الصومال
-المحيط الهندي
-موريتانيا
+بحر
+ليبيا
+الم
+غرب
+ال
+محي
 الجزائر
+مدار السرطان
+( 23.5ش)
+العر
+اليمن
+ب
+الصومال
+السودان
+جيبوتي
+ط ال أ
+طلس
+ي
+موريتانيا
+الب
+أريحا
+خلي
+البحرين
+مصر
 تونس
-سوريا
+جنين
+نابلس
+جا
+لعربي الكويت
+لبنان
+ال أفلسطين
+ردن
+البحر المتوسط
+حر ال أ
+حمر
+بحيرة طبريا
+الناصرة
+بيسان
 إيران
 العراق
-الخليج العربي
-جيبوتي
-عمان
-البحر الأحمر
-لبنان
-المغرب
-قارة إفريقيا
-الأردن
-خط الستواء
-فلسطين
-كم0
-قارة اآسيا
-مدار السرطان
-ش)23.5(
-الكويت
-الإمارات
-قطر
-البحرين
-قارة أوروبا
-خط غرينتش
-شرقا30
-البحر المتوسط
+30شرقا
 صفد
 عكا
 حيفا
-يافا
-الناصرة
-بحيرة طبريا
-بيسان
-جنين
-نابلس
-رام الله
-القدس
-أريحا
-بيت لحم
-الخليل
-بئر السبع
-عسقلان
-غزة
-البحر الميت
-خليج العقبة
-2. بيان مظاهر التضاريس في فلسطين.
-تحديد الموقع الفلكي والجغرافي لفلسطين.
-4. تفسير اهتمام العالم الإ سلامي بفلسطين.
-3. وصف مناخ فلسطين.
-6. تحديد أهداف منظمة التعاون الإ سلامي.
-5. ذكر أسباب نشأة منظمة التعاون الإ سلامي.
-7. تقييم قرارات المنظمة الخاصة بالقضية الفلسطينية.
-: أنا تعلمت
-الموقع الفلكي: تقع فلسطين بين دائرتي عرض (03 , 92 ) إلى (51 , 33 ) شمال
-خط الاستواء، وبين خطي طول (51 , 43 ) إلى (04 , 53 ) شرق خط جرينتش، ويحدها
-من الشمال سوريا ولبنان، ومن الجنوب خليج العقبة وصحراء سيناء، ومن الشرق الأردن، ومن
-الغرب: البحر المتوسط، وتبلغ مساحتها (72072كم2).
-يتميز موقع فلسطين الجغرافي بأهمية استراتيجية، فهي حلقة الوصل بين قارتي آسيا
-وإفريقيا، وممرا لطرق التجارة العالمية القديمة؛ ما جعلها مطمعا للغزاة عبر التاريخ، فخضعت قديما
-للسيطرة المصرية، والبابلية، والأشورية، واليونانية، والفارسية، والرومانية، والبيزنطية، كما احتلها
+سوريا
+خط غرينتش
+قارة اآسيا
+قارة أاوروبا
+قارة إفريقيا
+ال
+محي
+ط اله
+ندي
+خط الستواء
+خريطة ( :)١٣الموقع الجغرافي والفلكي لفلسطين
+.١نبين موقع فلسطين بالنسبة للوطن العربي.
+.٢نحدد الموقع الفلكي لفلسطين.
+الجغرافي لفلسطين.
+.٣نحدد الموقع
+800كم
+أنا تعلمت:
+الموقع الفلكي :تقع فلسطين بين دائرتي عرض ( ) ٢٩ , ٣٠إلى ( ) ٣٣ , ١٥شمال
+خط الاستواء ،وبين خطي طول ( ) ٣٤ , ١٥إلى ( ) ٣٥ , ٤٠شرق خط جرينتش ،ويحدها
+من الشمال سوريا ولبنان ،ومن الجنوب خليج العقبة وصحراء سيناء ،ومن الشرق الأردن ،ومن
+الغرب :البحر المتوسط ،وتبلغ مساحتها (27027كم.)2
+يتميز موقع فلسطين الجغرافي ب أهمية استراتيجية ،فهي حلقة الوصل بين قارتي آسيا
+وإفريقيا ،وممرا لطرق التجارة العالمية القديمة؛ ما جعلها مطمعا للغزاة عبر التاريخ ،فخضعت قديما
+للسيطرة المصرية ،والبابلية ،والأشورية ،واليونانية ،والفارسية ،والرومانية ،والبيزنطية ،كما احتلها
 الفرنجة والمغول؛ لذلك شهدت الأراضي الفلسطينية عددا من المعارك التاريخية المهمة كأجنادين،
-وحطين، وعين جالوت. كما خضعت حديثا للاستعمار البريطاني، ثم الاحتلال الصهيوني.
+وحطين ،وعين جالوت .كما خضعت حديثا للاستعمار البريطاني ،ثم الاحتلال الصهيوني.
 تضاريس فلسطين:
-نحدد المظاهر التضاريسية في فلسطين.-
-:): نلاحظ الخريطة، ثم نقوم بما يأتي2( نشاط
-خريطة (41): تضاريس فلسطين
-: أنا تعلمت
-على الرغم من صغر مساحة فلسطين إلا أنها تمتاز بتنوع التضاريس، فتضم الجبال في
-الشمال والوسط من الجليل شمالا وحتى الخليل جنوبا. وفيها عدد من المدن، مثل: نابلس،
-وجنين، والناصرة، والخليل، وكذلك السهول، مثل: السهل الساحلي الفلسطيني الممتد بمحاذاة
-البحر المتوسط من رأس الناقورة شمالا إلى رفح جنوبا، ومن مدن الساحل يافا، وعكا، وحيفا،
-وغزة، وبعض السهول الداخلية مثل سهل مرج بن عامر، وهضبة النقب، ومن مدن الهضبة بئر
-السبع، والأغوار ومن مدنه أريحا وبيسان. كما تضم بعض الأودية والأنهار مثل نهر الأردن الذي
-يصب في البحر الميت، ونهر العوجا الذي يصب في البحر المتوسط قرب يافا.
+نشاط ( :)2نلاحظ الخريطة ،ثم نقوم بما ي أتي:
+-نحدد المظاهر التضاريسية في فلسطين.
+خريطة ( :)١٤تضاريس فلسطين
+أنا تعلمت:
+على الرغم من صغر مساحة فلسطين إلا أنها تمتاز بتنوع التضاريس ،فتضم الجبال في
+الشمال والوسط من الجليل شمالا وحتى الخليل جنوبا .وفيها عدد من المدن ،مثل :نابلس،
+وجنين ،والناصرة ،والخليل ،وكذلك السهول ،مثل :السهل الساحلي الفلسطيني الممتد بمحاذاة
+البحر المتوسط من رأس الناقورة شمالا إلى رفح جنوبا ،ومن مدن الساحل يافا ،وعكا ،وحيفا،
+وغزة ،وبعض السهول الداخلية مثل سهل مرج بن عامر ،وهضبة النقب ،ومن مدن الهضبة بئر
+السبع ،والأغوار ومن مدنه أريحا وبيسان .كما تضم بعض الأودية والأنهار مثل نهر الأردن الذي
+يصب في البحر المتوسط قرب يافا.
+يصب في البحر الميت ،ونهر العوجا الذي
 مناخ فلسطين:
-نذكر أهم الأقاليم المناخية في فلسطين.
-نحدد أي إقليم مناخي تتبع له منطقة سكننا.
-نصف مناخ فلسطين صيفا وشتاء.
-:): نلاحظ الخريطة، ثم نجيب عن الأسئلة المجاورة3(نشاط
-خريطة (51): مناخ فلسطين
-: أنا تعلمت
-تتميز فلسطين بالتنوع المناخي ما بين المناخ الصحراوي الجاف وشبه الصحراوي، ومناخ البحر
-المتوسط، وتختلف درجات الحرارة في فلسطين من منطقة إلى أخرى، فترتفع صيفا، وتنخفض
-شتاء. أما الأمطار فتسقط في فصل الشتاء، وتتفاوت كمية الأمطار من منطقة إلى أخرى، فتزداد
-على المناطق الساحلية والغربية والجبلية؛ بسبب تأثرها بالرياح القادمة من البحر المتوسط، بينما تقل
+نشاط( :)3نلاحظ الخريطة ،ثم نجيب عن الأسئلة المجاورة:
+1.1نذكر أهم الأقاليم المناخية في فلسطين.
+2.2نحدد أي إقليم مناخي تتبع له منطقة سكننا.
+3.3نصف مناخ فلسطين صيفا وشتاء.
+خريطة ( :)١٥مناخ فلسطين
+أنا تعلمت:
+تتميز فلسطين بالتنوع المناخي ما بين المناخ الصحراوي الجاف وشبه الصحراوي ،ومناخ البحر
+المتوسط ،وتختلف درجات الحرارة في فلسطين من منطقة إلى أخرى ،فترتفع صيفا ،وتنخفض
+تاء .أما الأمطار فتسقط في فصل الشتاء ،وتتفاوت كمية الأمطار من منطقة إلى أخرى ،فتزداد
+ش
+المتوسط ،بينما تقل
+على المناطق الساحلية والغربية والجبلية؛ بسبب تأثرها بالرياح القادمة من البحر
 في المناطق الجنوبية والشرقية بسبب وجود الجبال التي تمنع وصول الرياح إليها.
-اهتمام العالم الإسلامي بفلسطين:
-:نشاط (4): نقرأ الآية الكريمة، والحديث الشريف، ثم نجيب عن الأسئلة التي تليهما
-•
-:الآية الكريمة
-ٺٿ ٿ ٿ ٿ ٹ ٹ بر . (الإ سراء :1)
-•
-الحديث الشريف:
-قال: « لا تشد الرحالإلا إلى -صلى الله عليه وسلم- ، عن النبي-رضي الله عنه- عن أبي هريرة
-ثلاثة مساجد: المسجد الحرام ومسجدي هذا والمسجد الأقصى ». (رواه البخاري ومسلم)
-نفسر أهمية رحلة الإ سراء والمعراج في التاريخ الإ سلامي.
-نستنتج العلاقة بين المسجد الحرام والمسجد الأقصى.
-نفسر اهتمام العالم الإ سلامي بفلسطين.
-نناقش فضائل المسجد الأقصى.
-: أنا تعلمت
+سلامي بفلسطين:
+ال
+اهتمام العالم إ
+نشاط ( :)٤نقر أ الآية الكريمة ،والحديث الشريف ،ثم نجيب عن الأسئلة التي تليهما:
+•الآية الكريمة:
+ٺٿ ٿ ٿ ٿ ٹ ٹ بر ( .الإ سراء )1:
+•الحديث الشريف:
+عن أبي هريرة -رضي الله عنه ،-عن النبي -صلى الله عليه وسلم -قال « :لا تشد الرحال إلا إلى
+ثلاثةمس
+صى »( .رواه البخاري ومسلم)
+الحرامومسجديهذاوالمسجد ال أق
+اجد :المسجد
+1.1نفسر أهمية رحلة الإ سراء والمعراج في التاريخ الإ
+سلامي.
+2.2نستنتج العلاقة بين المسجد الحرام والمسجد الأقصى.
+3.3نفسر اهتمام العالم الإ
+سلامي بفلسطين.
+4.نناقش فضائل المسجد الأقصى.
+أنا تعلمت:
 يعد المسجد الأقصى من أقدس
 المساجد عند المسلمين؛ فهو من المساجد
-التي تشد إليها الرحال، وهو أولى القبلتين، وثاني
-المسجدين، وثالث الحرمين، وإليه أسري برسول
-من مكة المكرمة -صلى الله عليه وسلم- الله
+التيتشد إليها الرحال ،وهو أولى القبلتين ،وثاني
+المسجدين ،وثالث الحرمين ،وإليه أسري برسول
+الله -صلى الله عليه وسلم -من مكة المكرمة
 إلى بيت المقدس في فلسطين على دابة البراق،
+أ
+المسجد القصى المبارك
 وكانت القدس قبلة المسلمين الأولى لفترة من
 الزمن قبل أن يتم تحويل القبلة إلى الكعبة المشرفة في السنة الثانية للهجرة.
-إن احتلال فلسطين في عام 7191م من قبل بريطانيا، وتسليمها للصهاينة في عام 8491م، ثم
-احتل الصهاينة ما تبقى من فلسطين في عام 7691م، وسقوط القدس بأيديهم؛ أثار حفيظة المسلمين
-والعرب على المستويين الرسمي والشعبي في العالم، وأصبحت قضية فلسطين والقدس هي قضية
+إن احتلال فلسطين في عام 1917م من قبل بريطانيا ،وتسليمها للصهاينة في عام 1948م ،ثم
+احتل الصهاينة ما تبقى من فلسطين في عام 1967م ،وسقوط القدس بأيديهم؛ أثار حفيظة المسلمين
+والعرب على المستويين الرسمي والشعبي في العالم ،و أصبحت قضية فلسطين والقدس هي قضية
 المسلمين والعرب الأولى لقدسيتها بعد مكة المكرمة والمدينة المنورة.
-نشأة منظمة التعاون الإسلامي:
-نصف ما نشاهده في الصورة.
-نناقش مسؤولية الاحتلال الصهيوني عن حماية الأماكن المقدسة، كإحراق المسجد القبلي في
-المسجد الأقصى بتاريخ 12/8/9691م.
-المسجد الأقصى المبارك
-:نشاط (5): نلاحظ الصورة، ثم نقوم بما يأتي
+سلامي:
+ال
+نش أةمنظمة التعاون إ
+نشاط ( :)٥نلاحظ الصورة ،ثم نقوم بما ي أتي:
+1.1نصف ما نشاهده في الصورة.
+2.2نناقش مسؤولية الاحتلال الصهيوني عن حماية الأماكن المقدسة ،ك إحراق المسجد القبلي في
+المسجد الأقصى بتاريخ ١٩٦٩/٨/٢١م.
 أنا تعلمت:
 أثار إحراق المسجد القبلي في المسجد
 الأقصى ردات فعل للشعوب العربية والإ سلامية،
 تمثلت في إعلان الإ ضراب العام في كل البلاد
-العربية والإ سلامية بتاريخ32/أب/9691م، وعلت
+العربية والإ سلامية بتاريخ/23أب1969/م ،وعلت
 الأصوات الشعبية والرسمية مطالبة بعقد مؤتمر
-قمة إسلامي يدافع عن كرامة الأمة الإ سلامية
-ومقدساتها، ويتصدى للعدوان الصهيوني
+لامي يدافع عن كرامة الأمة الإ سلامية
+قمة إس
+الصهيوني
+ومقدساتها ،ويتصدى للعدوان
 على القدس من خلال حشد القوى العربية
-والإ سلامية، ونجح زعماء نحو خمس وعشرين
-دولة عربية وإسلامية في عقد مؤتمر إسلامي
-تحضيري في الرباط بالمملكة المغربية في 52 /أيلول/9691م، الذي أسس لقيام منظمة المؤتمر
-الإ سلامي، وقد شاركت منظمة التحرير الفلسطينية في المؤتمر بصفة مراقب.
-عقد أول مؤتمر إسلامي في الأول من آذار من عام 0791م لوزراء خارجية
-الدول الإ سلامية في جدة بالمملكة العربية السعودية، وقرر إنشاء أمانة عامة للمنظمة
-يرأسها أمين عام لضمان الاتصال بين الدول الأعضاء وتنسيق العمل، واختيرت مدينة
-جدة مقرا مؤقتا للمنظمة، بانتظار تحرير القدس، حيث ستكون المقر الدائم.
-42/ شباط/4791م، -عقد مؤتمر القمة الإ سلامية الثاني في مدينة لاهور في باكستان بتاريخ 22
-وفيه أصبحت منظمة التحرير الفلسطينية
-عضوا كامل العضوية في منظمة المؤتمر
-الإسلامي. وفي حزيران 1102م خلال الدورة
+والإ سلامية ،ونجح زعماء نحو خمس وعشرين
+سلامي
+دولة عربية وإسلامية في عقد مؤتمر إ
+تحضيري في الرباط بالمملكة المغربية في / 25أيلول1969/م ،الذي أسس لقياممنظمة المؤتمر
+لامي ،وقد شاركتمنظمة التحرير الفلسطينية في المؤتمر بصفة مراقب.
+الإ س
+سلامي في ال أول من آذار من عام 1970م لوزراء خارجية
+عقد أول مؤتمر إ
+الدول الإ سلامية في جدة بالمملكة العربية السعودية ،وقرر إنشاء أمانة عامة للمنظمة
+يرأسها أمين عام لضمان الاتصال بين الدول الأعضاء وتنسيق العمل ،واختيرت مدينة
+جدة مقرا مؤقتا للمنظمة ،بانتظار تحرير القدس ،حيث ستكون المقر الدائم.
+عقد مؤتمر القمة الإ سلامية الثاني في مدينة لاهور في باكستان بتاريخ /24-22شباط1974/م،
+وفيه أصبحتمنظمة التحرير الفلسطينية
+عضوا كامل العضوية فيمنظمة المؤتمر
+لامي .وفي حزيران 2011م خلال الدورة
+إ
+الس
 الثامنة والثلاثين لمجلس وزراء خارجية الدول
 الأعضاء التي عقدت في كازخستان تحول اسم
-المنظمة من (منظمة المؤتمر الإ سلامي) إلى
-(منظمة التعاون الإسلامي).
-تعد منظمة التعاون الإسلامي من
-المنظمات الدولية الكبرى في العالم، واشترط
-في عضوية المنظمة أن تكون الدولة عضوا في الأمم المتحدة، وذات أغلبية مسلمة، وتلتزم بأهداف
+المنظمة من (منظمة المؤتمر الإ
+سلامي) إلى
+سلامي).
+ال
+(منظمة التعاون إ
+سلامي من
+ال
+تعدمنظمة التعاون إ
+المنظمات الدولية الكبرى في العالم ،واشترط
+في عضوية المنظمة أن تكون الدولة عضوا في الأمم المتحدة ،وذات أغلبية مسلمة ،وتلتزم بأهداف
 المنظمة وميثاقها.
-:أهداف منظمة التعاون الإسلامي
-:): نقرأ النص، ثم نجيب عن السؤالين اللذين يليه6( نشاط
-تضمن ميثاق منظمة التعاون الإ سلامي عند تأسيسها عهدا بالسعي بكل الوسائل لتحرير
-القدس من الحتلال الصهيوني... وفي القمة الإ سلامية الحادية عشرة التي عقدت في مدينة دكار
-عاصمة السنغال يومي (31 و41) اآذار 8002م، حددت أهداف المنظمة في تعزيز التضامن الإ سلامي
-بين الدول الأعضاء، ودعم التعاون في المجالت السياسية، والقتصادية، والجتماعية، والثقافية،
-والعلمية، والتكنولوجية، وحماية الأماكن المقدسة، ودعم كفاح الشعب الفلسطيني، ومعاونته
-لستعادة حقوقه المشروعة، وتحرير الأراضي المحتلة من الحتلال الصهيوني.
-نلخص أهداف منظمة التعاون الإ سلامي كما ورد في ميثاق عام 8002م.
-نبين مجالت التعاون بين دول منظمة التعاون الإ سلامي.
+سلامي:
+الا
+أاهدافمنظمة التعاون إ
+ص ،ثم نجيب عن السؤالين اللذين يليه:
+نشاط ( :)6نقر أا الن
+تضمن ميثاقمنظمة التعاون الإ
+سلامي عند تأسيسها عهدا بالسعي بكل الوسائل لتحرير
+القدس من الحتلال الصهيوني ...وفي القمة الإ سلامية الحادية عشرة التي عقدت في مدينة دكار
+لامي
+عاصمة السنغال يومي ( ١٣و )١٤اآذار ٢٠٠٨م ،حددت أهداف المنظمة في تعزيز التضامن الإ س
+بين الدول الأعضاء ،ودعم التعاون في المجالت السياسية ،والقتصادية ،والجتماعية ،والثقافية،
+الفلسطيني ،ومعاونته
+والعلمية ،والتكنولوجية ،وحماية الأماكن المقدسة ،ودعم كفاح الشعب
+لستعادة حقوقه المشروعة ،وتحرير الأراضي المحتلة من الحتلال الصهيوني.
+.١نلخ ص أهدافمنظمة التعاون الإ
+سلامي كما ورد في ميثاق عام ٢٠٠٨م.
+.٢نبين مجالت التعاون بين دولمنظمة التعاون الإ
+سلامي.
+أانا تعلمت:
+لامي لحماية مصالحها الحيوية ،وتسوية النزاعات والصراعات التي تكون أي
+تسعىمنظمة التعاون الإ س
+من الدول الأعضاء طرفا فيها دعما للسلم والأمن الدوليين ،وتعزيزا للعلاقات بين مختلف شعوب العالم.
+وتعزيز التعاون والتضامن الإ
+سلامي بين الدول الأعضاء ،وصون وحماية المصالح المشتركة
+للمسلمين ،ودعم كفاح جميع الشعوب الإ سلامية لصيانة كرامتها واستقلالها ،وحقوقها الوطنية ،وحماية
+طيني ،لستعادة حقوقه المشروعة وتحرير الأراضي المحتلة،
+الأماكن المقدسة ،ودعم كفاح الشعب الفلس
+والعمل على محو التفرقة العنصرية وجميع الأشكال الستعمارية في العالم ،والرقي بالعلوم والتكنولوجيا
+وتشجيع البحث العلمي ،وتعليم اللغة العربية في الأقطار الإ سلامية لتسهيل فهم القراآن الكريم ،وإحياء
+لامي ،والعمل على نشره.
+التراث الإ س
+نبحث ،ونعد تقريرا:
+دور صندوق القدس التابع لمنظمة التعاون الإ
+سلامي في تعزيز صمود الفلسطينيين في القدس الشريف.
+الخاصة بالقضية الفلسطينية:
+سلامي
+ال
+قراراتمنظمة التعاون إ
+ص ،ونستنتج ،ثم نجيب عن الأسئلة التي تليها:
+نشاط ( :)٧نقر أ الن
+لامي في معظم قرارات مؤتمرات
+حظيت القضية الفلسطينية والقدس الشريف على إجماع إس
+نصت على مطالبة الصهاينة بالانسحاب من الأراضي العربية المحتلة ،وعلى رأسها
+المنظمة ،التي
+طيني في جهاده ونضاله من
+القدس الشريف عاصمة فلسطين ،وتأييد حق الشعب العربي الفلس
+أجل تحرير أرضه ،وتقديم الدعم المادي والمعنوي على جميع المستويات ،واعتبارمنظمة التحرير
+طيني في أماكن تواجده كافة.
+رعي والوحيد للشعب العربي الفلس
+الفلسطينية الممثل الش
+1.1نعدد أبرز القرارات الصادرة عنمنظمة التعاون الإ
+سلامي بخصوص القضية الفلسطينية.
+2.2نبين موقفمنظمة التعاون الإ
+سلامي منمنظمة التحرير الفلسطينية.
 أنا تعلمت:
-تسعى منظمة التعاون الإسلامي لحماية مصالحها الحيوية، وتسوية النزاعات والصراعات التي تكون أي
-من الدول الأعضاء طرفا فيها دعما للسلم والأمن الدوليين، وتعزيزا للعلاقات بين مختلف شعوب العالم.
-وتعزيز التعاون والتضامن الإ سلامي بين الدول الأعضاء، وصون وحماية المصالح المشتركة
-للمسلمين، ودعم كفاح جميع الشعوب الإسلامية لصيانة كرامتها واستقلالها، وحقوقها الوطنية، وحماية
-الأماكن المقدسة، ودعم كفاح الشعب الفلسطيني، لستعادة حقوقه المشروعة وتحرير الأراضي المحتلة،
-والعمل على محو التفرقة العنصرية وجميع الأشكال الستعمارية في العالم، والرقي بالعلوم والتكنولوجيا
-وتشجيع البحث العلمي، وتعليم اللغة العربية في الأقطار الإ سلامية لتسهيل فهم القراآن الكريم، وإحياء
-التراث الإ سلامي، والعمل على نشره.
-:نبحث، ونعد تقريرا
-. دور صندوق القدس التابع لمنظمة التعاون الإسلامي في تعزيز صمود الفلسطينيين في القدس الشريف
-:قرارات منظمة التعاون الإسلامي الخاصة بالقضية الفلسطينية
-:نشاط (7): نقرأ النص، ونستنتج، ثم نجيب عن الأسئلة التي تليها
-حظيت القضية الفلسطينية والقدس الشريف على إجماع إسلامي في معظم قرارات مؤتمرات
-المنظمة، التي نصت على مطالبة الصهاينة بالانسحاب من الأراضي العربية المحتلة، وعلى رأسها
-القدس الشريف عاصمة فلسطين، وتأييد حق الشعب العربي الفلسطيني في جهاده ونضاله من
-أجل تحرير أرضه، وتقديم الدعم المادي والمعنوي على جميع المستويات، واعتبار منظمة التحرير'),
+خاصة بالقضية الفلسطينية من أبرزها:
+ال
+صدر عنمنظمة التعاون إ
+سلامي عدة قرارات
+مطالبة المجتمع الدوليممثلا بهيئة الأمم المتحدة ب إنهاء الاحتلال الصهيوني ،وتحرير الأرض العربية
+والفلسطينية عام 1967م ،بما فيها مدينة القدس الشريف ،والاعتراف بمنظمة التحرير الفلسطينية ممثلا شرعيا
+طيني ،وحثت الدول الأعضاء على فتح مكاتب تمثيل لمنظمة التحرير الفلسطينية في
+ووحيدا للشعب الفلس
+جميع العواصم العربية والإ سلامية ،ودعمت عضوية فلسطين في المنظمات والهيئات الدولية.
+لامي،
+ي والاقتص
+ونظمت الدعم السياس
+ادي للفلسطينيين من خلال صندوق التضامن الإ س
+وطالبت جميع الدول الأعضاء ب إصدار طابع بريد خاص يحمل اسم فلسطين ،يدفع ريعه لمنظمة
+التحرير الفلسطينية ،وأسست صندوق القدس ،ولجنة القدس الشريف ب إشراف المملكة المغربية
+لتنظيم العمل السياسي ،وجمع الأموال لدعم مؤسسات القدس وسكانها وحماية الأماكن المقدسة.
+كما حثت المنظمة الدول الأعضاء على تدريس جغرافية فلسطين وتاريخها في جميع الدول
+الأعضاء؛ لتوعية الأجيال الإ سلامية والعربية بأهمية فلسطين ،وتعزيز دورهم تجاه تحريرها.
+الصهيوني للأراضي الفلسطينية ،وما
+وأدانت الحتلال
+يمارسه من انتهاكات بحق الفلسطينيين ،من استيطان للأرض
+الفلسطينية وطمس للمعالم والمقدسات ،وما يرتبط بها من
+سلب الأراضي ،وهدم البيوت ،والعتقالت ،وفرض الإ غلاقات
+والتوسع
+والحصار على المدن الفلسطينية ،وبناء جدار الضم
+العنصري الذي التهم الأرض الفلسطينية ،وقطع التواصل بين
+أبناء الشعب الواحد ،وعزل مدينة القدس عن محيطها ،إضافة
+لحصار قطاع غزة وعزله عن العالم.
+طيني في كفاحه من أجل الحرية
+كما أاكدت المنظمة على الوقوف بجانب الشعب الفلس
+والستقلال ،وتحرير الأرض والمقدسات من دنس الحتلال الصهيوني بشتى الوسائل ،وطالبت ب إايجاد
+لمي عادل للقضية الفلسطينية ،يضمن إقامة الدولة الفلسطينية ،وعاصمتها القدس الشريف.
+حل س
+نفكر ،ونناقش:
+الفلسطيني وتحقيق الاستقلال.
+سلامي في تعزيز صمود الشعب
+الا
+دورمنظمة التعاون إ
+أاختبر نفسي:
+الاجابة الصحيحة فيما ي أاتي:
+السؤال الأول :أانقل إالى دفتري ،و أاختار رمز إ
+سلامي لوزراء خارجية الدول الإ سلامية؟
+.١أينعقد أول مؤتمر إ
+د -المدينة المنورة.
+ج -جدة.
+ب -مكة المكرمة.
+أ -الرياض.
+.٢في أي عام تم تعديل ميثاقمنظمة التعاون الإ
+سلامي؟
+د٢٠١١ -م.
+ج٢٠١٠ -م.
+ب ٢٠٠٨ -م.
+أ ٢٠٠٦ -م.
+.٣ماذا يحمل طابع البريد الذي طالب به أعضاءمنظمة المؤتمر الإ
+سلامي؟
+أ -اسم فلسطين .ب -اسم القدس .ج -اسم المسجد الأقصى .د -اسم قبة الصخرة.
+السؤال الثاني :أضع إشارة (✓) أمام العبارة الصحيحة ،و إشارة (×) أمام العبارة غير
+الصحيحة فيما ي أتي:
+.1تبلغ مساحة فلسطين 72072كم.2
+.2يحد فلسطين من الشمال سوريا ولبنان.
+.3تزداد كمية الأمطار في فلسطين على المناطق الشرقية والجنوبية.
+السؤال الثالث :أحدد موقع فلسطين فلكيا.
+السؤال الرابع :أعدد أهم الأقاليم المناخية الموجودة في فلسطين.
+السؤال الخامس :أصف مناخ فلسطين صيفا وشتاء.
+السؤال السادس :أذكر أهم أشكال التضاريس في فلسطين.
+الجغرافي لفلسطين.
+السؤال السابع :أبين أهمية الموقع
+سلامي عند ت أسيسها.
+ال
+السؤال الثامن :أذكر أهداف ميثاقمنظمة التعاون إ
+السلامية على إحراق المسجد الأقصى عام ١٩٦٩م.
+صف ردة الفعل العربية و إ
+السؤال التاسع :أ
+سلامي للحد من
+ال
+السؤال العاشر :أ
+الجراءات التي اتخذتهامنظمة التعاون إ
+ستنتج إ
+بحق الفلسطينيين.
+انتهاكات الاحتلال
+السؤال الحادي عشر :أعلل الآتي:
+أ -إنشاء الأمانة العامة لمنظمة التعاون الإ
+سلامي.
+ب -اهتمام العالم الإ
+سلامي بفلسطين.
+حثمنظمة التعاون الإ
+سلامي الدول الأعضاء على تدرس جغرافية فلسطين وتاريخها.
+ج -
+مشروع الوحدة:
+•أثر الاحتلال الصهيوني على التنمية المستدامة في فلسطين.
+الوحدة
+السادسة
+النسان
+حقوق إ
+نت أمل ،ونفكر:
+من لا يهتم إلا بحقوقه ،ويهمل رعاية حقوق الآخرين وحمايتها ،يعيش وحده
+ويموت وحده.
+يتوقع من الطلبة بعد الانتهاء من دراسة الوحدة ،والتفاعل مع أنشطتها أن يكونوا قادرين على
+توضيح مفهوم القانون الدولي الإ نساني الذي يحمي حقوق الإ نسان في أثناء النزاعات المسلحة
+والحروب ،والفرق بين القانوني الدولي الإ نساني والقانون الدولي لحقوق الإ نسان ،إضافة إلى
+حقوق الأسرى في النزاعات المسلحة وحقوق الأشخاص ذوي الإ عاقة ،ودمجهم في المجتمع
+وفق القوانين والتشريعات الوطنية والدولية .ويتم ذلك من خلال تحقيق الآتي:
+1.1توظيف مهارات التعاون ،والعمل الجماعي ،والحوار والنقاش ،وإبداء الرأي ،واحترام الرأي
+الآخر في قضايا حياتية مختلفة.
+2.2ممارسة التعلم الذاتي ،من خلال الرجوع إلى مصادر المعرفة المختلفة.
+3.3تنفيذ مشاريع تربوية عن انتهاكات الاحتلال الصهيوني للقانون الدولي الإ نساني في
+فلسطين.
+4.4تنفيذ مشاريع تربوية تهدف إلى دمج الأشخاص ذوي الإ عاقة في المجتمع.
+5.5تنظيم مقابلات مع أسرى فلسطينيين ،والإ فادة من تجربة الأسر التي عانوا منها.
+6.6كتابة تقارير وأبحاث علمية ذات علاقة بموضوعات الوحدة.
+7.7تنظيم زيارات ميدانية لأسر الشهداء والجرحى والأسرى ومساندتهم والتضامن معهم.
+8.8المشاركة في الفعاليات الوطنية لمساندة الأسرى.
+9.9عمل مطويات تعليمية (بروشورات) توعوية حول موضوعات الوحدة.'),
 ('الصف السابع','الدراسات الاجتماعية','الوحدة السادسة: حقوق الإنسان','حقوق الإنسان في الحروب','حقوق الإنسان في الحروب
 الدرس
 الأول
@@ -13940,7 +17995,381 @@ O2 .ج
 2-2ل إخفاء الشفوي :أ ن
 حرف الباء ،فنقر أ
 بعد
-بين ال إدغام وال إظهار'),
+بين ال إدغام وال إظهار
+فحرف ال إخفاء الشفوي هو
+تشديد معغنة طويلة مقدارها حركتان،
+دون
+الباء ،نحو ﴿ مخ مم﴾ ﴿ ،بم بن ﴾.
+يقع
+الميم ظاهرة
+الميم الساكنة أ ي
+3-3ال إظهار الشفوي :أ ن
+الميم والباء ،فنقر أ
+حرف غير
+بعد
+واضحة من غير غنة طويلة ولا تشديد.
+يات ال آتية:
+الميم الساكنة في ال آ
+نشاط :نبين أ حكام
+1-1ٹٱٹ ﴿ كي لم لى لي ما﴾ (الحديد)٧ :
+2-2ٹٱٹ ﴿ لخ لم لى لي مج مح مخ مم مى﴾ (الحديد)١٢ :
+3-3ٹٱٹ ﴿
+﴾ (ال أنفال)2:
+4-4ٹٱٹ ﴿يي ذ ر ى ئر
+ئزئمئنئىئيبربزبمبنبىبيترتزتمتن
+تى تي ﴾ (الحديد.)١٣ :
+ترتيبها
+أياهتا
+﴿ڄڄ ڄڄڃڃ ڃڃچ
+چچچڇڇ ڇ ڇڍ
+ڍڌڌڎ ڎڈ ڈژژ
+ڳڳڳ ڳڱڱ ڱ
+ڱںںڻڻڻڻ ۀ
+ےۓۓڭڭڭ ڭ
+ۅۅۉۉېېېې ى
+ىئائائەئەئوئو ئۇئۇ
+ئۆ ئۆ ئۈ ئۈ ئېئې ئې ئى ئى
+ٿٹٹٹٹڤڤڤڤڦ
+معاني المفردات
+والتراكيب:
+:يلقيه عليكم،
+ويجعله عليكم كالغطاء.
+ئز :أ منا واطمئنانا.
+تر تز :الاضطراب
+بسبب الشيطان ووسوسته.
+تم تن تى :يثبتها
+على الصبر.
+ى :
+طرف ال إصبع.
+ين يى :عصوا أ وامره.
+المتوجه
+الجيش الكبير
+سخ:
+لعدوه.
+سم صح صخ :نهي
+عن الفرار في المعركة.
+ظم عج :مائلا
+صلح للقتال.
+لمكان آخر أ
+منضما
+غج غم فج:
+إلى جماعة أ
+خرى للقتال
+معها.
+فخ فم قح قم:
+غضب الله.
+رجع مستحقا
+ر :مضعف
+والقضاء.
+الفصل
+:تطلبوا
+ننتبه
+سليما:
+لنطق ما ي أتي نطقا
+﴿
+تضمنتها آ
+ال
+الكريمة:
+يات
+من المعاني التي
+ييد الله سبحانه للمؤمنين في غزوة بدر ب إنزال الملائكة والسكينة والطم أنينة عليهم.
+1-1بيان ت أ
+وتهديد من
+بالعذاب الش ديد ،واستثنت من ذلك
+يفعل ذلك
+2-2نهي المؤمنين عن الفرار في المعركة،
+بقصد
+الانسحاب
+الانسحابضمنخطة حربية بقصدمخادعة العدو ،والثانية:
+حالتين ،ال أولى:
+الانضمام إلى فرقة أ خرى من الجيش.
+ابع
+الس
+رس
+الد
+الصلة
+مد
+النفال آ
+سورة أ
+اليات ()٢٩-٢٠
+ال أهداف :يتوقعمن
+الطلبة
+هداف ال آتية :
+بعد دراسة هذا
+الدرس تحقيق ال أ
+1-1تمييز هاء الضمير من الهاء ال أصلية.
+يات الكريمة من سورةال أنفال تلاوة سليمة.
+2-2تلاوة ال آ
+اليات الكريمة آ
+نتلو آ
+التية:
+1-1ٹٱٹ ﴿ بخ بم به تج تح تخ تم ته ثم ﴾( .الذاريات)٢٣ :
+2-2ٹٱٹ ﴿ يح يخ يم ﴾( .النجم)٥ :
+3-3ٹٱٹ ﴿ بم بن بى بي تر ﴾( .النجم)١٠ :
+4-4ٹٱٹ ﴿ نح نخ نم نى ني هج ﴾( .العلق)١٥ :
+5-5ٹٱٹ ﴿ ئر ئز ئم ئن ئى ئي بر ﴾( .هود)٩١ :
+الشرح:
+ن
+الكلمات ﴿ :تج ﴾ ﴿ ،يح ﴾ ﴿ ،بى ﴾ جاء في
+لاحظ أ
+كل منها هاء الضمير ،فالهاء
+ن
+الم
+فيها ضمير مت
+بحرف التوكيد "إن" في قوله ﴿ :تج﴾،
+ذكر ،اتصل
+صليدل على
+المفرد
+الغائب
+وبالفعل الماضي "علم" في قوله ﴿ :يح ﴾ ،وبالاسم "عبد" في قوله ﴿ :بى ﴾.
+يات الكريمة
+ونلفظ كسرتها ياء،
+ضمة الهاء واوا،
+نمد حركة الهاء،
+وعند تلاوة هذه ال آ
+فنلفظ
+المد
+ونسمي هذا
+الصلة.
+ونمدها فنقر أ
+مد
+الكلمات وك أنها (إنهو) (علمهو) (عبدهي) ،
+فنلاحظ أن الهاء في كلمتي ﴿:نى ﴾ و﴿ ئن ﴾ أ
+صلية وليست
+أ ما في ال آيتين الرابعة والخامسة
+الفعل المضارع ،والهاء
+ضميرا ،فكلمة ﴿ نى ﴾ أ صلها (ينتهي) وحذفت منها الياء
+بسبب جزم
+من حروفها ال أصلية ،وكلمة ﴿ ئن ﴾ مضارع الفعل (فقه) ،والهاء من حروفها ال أصلية أ يضا،
+وجد فيها
+مدصلة.
+وهذه الهاء لاي
+تلحق بالكلمة
+المذكر.
+لتدل على المفرد الغائب
+فمد الصلة يكون في هاء الضمير التي
+القاعدة:
+لحق آخر الكلمة ،
+المذكر،
+الغائب
+لتدل على المفرد
+مد الصلة يتعلق بهاء الضمير ،وهي هاء زائدة ت
+وتت
+﴾ (الكهف:
+والحروف ،كما في قوله تعالى﴿ :
+صل بال أسماء وال أفعال
+،)٣٧أما الهاء ال أصلية فلا تعلق
+لمد الصلة بها.
+أتعلم
+نحذف الهاء من الكلمة ،ف إذا لم يتغير معنى الكلمة كانت
+بين هاء الضمير والهاء ال أصلية
+1-1للتمييز
+صلت بها ضميرا ،وإذا لمتفد معنى ،أ و تغير معناها كانت الهاء أ صلية.
+الهاء التي ات
+لحق
+اسم ال إشارة (هذه) ،كما في قوله تعالى﴿ :كج كح كخ ﴾ (المزمل)١٩ :
+بمد
+2-2ي
+الصلة
+تدريب
+يات ال آتية:
+بين هاء الضمير والهاء ال أصلية في
+الملونة في ال آ
+الكلمات
+نميز
+ٹٱٹ ﴿ ثم جح جم حج حم خج خم سج سح سخ سم
+صح صخ صم ضج ضح ضخ ضم طح ﴾ ( .ال أحزاب)٦٠:
+ٹٱٹ ﴿ضح ضخ ضم طح ﴾ ( .الحديد)٢:
+ٹٱٹ ﴿ صخ صم ضج ضح ضخ ضم طح ظم عج عم غج ﴾.
+(البقرة)٢٤٥:
+ٹٱٹ ﴿ بر بز بم بن بى بي ﴾ ( .الرحمن)٢٧:
+ٹٱٹ ﴿كل كم كى كي لم لى لي ﴾ ( .الذاريات)٤٠:
+التقويم:
+١أ
+وضح المقصود بهاء الضمير.
+٢كيف نميز هاء الضمير عن الهاء ال أصلية؟
+٣أ
+يات الكريمة ال آتية ،و أبين ما فيه مد الصلة منها وما
+لا مد فيه:
+نتبه إلى
+الكلمات المنتهية بهاء في ال آ
+أ -ٹٱٹ ﴿نح نخ نم نى ني هج هم هى هي يج يح يخ يم
+يى يي ذ ر ﴾( .آل عمران)٧٢ :
+ب -ٹٱٹ ﴿ثى ثي فى في قى قي كا كل كم كى كي لم لى
+لي ما مم نر ﴾( .ال أنعام)٦٣ :
+ج -ٹٱٹ ﴿ نح نخ نم نى ني هج ﴾( .العلق)١٥ :
+د -ٹٱٹ ﴿ سح سخ سم صح صخ صم ضج﴾( .ال أنفال)٨ :
+ترتيبها
+أياهتا
+معاني المفردات
+والتراكيب:
+﴿ ڑ ڑککککگگ
+ڱڱڱ ں ں ڻڻڻڻۀ
+ۀہہہ ہھھھھ
+ۆۆۈۈ ۇٴۋۋ
+ى ئا ئا ئە ئە ئو ئوئۇ
+ئۇ ئۆ ئۆ ئۈ ئۈ ئې ئې ئېئى
+يي :الذين لايسمعون
+ئج :الذين لا ينطقون.
+خم :أ طيعوا
+يجعل لكم حياة
+صخ:
+عزيزة في الدنيا ،وحياة منعمة
+في ال آخرة
+ضم طح ظم عج:
+القلوب ،ويمنعها من
+يصرف
+الوصول لما تشتهيه
+ئىئىیییی ٱٻ
+ٻٻٻپپپ پڀ
+ڀڀڀٺٺ ٺٺ
+مي :ي أ
+خذكم أ
+عداؤكم
+أ
+خذا سريعا
+ٿٿٿٿٹٹ ٹٹ
+ڤڤڤڤڦڦ ڦ
+ڃ ڃڃچچچچڇ
+ڇ ڇ ڇڍڍڌڌڎ
+تى :هداية ونورا تفرقون به
+بين الحق والباطل.
+ننتبه
+سليما:
+لنطق ما ي أتي نطقا
+﴿ كم﴾ ﴿ ،خم﴾ ﴿ ،صخ ﴾﴿ ،مج﴾ ﴿ ،نح ﴾ ﴿ ،ى﴾،
+﴿ ثز﴾.
+تضمنتها آ
+ال
+الكريمة:
+يات
+من المعاني التي
+1-1دعوة المسلمين إلى طاعة الله ورسوله ،وتحذيرهم أن يكونوا
+مثل الكافرين والمنافقين الذين لا
+يات الله ،ولا يت أثرون بها.
+يتدبرون آ
+العظيم في ال آخرة.
+والنعيم
+الطريق إلى الحياة الكريمة في الدنيا
+2-2طاعة الله سبحانه هي
+يعم الناس جميعا.
+3-3تحذير المؤمنين من المعاصي
+والوقوع في الشقاق والنزاع ،ف إن أ ثر هذه الذنوب
+بفضل الله عليهم ،فهو الذي نصرهم بعد ضعفهم ،و أبدلهم بخوفهم أ منا.
+4-4تذكير المؤمنين
+امن
+رس الث
+الد
+شروط
+مد الصلة
+النفال آ
+سورة أ
+اليات ()٣٧-٣٠
+ال أهداف :يتوقعمن
+الطلبة
+هداف ال آتية :
+بعد دراسة هذا
+الدرس تحقيق ال أ
+الصلة.
+توضيح شروط مد
+يات الكريمة من سورة ال أنفال تلاوة سليمة.
+2-2تلاوة ال آ
+اليات الكريمة آ
+نتلو آ
+التية:
+1-1ٹٱٹ ﴿ لخ لم لى لي مج مح مخ مم مى مي نج ﴾.
+(ال إسراء)١ :
+2-2ٹٱٹ ﴿ لخ لم لى لي ﴾( .الصافات)٧٧ :
+3-3ٹٱٹ ﴿ ئم ئن ئى ئي ﴾( .الصافات)٨٤ :
+4-4ٹٱٹ ﴿ كم كى كي لم لى لي ما ﴾( .ال أعراف)١١١ :
+5-5ٹٱٹ ﴿مي نج نح نخ ﴾( .الذاريات)٩ :
+6-6ٹٱٹ ﴿كل كم لجلح لخ لم لهمج مح مخ مم ﴾( .الذاريات)٢٨ :
+7-7ٹٱٹ ﴿ يي ئج ئح ئخ ئم ئه﴾( .النجم)١٨ :
+الشرح:
+نلاحظ أن الهاء في كلمة ﴿لي ﴾ متحركة بالكسر ،وفي كلمتي ﴿ لم﴾﴿ ،ئن ﴾ متحركة
+فالحرف الذي يسبقها
+الثلاث جاءت بين حرفينمتحركين،
+الكلمات
+ونلاحظ أ نها في
+بالضم،
+والحرف الذي يليها كلاهما متحرك ،فحركة الدال في قوله﴿ :لي ﴾ الكسرة ،وحركة اللام
+في قوله ﴿مج ﴾ بعدها الفتحة ،وحركة التاء ،والباء في كلمتي ﴿لم ﴾ ،و﴿ئن ﴾ الفتحة ،وما
+بعدهما متحرك أ
+يضا.
+وإذا جاءت هاء الضمير متحركة بين متحركين فعندها
+نمد هاء الضمير ،ونجعلها موصولة بياء إذا
+ونسمي هذا
+كانت مكسورة ،وبواو إذا كانت مضمومة ،فنقر أ الكلمات (بعبدهي) (ذريتهو) (ربهو) ،
+المد
+الصلة.
+مد
+فجاءت ساكنة ،والهاء الساكنة لا يتحقق فيها شرط
+مد الصلة،
+و أما الهاء في قوله﴿ :كى ﴾
+ساكن ،فنقر أها بغير
+الكلمات ﴿ :نج﴾ ﴿ ،مح ﴾ جاءت الهاء فيها
+مد،
+حرف
+وكذلك
+بعد
+وكذلك هاء الضمير في قوله ﴿ :ئح ئخ ئم ئه ﴾ جاء ما
+الحالات
+بعدها ساكنا ،وفي هذه
+كلها نقر أ الهاء من غير
+مد.
+القاعدة:
+يشترط
+لمد هاء الضمير:
+1-1أن
+تكون متحركة ،فلا يوجد
+مد في الهاء الساكنة كما في ﴿ :كى ﴾ و﴿ لى﴾.
+2-2أن
+يكون ما قبلها متحركا ،فلا يوجد
+ساكن كما في ﴿ :ئر﴾،
+بحرف
+مد في الهاء المسبوقة
+مد في الهاء التي يليها
+3-3أن
+يوجد
+بعدها متحركا ،فلا
+يكون ما
+ساكن ،كما في ﴿ :مي
+حرف
+نج﴾ ﴿ ،نى ني﴾.
+توصل هاء الضمير المتحركة بين متحركين بواو إذا كانت مضمومة ،كما في
+وعند تحقق هذه
+الشروط
+وتوصل بياء إذا كانت مكسورة ،كما في قوله ﴿مج
+قوله تعالى﴿ :نرنز نم ﴾ ،
+مح مخ مم﴾ (الطور.)٣٠ :
+مد الصلة ( )
+نلاحظ :إشارة
+بعد الهاء المضمومة ،وإشارته ( ) بعد الهاء المكسورة.
+أتعلم
+يستثنى من قاعدة
+الصلةموضعان في القرآن:
+مد
+أ
+الول :قوله تعالى﴿ :
+﴾ (الفرقان ،)٦٩ :ففيه
+مع أن هاء الضمير
+مد
+الصلة
+جاءت بعد الياء الساكنة.
+الثاني :قوله تعالى ﴿ :ثر ثز ثم ثن ﴾ (الزمر ،)٧ :فهاء الضمير تقر أ من غير
+مد مع
+بين متحركين.
+أنها جاءت متحركة
+تدريب
+موضع
+يات ال آتية:
+نعين
+الصلة في ال آ
+مد
+ٹٱٹ ﴿ بي تر تز تمتن تى تي ثر ﴾ ( .النصر)٣ :
+ٹٱٹ ﴿ بم بن بى بي تر ﴾ ( .النجم)١٠ :
+ٹٱٹ ﴿ كم لم نم نه ﴾ ( .النجم)٤٤ :
+ٹٱٹ ﴿ كي لم لى لي ما ﴾ ( .يس)٦٣ :'),
 ('الصف السابع','التلاوة والتجويد','الوحدة الأولى: الفصل الأول','أنواع المد بسبب الهمز (مراجعة) | سورة الأنفال (11-19)','العاشر
 رس
 الد
@@ -15947,159 +20376,209 @@ O2 .ج
 أ .لينا محاسنة
 أ .ميسون سلامة
 تم بحمد الله'),
-('الصف السابع','التكنولوجيا','الوحدة الأولى: التكنولوجيا الطبية','عمليات جراحية تجرى بواسطة التكنولوجيا','عمليات جراحية جترى بواسطة التكنولوجيا1
-حققت التكنولوجيا املتقدمة قفزات هائلة في ميدان العلوم الطبية، حيث تهتم التكنولوجيا الطبية في
-تطوير الأجهزة الطبية باستخدام تقنيات جديدة للتعامل مع القضايا الطبية، ومشكالت اجلسم البشري
-الناجتة عن الإصابات أو املرض أو التقدم بالسن. وقد ساعدت التكنولوجيا الطبية احلديثة بشكل كبير
-على تشخيص الأمراض وعالجها. فما هذه الأجهزة؟ وكيف تعمل؟ وكيف ساهمت في تسهيل عمل
+('الصف السابع','التكنولوجيا','الوحدة الأولى: التكنولوجيا الطبية','عمليات جراحية تجرى بواسطة التكنولوجيا','عمليات جراحية جترى بواسطة التكنولوجيا
+حققت التكنولوجيا املتقدمة قفزات هائلة في ميدان العلوم الطبية ،حيث تهتم التكنولوجيا الطبية في
+تطوير الأجهزة الطبية باستخدام تقنيات جديدة للتعامل مع القضايا الطبية ،ومشكالت اجلسم البشري
+الناجتة عن الإصابات أو املرض أو التقدم بالسن .وقد ساعدت التكنولوجيا الطبية احلديثة بشكل كبير
+على تشخيص الأمراض وعالجها .فما هذه الأجهزة؟ وكيف تعمل؟ وكيف ساهمت في تسهيل عمل
 الطبيب وإتقانه وتقليل املخاطر على املريض؟
 قسطرة القلب
-،) على السطح الداخلي لشرايني القلب مبرور الوقتplaque( تتراكم ترسبات دهنية تسمى بالك
-وألسباب متنوعة مسببة إعاقة مرور الدم خاللها مبا يحمله من غذاء واكسجني الى عضلة القلب، والذي
+تتراكم ترسبات دهنية تسمى بالك ( )plaqueعلى السطح الداخلي لشرايني القلب مبرور الوقت،
+وألسباب متنوعة مسببة إعاقة مرور الدم خاللها مبا يحمله من غذاء واكسجني الى عضلة القلب ،والذي
 قد يستوجب إجراء عملية جراحية لتوسيع الشريان.
-كان يتم فتح الصدر من اجلهة املراد عالجها لعمل أي إجراء جراحي، وذلك يستلزم فتح عظم القص
-طوليا للوصول للقلب والأوعية الدموية. وإجراء هذه العملية ينطوي على الكثير من املخاطر على حياة
-املريض.وبالإضافة الى ذل?ك، كان من الصعب تشخيص فيما اذا كان هناك تضيق في شرايني القلب
+كان يتم فتح الصدر من اجلهة املراد عالجها لعمل أي إجراء جراحي ،وذلك يستلزم فتح عظم القص
+طوليا للوصول للقلب والأوعية الدموية .وإجراء هذه العملية ينطوي على الكثير من املخاطر على حياة
+تضيق في شرايني القلب
+املريض.وبالإضافة الى ذلك ،كان من الصعب تشخيص فيما اذا كان هناك
 وحتديد مكان ومدى تضيقها.
-م) اكتشاف أسرار ومسالك القلب، فأجرى عملية1929( حاول الطبيب الأملاني وارنر فورسمان
-لنفسه حيث خدر نفسه تخديرا موضعيا، ثم أدخل عبر أحد أوردة يده سلكا مجوفا يبلغ قطره بضعة
-سنتمترا إلى أن وصل إلى البطني الأمين من القلب، وقام ألول مرة في 65 ميليميترات الى مسافة تبلغ
-تاريخ الطب بتصوير نشاط وعمل القلب (قسطرة القلب) بواسطة الأشعة السينية، معرضا نفسه للخطر.
-بدأ العلماء الأميركيون يحاولون تقليد هذه العملية ومحاكاتها بعد انتشار خبرها، إلى أن قام العاملان
-اندريه كورنان و ديكنسون ريتشارد بإجراء عمليتني مشابهتني لعملية فورسمان، وأصبحتا فيما بعد أساسا
+حاول الطبيب الأملاني وارنر فورسمان (1929م) اكتشاف أسرار ومسالك القلب ،فأجرى عملية
+خدر نفسه تخديرا موضعيا ،ثم أدخل عبر أحد أوردة يده سلكا مجوفا يبلغ قطره بضعة
+لنفسه حيث
+ميليميترات الى مسافة تبلغ 65سنتمترا إلى أن وصل إلى البطني الأمين من القلب ،وقام ألول مرة في
+تاريخ الطب بتصوير نشاط وعمل القلب (قسطرة القلب) بواسطة الأشعة السينية ،معرضا نفسه للخطر.
+بدأ العلماء الأميركيون يحاولون تقليد هذه العملية ومحاكاتها بعد انتشار خبرها ،إلى أن قام العاملان
+اندريه كورنان و ديكنسون ريتشارد بإجراء عمليتني مشابهتني لعملية فورسمان ،وأصبحتا فيما بعد أساسا
 إلجراء عمليات أخرى.
-على عملهم هذا. 1956 حصل اندريه وديكنسون مع فورسمان على جائزة نوبل عام
-) محاكاة عملية فورسمان1 :1 :1( نشاط
-.قم بإعداد عرض محوسب حول جتربة فورسمان
+حصل اندريه وديكنسون مع فورسمان على جائزة نوبل عام 1956على عملهم هذا.
+نشاط ( )1 :1 :1محاكاة عملية فورسمان
+قم بإعداد عرض محوسب حول جتربة فورسمان.
+فكر!
 بطريقة تتدخل بها التكنولوجيا الطبية احلديثة لتحديد مكان ومدى
 التضيق في شرايني القلب وبدون إجراء شق كبير في اجلسم.
-فكر!
 لعبت التكنولوجيا الطبية احلديثة دورا كبيرا في عمليات البحث عن التضيق او الانسداد في شرايني
-القلب (قسطرة تشخيصية) وعالجهما (قسطرة عالجية) بدون اجراء شق كبير في اجلسم. لفهم دور
-التكنولوجيا الطبية احلديثة في هذه العمليات، انظر إلى الصورة الآتية، واجب عن الاسئلة املجاورة لها.
-م?ا اجل?زء ال?ذي يشير إليه السهم في
+القلب (قسطرة تشخيصية) وعالجهما (قسطرة عالجية) بدون اجراء شق كبير في اجلسم .لفهم دور
+التكنولوجيا الطبية احلديثة في هذه العمليات ،انظر إلى الصورة الآتية ،واجب عن الاسئلة املجاورة لها.
+1.1ما اجلزء الذي يشير إليه السهم في
 الصورة؟
-ه??ل مي?ك?ن ل?ل?ط?ب?ي?ب ان ي??ح??دد من
-ال??ص??ورة إذا ك??ان ه?ن?اك تضيقا في
+2.2ه ل مي كن للطبيب ان يحدد من
+ال ص ورة إذا ك ان ه ناك تضيقا في
 الشريان ومكان التضيق؟
-ه?ل يكفي حت?دي?د م?ك?ان التضيق في
+3.3هل يكفي حتديد مكان التضيق في
 الشريان لعالجه؟
-كيف يستطيع الطبيب أن يحصل على
-مثل ه?ذه ال?ص?ورة؟ وك?ي?ف ميكن له
+4.4كيف يستطيع الطبيب أن يحصل على
+مثل هذه ال صورة؟ وكيف ميكن له
 الكشف عن مكان التضيق وعالجة ؟
-لإلجابة على هذا الأسئلة، شاهد الفيديو املرفق بعنوان «قسطرة القلب»، ثم أجب عن الأسئلة
-.الآتية
+لإلجابة على هذا الأسئلة ،شاهد الفيديو املرفق بعنوان «قسطرة القلب» ،ثم أجب عن الأسئلة
+الآتية.
 كيف مت الكشف عن مكان التضيق؟
 ماذا سميت هذه العملية؟
 ملاذا نفح البالون؟
 ماذا ميكن ان يحدث بعد سحب البالون؟ هل التوسع ميكن ان يستمر فترة طويلة؟
 هل هناك امكانية لتراكم ترسبات دهنية تعمل على تضيق الشريان مرة اخرى ؟
-رمبا الحظت ان القسطرة هي اجراء طبي يستخدم لتشخيص وعالج بعض أمراض القلب، حيث
-يتم إدخالأنبوب يسمى القسطار وهو انبوب مجوف يدخل الى جسم الانسان. إن عملية قسطرة القلب
+رمبا الحظت ان القسطرة هي اجراء طبي يستخدم لتشخيص وعالج بعض أمراض القلب ،حيث
+يتم إدخال أنبوب يسمى القسطار وهو انبوب مجوف يدخل الى جسم الانسان .إن عملية قسطرة القلب
 نوعان:
-قسطرة تشخيصية: هي العمل على حتديد نسبة ومكان التضيق في الشرايني التاجية عن طريق ضخ-1
-.مادة ملونة داخل الشريان وتصويرها بواسطة الأشعة السينية بعد ذلك
-) محاكاة القسطرة التشخيصية2 :1 :1( نشاط
-باستخدام مواد من البيئة قم أنت وزمالئك كمجموعات مبحاكاة القسطرة التشخيصية، ثم اعرض
+-1قسطرة تشخيصية :هي العمل على حتديد نسبة ومكان التضيق في الشرايني التاجية عن طريق ضخ
+مادة ملونة داخل الشريان وتصويرها بواسطة الأشعة السينية بعد ذلك.
+نشاط ( )2 :1 :1محاكاة القسطرة التشخيصية
+باستخدام مواد من البيئة قم أنت وزمالئك كمجموعات مبحاكاة القسطرة التشخيصية ،ثم اعرض
 ما قمتم به في الصف.
-قسطرة عالجية: إذا تبني أن هناك تضيق في أحد الشرايني التاجية عندها يلجأ الأطباء إلى القسطرة -2
-:العالجية، وتقسم إلى
-قسطرة البالون: ميرر انبوب قسطرة اخر خالل السلك املعدني في نفس الشريان مزود نهايته ببالون -أ
-صغير غير منتفخ. ينفخ البالون في مكان التضيق دافعا جدران الشريان الى اخلارح مما يترتب
-عليه توسيعه و تسهيل مرور الدم عبره، يتم بعدها سحب كل من أنبوبي القسطرة و السلك
+-2قسطرة عالجية :إذا تبني أن هناك تضيق في أحد الشرايني التاجية عندها يلجأ الأطباء إلى القسطرة
+العالجية ،وتقسم إلى:
+أ -قسطرة البالون :ميرر انبوب قسطرة اخر خالل السلك املعدني في نفس الشريان مزود نهايته ببالون
+صغير غير منتفخ .ينفخ البالون في مكان التضيق دافعا جدران الشريان الى اخلارح مما يترتب
+عليه توسيعه و تسهيل مرور الدم عبره ،يتم بعدها سحب كل من أنبوبي القسطرة و السلك
 الرفيع.
-باملئة من عمليات قسطرة القلب تتضمن وضع دعامة 80 إلى70 قسطرة الدعامة: إن حوالي-ب
-) وهي عبارة عن شبكة من الأسالك الرفيعة التي تساعد على بقاء الشريان مفتوحا ومتنع Stent(
-.عملية انسداده وتضيقه مرة أخرى
+ب -قسطرة الدعامة :إن حوالي 70إلى 80باملئة من عمليات قسطرة القلب تتضمن وضع دعامة
+( )Stentوهي عبارة عن شبكة من الأسالك الرفيعة التي تساعد على بقاء الشريان مفتوحا ومتنع
+عملية انسداده وتضيقه مرة أخرى.
 عملت التكنولوجيا الطببة احلديثة على ضمان عدم تضيق الشريان مرة أخرى؟ تتبع مراحل القسطرة
 العالجية في الصورة الآتية:
-.لعلك عرفت الآن ملاذا يطلق على القسطرة العالجية قسطرة البالون او الدعامة
-. للبحث: ابحث في املادة املصنوع منها الدعامة
-: إضاءات
-دقيقة وهي غير مؤملة، و يتم إجراؤها واملريض حتت تأثير60 إلى30 تستمر عملية القسطرة من
-املخدر املوضعي، وفي كثير من الأحيان يغادر املريض املستشفى مباشرة.
-بالرغم من أنه ال حاجة للمريض للبقاء طويال في املشفى، إال ان عملية قسطرة القلب هي عملية
+لعلك عرفت الآن ملاذا يطلق على القسطرة العالجية قسطرة البالون او الدعامة.
+للبحث:
+ابحث في املادة املصنوع منها الدعامة.
+إضاءات:
+1.1تستمر عملية القسطرة من 30إلى 60دقيقة وهي غير مؤملة ،و يتم إجراؤها واملريض حتت تأثير
+املخدر املوضعي ،وفي كثير من الأحيان يغادر املريض املستشفى مباشرة.
+2.2بالرغم من أنه ال حاجة للمريض للبقاء طويال في املشفى ،إال ان عملية قسطرة القلب هي عملية
 مكلفة نوعا ما.
-حتتاج عملية قسطرة القلب إلى طبيب أخصائي بارع إلجرائها، له خبرة في التعامل مع الأجهزة
+3.3حتتاج عملية قسطرة القلب إلى طبيب أخصائي بارع إلجرائها ،له خبرة في التعامل مع الأجهزة
 الطبية التي تعمل بالتكنولوجيا احلديثة.
-الوقاية خير من الف عالج! يعتبر اتخاذ تدابير وقائية مثل املراقبة
-املنتظمة ملرض السكري، وإنقاص الوزن، ومعاجلة ارتفاع
-ضغط الدم، وتنظيم ارتفاع الكوليسترول والدهون في الدم،
-والإقالع عن التدخني بشكل تام، والقيام بالتمارين الرياضية
+4.4الوقاية خير من الف عالج! يعتبر اتخاذ تدابير وقائية مثل املراقبة
+املنتظمة ملرض السكري ،وإنقاص الوزن ،ومعاجلة ارتفاع
+ضغط الدم ،وتنظيم ارتفاع الكوليسترول والدهون في الدم،
+والإقالع عن التدخني بشكل تام ،والقيام بالتمارين الرياضية
 من الأمور الاساسية للوقاية من تصلب الشرايني وتضيقها.
 كما أن هذه التدابير يجب اتخاذها بعد إجراء عملية القسطرة
 لضمان عدم حدوث إنسداد للشرايني مرة اخرى.
 هل تعلم؟
-ان ال?ت?دخ?ين السلبي ل?ه تأثير سيىء
+ان التدخين السلبي له تأثير سيىء
 على صحة مرضى القلب والأطفال،
-وعليه يجب الام?ت?ن?اع ع?ن التدخني
+وعليه يجب الامتناع عن التدخني
 في الأماكن التي يتواجد بها املرضى
 والأطفال.
 تفتيت احلصى في الكلى
 ساعدت التكنولوجيا الطبية اجلراحية في حل مشكلة تراكم احلصى في الكلية و احلالبني لكثير
-من املرضى، وخففت من الآمهم. ولم يقتصر الأمر على استخدام املنظار في عملية استئصال احلصى من
-اجلهاز البولي، بل أدى تطور التكنولوجيا الى تفتييت احلصى دون اللجوء الى عمليات، سواء بشق كبير
+من املرضى ،وخففت من الآمهم .ولم يقتصر الأمر على استخدام املنظار في عملية استئصال احلصى من
+اجلهاز البولي ،بل أدى تطور التكنولوجيا الى تفتييت احلصى دون اللجوء الى عمليات ،سواء بشق كبير
 أو صغير في اجلسم.
-أ. كيف ميكن استخدام املنظار في عملية إزالة احلصى من الكلية؟
-:املنظار
+أ .كيف ميكن استخدام املنظار في عملية إزالة احلصى من الكلية؟
+املنظار:
 عبارة عن كاميرا متصلة بأنبوب صلب
-أو م?رن يتم إدخاله في أح?د جتاويف
-اجل?س?م أو ب??إح??داث ش?ق ص?غ?ي?ر في
+أو مرن يتم إدخاله في أحد جتاويف
+اجل سم أو بإحداث شق صغير في
 اجلسم.
-:لإلجابة على السؤال السابق نفذ النشاط الآتي
-) تفتيت احلصى في الكلى3 :1 :1( نشاط
-:املواد والأدوات
-كاميرا صغيرة، حاسوب، أنبوب بالستيكي مرن، قطع شمع، سلك.
-:خطوات العمل
-.ثبت كاميرا موصولة بجهاز حاسوب على راس انبوب مرن
-.احضر أنبوب بالستيك غير شفاف وضع قطع شمع في وسطه
-.ادخل الكاميرا الى داخل انبوب البالستيك وقم بالتقاط صور لقطع الشمع
-بعد حتديد مكان قطع الشمع على شاشة الكمبيوتر، ادخل سلك معكوف حاول التقاط قطع
+لإلجابة على السؤال السابق نفذ النشاط الآتي:
+نشاط ( )3 :1 :1تفتيت احلصى في الكلى
+املواد والأدوات:
+كاميرا صغيرة ،حاسوب ،أنبوب بالستيكي مرن ،قطع شمع ،سلك.
+خطوات العمل:
+1.1ثبت كاميرا موصولة بجهاز حاسوب على راس انبوب مرن.
+2.2احضر أنبوب بالستيك غير شفاف وضع قطع شمع في وسطه.
+3.3ادخل الكاميرا الى داخل انبوب البالستيك وقم بالتقاط صور لقطع الشمع.
+4.4بعد حتديد مكان قطع الشمع على شاشة الكمبيوتر ،ادخل سلك معكوف حاول التقاط قطع
 الشمع.
+فكر!
 كيف ميكن تطبيق محاكاة النشاط السابق في
 عالج حصى الكلية باستخدام تكنولوجيا املنظار.
-فكر!
-: ب. تفتيت حصى الكلية باستخدام املوجات الصدمية
-شاهد الفيديو املرفق حول استخدام املوجات الصدمية في الطب، ومن ثم أجب على
-: الأسئلة الآتية
-1.ما العنصر الرئيس في جهاز تفتيت احلصى بواسطة املوجات الصدمية؟
-2.أي نوع من الطاقة تستخدم النتاج املوجات الصدمية؟
-3.ما نوع الاشعة التي تستخدم لتحديد موقع احلصى في الكلية؟
-كيف تتركز املوجات الصدمية الناجتة من احملرك في نقطة واحدة داخل جسم املريض حيث
+ب .تفتيت حصى الكلية باستخدام املوجات الصدمية:
+شاهد الفيديو املرفق حول استخدام املوجات الصدمية في الطب ،ومن ثم أجب على
+الأسئلة الآتية:
+1.1ما العنصر الرئيس في جهاز تفتيت احلصى بواسطة املوجات الصدمية؟
+2.2أي نوع من الطاقة تستخدم النتاج املوجات الصدمية؟
+3.3ما نوع الاشعة التي تستخدم لتحديد موقع احلصى في الكلية؟
+4.4كيف تتركز املوجات الصدمية الناجتة من احملرك في نقطة واحدة داخل جسم املريض حيث
 تتواجد حصى الكلى؟
-5.كيف تفتت املوجات الصدمية احلصى عندما تصل اليها؟
+5.5كيف تفتت املوجات الصدمية احلصى عندما تصل اليها؟
 قارن بني استخدام املنظار إلزالة احلصى وتفتيت احلصى بواسطة املوجات الصدمية؟
 لعلك الحظت كيف مت توظيف التكنولوجيا احلديثة في حل مشاكل احلصى في الكلية بشكل اقل املا
 وبدون إجراء عمليات جراحية.
-ابحث في الانترنت عن امراض اخرى تعاجلها املوجات الصدمية؟
 للبحث:
-) غسيل الكلى (الكلية الاصطناعية
-،ينجم عن الفشل الكلوي تراكم للفضالت مثل البولينا والأمالح الناجتة عن الأيض الغذائي. ولذلك
-يجب احلصول على عالج ليحل محل العمل الذي كانت تقوم به الكلى يوميا.
-تعد زراعة كلية يتلقاها املريض من متبرع الطريقة الأفضل لعالج الفشل الكلوي إذا كانت حالة
-املريض الطبية تسمح بزرع الكلى، إالأن البحث عن كلية مناسبة للمريض قد يستغرق وقتا طويال، مما
-يسبب تراكما للمواد السامة، و هذا قد يشكل خطرا على حياة املريض.
+ابحث في الانترنت عن امراض اخرى تعاجلها املوجات الصدمية؟
+غسيل الكلى (الكلية الاصطناعية)
+ينجم عن الفشل الكلوي تراكم للفضالت مثل البولينا والأمالح الناجتة عن الأيض الغذائي .ولذلك،
+محل العمل الذي كانت تقوم به الكلى يوميا.
+عالج
+احلصول على
+يجب
+ليحل
+عد زراعة كلية يتلقاها املريض من متبرع الطريقة الأفضل لعالج الفشل الكلوي إذا كانت حالة
+ت
+املريض الطبية تسمح بزرع الكلى ،إال أن البحث عن كلية مناسبة للمريض قد يستغرق وقتا طوي
+ال ،مما
+يسبب تراكما للمواد السامة ،و هذا قد يشكل خطرا على حياة املريض.
 هل تعرف أحدا قام بزراعة كلية؟ حتدث عن حالته مع زمالئك ومعلمك في الصف وما عاناه قبل
-زراعة الكلية، وكيف أصبح وضعه الصحي بعد زراعتها؟
-م) إلى فكرة الانتشار الغشائي لفصل املكونات 1869( توصل العالم الاسكتلندي توماس جراهام
+زراعة الكلية ،وكيف أصبح وضعه الصحي بعد زراعتها؟
+توصل العالم الاسكتلندي توماس جراهام (1869م) إلى فكرة الانتشار الغشائي لفصل املكونات
 الذائبة في أي محلول حول غشاء شبه منفذ كالسلوفان.
 لقد سخر العالم الهولندي وليام كولف هذه الفكرة
-م باستخالص مادة البولينا من دم 1944 وقام عام
-املرضى املصابني بالفشل الكلوي، عن طريق توصيل
+وقام عام 1944م باستخالص مادة البولينا من دم
+املرضى املصابني بالفشل الكلوي ،عن طريق توصيل
 دم املريض بأنابيب من السلوفان داخل جهاز يحتوي
 على محاليل معينة ميكنها استخالص مادة البولينا من دم
-املرضى، ثم إعادة دفعه مرة أخرى إلى الدورة الدموية
+املرضى ،ثم إعادة دفعه مرة أخرى إلى الدورة الدموية
 للمريض مبا يسمى بعملية الديلزة (الغسيل الكلوي).
-، قام وليام بالتعاون مع إحدى 1945 وفي عام
+وفي عام ،1945قام وليام بالتعاون مع إحدى
 الشركات الأمريكية للديلزة بتصنيع وتطوير فكرته هذه
 باختراع جهاز الكلية الصناعية.
-:وللتعرف إلى مبدأ عمل أجهزة غسيل الكلى، قم بتنفيذ الأنشطة الآتية
-) محاكاة الكلية الاصطناعية4 :1 :1( نشاط
-:املواد والأدوات
-فلتر ماء او غشاء شبه منفذ كالسلوفان، ماء مخلوط بشوائب
-و اتربة، قارورتي ماء، انابيب مجوفة، مضخة صغيرة.
-انظر إلى الصورة املقابلة, ثم استخدم املكونات السابقة
-حملاكاة كلية اصطناعية, ثم اكتب خطوات العمل.'),
+وللتعرف إلى مبدأ عمل أجهزة غسيل الكلى ،قم بتنفيذ الأنشطة الآتية:
+نشاط ( )4 :1 :1محاكاة الكلية الاصطناعية
+املواد والأدوات:
+فلتر ماء او غشاء شبه منفذ كالسلوفان ،ماء مخلوط بشوائب
+و اتربة ،قارورتي ماء ،انابيب مجوفة ،مضخة صغيرة.
+انظر إلى الصورة املقابلة ,ثم استخدم املكونات السابقة
+حملاكاة كلية اصطناعية ,ثم اكتب خطوات العمل.
+نشاط ( )5 :1 :1الكلية الاصطناعية
+شاهد الفيديو املرفق عن الكلية الاصطناعية ،و أجب عن الأسئلة الآتية:
+1.1ما مصير مرضى الفشل الكلوي لو لم تكن هناك تكنولوجيا الكلية الاصطناعية؟
+2.2ما أهم أجزاء الكلية الاصطناعية؟
+3.3ما الكلية النقالة؟
+4.4أ -ما أهم مشاكل استخدام الكلية الاصطناعية؟
+ب -اقترح طرقا حلل هذه املشاكل.
+تستمر جلسة الغسيل الكلوي من 6-4ساعات ،وتتكرر ثالث مرات أسبوعيا أو أكثر حسب حاجة
+املريض ،ويتم حتديد الساعات املناسبة بناء على وزن املريض ،وكفاءة جهاز الترشيح املستعمل ،وسرعة
+سريان الدم في جهاز الكلية الصناعية .وهذا كله يتم حتت إشراف أطباء وممرضني مختصني ذوي كفاءة
+عالية.
+أسئلة الدرس
+1.1قارن بني عالج تضيق شرايني القلب قدميا و قسطرة القلب حديثا.
+2.2قارن بني عالج احلصى في الكلية قدميا و حديثا.
+3.3عدد فوائد التكنولوجيا في عملية قسطرة القلب.
+4.4ما أهمية تطور أجهزة تفتيت احلصى في الكلية؟
+5.5كيف تتخيل التطور الذي قد يحدث ألجهزة غسيل الكلى في املستقبل؟
+6.6ما خطوات القسطرة كما هي مشار إليها بالصور الاتية؟
+أسئلة الوحدة
+-1ان التطور التقني الهائل في صناعة الأجهزة الطبية أحدث طفرة هائلة في التشخيص ،وعالج الكثير
+من الأمراض .أعط امثلة على ذلك.
+-2سم ثالث مراكز لقسطرة القلب و غسيل الكلى وتفتييت احلصى في فلسطني.
+-3ماذا ميكن أن يحدث للمريض لو لم تكن هناك عمليات قسطرة للقلب؟
+-4أكمل الفراغات الآتية:
+1.1مت توظيف تكنولوجيا املنظار في إجراء عملية ____________ وعملية
+____________.
+2.2الاستقالل الذاتي للمريض هو مبدأ من املبادئ الطبية ويعني ____________
+_________________________________.
+3.3الكلية الاصطناعية هي __________________________
+__________________________________
+_________________________________.
+الوحدة الثانية
+الكهرباء من حولنا
+أدى اكتشاف التيار الكهربائي بال شك إلى تسهيل
+مجريات حياتنا اليومية ،وهو السبب الرئيس في انطالق
+الثورة الصناعية في نهاية القرن التاسع عشر .فهل فكرت
+يوما من أين جاءت الكهرباء؟ وكيف تعمل شبكة الكهرباء
+في املنزل؟ وما قواعد السالمة والأمان التي من الواجب
+اتباعها عند التعامل مع شبكة الكهرباء?
+أهداف الوحدة
+الوعي بأهمية ترشيد استهالك الطاقة الكهربائية.'),
 ('الصف السابع','التكنولوجيا','الوحدة الثانية: الكهرباء من حولنا','الأمان وترشيد الاستهلاك','الأمان وترشيد الاستهالك1
 يت??م تولي??د الكهرب??اء ع??ن طري??ق ح??رق الفح??م أو النف??ط
 أوالوق??ود الن??ووي، وه??ذه مص??ادر طاق??ة غي??ر متج??ددة،
@@ -22398,3472 +26877,13 @@ ___________ قمت مع زمالئي يوم ____________ بتاريخ
 لم ينتصب بينها للعلم من علم.-ب
 نستخرج من النص ما يتواءم مع الآيتين الآتيتين: -3
 (المجادلة:11)
-(النبأ:04)'),
-('الصف الثامن','اللغة العربية','الوحدة السادسة: الحرب الإلكترونية','القواعد اللغوية: كاد وأخواتها',': نبين جمال التصوير فيما ياتي-4
-فليس يجني ثمار الفوز يانعة.-أ
-يجنون من كل علم زهرة-ب
-وازن الشاعر بين العالم والجاهل. نذكر البيت الذي يدل على ذلك.-5
-نستنتج من القصيدة فوائد العلم التي تعود على الأمة والمجتمع.-6
-العلم سلاح ذو حدين. نناقش هذه العبارة.-7
-القواعد
-كاد وأخواتها
-:الأمثلة
-أفعال المقاربة:
-.كادت الحرب التقليدية تتوارى وراء الحرب الإ لكترونية
-.تكاد مواقع التواصل الجتماعي تسرق وقتنا كله
-.أوشك الصبر على الظلم أن ينفد
-.توشك الأرض العربية أن تصرخ من الألم
-أفعال الرجاء:
-.عسى التسامح أن يضيء قلوبنا بنور المحبة
-.حرى يافا أن تعود لأحضاننا
-أفعال الشروع:
-.أخذت الشعوب تطالب بحريتها
-.بدأ العلماء يبحثون عن حياة خارج كوكب الأرض
-نتأمل
-مر بنا في درس سابق، أن كان وأخواتها أفعال ناقصة تدخل على الجملة السمية،
-فتبقي المبتدأ مرفوعا ويسمى اسمها، وتنصب الخبر ويسمى خبرها، وعلمنا أن خبر كان يأتي
-على صور خبر المبتدأ؛ فيكون مفردا، أو جملة، أو شبه جملة، وسنتعرف الآن مجموعة أخرى
-من الأفعال الناسخة الناقصة التي تدخل على الجملة السمية، فتعمل عمل كان، وهي كاد
-وأخواتها. ولعلنا نتساءل لماذا لم تدرج مع كان وأخواتها؟ السبب ببساطة، هو أن هذه الأفعال
-ل يكون خبرها الإ جملة فعلية، فعلها مضارع.
-نتأمل الأفعال (كاد، تكاد، أوشك، توشك)، نجدها دخلت على جمل اسمية أخبارها
-جمل فعلية، فالفعل (كاد) اسمه (الحرب)، وخبره الجملة الفعلية (تتوارى)، والفعل (تكاد)
-اسمه (مواقع)، وخبره الجملة الفعلية (تسرق)، والفعل (أوشك) اسمه (الصبر)، وخبره الجملة
-الفعلية (ينفد)، والفعل (توشك) اسمه (الأرض)، وخبره الجملة الفعلية (تصرخ). وقد أفادت
-هذه الأفعال أن الخبر قرب أن يحدث، ولكنه لم يتحقق؛ لهذا تسمى هذه الأفعال أفعال
-المقاربة. ونلاحظ أن هذه الأفعال تأتي في صيغتي الماضي والمضارع، ونجد أن خبر (كاد،
-يكاد) تجرد من دخول (أن) الناصبة للفعل المضارع، بينما دخلت (أن) على خبر (أوشك،
-يوشك)، وهذا الغالب في الفعلين.
-أما الفعلان (عسى وحرى)، فهما فعلان ماضيان ناقصان جامدان من أفعال الرجاء،
-أفادا معنى الرجاء في حصول الخبر، فخبر (عسى) هو الجملة الفعلية (يضيء قلوبنا)، وخبر
-(حرى) هو الجملة الفعلية (تعود يافا). ونلاحظ أن خبر كل منهما دخل عليه حرف النصب
-(أن)، وهذا هو الغالب في خبر أفعال الرجاء.
-نتأمل الفعلين (أخذت وبدأ)، في أمثلة المجموعة الثالثة، نجد خبر كل منهما جملة
-فعلية. وكل فعل منهما يحمل معنى الفعل (بدأ)؛ لهذا فهي تفيد معنى الشروع، أو البدء في
-حدوث الخبر؛ لذلك نسميها أفعال الشروع، ونلاحظ أن خبر كل منهما لم يدخل عليه الحرف
-الناصب (أن).
-نستنتج
-كاد وأخواتها: أفعال تدخل على الجملة السمية التي خبرها جملة فعلية، فتعمل عمل
-كان الناقصة، أي أنها ترفع السم ويسمى اسمها، وتجعل الخبر في محل نصب، ويكون
-خبرها جملة فعلية فعلها مضارع، وتقسم الإى ثلاثة أنواع:
-أفعال المقاربة: -2
-كاد: مثل: كاد المعاق يحقق الفوز الكبير. ويغلب الأ يقترن خبرها ب (أن).-
-.) أوشك: مثل: أوشكت الشمس أن تغيب. ويغلب أن يقترن خبرها ب (أن-
-: أفعال الرجاء-3
-الفعلان عسى وحرى، وهما فعلان ماضيان ناقصان غير متصرفين، يردان بصيغة الماضي
-وحدها، ويغلب في خبرهما أن يقترن ب (أن) مثل:
-عسى التعليم الإ لكتروني أن ينتشر.-
-. حرى الحق أن ينتصر-
-: أفعال الشروع، ومنها-4
-شرع، وبدأ، وأخذ، وجعل، وطفق، وهب .
-ول يجوز أن يقترن خبرها ب (أن). مثل:
-أخذ المعاقون يصلون لأحلامهم.
-نموذجان معربان:
-نعرب الكلمات التي تحتها خطوط فيما يأتي:
-يكاد الطفل يحبو.-1
-يكاد: فعل مضارع ناقص مرفوع، وعلامة رفعه الضمة الظاهرة على اآخره.
-الطفل: اسم يكاد مرفوع، وعلامة رفعه الضمة الظاهرة على اآخره.
-.يحبو: فعل مضارع مرفوع، وعلامة رفعه الضمة المقدرة على اآخره، منع من ظهورها الثقل
-والفاعل: ضمير مستتر، تقديره هو.
-والجملة الفعلية (يحبو) في محل نصب خبر يكاد.
-عسى المذنب أن يتوب.-3
-عسى: فعل ماض ناقص، مبني على الفتح المقدر منع من ظهوره التعذر.
-المذنب: اسم عسى مرفوع، وعلامة رفعه الضمة الظاهرة على اآخره.
-أن: حرف نصب، مبني على السكون، ل محل له من الإ عراب.
-يتوب: فعل مضارع منصوب بأن، وعلامة نصبه الفتحة الظاهرة على اآخره.
-و.والفاعل: ضمير مستتر تقديره ه
-والجملة الفعلية (يتوب) في محل نصب خبر عسى.
-تدريبات
-:التدريب الأول
-نملأ الفراغات الآتية بما يناسبها:
-تدخل كاد وأخواتها على الجملة السمية التي خبرها ..........-أ
-تعمل كاد وأخواتها عمل .................-ب
-الفعل عسى فعل غير متصرف يرد بصيغة .............-ج
-:التدريب الثاني
-نعين كاد وأخواتها واسم كل منها وخبره فيما يأتي:
-(طه:121)
-﴾¥ ¤
-. كان الأرق يباغتني كعدو متوحش، فأوشك أن أصرخ: اآه كم أفتقدك وأشتاقك أيها النوم-ب
-بدأت الأمطار تتساقط، وأخذت الأرض تبتهج بعودة الزائر العزيز.-ج
-عسى الله أن يفتح أبوابا قد أغلقت، ويشفي أرواحا قد أنهكت.-د
-:التدريب الثالث
-نوظف الأفعال الآتية في جمل مفيدة من إنشائنا، بحيث تكون ناقصة مرة، وتامة مرة أخرى:
-أخذ.- شرع. ب- أ
-:التدريب الرابع
-نعرب الكلمات المخطوط تحتها فيما يأتي:
-شرع الطلاب يعدون فعاليات اليوم المفتوح.-أ
-(النور:53)
-﴾. o 1 ﴿ : قال تعالى-ب
-الإملاء
-إملاء اختباري: يؤخذ من دليل المعلم.
-الخط
-نكتب بيت الشعر الآتي مرتين بخط النسخ، ومرتين بخط الرقعة:'),
-('الصف الثامن','اللغة العربية','الوحدة السادسة: الحرب الإلكترونية','التعبير: مقدمة نظرية عن الرسالة الإخوانية','التعبير
-الرسالة الإ خوانية
-الرسالة الإ خوانية: فن من فنون الإ نشاء الأساسية التي نكتبها لمن تربطنا بهم علاقات
-إنسانية، فنعبر لهم فيها عن أفكارنا ومشاعرنا في مواقف متعددة: كالتهنئة، والعتاب،
-والعتذار، والمواساة، والنصيحة، وغيرها.
-وفي هذا النوع من الرسائل ينطلق الكاتب على سجيته دون تكلف أو تصنع، بعيدا
-عن التأنق والزخرفة اللفظية، وقد تكون الرسالة أدبية بين أديبين أو شاعرين، يتبادلن الأفكار
-والنقد، والعتذار، والمدح، وقد تكون وجدانية بين من تربطهم صلات قرابة وعلاقات إنسانية،
-وقد تكون تربوية من معلم أو ناصح أو مرشد للناشئة... وتختلف الرسالة الإ خوانية في طولها
-وقصرها حسب الموضوع والمناسبة والمرسل الإيه، فكما يقولون: "لكل مقام مقال".
-سمات الرسالة الخوانية:
-تخلو الرسالة الإ خوانية من التطويل والحشو، ومن الأفضل الأ تجعل العبارات تسير
-على نسق واحد، فالتنويع في الأسلوب له أثره في المتلقي، ومن الضروري البتعاد عن
-الزخرفة اللفظية؛ فالرسالة الإ خوانية كما يقولون: من القلب الإى القلب، مشحونة بالعواطف،
-لاغية الجمالية دون أن تخل بالمضمون وتشوه العاطفة.ومن الممكن استعارة الصور الب
-كيف نكتب رسالة إخوانية؟
-إذا أردنا كتابة رسالة لصديقنا الذي أصابه مرض منعه من مواصلة الدراسة. سنحتاج
-الإى العناصر الموضحة في الرسم الآتي على سبيل المثال:
-المقدمةالسؤال عن
-الحال والصحة
-مضمون
-الرسالة
-الخاتمةالتوقيع
-والتاريخ
-في المقدمة يفضل بعد البسملة، أن نبدأ بعبارة مثل: السلام عليكم ورحمة الله، تحية طيبة -أ
-وبعد، تحية عطرة، بعد التحية. ول يستحب التطويل، وأنت تقدر ما هو مناسب، بناء على
-المناسبة، ودرجة العلاقة.
-من الدارج أن نبدأ بالسؤال عن الصحة والأحوال، والتعبير عن تمنياتنا للصديق بالخير -ب
-والصحة والعافية والسعادة ...
-ندخل في الفقرة الثالثة في الموضوع الأساسي للرسالة، وهو السؤال عن مرضه، واآخر -ج
-التطورات التي طرأت على صحته، ونعبر عن تعاطفنا معه ومواساتنا له، ونشد من أزره، ونحثه
-على الصبر على البتلاء، مع مراعاة الحكمة التي تقول: إن خير الكلام ما قل ودل، فلا
-تقصير يخل، ول تطويل يمل.
-نختم الرسالة بالدعاء، أو بحكمة تناسب الموقف، أو أي شيء يخطر ببالنا، ويكون مناسبا -د
-لقفل الرسالة.
-ننهي الرسالة بالتوقيع والتاريخ.-ه
-أضع مخططا من خمس خطوات على شكل نقاط، يساعدني في كتابة :تدريب
-رسالة لأبي الذي يعمل في بلاد الغربة.'),
-('الصف الثامن','اللغة العربية','الوحدة السابعة: الفساد معول يهدم المجتمع','الاستماع: الدين المعاملة',':الستماع
-:نستمع الإى نص (الدين المعاملة)، ثم نجيب عن الأسئلة الآتية
-؟
-:أسئلة
-بم كان صاحب المحل يوصي عماله؟
-لمن باع العامل الثوب؟
-ماذا فعل صاحب المحل عندما أخبره العامل قصة الثوب؟
-لماذا لم يطلع العامل اليهودي على عيب الثوب؟
-نوضح سبب دهشة اليهودي عندما لقيه صاحب المحل.
-نعلل نطق اليهودي للشهادتين.
-نذكر اآية أو حديثا اآخر يدل على الأمانة وحسن المعاملة.
-ما العبرة المستفادة من القصة؟
-الوحدة السابعة
-الفساد معول يهدم المجتمع
-:بين يدي النص
-وقفت الأديان والتشريعات والقوانين الوضعية موقفا ل هوادة فيه من الفساد؛
-فهو عدو يتطفل على المجتمعات ويعصف بها، ويدمر أركانها، وتمتد مخاطره
-الإى كل أوجه النشاط الإ نساني؛ لهذا بات هاجسا يؤرق الأمم والشعوب والأفراد،
-ويجبرها أن تبحث عن الحلول الناجعة لمكافحته والحد منه.
-وهذه المقالة، تتناول موضوع الفساد، وتعرض لأسبابه، ومظاهره، وتداعياته
-على المجتمع، وتقدم رؤية تبصرنا بدور كل واحد منا في مقاومة هذا العدو الشرس؛
-إن أردنا أن ننجو من شروره، ونفلح في اللحاق بركب الأمم المتقدمة.
-الفساد معول يهدم المجتمع
-.الوازع: المانع، والرادع
-جادة الصواب: طريق الحق.
-الشفافية: الوضوح.
-إقصاء الكفاءات المؤهلة:
-إبعاد أصحاب الشهادات
-والخبرات الجيدة.
-المحاباة: أن تعطي شخصا
-ما ليس له، وتميزه عن غيره.
-الكاهل: أعلى الظهر ما بين
-الكتف والعنق.
-الإ صلاح سنة الله في الأرض، ورسالة الأنبياء والرسل،
-وهو نقيض الفساد، الذي يعني الستغلال غير القانوني للسلطة
-السياسية، أو الإ دارية، أو الوظيفية؛ ما يؤدي الإى التسبب بالضرر
-العام للأمة جميعها؛ وينخر وجودها، ويعيق تحقيق أهدافها. قال
-Ã Â Á À¿ 3⁄4 1⁄2 1⁄4 » o﴿ :تعالى
-،وللفساد أسباب متنوعة منها: ضعف الوازع الديني
-والخضوع للشهوات الأمارة بالسوء، وهذا يقود الإ نسان الإى
-النحراف عن جادة الصواب. وأسباب اجتماعية، تظهر في
-الآثار السيئة الناتجة عن الأزمات والكوارث التي تلحق بالمجتمع،
-إضافة الإى العادات والتقاليد الجتماعية السيئة المتوارثة، نضيف
-لذلك الفقر والحاجة، وارتفاع تكاليف المعيشة. وأسباب سياسية،
-تتمثل في ضعف تطبيق الأنظمة والقوانين، وقلة الشفافية،
-والتضليل بحقوق الأفراد وواجباتهم.
-أما مظاهر الفساد فكثيرة ومتنوعة، منها: الرشوة،
-والمحسوبية، وإقصاء الكفاءات المؤهلة، والمحاباة، واستغلال
-الممتلكات العامة، وعدم اللتزام بمواعيد الدوام الرسمي،
-والبتزاز، والتهاون في تطبيق الأنظمة والقوانين، والستيلاء على
-المال العام، وعدم وضع الرجل المناسب في المكان المناسب،
-وتغييب الرقابة الإ لهية والذاتية أثناء القيام بالعمل ...
-وينبغي على كل واحد منا أن يحمل على كاهله، ويضع
-نصب عينيه أن بناء الوطن والمواطن ل يستقيمان الإ إذا بات قول
-:القراءة
-: " كلكم راع وكلكم-صلى الله عليه وسلم- رسولنا الكريم
-مسؤول عن رعيته "شعارا تضرب جذوره في أعماق النفس،
-وتشمخ فروعه الإى عنان السماء.
-يجب أن يكون كل فرد منا يقظا فطنا حارسا أمينا على
-مقدرات البلد ومرافقه العامة، مدركا أن تضافر جهود الأفراد،
-والتزامهم الديني والوطني والأخلاقي، وغيرتهم على المصلحة
-العامة أول خطوات محاربة الفساد والفاسدين. كما أن سن
-الأنظمة والتشريعات الشفافة المحاربة للفساد، وتوضيحها،
-وإنزال أقصى العقوبات الرادعة على المخالفين تجعل الأفراد
-والجماعات منتبهين متيقظين لهذه الظاهرة الخطيرة، ولنتائجها
-السلبية التي تسري في المجتمع سريان النار في الهشيم.
-ول يخفى على كل ذي بصيرة أن تعزيز النماذج الصالحة
-التي تربأ بنفسها عن الفساد، أو تقاومه أو تبلغ عنه، يولد
-النتماء والإ بداع لدى أفراد الشعب، ويغرس بذور الأمل لميلاد
-مستقبل حافل بالعطاء، ويوفر فرص العمل لطاقات الشباب، كما
-أن لعقد الندوات، والتوعية في المؤسسات، واستغلال وسائل
-الإ علام، أثرا كبيرا في انحسار هذه الظاهرة، وتنمية ثقافة إيثار
-المصالح العامة على المصالح الذاتية.
-إن الفساد ورم خبيث يأتي على وجود الفرد والمجتمع،
-ويقف حائلا دون اللحاق بركب الأمم المتقدمة. ولعل أشكاله
-المتعددة في عالمنا العربي سبب في تدني قدرات الدولة والأفراد،
-وتراجع اقتصادها المالي ونموها المعرفي، وظهور طبقات ثرية
-جدا، تعبث بالثروة والمال، وتمارس أشكال البطر والفساد
-كافة، مقابل طبقات أخرى غير قادرة على تأمين أدنى متطلبات
-الحياة؛ لذا يتوجب علينا أن ندافع عن وطننا بكل ما أوتينا من
-قوة، ونضرب بأيد من حديد على الفساد والفاسدين، ول نترك
-لهم موطئ قدم بيننا، فالوطن لأبنائه الذين يسهرون ويبنون، ل
-لأولئك الذين ينهبون ويهدمون.
-(الفقر والفساد في العالم العربي، سمير التنير، بتصرف)
-تضافر الجهود: تعاونها،
-واتحادها.
-الرادعة: المانعة.
-الهشيم: النبت اليابس.
-تربأ بنفسها: تترفع عن
-الشيء، وتتجنبه.
-البطر: الإسراف وإتلاف
-النعم.
-الفهم والستيعاب
-) أمام العبارة غير الصحيحة فيما يأتي:( ) أمام العبارة الصحيحة، وإشارة( نضع إشارة-1
-ضعف الوازع الديني من أهم أسباب الفساد.-أ
-مظاهر الفساد متنوعة.-ب
-تتناول المقالة موضوعا علميا. -ج
-نعرف الفساد.-2
-نذكر أسباب الفساد.-3
-نعدد أهم طرق مكافحة الفساد.-4
-ما أثر العقوبات الرادعة في الحد من ظاهرة الفساد؟-5
-نبين أثر الفساد على وطننا العربي.-6
-المناقشة والتحليل
-نبين دللة كل عبارة من العبارات الآتية:
-نضرب بأيد من حديد على الفساد والفاسدين.-أ
-النتائج السلبية تسري في المجتمع سريان النار في الهشيم.-ب
-أثر تغليب المصلحة الخاصة على المصلحة العامة.-ج
-الوطن لأبنائه الذين يسهرون ويبنون.-د
-:نوضح جمال التصوير فيما يأتي
-يغرس بذور الأمل لميلاد مستقبل حافل بالعطاء.-أ
-. الفساد ورم خبيث يأتي على وجود الفرد والمجتمع-ب
-:نمثل من واقعنا بمثال واحد على كل مظهر من مظاهر الفساد الآتية
-المحاباة.- البتزاز. ج- استغلال الممتلكات العامة. ب-أ
-4-تعددت اآيات القراآن الكريم التي تحدثت عن الفساد والفاسدين، ما دللة ذلك؟
-.نقترح إجراءات أخرى من شأنها محاربة الفساد، والقضاء على مظاهره
-.نوازن بين دور الرقابة الإ لهية ودور الرقابة الآلية في الحد من الفساد
-اللغة
-نعود الإى الدرس، ثم نستخرج ثلاثة أمثلة على كل نوع من أنواع الجموع الثلاثة: التكسير،
-والمذكر السالم، والمؤنث السالم.
-:نشاط'),
-('الصف الثامن','اللغة العربية','الوحدة السابعة: الفساد معول يهدم المجتمع','القراءة: الفساد معول يهدم المجتمع',':الستماع
-:نستمع الإى نص (الدين المعاملة)، ثم نجيب عن الأسئلة الآتية
-؟
-:أسئلة
-بم كان صاحب المحل يوصي عماله؟
-لمن باع العامل الثوب؟
-ماذا فعل صاحب المحل عندما أخبره العامل قصة الثوب؟
-لماذا لم يطلع العامل اليهودي على عيب الثوب؟
-نوضح سبب دهشة اليهودي عندما لقيه صاحب المحل.
-نعلل نطق اليهودي للشهادتين.
-نذكر اآية أو حديثا اآخر يدل على الأمانة وحسن المعاملة.
-ما العبرة المستفادة من القصة؟
-الوحدة السابعة
-الفساد معول يهدم المجتمع
-:بين يدي النص
-وقفت الأديان والتشريعات والقوانين الوضعية موقفا ل هوادة فيه من الفساد؛
-فهو عدو يتطفل على المجتمعات ويعصف بها، ويدمر أركانها، وتمتد مخاطره
-الإى كل أوجه النشاط الإ نساني؛ لهذا بات هاجسا يؤرق الأمم والشعوب والأفراد،
-ويجبرها أن تبحث عن الحلول الناجعة لمكافحته والحد منه.
-وهذه المقالة، تتناول موضوع الفساد، وتعرض لأسبابه، ومظاهره، وتداعياته
-على المجتمع، وتقدم رؤية تبصرنا بدور كل واحد منا في مقاومة هذا العدو الشرس؛
-إن أردنا أن ننجو من شروره، ونفلح في اللحاق بركب الأمم المتقدمة.
-الفساد معول يهدم المجتمع
-.الوازع: المانع، والرادع
-جادة الصواب: طريق الحق.
-الشفافية: الوضوح.
-إقصاء الكفاءات المؤهلة:
-إبعاد أصحاب الشهادات
-والخبرات الجيدة.
-المحاباة: أن تعطي شخصا
-ما ليس له، وتميزه عن غيره.
-الكاهل: أعلى الظهر ما بين
-الكتف والعنق.
-الإ صلاح سنة الله في الأرض، ورسالة الأنبياء والرسل،
-وهو نقيض الفساد، الذي يعني الستغلال غير القانوني للسلطة
-السياسية، أو الإ دارية، أو الوظيفية؛ ما يؤدي الإى التسبب بالضرر
-العام للأمة جميعها؛ وينخر وجودها، ويعيق تحقيق أهدافها. قال
-Ã Â Á À¿ 3⁄4 1⁄2 1⁄4 » o﴿ :تعالى
-،وللفساد أسباب متنوعة منها: ضعف الوازع الديني
-والخضوع للشهوات الأمارة بالسوء، وهذا يقود الإ نسان الإى
-النحراف عن جادة الصواب. وأسباب اجتماعية، تظهر في
-الآثار السيئة الناتجة عن الأزمات والكوارث التي تلحق بالمجتمع،
-إضافة الإى العادات والتقاليد الجتماعية السيئة المتوارثة، نضيف
-لذلك الفقر والحاجة، وارتفاع تكاليف المعيشة. وأسباب سياسية،
-تتمثل في ضعف تطبيق الأنظمة والقوانين، وقلة الشفافية،
-والتضليل بحقوق الأفراد وواجباتهم.
-أما مظاهر الفساد فكثيرة ومتنوعة، منها: الرشوة،
-والمحسوبية، وإقصاء الكفاءات المؤهلة، والمحاباة، واستغلال
-الممتلكات العامة، وعدم اللتزام بمواعيد الدوام الرسمي،
-والبتزاز، والتهاون في تطبيق الأنظمة والقوانين، والستيلاء على
-المال العام، وعدم وضع الرجل المناسب في المكان المناسب،
-وتغييب الرقابة الإ لهية والذاتية أثناء القيام بالعمل ...
-وينبغي على كل واحد منا أن يحمل على كاهله، ويضع
-نصب عينيه أن بناء الوطن والمواطن ل يستقيمان الإ إذا بات قول
-:القراءة
-: " كلكم راع وكلكم-صلى الله عليه وسلم- رسولنا الكريم
-مسؤول عن رعيته "شعارا تضرب جذوره في أعماق النفس،
-وتشمخ فروعه الإى عنان السماء.
-يجب أن يكون كل فرد منا يقظا فطنا حارسا أمينا على
-مقدرات البلد ومرافقه العامة، مدركا أن تضافر جهود الأفراد،
-والتزامهم الديني والوطني والأخلاقي، وغيرتهم على المصلحة
-العامة أول خطوات محاربة الفساد والفاسدين. كما أن سن
-الأنظمة والتشريعات الشفافة المحاربة للفساد، وتوضيحها،
-وإنزال أقصى العقوبات الرادعة على المخالفين تجعل الأفراد
-والجماعات منتبهين متيقظين لهذه الظاهرة الخطيرة، ولنتائجها
-السلبية التي تسري في المجتمع سريان النار في الهشيم.
-ول يخفى على كل ذي بصيرة أن تعزيز النماذج الصالحة
-التي تربأ بنفسها عن الفساد، أو تقاومه أو تبلغ عنه، يولد
-النتماء والإ بداع لدى أفراد الشعب، ويغرس بذور الأمل لميلاد
-مستقبل حافل بالعطاء، ويوفر فرص العمل لطاقات الشباب، كما
-أن لعقد الندوات، والتوعية في المؤسسات، واستغلال وسائل
-الإ علام، أثرا كبيرا في انحسار هذه الظاهرة، وتنمية ثقافة إيثار
-المصالح العامة على المصالح الذاتية.
-إن الفساد ورم خبيث يأتي على وجود الفرد والمجتمع،
-ويقف حائلا دون اللحاق بركب الأمم المتقدمة. ولعل أشكاله
-المتعددة في عالمنا العربي سبب في تدني قدرات الدولة والأفراد،
-وتراجع اقتصادها المالي ونموها المعرفي، وظهور طبقات ثرية
-جدا، تعبث بالثروة والمال، وتمارس أشكال البطر والفساد
-كافة، مقابل طبقات أخرى غير قادرة على تأمين أدنى متطلبات
-الحياة؛ لذا يتوجب علينا أن ندافع عن وطننا بكل ما أوتينا من
-قوة، ونضرب بأيد من حديد على الفساد والفاسدين، ول نترك
-لهم موطئ قدم بيننا، فالوطن لأبنائه الذين يسهرون ويبنون، ل
-لأولئك الذين ينهبون ويهدمون.
-(الفقر والفساد في العالم العربي، سمير التنير، بتصرف)
-تضافر الجهود: تعاونها،
-واتحادها.
-الرادعة: المانعة.
-الهشيم: النبت اليابس.
-تربأ بنفسها: تترفع عن
-الشيء، وتتجنبه.
-البطر: الإسراف وإتلاف
-النعم.
-الفهم والستيعاب
-) أمام العبارة غير الصحيحة فيما يأتي:( ) أمام العبارة الصحيحة، وإشارة( نضع إشارة-1
-ضعف الوازع الديني من أهم أسباب الفساد.-أ
-مظاهر الفساد متنوعة.-ب
-تتناول المقالة موضوعا علميا. -ج
-نعرف الفساد.-2
-نذكر أسباب الفساد.-3
-نعدد أهم طرق مكافحة الفساد.-4
-ما أثر العقوبات الرادعة في الحد من ظاهرة الفساد؟-5
-نبين أثر الفساد على وطننا العربي.-6
-المناقشة والتحليل
-نبين دللة كل عبارة من العبارات الآتية:
-نضرب بأيد من حديد على الفساد والفاسدين.-أ
-النتائج السلبية تسري في المجتمع سريان النار في الهشيم.-ب
-أثر تغليب المصلحة الخاصة على المصلحة العامة.-ج
-الوطن لأبنائه الذين يسهرون ويبنون.-د
-:نوضح جمال التصوير فيما يأتي
-يغرس بذور الأمل لميلاد مستقبل حافل بالعطاء.-أ
-. الفساد ورم خبيث يأتي على وجود الفرد والمجتمع-ب
-:نمثل من واقعنا بمثال واحد على كل مظهر من مظاهر الفساد الآتية
-المحاباة.- البتزاز. ج- استغلال الممتلكات العامة. ب-أ
-4-تعددت اآيات القراآن الكريم التي تحدثت عن الفساد والفاسدين، ما دللة ذلك؟
-.نقترح إجراءات أخرى من شأنها محاربة الفساد، والقضاء على مظاهره
-.نوازن بين دور الرقابة الإ لهية ودور الرقابة الآلية في الحد من الفساد
-اللغة
-نعود الإى الدرس، ثم نستخرج ثلاثة أمثلة على كل نوع من أنواع الجموع الثلاثة: التكسير،
-والمذكر السالم، والمؤنث السالم.
-:نشاط'),
-('الصف الثامن','اللغة العربية','الوحدة السابعة: الفساد معول يهدم المجتمع','النص الشعري: خجلت ورب البيت',': بين يدي النص
-الدكتور عبد الرحمن صالح العشماوي، شاعر سعودي، ولد عام (6591م)
-في منطقة الباحة، جنوبي المملكة. تعلم في مدارسها، ثم واصل دراسته،
-فحصل على شهادة الدكتوراه في النقد الحديث عام (9891م). تدرج في
-الوظائف التدريسية في الجامعة، حتى أصبح أستاذا مساعدا في النقد الحديث.
-الأبيات التي بين أيدينا جزء من قصيدة طويلة يصور فيها الشاعر حال الأمة
-العربية، والصراعات الدائرة بين أبنائها، وما الآت الإيه من مكانة بين الأمم.
-خجلت ورب البيت
-د. عبد الرحمن صالح العشماوي
-:النص الشعري
-خجلت ورب البيت
-خجلت، ورب البيت، من حال أوطاني
-فلا الحرب أرضتني ول السلم أرضاني
-فلست أرى الإ وجوها كئيبة
-ولست أرى الإ صراعات إخوان
-ولست أرى الإ خلافا وفرقة
-أعدنا بها أيام "عبس" و"ذبيان"
-نسينا على عزف الشعارات ديننا
-فلسنا الإى قاص ولسنا الإى دان
-فكم ظالم يمشي الإى كل رغبة
-وكم من بريء جاثم خلف قضبان
-وكم حرة صاحت: أباه، ولم تجد
-يدا تحتميها من ذئاب وغربان
-أرى في الوجوه الباسمات تجهما
-وفي نظرات القوم إغضاء حيران
-ويطعنني سهم الصديق فأنثني
-وفي جسدي جرح، وجرح بوجداني
-أخي .. ما دها عينيك؟ ما عاد فيهما
-صفاء يشيع الأمن في قلبي العاني
-أرى في الروابي الخضر جدبا يميتها
-وفي نبعها الصافي رواسب أدران
-لقد كنت تبني صرح قوتنا معي
-فكيف غدوت اليوم، تهدم بنياني
-خصامنا؟
-وفيم
-تعادينا؟
-علام
-ونحن على أبواب تحرير أوطان
-وحتام نبقى في صفوف أخيرة؟
-نسير وراء القوم في كل ميدان
-الإى أين يا قومي؟ فهذا طريقنا
-وكل طريق غيره، درب خسران
-إذا فقد الإ نسان صدق انتمائه
-وأضحى بلا قلب فليس بإنسان
-.كئيبة: حزينة
-عبس وذبيان: قبيلتان
-وقعت بينهما حرب
-طويلة.
-جاثم: ملازم لمكانه.
-التجهم: العبوس،
-والغضب.
-الإ غضاء: إرخاء جفن
-العين الأعلى عليها، وهو
-كناية عن التغافل.
-أنثني: أرتد.
-دها: أصاب.
-العاني: الأسير المعذب.
-الجدب: القحط.
-الأدران: الأوساخ،
-والأمراض.
-الصرح: القصر العالي.
-.نمثل مشهدا تمثيليا عن الرشوة أو أي مظهر من مظاهر الفساد
-الفهم والستيعاب
-) أمام العبارة غير الصحيحة فيما يأتي:( ) أمام العبارة الصحيحة، وإشارة( نضع إشارة-1
-يرى الشاعر أن الأمة تعيش حالة صراعات بين الإ خوة.-أ
-العلاقة بين كلمتي الحرب والسلم علاقة ترادف. -ب
-نفهم من الأبيات، أن روابي الوطن الخضر أصبحت مثمرات. -ج
-نفى الشاعر الإ نسانية عمن يفقد انتماءه. -د
-نذكر ثلاثا من الصور التي أخجلت الشاعر.-2
-ما الصورة التي رسمها الشاعر لوجوه الناس؟-3
-يظهر في البيت الخامس مفارقة، نوضحها. -4
-يصاب الشاعر من سهم صديقه بجرحين، نبينهما.-5
-طرح الشاعر في الأبيات الأربعة الأخيرة مجموعة من التساؤلت، نوضحها.-6
-المناقشة والتحليل
-نستنتج الأفكار الرئيسة الواردة في القصيدة.-1
-نستخرج من القصيدة البيت الذي يشير الإى ما يأتي:-2
-حاجة الأمة الإى معتصم يخلصها مما تعاني.-أ
-الشعور بالخوف نتيجة انعدام الأمن.-ب
-نبين جمال التصوير في كل بيت مما يأتي:-3
-وفي نظرات القوم إغضاء حيران
-أرى في الوجوه الباسمات تجهما -أ
-وفي نبعها الصافي رواسب أدران
-أرى في الروابي الخضر جدبا يميتها-ب
-: نوضح دللة كل عبارة من العبارات الآتية-4
-أعدنا بها أيام "عبس" و"ذبيان".-أ
-تحتميها من ذئاب وغربان.-ب
-غدوت اليوم، تهدم بنياني.-ج
-نشرح دللة القسم الوارد في البيت الأول.-5
-نوازن بين حال العرب والمسلمين قديما وحديثا.-6
-اللغة
-نملأ الفراغات بما يناسبها:
-ضد كلمة قاص _____-أ
-مؤنث كلمة حيران ______-ب
-مفرد كلمة الروابي ______-ج
-نوع الأسلوب في البيت الأخير هو ______-د
-:نشاطان
-. نعود الإى المكتبة، ونكتب قصة حرب (داحس والغبراء) بين قبيلتي عبس، وذبيان-1
-نتحدث في الإ ذاعة المدرسية عن قصة (فتح عمورية).-2'),
-('الصف الثامن','اللغة العربية','الوحدة السابعة: الفساد معول يهدم المجتمع','القواعد اللغوية: إن وأخواتها','القواعد
-إن وأخواتها
-:الأمثلة
-إن الفساد مصيبة كبرى.-1
-نحارب الفاسدين؛ لأن خطرهم عظيم.-2
-الحلوى مفيدة، لكن الإ سراف فيها يضر.-3
-لعل المهاجر عودته الإى يافا قريبة.-4
-ليت الغائب بيننا.-5
-كأن الناس في غفلة.-6
-نتأمل
-إذا تأملنا الجمل أعلاه، نجد في المثال الأول جملة (إن الفساد مصيبة كبرى)، تشبه
-الجملة السمية (الفساد مصيبة كبرى)، الإ أنها تزيد عنها بوجود الحرف (إن)، الذي أعطى
-الجملة توكيدا في المعنى، ونسخ حكمها الإ عرابي؛ فنصب المبتدأ، وصار اسما منصوبا له،
-وأبقى الخبر مرفوعا، وصار خبرا مرفوعا له.
-وكذلك نلاحظ في المثال الثاني، (أن خطرهم عظيم)، جاء مبدوءا بحرف توكيد اآخر
-هو (أن)، وقد تبعه اسمه المنصوب (خطر)، وخبره المرفوع (عظيم)، وتعمل (أن) عمل (إن)
-في توكيد الجملة السمية.
-أما في المثال الثالث، فنلاحظ حرف الستدراك (لكن)، في جملة (لكن الإسراف فيها
-.)يضر)، وقد عمل عمل (إن)، فنصب اسمه (الإسراف)، في حين جاء خبره جملة فعلية (يضر
-وفي المثال الرابع نلاحظ حرف الترجي (لعل) في جملة (لعل المهاجر عودته الإى يافا قريبة)،
-،)قد عمل عمل (إن)؛ فنصب اسمه (المهاجر)، لكن خبره جاء جملة اسمية، (عودته قريبة
-وهكذا تكون (لعل)، أختا من أخوات (إن)، وتعمل عملها.
-وفي المثال الخامس نلاحظ حرف التمني (ليت) في جملة (ليت الغائب بيننا)، قد عمل عمل
-(إن)، فنصب اسمه (الغائب)، لكن خبره جاء شبه جملة (بيننا)، وهكذا تكون (ليت) أختا
-من أخوات (إن)، وتعمل عملها.
-وفي المثال الأخير نلاحظ حرف التشبيه (كأن) في جملة (كأن الناس في غفلة)، قد عمل
-كأن) ( عمل (إن)، فنصب اسمه (الناس)، لكن خبره جاء شبه جملة (في غفلة)، وهكذا تكون
-أختا من أخوات (إن)، وتعمل عملها.
-نستنتج
-إن وأخواتها ستة أحرف، وهي: (إن، وأن، ولكن، ولعل، وليت، وكأن)، وهي تدخل على -1
-الجملة السمية، فتنصب المبتدأ، ويسمى اسمها، وترفع الخبر، ويسمى خبرها:
-إن: تفيد التوكيد، وهي حرف توكيد ونصب، مثل: إن الفرج قريب.-أ
-أن: تفيد التوكيد والربط، وهي حرف مصدري ناصب، مثل: سرني أن الوعي حاضر.-ب
-لكن: تفيد الستدراك، وهي حرف استدراك ونصب، مثل: ننوي القيام برحلة، لكن -ج
-السماء ملبدة بالغيوم.
-لعل: تفيد الترجي، وهي حرف ترج ونصب، مثل: لعل الله يرحمنا.-د
-ليت: تفيد التمني، وهي حرف تمن ونصب، مثل: ليت الناس يعتبرون.-ھ
-كأن: تفيد التشبيه، وهي حرف تشبيه ونصب، مثل: كأن السراب ماء.-و
-:فائدتان
-تدخل ما الحرفية الزائدة على إن وأخواتها، فتكفها عن العمل، وتسمى الكافة أو الزائدة، -1
-ويعرب ما بعدها مبتدأ وخبرا، مثل: إنما الأصدقاء إخوة.
-يأتي اسم إن وأخواتها ضميرا متصلا، مثل: إنه مرابط في المسجد الأقصى.-2
-:نموذجان معربان
-(البقرة:222)
-إن: حرف توكيد ونصب، مبني على الفتح، ل محل له من الإ عراب.
-الله: لفظ الجلالة، اسم إن منصوب، وعلامة نصبه الفتحة الظاهرة.
-يحب: فعل مضارع مرفوع، وعلامة رفعه الضمة الظاهرة، وفاعله ضمير مستتر تقديره هو.
-التوابين: مفعول به منصوب، وعلامة نصبه الياء؛ لأنه جمع مذكر سالم.
-والجملة الفعلية (يحب التوابين) في محل رفع خبر إن.
-لعل الشجرة ثمرها ناضج.-2
-لعل: حرف ترج ونصب، مبني على الفتح، ل محل له من الإ عراب.
-الشجرة: اسم لعل منصوب، وعلامة نصبه الفتحة الظاهرة.
-ثمر: مبتدأ مرفوع، وعلامة رفعه الضمة الظاهرة، وهو مضاف، والهاء: ضمير متصل، مبني
-في محل جر مضاف الإيه.
-ناضج: خبر مرفوع، وعلامة رفعه الضمة الظاهرة.
-والجملة السمية (ثمرها ناضج) في محل رفع خبر لعل.
-تدريبات
-:التدريب الأول
-نستخرج إن وأخواتها، ونبين اسم كل منها وخبره في النص الآتي:
-إن الحياة مدرسة، نتعلم فيها كل يوم درسا، بل دروسا جديدة. يظن بعضهم أن السعادة في جمع
-المال، فينهمكون يجمعونه ل يهمهم إن كان حلال أم حراما! فترى الأمراض تنتشر بينهم، والهموم تأكل
-أجسامهم، كأن أحدهم شبح يمشي على الأرض، لكن الناس متسابقون فيمن يجمع أكثر!
-عله يفيق من غفلته، ويعلم أن السعيد معتبر بغيره، وأن ليت الإ نسان معتبر بما يدور حوله، ل
-الشقي مصيره تعب.
-:التدريب الثاني
-نعين الخطأ الوارد في كل جملة مما يأتي، ونصوبه:
-إن الأخلاق الحسنة سببا للتقدم. -أ
-ليت العاملان ينشطان. -ب
-لعلكما ناجحين.-ج
-علمت أن محمد مسافر. -د
-:التدريب الثالث
-ندخل (كان) أو إحدى أخواتها مرة، و(إن) أو إحدى أخواتها مرة ثانية على كل جملة من
-الجمل الآتية، ونغير ما يلزم:
-الطالبات مؤدبات.-أ
-المعلمتان تعرفان الحق.-ب
-العلم فوائده كثيرة.-ج
-:التدريب الرابع
-نعرب ما تحته خط فيما يأتي:
-إن الفساد ورم يأتي على المجتمع.-1
-ليت الجراح يزيلها التضميد.-2
-(النابغة الذبياني)
-فإنك شمس والملوك كواكب إذا طلعت لم يبد منهن كوكب -3'),
-('الصف الثامن','اللغة العربية','الوحدة السابعة: الفساد معول يهدم المجتمع','البلاغة: تدريبات على الطباق والمقابلة','البلاغة
-تدريبات على الطباق والمقابلة
-التدريب الأول
-نميز الطباق من المقابلة فيما يأتي، ونشرحه:
-أفلح الذين يقربون الخير، ويبعدون الشر.-1
-(عنترة بن شداد)
-ل تسقني كأس الحياة بذلة بل فاسقني بالعز كأس الحنظل-3
-(أبو تمام)
-يا أمة كان قبح الجور يسخطها دهرا، فأصبح حسن العدل يرضيها -4
-(أبو فراس الحمداني)
-أراك عصي الدمع شيمتك الصبر أما للهوى نهي عليك ول أمر -5
-التدريب الثاني
-نمثل من إنشائنا بجملة تامة لكل مما يأتي:
-طباق إيجاب.-1
-مقابلة.-2
-طباق سلب.-3
-الإملاء
-أخطاء شائعة
-إشباع حركات أواخر الكلمات
-تشيع بين أقلام بعض الناس كثير من الأخطاء الإ ملائية، ل سيما المتعلقة بإشباع
-حركات أواخر الكلمات، ويظهر ذلك في الإ علانات التجارية، والمراسلات الشخصية، والعامة
-بين الأفراد، وفي كتاباتهم على صفحات مواقع التواصل الجتماعي.
-وفي هذا الدرس نسلط الضوء على بعضها.
-:(أ) نحن نقول، ونكتب هكذا
-أحترمك يا بنيتي؛ لذا أريدك أن تكوني أفضل.-1
-إذا تناولت وجبة الإ فطار؛ ستنعمين بالنشاط طيلة اليوم. -2
-أنت تؤدين عملك بإخلاص.-3
-هذا الشارع له مسلكان.-4
-هذه عروض خاصة على بضاعتنا بمناسبة العيد.-5
-(ب) لكن بعض الناس يخطئ، فيكتب الجمل السابقة بصورة غير صحيحة، هكذا:
-أحترمكي يا بنيتي؛ لذا أريدكي أن تكوني أفضل.-1
-إذا تناولتي وجبة الإ فطار؛ ستنعمينا بالنشاط طيلة اليوم. -2
-أعجبتني الرسالة التي أرسلتيها.-3
-هذا الشارع لهو مسلكان.-4
-هذهي عروض خاصة على بضاعتنا بمناسبة العيد. -5
-نلاحظ في أمثلة المجموعة (أ) الكلمات المخطوط تحتها (أحترمك، وأريدك، وتناولت،
-وستنعمين، وأنت، وتؤدين، وله، وهذه) كتبت بطريقة صحيحة. فعلى الحرف الأخير من كل
-كلمة منها، حركة من الحركات، وهي: (الكسرة، أو الضمة، أو الفتحة).
-ولكننا نلاحظ في أمثلة المجموعة (ب) أن بعضهم يخطئون فيشبعون الحركات فيجعلون
-الكسرة ياء، كقولهم (أحترمكي، وأريدكي، وتناولتي، وأنتي، وهذهي)، ويجعلون الضمة واوا،
-كقولهم (لهو)، ويجعلون الفتحة الأفا، كقولهم: (ستنعمينا).
-نستنتج
-ترد الأخطاء الإ ملائية المتعلقة بإشباع حركة أواخر الكلمات، سواء أكانت أسماء، أم أفعال، -1
-أم حروفا.
-تكثر هذه الأخطاء في الضمائر الخاصة بالمؤنث كالكاف والتاء. -2
-:تدريب
-بعثت طالبة في الصف الثامن الأساسي رسالة الإى معلمتها، ولكنها وقعت في بعض الأخطاء
-الإ ملائية. نعيد كتابة الرسالة بعد تصحيح الأخطاء المقصودة الواردة فيها.
-معلمتي العزيزة:
-أنتي في قلبي دائما يا معلمتي؛ لأنكي تبذلين جهدكي في تعليمي، وأنا أحبو أن أصبح مثلكي
-في المستقبل. لقد قلتي لي مرة: عليكي يا أمل، أن تدرسي، وتجتهدي كي تكوني في مقدمة
-الناجحين، وأنا سأسمعو نصيحتكي، فهذهي نصيحة أغلى من الذهب ..أحبكي يا أغلى الناس.
-طالبتكي المخلصة. أمل.
-الخط
-نكتب البيت الآتي مرتين بخط النسخ، ومرتين بخط الرقعة:
-بسم الله الرحمن الرحيم
-التاريخ:.........
-أخي الحبيب أحمد،
-السلام عليكم ورحمة الله وبركاته، وبعد:
-أقدم لك خالص التحية، وصادق المحبة والحترام.
-لقد تأثرت كثيرا عندما علمت بمرضك المفاجئ من أحد الأقارب، فحزنت على
-ما أصابك من الآم ومتاعب، وكلي شوق أن أكون بجانبك؛ لأخفف عنك، وأقاسمك
-. الأهل والأصدقاء جميعهم يسالأون عنك، -إن شاء الله تعالى- همومك، سأزورك قريبا
-وعن صحتك، ويتضرعون الإى الله العلي القدير أن يمن عليك بالشفاء العاجل.
-ته واسعة، وفرجه قريب. أخي الغالي، اصبر واحتسب، ول تقنط من رحمة الله، فرحم
-عزيزي، في نهاية رسالتي، أبثك هذه الكلمات مع خالص الحب والتقدير،
-سائلا المولى عز وجل أن تصلك وأنت ترفل في ثياب الصحة والعافية، وفي أحسن
-حال، وأهدأ بال. تحياتي لك وللأسرة الكريمة، والإى اللقاء قريبا إن شاء الله.
-والسلام عليكم ورحمة الله وبركاته
-صديقك: خليل
-التعبير
-تحليل رسالة
-نموذج رسالة إخوانية:
-رسالة الإى صديق تطمئن فيها على صحته، وتتمنى له الشفاء العاجل.'),
-('الصف الثامن','اللغة العربية','الوحدة السابعة: الفساد معول يهدم المجتمع','الإملاء: أخطاء شائعة','البلاغة
-تدريبات على الطباق والمقابلة
-التدريب الأول
-نميز الطباق من المقابلة فيما يأتي، ونشرحه:
-أفلح الذين يقربون الخير، ويبعدون الشر.-1
-(عنترة بن شداد)
-ل تسقني كأس الحياة بذلة بل فاسقني بالعز كأس الحنظل-3
-(أبو تمام)
-يا أمة كان قبح الجور يسخطها دهرا، فأصبح حسن العدل يرضيها -4
-(أبو فراس الحمداني)
-أراك عصي الدمع شيمتك الصبر أما للهوى نهي عليك ول أمر -5
-التدريب الثاني
-نمثل من إنشائنا بجملة تامة لكل مما يأتي:
-طباق إيجاب.-1
-مقابلة.-2
-طباق سلب.-3
-الإملاء
-أخطاء شائعة
-إشباع حركات أواخر الكلمات
-تشيع بين أقلام بعض الناس كثير من الأخطاء الإ ملائية، ل سيما المتعلقة بإشباع
-حركات أواخر الكلمات، ويظهر ذلك في الإ علانات التجارية، والمراسلات الشخصية، والعامة
-بين الأفراد، وفي كتاباتهم على صفحات مواقع التواصل الجتماعي.
-وفي هذا الدرس نسلط الضوء على بعضها.
-:(أ) نحن نقول، ونكتب هكذا
-أحترمك يا بنيتي؛ لذا أريدك أن تكوني أفضل.-1
-إذا تناولت وجبة الإ فطار؛ ستنعمين بالنشاط طيلة اليوم. -2
-أنت تؤدين عملك بإخلاص.-3
-هذا الشارع له مسلكان.-4
-هذه عروض خاصة على بضاعتنا بمناسبة العيد.-5
-(ب) لكن بعض الناس يخطئ، فيكتب الجمل السابقة بصورة غير صحيحة، هكذا:
-أحترمكي يا بنيتي؛ لذا أريدكي أن تكوني أفضل.-1
-إذا تناولتي وجبة الإ فطار؛ ستنعمينا بالنشاط طيلة اليوم. -2
-أعجبتني الرسالة التي أرسلتيها.-3
-هذا الشارع لهو مسلكان.-4
-هذهي عروض خاصة على بضاعتنا بمناسبة العيد. -5
-نلاحظ في أمثلة المجموعة (أ) الكلمات المخطوط تحتها (أحترمك، وأريدك، وتناولت،
-وستنعمين، وأنت، وتؤدين، وله، وهذه) كتبت بطريقة صحيحة. فعلى الحرف الأخير من كل
-كلمة منها، حركة من الحركات، وهي: (الكسرة، أو الضمة، أو الفتحة).
-ولكننا نلاحظ في أمثلة المجموعة (ب) أن بعضهم يخطئون فيشبعون الحركات فيجعلون
-الكسرة ياء، كقولهم (أحترمكي، وأريدكي، وتناولتي، وأنتي، وهذهي)، ويجعلون الضمة واوا،
-كقولهم (لهو)، ويجعلون الفتحة الأفا، كقولهم: (ستنعمينا).
-نستنتج
-ترد الأخطاء الإ ملائية المتعلقة بإشباع حركة أواخر الكلمات، سواء أكانت أسماء، أم أفعال، -1
-أم حروفا.
-تكثر هذه الأخطاء في الضمائر الخاصة بالمؤنث كالكاف والتاء. -2
-:تدريب
-بعثت طالبة في الصف الثامن الأساسي رسالة الإى معلمتها، ولكنها وقعت في بعض الأخطاء
-الإ ملائية. نعيد كتابة الرسالة بعد تصحيح الأخطاء المقصودة الواردة فيها.
-معلمتي العزيزة:
-أنتي في قلبي دائما يا معلمتي؛ لأنكي تبذلين جهدكي في تعليمي، وأنا أحبو أن أصبح مثلكي
-في المستقبل. لقد قلتي لي مرة: عليكي يا أمل، أن تدرسي، وتجتهدي كي تكوني في مقدمة
-الناجحين، وأنا سأسمعو نصيحتكي، فهذهي نصيحة أغلى من الذهب ..أحبكي يا أغلى الناس.
-طالبتكي المخلصة. أمل.
-الخط
-نكتب البيت الآتي مرتين بخط النسخ، ومرتين بخط الرقعة:
-بسم الله الرحمن الرحيم
-التاريخ:.........
-أخي الحبيب أحمد،
-السلام عليكم ورحمة الله وبركاته، وبعد:
-أقدم لك خالص التحية، وصادق المحبة والحترام.
-لقد تأثرت كثيرا عندما علمت بمرضك المفاجئ من أحد الأقارب، فحزنت على
-ما أصابك من الآم ومتاعب، وكلي شوق أن أكون بجانبك؛ لأخفف عنك، وأقاسمك
-. الأهل والأصدقاء جميعهم يسالأون عنك، -إن شاء الله تعالى- همومك، سأزورك قريبا
-وعن صحتك، ويتضرعون الإى الله العلي القدير أن يمن عليك بالشفاء العاجل.
-ته واسعة، وفرجه قريب. أخي الغالي، اصبر واحتسب، ول تقنط من رحمة الله، فرحم
-عزيزي، في نهاية رسالتي، أبثك هذه الكلمات مع خالص الحب والتقدير،
-سائلا المولى عز وجل أن تصلك وأنت ترفل في ثياب الصحة والعافية، وفي أحسن
-حال، وأهدأ بال. تحياتي لك وللأسرة الكريمة، والإى اللقاء قريبا إن شاء الله.
-والسلام عليكم ورحمة الله وبركاته
-صديقك: خليل
-التعبير
-تحليل رسالة
-نموذج رسالة إخوانية:
-رسالة الإى صديق تطمئن فيها على صحته، وتتمنى له الشفاء العاجل.'),
-('الصف الثامن','اللغة العربية','الوحدة السابعة: الفساد معول يهدم المجتمع','التعبير: تحليل رسالة',':تحليل الرسالة
-عند النظر في الرسالة نتبين ما يأتي:
-بدأت الرسالة ببيان علاقة المرسل بالمرسل إليه، فهو صديق أنزله المرسل منزلة الأخ والحبيب.-
-. التحية الحارة-
-. موضوع الرسالة، وهو هنا الاطمئنان، وتمني الصحة والشفاء-
-، إظهار عواطف المرسل التي تبدو في قلقه على صحة صديقه، وشعوره بأزمته، وتضامنه معه-
-.وتمنياته له بالشفاء العاجل والصحة والعافية
-لم ينس المرسل أن يسأل عن أسرة صديقه، ويطمئن عليها؛ ليظهر مدى قربه منه، وقوة -
-.العلاقة بينهما
-الخاتمة، وتتمثل في تلخيص غرض الرسالة والدعوة للمرسل إليه.-
-. السلام-
-. التوقيع-
-بسم الله الرحمن الرحيم
-التاريخ:..........
-ابني الحبيب،
-تحية حب واعتزاز بك، وبزملائك الأبطال، وبعد:
-أكتب لك، وأنت رابض خلف قضبان الأسر، وقلبي يطير شوقا لرؤيتك،
-أوصيك وأوصي زملاءك أن تثبتوا، فأنتم على حق، وسجانوكم الطغاة على باطل، فلا
-تأبهوا لتهديدهم، ولا تحفلوا بوعيدهم، واشمخوا شموخ الجبال، واصمدوا فالنصر
-صبر ساعة، واعلموا أن الليل راحل، وإن طال، والفجر قادم، وإن تأخر.
-نحن بانتظار الساعة التي تتحطم فيها قيودكم؛ لتعودوا إلينا، فأنتم مثال يحتذى
-ونبراس لكل أبناء الوطن.
-عزيزي، لقد تقدمت بطلب لزيارتك، لكن الصهاينة حالوا دون ذلك. لم
-أستغرب فالعدو المحتل يريد إذلالنا، على الرغم من أنه يعرفنا لا نقبل الذل، ولن تلين
-قناتنا مهما عظم بطشه، وتعددت أساليب قهره، فنحن لن نيأس، ولن نقهر.
-وأخيرا، وعلى أمل اللقاء بك، لكم جميعكم سلامي وسلام أحبتك، إخوتك
-كلهم ينتظرون يوم تحرركم؛ ليفرحوا بكم. اصبروا وصابروا، وأخواتك. أبناء الوطن
-فالفجر قريب.
-والسلام عليكم ورحمة الله وبركاته
-أمك.
-نقرأ الرسالة الآتية، ونحللها وفق النموذج السابق:
-ننظم زيارة إلى هيئة مكافحة الفساد ونسجل أهم المهمات التي تقوم بها.
-:نشاط'),
-('الصف الثامن','اللغة العربية','الوحدة الثامنة: مواقف وطرائف','الاستماع: أدب الفكاهة',':الستماع
-:نستمع الإى نص (أدب الفكاهة)، ثم نجيب عن الأسئلة الآتية
-؟
-:أسئلة
-.نعرف الفكاهة
-ما الهدف من الفكاهة؟
-نبين أهم الشروط الواجب توافرها في الفكاهي.
-نذكر أسماء بعض الشخصيات الفكاهية التي اشتهرت في الأدب العربي.
-نوضح جمال التصوير فيما يأتي:
-ل يمكن أن نتصور الحياة عابسة مكفهرة الجبين.- أ
-فتأتي فكاهته لبقة غير مصطنعة، تفيض بالعذوبة.- ب
-نبين المقصود بالحديث الوارد في النص: "روحوا القلوب ساعة بعد ساعة،
-فإن القلوب إذا كلت عميت".
-ننسب الكتب الآتية لأصحابها: البخلاء، أخبار الحمقى والمغفلين.
-مواقف وطرائف
-الوحدة الثامنة
-مواقف وطرائف
-: بين يدي النص
-الطرفة: الحديث المستحسن النادر، وغالبا ما تأتي الطرفة سهلة ومضحكة،
-وتصف موقفا قصيرا بأسلوب دعابي مرح ومسل، ولكنها محملة بالدروس
-والعبر، وتبعث في النفس معاني من الأخلاق والتربية، الإى جانب ما تحويه
-من متعة وتسلية.
-.فوال: بائع فول
-حجام: من يقوم بإخراج
-الدم الزائد في الجسم
-بالمحجم أو المشرط،
-ويقصد بها هنا الحلاق.
-قطيع: طائفة من الغنم
-أو الجمال أو البقر أو
-سواها، والجمع قطعان.
-:القراءة
-قال أحدهم: كنت ليلة جالسا عند بعض ولة شرطة الليل،
-فجيء برجلين.
-فسالأ الوالي أحدهما: من أبوك؟ فأجاب:
-أنا ابن الذي ل ينزل الدهر قدره وإن نزلت يوما فسوف تعود
-ترى الناس أفواجا على باب داره فمنهم قيام حولها وقعود
-فقال الوالي: إن أباه كريم مضياف.
-ثم قال للاآخر: من أبوك؟ فأجاب:
-أنا ابن من دانت الرقاب له ما بين مخزومها وهاشمها
-خاضعة أذعنت لطاعته يأخذ من مالها ومن دمها
-فقال الوالي: ما أبوه الإ شجاع مقدام.
-ثم عفا عنهما، ولما انصرفا، قلت للوالي:
-أما الأول فكان أبوه فوال، وأما الثاني فكان أبوه حجاما.
-عندئذ قال الوالي:
-كن ابن من شئت واكتسب أدبا يغنيك محموده عن النسب
-إن الفتى من يقول ها أنذا ليس الفتى من يقول كان أبي
-مجلة صدى الإ لكترونية) - (طرائف عربية
-الأحمقان
-حكي أن أحمقين اصطحبا في طريق، فقال أحدهما للاآخر:
-تعال نتمن، فإن الطريق تقطع بالحديث. قال أحدهما: أتمنى
-قطيع غنم أنتفع بلبنها ولحمها وصوفها. وقال الآخر: أتمنى
-قطيع ذئاب أرسلها على غنمك حتى ل تترك منها شيئا. قال:
-ويحك! أهذا من حق الصحبة وحرمة العشرة؟ فتصايحا وتخاصما،
-الأدب يغني عن النسب
-واشتدت الخصومة بينهما حتى تماسكا بالأطواق، ثم تراضيا
-أن أول من يطلع عليهما يكون حكما بينهما، فطلع عليهما
-رجل بحمار عليه زقان من العسل، فحدثاه بحديثهما، فنزل
-بالزقين، وفتحهما حتى سال العسل على التراب، وقال: صب
-الله دمي مثل هذا العسل إن لم تكونا أحمقين.
-(قصص العرب، إبراهيم شمس الدين)
-إمام البخلاء
-زعموا أن رجلا قد بلغ في البخل غايته، وصار إماما
-فيه، وأنه كان إذا صار في يده الدرهم، خاطبه وناجاه وفداه
-واستبطنه، وكان مما يقول له: "كم من أرض قد قطعت،
-وكم من كيس قد فارقت، وكم من خامل رفعت، ومن رفيع
-قد أخملت. لك عندي الأ تعرى والأ تراك شمس"، ثم يلقيه
-في كيسه، ويقول: "اسكن على اسم الله في مكان ل تهان
-ول تذل فيه ول تزعج منه". وإنه لم يدخل فيه درهما قط
-فيخرجه، وأن أهله الأحوا عليه في شهوة طعام، وأكثروا عليه
-في إنفاق درهم، فماطلهم ما أمكن ذلك. ثم حمل درهما
-فقط، فبينما هو ذاهب إذ رأى حواء قد أرسل على نفسه
-أفعى لدرهم يأخذه، فقال في نفسه: أؤتلف شيئا تبذل فيه
-النفس بأكلة أو شربة؟ والله ما هذا الإ موعظة لي من الله.
-"فرجع الإى أهله ورد الدرهم الإى كيسه. فكان أهله منه في
-بلاء، وكانوا يتمنون موته والخلاص منه، والحياة بدونه. فلما
-مات، وظنوا أنهم قد استراحوا منه، قدم ابنه فاستولى على
-ماله وداره، ثم قال: "ما كان إدام أبي؟ فإن أكثر البذل إنما
-الأطواق: كل مستدير
-يحيط بالعنق، والمفرد:
-الطوق.
-الزق: وعاء من جلد يملأ
-بالماء أو اللبن ونحوها.
-استبطنه: أخفاه.
-خامل: ل نباهة له.
-حواء: جامع الحيات.
-:يكون في الإدام". قالوا: "كان يتأدم بجبنة عنده"، قال
-"أرونيها"، فإذا فيها حز كالجدول من أثر مسح اللقمة. قال:
-"ما هذه الحفرة؟ " قالوا: "كان ل يقطع الجبن، وإنما كان
-يمسح على ظهره، فيحفر كما ترى" قال: "بهذا أهلكني،
-وبهذا أقعدني هذا المقعد، لو علمت ذلك ما خرجت في
-جنازته". قالوا: "ماذا تريد أن تصنع؟" قال: "أضعها من بعيد،
-فأشير عليها باللقمة".
-(قصص العرب، إبراهيم شمس الدين)
-الإ دام: ما يؤكل مع الخبز.
-الفهم والستيعاب
-:) أمام العبارة غير الصحيحة فيما يأتي( ) أمام العبارة الصحيحة، وإشارة( نضع إشارة
-كان ظن الوالي في محله حين حكم على والد الرجل الأول أنه مضياف. - أ
-تمنى كل واحد من الأحمقين قطيع غنم ينتفع بلبنها ولحمها وصوفها. - ب
-أنفق البخيل على أهله من كيس نقوده درهما واحدا. -ج
-كان في الزقين ماء . -د
-ما الذي دفع الوالي للحكم على والد الرجل الثاني بأنه شجاع مقدام.-2
-لماذا تخاصم الأحمقان؟-3
-على ماذا تراضى الأحمقان؟-4
-نستخرج من الطرفة الثالثة عبارة تدل على بخل البن.-5
-لماذا تمنى أهل البخيل موته في الطرفة الثالثة؟-6
-المناقشة والتحليل
-ما دللة كل عبارة من العبارتين الآتيتين:-1
-الطريق تقطع بالحديث.- أ
-لك عندي الأ تعرى، والأ تراك شمس.- ب
-نبين المعنى المستفاد من قول الوالي:-2
-كن ابن من شئت واكتسب أدبا يغنيك محموده عن النسب
-نوضح جمال التصوير فيما يأتي:-3
-اسكن على اسم الله في مكان ل تهان ول تذل فيه.- أ
-فإذا في الجبنة حز كالجدول من أثر مسح اللقمة. - ب
-نستنتج درسا مستفادا من كل طرفة من الطرائف السابقة.-4
-أي الطرائف السابقة أعجبتنا أكثر؟ ولماذا؟-5
-نذكر اآية أو حديثا ينهى عن البخل.-6
-نقص على زملائنا طرفة قرأناها أو سمعناها.-7
-اللغة
-نعود الإى المعجم الوسيط، ونستخرج جمع الكلمات الآتية:-
-........... نعمة ............ زق ............ أحمق'),
-('الصف الثامن','اللغة العربية','الوحدة الثامنة: مواقف وطرائف','القراءة: مواقف وطرائف',':الستماع
-:نستمع الإى نص (أدب الفكاهة)، ثم نجيب عن الأسئلة الآتية
-؟
-:أسئلة
-.نعرف الفكاهة
-ما الهدف من الفكاهة؟
-نبين أهم الشروط الواجب توافرها في الفكاهي.
-نذكر أسماء بعض الشخصيات الفكاهية التي اشتهرت في الأدب العربي.
-نوضح جمال التصوير فيما يأتي:
-ل يمكن أن نتصور الحياة عابسة مكفهرة الجبين.- أ
-فتأتي فكاهته لبقة غير مصطنعة، تفيض بالعذوبة.- ب
-نبين المقصود بالحديث الوارد في النص: "روحوا القلوب ساعة بعد ساعة،
-فإن القلوب إذا كلت عميت".
-ننسب الكتب الآتية لأصحابها: البخلاء، أخبار الحمقى والمغفلين.
-مواقف وطرائف
-الوحدة الثامنة
-مواقف وطرائف
-: بين يدي النص
-الطرفة: الحديث المستحسن النادر، وغالبا ما تأتي الطرفة سهلة ومضحكة،
-وتصف موقفا قصيرا بأسلوب دعابي مرح ومسل، ولكنها محملة بالدروس
-والعبر، وتبعث في النفس معاني من الأخلاق والتربية، الإى جانب ما تحويه
-من متعة وتسلية.
-.فوال: بائع فول
-حجام: من يقوم بإخراج
-الدم الزائد في الجسم
-بالمحجم أو المشرط،
-ويقصد بها هنا الحلاق.
-قطيع: طائفة من الغنم
-أو الجمال أو البقر أو
-سواها، والجمع قطعان.
-:القراءة
-قال أحدهم: كنت ليلة جالسا عند بعض ولة شرطة الليل،
-فجيء برجلين.
-فسالأ الوالي أحدهما: من أبوك؟ فأجاب:
-أنا ابن الذي ل ينزل الدهر قدره وإن نزلت يوما فسوف تعود
-ترى الناس أفواجا على باب داره فمنهم قيام حولها وقعود
-فقال الوالي: إن أباه كريم مضياف.
-ثم قال للاآخر: من أبوك؟ فأجاب:
-أنا ابن من دانت الرقاب له ما بين مخزومها وهاشمها
-خاضعة أذعنت لطاعته يأخذ من مالها ومن دمها
-فقال الوالي: ما أبوه الإ شجاع مقدام.
-ثم عفا عنهما، ولما انصرفا، قلت للوالي:
-أما الأول فكان أبوه فوال، وأما الثاني فكان أبوه حجاما.
-عندئذ قال الوالي:
-كن ابن من شئت واكتسب أدبا يغنيك محموده عن النسب
-إن الفتى من يقول ها أنذا ليس الفتى من يقول كان أبي
-مجلة صدى الإ لكترونية) - (طرائف عربية
-الأحمقان
-حكي أن أحمقين اصطحبا في طريق، فقال أحدهما للاآخر:
-تعال نتمن، فإن الطريق تقطع بالحديث. قال أحدهما: أتمنى
-قطيع غنم أنتفع بلبنها ولحمها وصوفها. وقال الآخر: أتمنى
-قطيع ذئاب أرسلها على غنمك حتى ل تترك منها شيئا. قال:
-ويحك! أهذا من حق الصحبة وحرمة العشرة؟ فتصايحا وتخاصما،
-الأدب يغني عن النسب
-واشتدت الخصومة بينهما حتى تماسكا بالأطواق، ثم تراضيا
-أن أول من يطلع عليهما يكون حكما بينهما، فطلع عليهما
-رجل بحمار عليه زقان من العسل، فحدثاه بحديثهما، فنزل
-بالزقين، وفتحهما حتى سال العسل على التراب، وقال: صب
-الله دمي مثل هذا العسل إن لم تكونا أحمقين.
-(قصص العرب، إبراهيم شمس الدين)
-إمام البخلاء
-زعموا أن رجلا قد بلغ في البخل غايته، وصار إماما
-فيه، وأنه كان إذا صار في يده الدرهم، خاطبه وناجاه وفداه
-واستبطنه، وكان مما يقول له: "كم من أرض قد قطعت،
-وكم من كيس قد فارقت، وكم من خامل رفعت، ومن رفيع
-قد أخملت. لك عندي الأ تعرى والأ تراك شمس"، ثم يلقيه
-في كيسه، ويقول: "اسكن على اسم الله في مكان ل تهان
-ول تذل فيه ول تزعج منه". وإنه لم يدخل فيه درهما قط
-فيخرجه، وأن أهله الأحوا عليه في شهوة طعام، وأكثروا عليه
-في إنفاق درهم، فماطلهم ما أمكن ذلك. ثم حمل درهما
-فقط، فبينما هو ذاهب إذ رأى حواء قد أرسل على نفسه
-أفعى لدرهم يأخذه، فقال في نفسه: أؤتلف شيئا تبذل فيه
-النفس بأكلة أو شربة؟ والله ما هذا الإ موعظة لي من الله.
-"فرجع الإى أهله ورد الدرهم الإى كيسه. فكان أهله منه في
-بلاء، وكانوا يتمنون موته والخلاص منه، والحياة بدونه. فلما
-مات، وظنوا أنهم قد استراحوا منه، قدم ابنه فاستولى على
-ماله وداره، ثم قال: "ما كان إدام أبي؟ فإن أكثر البذل إنما
-الأطواق: كل مستدير
-يحيط بالعنق، والمفرد:
-الطوق.
-الزق: وعاء من جلد يملأ
-بالماء أو اللبن ونحوها.
-استبطنه: أخفاه.
-خامل: ل نباهة له.
-حواء: جامع الحيات.
-:يكون في الإدام". قالوا: "كان يتأدم بجبنة عنده"، قال
-"أرونيها"، فإذا فيها حز كالجدول من أثر مسح اللقمة. قال:
-"ما هذه الحفرة؟ " قالوا: "كان ل يقطع الجبن، وإنما كان
-يمسح على ظهره، فيحفر كما ترى" قال: "بهذا أهلكني،
-وبهذا أقعدني هذا المقعد، لو علمت ذلك ما خرجت في
-جنازته". قالوا: "ماذا تريد أن تصنع؟" قال: "أضعها من بعيد،
-فأشير عليها باللقمة".
-(قصص العرب، إبراهيم شمس الدين)
-الإ دام: ما يؤكل مع الخبز.
-الفهم والستيعاب
-:) أمام العبارة غير الصحيحة فيما يأتي( ) أمام العبارة الصحيحة، وإشارة( نضع إشارة
-كان ظن الوالي في محله حين حكم على والد الرجل الأول أنه مضياف. - أ
-تمنى كل واحد من الأحمقين قطيع غنم ينتفع بلبنها ولحمها وصوفها. - ب
-أنفق البخيل على أهله من كيس نقوده درهما واحدا. -ج
-كان في الزقين ماء . -د
-ما الذي دفع الوالي للحكم على والد الرجل الثاني بأنه شجاع مقدام.-2
-لماذا تخاصم الأحمقان؟-3
-على ماذا تراضى الأحمقان؟-4
-نستخرج من الطرفة الثالثة عبارة تدل على بخل البن.-5
-لماذا تمنى أهل البخيل موته في الطرفة الثالثة؟-6
-المناقشة والتحليل
-ما دللة كل عبارة من العبارتين الآتيتين:-1
-الطريق تقطع بالحديث.- أ
-لك عندي الأ تعرى، والأ تراك شمس.- ب
-نبين المعنى المستفاد من قول الوالي:-2
-كن ابن من شئت واكتسب أدبا يغنيك محموده عن النسب
-نوضح جمال التصوير فيما يأتي:-3
-اسكن على اسم الله في مكان ل تهان ول تذل فيه.- أ
-فإذا في الجبنة حز كالجدول من أثر مسح اللقمة. - ب
-نستنتج درسا مستفادا من كل طرفة من الطرائف السابقة.-4
-أي الطرائف السابقة أعجبتنا أكثر؟ ولماذا؟-5
-نذكر اآية أو حديثا ينهى عن البخل.-6
-نقص على زملائنا طرفة قرأناها أو سمعناها.-7
-اللغة
-نعود الإى المعجم الوسيط، ونستخرج جمع الكلمات الآتية:-
-........... نعمة ............ زق ............ أحمق'),
-('الصف الثامن','اللغة العربية','الوحدة الثامنة: مواقف وطرائف','القواعد اللغوية: تدريبات على إن وأخواتها','القواعد
-تدريبات على إن وأخواتها
-التدريب الأول
-نحدد الحرف الناسخ، واسمه وخبره في كل مما يأتي:
-(النجم:23)
-(عمرو بن الأهتم)
-لعمرك ما ضاقت بلاد بأهلها ولكن أخلاق الرجال تضيق -ب
-لعل البسمة تغرد في بلاد العرب.-ج
-(القاضي عياض)
-كأن نيسان أهدى من ملابسه لشهر كانون أنواعا من الحلل -د
-ليتنا نتقن لغة الحوار.-ه
-التدريب الثاني
-نملأ الفراغ فيما يأتي بخبر مناسب، مستوفين كل أنواع الخبر:
-أيقنت أن حب الوطن .................. في عروقنا.- أ
-كأن المجاهدين .................. في ميدان المعركة.- ب
-إن إرضاء الأم .................. الإى الجنة.-ج
-لعل فريق المدرسة ..................-د
-نحن في الربيع ولكن الجو ..................-ه
-ليت العرب ................................-و
-التدريب الثالث
-نحول الجملة الآتية الإى صيغة الجمع المذكر والمؤنث، ونجري التغيير اللازم:
-إن المعلم حريص على مصلحة أبنائه.
-التدريب الرابع
-نعرب ما تحته خط فيما يأتي:
-حكي أن أحمقين اصطحبا.-ب
-فلما مات، ظن أهله أنهم قد استراحوا منه.-ج
-الإملاء
-)تدريبات (مراجعة عامة
-:التدريب الأول
-نقرأ النص الآتي، ونجيب عن الأسئلة التي تليه:
-يروي التاريخ عن المعتصم، الخليفة العادل، أنه رأى ذات يوم، وهو على جواده، كلبا
-مكسور الساقين يلهث من شدة العطش، فدفعه الرفق بالحيوان الإى النزول عن جواده. فنزل
-وصار يغترف بيديه من النهر، ثم يعود الإى الكلب؛ ليسقيه، وقد فعل ذلك مرات متتالية حتى
-ارتوى الكلب، وحرك ذنبه شكرا له على بره بعد أن روى ظمأه. ولما عاد الإى قصره، دعا
-.المستشارين والأغنياء، وأسس تحت رعايته جمعية الرفق بالحيوان لأول مرة في التاريخ
-)(المفرد العلم في رسم القلم، السيد أحمد الهاشمي
-ما الفكرة العامة في النص؟-1
-ماذا نتعلم من النص؟-2
-نستخرج من النص الأفعال المضارعة المعتلة الآخر، ونوظفها في جملة من إنشائنا بحيث -3
-تكون مجزومة.
-نكتب أمر كل فعل من الأفعال الآتية:-4
-ارتوى، دعا، سقى، عاد.
-نعيد كتابة الجمل الآتية بعد تصحيح الأخطاء الواردة فيها. -5
-الطلاب حلو واجباتهم ولم يقصرو.-أ
-طالبوا العلم نجحو.-ب
-أنتي لم تهملي دراستكي.-ج
-الخط
-نكتب البيت الآتي، مرتين بخط النسخ ومرتين بخط الرقعة:'),
-('الصف الثامن','اللغة العربية','الوحدة الثامنة: مواقف وطرائف','التعبير: تدريب على الرسالة الإخوانية','التعبير
-تدريب على الرسالة الإخوانية
-نكتب رسالة من ابن لأبيه الأسير في سجون الحتلال، يبشره بنجاحه وتفوقه.
-بسم الله الرحمن الرحيم
-أبي العزيز،
-السلام عليكم ورحمة الله وبركاته، وبعد،
-ابنك المحب
-:أقيم ذاتي
-:تعلمت ما يأتي
-النتاجات
-مرتفع
-متوسط
-منخفض
-أن أستمع الإى نصوص معطاة، والتفاعل معها.-1
-أن أقرأ النصوص والقصائد قراءة جهرية معبرة.-2
-أن أستنتج الأفكار العامة والفرعية في كل نص.-3
-أن أوظف المفردات والتراكيب في جمل مفيدة.-4
-أن أوضح جمال التصوير في النصوص.-5
-أن أستنتج العواطف والخصائص الأسلوبية في النصوص الشعرية.-6
-أن أبدي رأيى في الشخصيات والمواقف والنصوص.-7
-أن أحفظ ستة أبيات من كل نص شعري عمودي، وعشرة أسطر -8
-من الشعر الحر.
-أن أوظف المفاهيم النحوية والبلاغية والإ ملائية الواردة في -9
-الكتاب.
-أن أعرب الأسماء والأفعال في مواقع مختلفة.-01
-أن أكتب نصوصا إملائية بشكل صحيح، وأوظف علامات -11
-الترقيم في أثناء الكتابة.
-أن أتعرف مفاهيم بلاغية، كالطباق، والمقابلة.-21
-أن أمثل بجمل من إنشائي على المحسنات البلاغية اللفظية.-31
-أن أكتب نصوصا قصيرة بخطي النسخ والرقعة.-41
-أن أكتب فقرة عن موضوع ما، مراعيا أصول قواعد كتابة الفقرة.-51
-أن أتمثل القيم الدينية والجتماعية والأخلاقية والإ نسانية في الكتاب.-61
-شكل من أشكال منهج النشاط؛ يقوم الطلبة (أفرادا أو مجموعات) بسلسلة من الأوان النشاط التي يتمكنون خلالها من
-تحقيق أهداف ذات أهمية للقائمين بالمشروع.
-ويمكن تعريفه على أنه: سلسلة من النشاط الذي يقوم به الفرد أو الجماعة لتحقيق أغراض واضحة ومحددة في محيط
-اجتماعي برغبة ودافعية.
-ميزات المشروع:
-قد يمتد زمن تنفيذ المشروع لمدة طويلة ول يتم دفعة واحدة.
-ينفذه فرد أو جماعة.
-يرمي الإى تحقيق أهداف ذات معنى للقائمين بالتنفيذ.
-ل يقتصر على البيئة المدرسية وإنما يمتد الإى بيئة الطلبة لمنحهم فرصة التفاعل مع البيئة وفهمها.
-يستجيب المشروع لميول الطلبة وحاجاتهم ويثير دافعيتهم ورغبتهم بالعمل.
-خطوات المشروع:
-أول: اختيار المشروع: يشترط في اختيار المشروع ما يأتي:
-أن يتماشى مع ميول الطلبة ويشبع حاجاتهم.
-أن يوفر فرصة للطلبة للمرور بخبرات متنوعة.
-أن يرتبط بواقع حياة الطلبة ويكسر الفجوة بين المدرسة والمجتمع.
-أن تكون المشروعات متنوعة ومترابطة وتكمل بعضها البعض ومتوازنة، ل تغلب مجال على الآخر.
-أن يتلاءم المشروع مع إمكانات المدرسة وقدرات الطلبة والفئة العمرية.
-أن يخطط له مسبقا.
-ثانيا: وضع خطة المشروع:
-يتم وضع الخطة تحت إشراف المعلم حيث يمكن له أن يتدخل لتصويب أي خطأ يقع فيه الطلبة.
-يقتضي وضع الخطة الآتية:
-تحديد الأهداف بشكل واضح.
-تحديد مستلزمات تنفيذ المشروع، وطرق الحصول عليها.
-تحديد خطوات سير المشروع.
-تحديد الأنشطة اللازمة لتنفيذ المشروع، (شريطة أن يشترك جميع أفراد المجموعة في المشروع من
-خلال المناقشة والحوار وإبداء الرأي، بإشراف وتوجيه المعلم).
-تحديد دور كل فرد في المجموعة، ودور المجموعة بشكل كلي.
-:المشروع
-:ثالثا: تنفيذ المشروع
-مرحلة تنفيذ المشروع فرصة لكتساب الخبرات بالممارسة العملية، وتعد مرحلة ممتعة ومثيرة لما توفره من الحرية، والتخلص
-من قيود الصف، وشعور الطالب بذاته وقدرته على الإنجاز حيث يكون إيجابيا متفاعلا خلاقا مبدعا، ليس المهم الوصول الإى
-النتائج بقدر ما يكتسبه الطلبة من خبرات ومعلومات ومهارات وعادات ذات فائدة تنعكس على حياتهم العامة.
-دور المعلم:
-متابعة الطلبة وتوجيههم دون تدخل.
-إتاحة الفرصة للطلبة للتعلم بالأخطاء.
-البتعاد عن التوتر مما يقع فيه الطلبة من أخطاء.
-التدخل الذكي كلما لزم الأمر.
-دور الطلبة:
-القيام بالعمل بأنفسهم.
-تسجيل النتائج التي يتم التوصل الإيها.
-تدوين الملاحظات التي تحتاج الإى مناقشة عامة.
-تدوين المشكلات الطارئة (غير المتوقعة سابقا).
-رابعا: تقويم المشروع: يتضمن تقويم المشروع الآتي:
-الأهداف التي وضع المشروع من أجلها، ما تم تحقيقه، المستوى الذي تحقق لكل هدف، العوائق في تحقيق
-الأهداف إن وجدت وكيفية مواجهة تلك العوائق.
-الخطة من حيث وقتها، التعديلات التي جرت على الخطة أثناء التنفيذ، التقيد بالوقت المحدد للتنفيذ، ومرونة الخطة.
-الأنشطة التي قام بها الطلبة من حيث، تنوعها، إقبال الطلبة عليها، توافر الإمكانات اللازمة، التقيد بالوقت المحدد.
-تجاوب الطلبة مع المشروع من حيث، الإ قبال على تنفيذه بدافعية، التعاون في عملية التنفيذ، الشعور بالرتياح،
-إسهام المشروع في تنمية اتجاهات جديدة لدى الطلبة.
-يقوم المعلم بكتابة تقرير تقويمي شامل عن المشروع من حيث:
-أهداف المشروع وما تحق ق منها.
-•
-الخطة وما طرأ عليها من تعديل.
-•
-الأنشطة التي قام بها الطلبة.
-•
-المشكلات التي واجهت الطلبة عند التنفيذ.
-•
-المدة التى استغرقها تنفيذ المشروع.
-•
-القتراحات اللازمة لتحسين المشروع.
-•
-:المشروع
-. نزرع الأشتال والورود في حديقة المدرسة
-د. معين الفار
-أ. سعيد برناط
-أ. محمود بعلوشة
-أ. يحيى أبو العوف
-أ. إياد إعلاوي
-أ. علي أبو زهرة
-أ. سوزان أبو صالح
-أ. نائل طحيمر
-أ. أشرف أبو صاع
-أ. سها القاعود
-أ. مها أبو لبن
-أ. رانية سلامة
-أ. فؤاد عطية
-أ. طلال جوابرة
-أ. نبيلة مغربي
-أ. آمال الرماضين
-أ. سماح دوابشة
-أ. محمود جودة
-أ. حسان نزالأ. عمر حسونة
-أ. صالح معالي
-أ. ناريمان أبو فرحة
-أ. أمل شايب
-أ. سهام يحيى
-أ. مها القاعود
-أ. سحر صوافطة
-أ. فداء العالم
-أ. عبد الفتاح مزيد
-أ. نسرين حسين
-لجنة المناهج الوزارية
-د. صبري صيدم
-د. بصري صالح
-م. فواز مجاهد
-أ. عزام أبو بكر
-أ. ثروت زيد
-أ. عبد الحكيم أبو جاموس
-د. شهناز الفار
-د. سمية النخالة
-م. جهاد دريدي
-لجنة الوثيقة الوطنية لمنهاج اللغة العربية
-أ.د. كمال غنيم
-أ.د. حمدي الجبالي
-أ.د. حسن السلوادي
-أ. أحمد الخطيب (منسقا)
-د. إياد عبد الجواد
-أ.د. يحيى جبر
-أ.د. نعمان علوان
-أ.د محمود أبو كتة
-د. سهير قاسم
-د. رانية المبيض
-د. حسام التميمي
-د. جمال الفليت
-أ. إيمان زيدان
-أ. أماني أبو كلوب
-د. يوسف عمرو
-د. نبيل رمانة
-أ. سناء أبو بها
-أ. رنا مناصرة
-أ. رائد شريدة
-أ. حسان نزالأ.عصام أبو خليل
-أ. عبد الرحمن خليفة
-أ. شفاء جبر
-أ. سها طه
-أ. فداء زكارنة
-أ. عمر راضي
-أ. عمر حسونة
-أ. عطاف برغوثي
-أ. نائل طحيمر
-أ. منال النخالة
-أ. منى طهبوب
-أ. معين الفار
-أ. ياسر غنايم
-أ. وعد منصور
-المشاركون في ورشات عمل الكتاب
-تم بحمد الله'),
-('الصف الثامن','التربية المسيحية','الوحدة الأولى: ميلاد الكنيسة','من السيّد المسيح إلى الكنيسة',': ١ eel
-الاثني عشر. LN المسيح الكنيسة عن طريق اختياره WEI الخلاصة التعلية: أسس >
-الأهداف:
-سسا شا شاش شاش شاش ل شاش لس شاش لس شاش لس شاش لش pee ee ee eee
-< يتوقع Ge الطلبة ARG الانتهاء Ge الدرس Ol يكونوا قادرين على:
-: 9© تعداد اسماء التلاميذ SV عشر. 3 :
-! 7© توضيح رسالة الكنيسة» انطلاقا من كلام يسوع للرسل. w ''
-nti © ! كلام يسوع لرسله: ”اذهبوا وعلموا". م !
-0 @ استنتاج LES تأسيس السيد المسيح للكنيسة. / |
-من ترى في Hail أعلاه؟
-كيف ترتبط الصورة Olga الدرس؟
-كيف OSI من bo المسيح؟
-ما الاعمال التي عملها 25[ ¢ انطلاقا من رسالة ACES المسيح لهم؟
-exh < الحم
-لك __-- 1
-وفي ne pt Ly إلى الجبل Lath فقضى الليل OS في الصلاة al لما ale الصبح
-دعا Sade واختار des اثني phe سماهم ES وهم: Shee الذي She بطرسء وأندراؤ
-oe a Bowe a if و Tae م و 3 5 a Fay + we 8 Bowe
-col ويعقوب ويوحناء وفيلبس وبرتولماوس» ومتى وتوماء ويعقوب بن حلفى وسمعان الملقب
-Gab sll الغيور» ويهوذا Sy يعقوب ويهوذا by Seal الذي jhe خانا. (avy By)
-OS منهم يسوع وقال لهم: Eb» كل سلطان في السماء والأرض. فاذهبوا وتلمدوا جميع
-cea وعمدوهم باسم الاب والابن والروح القدسء وعلموهم أن يعملوا oy Kshs IK وها
-ct Ob Se ti إلى pill slash
-(Ys — VA TVA)
-dew فى هذه السنة إلى dey فى الخبرة التاريخية Gil عاشتها الكنيسة المقدسة عبر
-الأجيال. هذه العودة إلى الماضى عودة إلى جذورنا؛ لتعميقها فى عصرنا الحالى» فنواصل فى بلادنا
-هذه الخبرة الغنية ونغنيها بعطائنا.
-أرسل الله سيدنا يسوع المسيح إلى العالم LAL للإنسان. لقد تجسد EEN المسيح»
-وتبتى هموم الإنسان» وظروف حياته؛ ليرفع >
-من كرامته. ولما بدأ حياته Rall راح
-يعمل» ويعلم. إنه ييجترح العجائب» ويعمل ,!
-على شفاء الجسد والنفسء ويعلم BD
-طريق الخلاص» Gl يبشر بالملكوت»
-ويعمل على خلاص البشر ومصالحتهم مع
-cal ومع بعضهم بعضاء ومع أنفسهمء
-والمجتمع الذي يعيشون فيه. وهذا ما أتمه
-السيد المسيح بتعاليمه وأعماله» وبشكل
-خصوصيي» بموته وقيامته» كما تروي لنا تلك الأسفار المقدسة في العهد الجديد. وبعد أن أنجر
-السيد المسيح رسالته» An إلى السماء» وعاد إلى يمين الآب.
-وبعد صعوده إلى السماء» ما زال يواصل السيد المسيح رسالته الخلاصية» من خلال الجماعة
-المؤمنة؛ أي الكنيسة. Cah الذين آمنوا به وبكلامه؛ فكانوا الثواة الأولى للكنيسة. وعلى مثال المسيح
-المتجسدء SERS الكنيسة أيضا في عالم الإنسان» وتواصل رسالة HE المسيح في كل زمان
-ومكان.
-آمن كثيرون بالسيد المسيح بعد أن سمعوا cs IS ورأوا أعماله» وراحوا يتبعونه. كان هؤلاء الثواة
-الأولى للجماعة المؤمنة (الكئيسة CN ومن بين هؤلاء» اختار السيد المسيح اثني عشر دعاهم
-(رسلا)؛ كي يواصلوا باسمه العمل الذي بدأه. وطيلة حياته على الأرضء عمل السيد المسيح على
-تهيئتهم لهذه الرسالة العظيمة بالقول والمثل. وقبل صعوده» ظهر وقال لهم: "اذهبواء وتلمذوا جميع
-(Var YA) “oN
-وبعد حلول الروح القدس عليهم يوم SAE راحوا يدعون الناس إلى الإيمان بالسيد المسيح.
-قال WEI المسيح لرسله: ”تلمذوا جميع الأمم"؛ :
-أي ety إلى الجميع في كل زمان ومكان؛ Bs OY
-رسالة الخلاص موجهة إلى جميع البشر دون استضناء. |
-ويتوجه LLY إلى جميع الناس؛ ليدعوهم إلى أن |
-يكونوا من تلاميذ EI) المسيح» ويحفظوا CADIS
-ويعملوا به. وقال لهم أيضا: aed أي من يؤمن
-من الناس يقبل المعمودية I تدمغ المؤمن بعلامة
-السيد المسيح الدائمة» وتضمه إلى جماعة المؤمنين. ووعد السيد المسيح ST سيبقى مع المؤمنين به
-إلى منتهى الذهر (CV vA) ليسندهم. ويقويهم» ويحميهم.
-يروي لنا سفر أعمال LOIN كيف أن الل انطلقوا بعد العنصرة وراحوا ينقذون وصية يسوع
-الأخيرة : يعلمون لأعمال A LON :2-4)» ويعمدون: (أعمال Lr :١١ LES
-%
-أعطنا القيامة في دار الأحياء
-وحياة النفس في دار البقاء
-فيها Goll وهى Coe مصدر الإنعام
-وحد ربي شملهاء وابق معها 2
-فليضئ وجهك عليها es
-عم eT ls) و وآ آآآ5111111111101110كإش
-تواصل الكنيسة رسالتها التعليمية عبر الأجيال» باسم LES المسيح. في
-التعليم المسيحي Gord بذور الإيمان في المؤمنين المعمدين. ونتعمق ق في a
-المسيحي الذي نقله إلينا الدسلء لنصبح -بدورنا- رسل السيد المسيح, وتلاميذه.
-© تستخدم كلمة (تلميذ) عادة؛ للدلالة على من يتبع معلما ae مميرا له عن
-lel نفسه ولا تعني قبول lel فحسبء بل Ol) بمقتضاه في الحياة .
-© عبارة (تلمذهم يسوع)؛ أي علمهم طيلة فترة خدمته على الأرض؛ فعلمهم كل
-ما Gay بالملكوت.
-© كلمة ابوستولوس يونانية وتعني(رسلا) من رسولء أي: ed ومرسل» ومسعرث #9
-أرجع إلى إنجيل مرقس (مرقس )١١-5 وإلى أعمال الدسل (أعمال البسل : ce) وأقارن
-بين SE من Lee الشبه والاختلاف» وماذا أستتج من ذلك.
-( من يعمل الأعجوبة؟ )
-لمن aves الأعجوبة؟
-ما نتيجة الأعجوبة؟
-ما تأثير الأعجوبة على 0
-)٠١- 2 ¥) QOH أعمال
-( من يعمل الأعجوبة؟ ع(
-لمن تعمل الأعجوبة؟
-ما نتيجة الأعجوبة؟
-زما تأثير الأعجوبة على الئاس ؟)
-التقويم:
-اجيب ب (نعم) يمين العبارة الصحيحة, وب (لا) يمين العبارة غير الصحيحة فيما ياتى:
-أ 1 © يواصل السيد المسيح رسالته الخلاصية» من خلال الأنبياء (الكنيسة).
-ب- ١١ © عمل السيد المسيح على تهيئة تلاميذه لحمل رسالته بالقول والمثل.
-جد 0١ © طلب بطرس من eS أن يذهبواء ويتلمذوا جميع الأمم.
-د- | 01١ )ا يروي لناسفرأعمال اليس كيف أن LO انطلقوا بعد العنصرة يعلمون ويعمدون.
-أعدد أسماء تلاميذ يسوع الاثني عشر.
-ما رسالة الكنيسة» انطلاقا من كلام يسوع؟
-"اذهبوا وعلموا", كيف تمارس الكنيسة اليوم رسالة التعليم؟'),
-('الصف الثامن','التربية المسيحية','الوحدة الأولى: ميلاد الكنيسة','نشأة الكنيسة','Laster > التعليمية: ولدت الكنيسة الني أسسها يسوع المسيح؛ للخلاص البشري يوم العنصرة.
-الأهداف:
-ee ee eee eee ee Ke ee ee eee eee ee eed الفا ادا تدا كم
-Ge << الطلبة بعد الانيهاء Ge الدرس OT يكونوا قادرين على: !
-١ © تعداد مراحل نشاة الكنيسة .
-ry سرد أحداث Baa)
-١ © وصفي Lol db قبل حلول الروح dill عليهم وبعده.
-١ © استخراج ج IGM tal في te بطرس. |
-Babe 51 © 0 المشاركة في كنيستهم بروح الجماعة المسيحية الأولى .
-© من ترى فى الصورة أعلاه؟
-© كيف ترتبط الصورة Geil Olgas
-© كيف نشأت الجماعة المسيحية الأولى؟
-حلول الروح Bi
-93 Blas السماء sys فخرج ely في مكان ES اليوم الحخمسون؛ كانوا مجتمعين ele Ly
-فملا البت الذي كانوا فيه. وظهرت dik AS
-على yy Cab من نار Yi at لهم
-cal من HE eb BU de كن واحد
-على gl gb Sle Opal Ke القدسء وأخذوا
-متحهم الروح القدس أن ينطوا. La
-وكان في abt نامك أتقياغ ce اليهود جاووا
-من Gad BE السماء. She Wb ذلك
-الصوتء اجتمع why OO في حيرق ON كل
-ath Oly phen OS abe Lely فاحتاروا
-ub هؤلاء المتكلمون Qld من الجليل؟
-فكيفت ee كل ied teak ah by
-من برئية Holy وعيلام وما ce ell Ge واليهودية
-وكبد BS وبنطس EAT وفريجية وتمفيلية peas وتواحي ليبية المجاورة لقيرين» ورومانيون مقيمون هنا
-AES, Byes ey OPE Ss ومع ذلك تسمعهم Opals بنغاتنا على أعمال abil العظيمة!" وكانوا
-كلهم حائرين مذهولين تقول بعضهم لبعض: ”ما معنى "Na لكن آخرين كانوا يقولون ساخرين:
-(ry —) ty {eS أعمال (
-\\
-\y
-the بطرس, ونشأة الجماعة الأولى
-فوقف tht مع الثلاميذ phe SN) ورفع Bye وقال لهم: "أضعوا إلى كلامي واعلموا هذا: ما
-هؤلاء سكارى كما Bis ips Opies التايعة ELS كان يسوع الناصريي Mi 208 ES يينكم
-ly أجرى على Ge owt العجائب والمعجزات والآيات كما BI تعرفون. وحين del إليككم بمشيئة
-al المحتومة وعله السابقء Spek bo وقعلعموة بأيدي الكافرين. ولكن AU) أقامة wns يود Spall
-SY Sle أن Gat في ed أن الله ee يسوع هذا الذي bl battle ربا ومسيحا".
-. أعماا الث
-(ri Ve Ye (اعمال
-OPS المسيحيون
-وكانوا O pag على الاستماع إلى تعليم LEI وعلى الحياة المشتركة Sy الخبز والصلاة. Ay
-عجائب Las Luly على أيدي الرسلء فاستولى SS على جميع التفوس. وكا المؤمنون PAS
-متحدين» يحعلون IS ما Waa pbc ينهم» Open أملاكهم وخيراتهم ويتقاسمون Led على قدر
-pede ely I BE وكانوا يلتقون OS يوم في الهيكل بقلب holy ويكسرون FAS في البيوت»
-OSL, الطعام بفرح وبساطة iB ويسبحون call وينالون رضى الثاس كلهم . UF SHOW, يوم
-Sue Lay الذين pgle pel بالخلاص.
-(ev — ty sy LE) (أعمال
-J
-هكذا نشأت الكنيسة الأولى
-AS (ees منا في أسرة تعطيه اسماء كما تعطيه كثيرا من محبتها وعنايتها. coal إلى الكنيسة
-بالمعمودية والميرون المقدس والكنيسة هي أسرتي الكبيرة J أتحكف إليها شيئا فشيئاء كلما
-تقدمت فى cel والمعرفة. فكيف نشأت هذه الأسسرة الكبيرة الى هى الكنيسة؟
-إعلان البشرة
-a
-بعد موت السيد المسيح» اجتمع jes) في Ue صهيون» إنهم حزانى وخائفون: إن السيد
-المسيح الذي آمنوا به وأحبوه قد «fel وصلتء ومات؛ oy) في القبر» فهل انتهى OS شيء؟
-IS لم ب IS oxy شيء. ها إن خبرا بدأ ينعقل من MOST 8 المسيح قام» المسيح قام, إن cep
-فعاد الأمل إلى قلوب LI والتلاميذ. وبعد خمسين يوما من قيامة EEN المسيح» rll oe
-الموعود به على «LAAT فأصبحوا رسل السيد المسيح الحي من غير ترددء فما كان من بطرس إلا
-أن Cady بجرأة يخاطب الجموع المحتشدة في الخارج Ub "المسيح sail صلبتموه قام من بين
-الأموات» وهو tom إلى الأبدى ونحن شهود على NS
-\é
-المؤمنون الاؤلون:
-ماذا وجب علينا أن نعملء أيها الإخوة؟», هذا ما سأله التاس. فأجاب السل: elgg” وآمنوا
-“Les Vb فانضم إلى JOIN في ذلك اليوم زهاء ثلاثة آلاف ph فقبلوا المعمودية» وكانوا أول من
-آمن بالسيد المسيح عن أيدي A
-حياة المؤمنين الأولين:
-كان المؤمنون OS ممتلئين حيوية وفرحا وحماساء فهم يواظبون على تعليم LEI والاحتفال
-بالإفخارستياء والحياة المشتركة» والصلاة ليسوع المسيحء والشهادة cal على الرغم من الصعوبات
-والعقبات والاضطهادات. لقد oles الكنيسة واحدة ومتتوعة» تجمع في الوحدة أناسا من INTIS
-ولسان. وفي وحدتها وتتوعها بقيت Seal على الإيمان بالسيد المسيح ورسالته» وفي هذه الجماعة»
-كان JOHN يلعبون دورا أساسيا وفي الوقت نفسه كان كل واحد فيها يقوم بخدمته ورسالته.
-وى 2
-FEI عن إيماني
-cag ني أسألك BEI السنية, البتول النقية الراضية المرضية... أن ترحم
-كنيستك هذه القائمة بين they رحمة ترضيهاء وتصلح أحوال أهلها ومن فيهاء
-وتحفظ قاصيها ودانيهاء وتعمر سفلها وأعاليهاء وأن تنصرها على أعاديهاء ومن
-صروف الدهر تعفيها. إنك أنت مؤسسهاء ورئيسها وهاديها. ابسط يا رث A
-والنعمة أياديهاء ومن شر الشيطان أفديهاء آمين.
-(سليمان الغزي» من القرنين العاشر والحادي عشر) as
-حياة المسيحيين CI هى مثال لنا اليوم» نكون جماعة مسيحية حية عندما
-نواظب على تعليم «fb ونمارس الأسرار LB ونعيش في المحبة الأخوية
-© أن التقليد المسيحي يجمع على أن مؤلف سفر أعمال LI هو لوقا الإنجيلي
-(مؤلف الإنجيل الثالث).
-Slo سفر أعمال 14 jae معلومات قيمة حول الجماعات المسيحية الأولى.
-ه أن إنجيل لوقاء وسفر أعمال الرسل يمكن اعتبارهما جزأين لكتاب daly يتناول
-تاريخ نشأة المسيحية . م
-at =
-\o
-ا
-Gi 0 للكنيسة فى العهد الجديد أسماء (HALES هى:
-ن
-cle الكنيسة: وهى كلمة معناها (الجماعة)» إن الكنيسة هى الجماعة الحية فى مكان mm
-التي يدعوها الاب ويقدسها الابن» ويوحدها الروح -١ :!سوقنروك١( «ARB ©)
-كه بنيان الله: وقد شبه DH نفسه بحجر الزاوية الذي يقوم عليه البنيان.
-(١١كورنفوس5: 9- (4)١١ لوقا”.: Vp ee) SCV) 4 - ه)
-اه عروس المسيح: إذ أحبها المسيح» وبذل نفسه من أجلها؛ ليقدسها.
-(أفسسه: 7ه- (VY
-mm جسد المسيح LEE : المسيح هو الرأس» والمؤمنون هم الأعضاء. وفي هذا الجسدء
-tas حياة المسيح في المؤمنين بوساطة الأسرار» خاصة الإفخارستيا. والكنيسة -على
-كثرة أعضائها- تشكل جسدا واحدا. (١كورنقفوس١5؟: -5١ ١4)؛ (رومية١؟: 5-4)
-شعب الله: لقد أقام السيد المسيح عهدا جديدا مع البشر» ويدعو جميع الأمم إلى
-هذا العهد ليصبحوا شعب الله الجديد. (غلاطية؟: ؟5- SAY (١بطرس؟: 4 = م
-عا 1
-بآ نتورع إلى أربع فرق للعمل على gail الإنجيلي FW
-مك يعمل الفريق الأول: (أعمال الأشل؟: al? (y-) حلول الروح القدس بالنسبة
-Je ونشأة الكنيسة؟ كيف كانت حالة LAH قبل حلول الروح القدس وبعده
-(مقارنة)؟ ماذا عمل LEON بعد حلول الروح SAB وكيف كان موقف الثاس منه؟".
-mm يعمل الفريق الثاني : (أعمال 63{ (rn eye vy 4١١-١4 sy ”ما رسالة بطرس للثاس؟
-على أي جانب من رسالة يسوع Sp في dag الأولى؟ ما OUI التي يعطيها بطرس
-ليسوع؟ وما معناها؟".
-هك يعمل الفريق الثالث: (أعمال )105 ١-707 ry 4) ”كيف استجاب الثاس لعظة بطرس؟
-وكيف نفسر ذلك؟ وما الخطوة المهمة التى قاموا بها؟".
-سس يعمل الفريق الرابع: (أعمال الأسل؟: 45:-47) ”ما الخبرات الأساسية للمؤمنين
-الأولين؟ وهل ترى هذه الخبرات حولك اليوم؟ وما الخبرة من هذه الخبرات التى تحيها
-بشكل خاصة؟".
-بعد ذلك يلخص كل فريق OLS Gall على لوحة (صورة وكلمة اساسية)» ثم نجحري
-نقاشا حول لوحة العائلة» ولوحة نشأة الكنيسة: ما العلاقة بين اللوحتين؟ وما GBI هاتين
-اللوحتين لنا؟
-إن أقارن بين كنيسة كورنفوس, وكنيسة اليوم:
-(doce tas -١ وأضع lass للكنيسة من خلال المراجع ren
-OY V8 :١سوقنروك ١(
-OY =) كورنفوسه: ١(
-C=) كورنفوس”: ١(
-\V
-التقويم :
-0 ب-
-dos
-د (
-Sig hs )٠١ —Y¥ :8سوقنروك١(
-(YY VV EVV 389 ١١
-(YA 787:١ £989 ١١
-؟- Lal -باختصار- وضع كنيسة كورنثوس» والأجواء SM كانت مسيطرة فيها.
-or ما كانت ردة فعل بولس أمام كل هذه المشاكل الي طرحت في غيابه؟
-4- هل وضع كنيسة كورنفوس يختلف AS عن وضع كنيستنا اليوم؟
-ه- ما ols, فعلنا نحن اليوم؟
-اجيب ب (نعم) يمين العبارة الصحيحة, وب (لا) Geen العبارة غير الصحيحة فيما SY
-بعد موت HEN المسيح, اجتمع الرسل في القدس.
-تسمى كنيسة القدس (الكنيسة Aly CV الكنائس).
-بعد عشرة أيام من قيامة EEN المسيح» حل الروح القدس على التلاميذ.
-sl ob على شكل حمامة.
-ما المراحل الأساسية لنشأة الكنيسة» حسب نص أعمال GAN
-كيف تصف المسيحيين الأولين بكلماتك الخاصة؟
-انطلاقا من وصف المسيحيين الاولين» ما Ral صفة تتمنى أن تراها في كنيستتك اليوم؟
-وما العمل لعيشها؟
-\A
-1 geal
-> الخلاصة اللعليية: وجهت رسالة المسيح للجميع؛ وهذا ما يؤكده SJL المجمع السولي الأول.
-ع
-الاهد ال
-ole thy GS من الدرس BF يكونوا قادرين على:
-| © تعريف كلمة مجمع. |
-ces © | المشكلة التي واجهت الكنيسة الأولى» وخطورتها. Ne |
-© تفسير كيفية LE للمشكلة. |
-che! © 7 رساة المجمع Dyed الأول. 0
-ماذا ترى في الصورة أعلاه؟
-كيف ترتبط الصورة بعنوان الدرس؟
-برأيك» لماذا اجتمع الأساقفة؟
-ألا
-سقو
-EN اليهودية وأحذوا يعلمون الإخوة» فيقولوت: "لا خلاص لكمم إلا Ge جماعة Jy
-Ce وبرنابا oly ay Bey على شريعة
-وترنابا bly يصعد Ol فأجمعوا على ue وجدال
-والشيوح 5 eel المؤمنين إلى أورشليم Ge Ley
-اجتازوا فينيقية RS شيعهم Lady Lal ode في
-الإخوة CAB coped LE اهتدى GS Oped SLE,
-S22 بهم الكنيسة EEG leigh وصلوا إلى EB كثيرا.
-فقام geal ما أجرى الله على AS فأخبروهم of etl
-Sawa BG كانوا من 5 على Goll oa عضن
-أن يحين غير ايهو ويعملوا بشريعة موسى". Loni” وقالوا:
-tla في هذه BU والشيوح 100) ee
-الإخوة LEP وقال لهم: geht pu 59 be وبعد
-غير die De Se gel do تعرفون
-يعرف ما sail اليهود من قمى كلام البشارة ويؤمنوا. والله'),
-('الصف الثامن','التربية المسيحية','الوحدة الأولى: ميلاد الكنيسة','صفات الكنيسة','الدرمن & صفات الكنيسة
-سل لكام هبه 5
-Agel! ADE! >) نؤمن بكنيسة واحدة مقدسة جامعة رسولية؛ Way لإرادة السيد المسيح مؤسسها.
-الأهداف:
-esن الطلبة بعد الانيهاء OF SAN Se يكونوا قادرين على :
-© تعداد صفات الكنيسة» حسب ما ورد في قانون الإيمان.
-© التحدث عن die من صفات الكنيسة. 4
-© تعليل: OP الوحدة لا sls مع التعدد".
-<< © استخراج صفات الكنيسة» بالرجوع إلى a من الكتاب المقدس 117 ,
-|
-© ماذا ترى فى الصورة أعلاه؟
-© كيف ترتبط الصورة Oley الدرس؟
-Loken oly وروح ely Loe BE السلام. bby cyl في المحافظة على وحدة lager!
-إلى رجاء واحد. ولكم 25 واحد وإيمان واحد Abi ates
-للجميع وفوقهم» يعمل DI aly By ومعمودية واحدة
-Gt Leva le واحد IS فيهم جميعا وهو فيهم جميعا.
-Seal على مقدار ما al By المسيح. (أفسس؛:+«-“"
-4 على م ريم وخب Cee (افسس ١
-All CaP الكنيسة aes Roby من أجلهاء
-Waris ويطهرها clay الاغتسال ويا NWS dls
-Sens Le ad لا عيب فيها ولا SRS ولا ما atl
-(YY Yo فيها". (أفسسه: Cob V بل مقدسة Us
-قال لهم : "اذهبوا إلى العالم كله وأعلنوا البشارة إلى util أجمعين". (مرقس1: 15)
-وكات سور المدينة قائما على اثتي he أساساء على كل واحد منها اسم من أسماء ed
-الحمل jae BY (رؤيا يوحنا١؟: )١4
-ESSy celal والخدمة على Daly WAL ولكن الروح الذي celal الروحية على Lal alt
-شيء في الجميع واحد. كل واحد IF والأعمال على أنواع» ,30 الله الذي يعمل Sty اليب
-العام. AU يتجلى فيها الروح ays Oty
-)07-4 :١7؟سوفنروك ١(
-YA
-IS يوم wel نضم أصواتنا إلى أصوات المؤمنين؛ لنعلن (قانون الإيمان)» نقول: نؤمن
-بكنيسة واحدة مقدسة جامعة رسولية. بهذه الكلمات نعبر عن انتمائنا للكنيسة. فما معنى ذلك؟
-كما أن all واحدء كذلك dine واحدة:
-ربها واحدع وإيمانها cdols ومعموديتها واحدة)»
-ويحييها الروح الواحد» ولكن الوحدة لا تتنافى
-مع التعدد» فالتعدد فى اللغة: الطقوس» celal,
-ee دن
-LIN le! 8 1 : ae /
-والثقافات» والعادات» فالكنيسة على صورة OM ا 4
-الثالوث الأقدس واحدة ومتنوعة» واحدة فى 3 ١ ا
-الأمور الأساسية (الإيمان» والرسالة...)) ومتموعة
-فى تعبيرها عن هذا الإيمان.
-الله قدو ويفيض القداسة في شعبه» والمسيح أسلم ذاته من أجل الكنيسة؛ كي يقدسهاء
-والروح LN الذي يسكن فيها Ley بمواهب القداسة LAI! ويحييها. فهي مقدسة» ولو
-Ol بعض أبنائها cals لذلك YB تدعو أبناءها دائما إلى Rasy cAI هذه القداسة خاصة في
-القديسين» وأولهم سيدتنا مريم العذراء.
-7 we,
-ae
-eal
-oe
-ني
-w
-at
-—
-me)
-J
-a
-Ses
-te د Naty >
-rc aad
-Sink
-‘=
-act
-by
-و
-ane
-seed
-gs OH
-و2
-a
-ae
-Slat rion Is"
-OV ee ie به ry
-Kg 7 Ui 4
-z # 7
-on
-Set
-٠. as OOS &
-wean
-ل
-Sa
-Poe es
-Se Sen
-اماو
-SAK م
-تعلن رسالة المسيح كاملة لجميع cel ولجميع الأجئاس» في جميع أقطار العالم . تجمع
-الكنيسة في حضنها us الشعوب» وهي مرسلة إلى الجميع» في كل زمان ومكان. فهي كعائلة
-منفتحة على الجميع» تضمهم» وتحترم ميزات كل منهم .
-الكنيسة مؤسسة على صخرة الرسلء وأبواب الجحيم لا تقوى عليها. )1١ :1 ae) ويقود SES
-المسيح كنيسته من خلال الرسل وخلفائهم» ويحفظها في الحق. إن EEN المسيح هو الراعي
-الصالح all يرعى كنيسته بوساطة LA الأطهار الذين نهتدي بتعاليمهم ونقتدي بمثالهم.
-yt
-giles) OF SFI
-قدوسء ay قدوس السماء والأرضء مملوءتان من جلال مجدك.
-ياك تسبح BE اليسل المجيدين, وجمهور الأنبياء المكرمين» وجيش
-الشهداء اللامعين» بك تعترف الكنيسة LAB في المعمورة كلهاء يا أيها
-الاب ذو الجلال غير المحدود.
-(صلاة من الليتورجية) كل
-a
-يطور YS” واحد منا انتماءه إلى كنيسته» ويشترك في حياتها وأسرارهاء ولكن
-من الضروري أن نظل منفتحين على سائر الكنائس في بلادناء طالبين لها وحدة
-الإيمان والمحبة. وفي فى الوقت Gord cane في ميزات كنيسة god ونطلع على
-النثراث (et died لهذه الكنيسة.
-at “en Lowey فى كتابة cls بأله : 37 سافرت by إلى مدن أخرى
-فلا تسأل فقط أين بيت الرب؟ OV بدع الملحدين الأخرى تسمي كهوفها (بيوت
-الرب)» ولا أين الكنيسة clad بل أين الكنيسة الجامعة؟ OY هذا هو اسم هذه الجماعة
-المقدسة الي هي أمنا جميعاء وعروس ربنا يسوع المسيح ابن الله الوحيدء لأنه مكتوب:
-Las” |= | بح الكني 3 وضحى بنفسه من أجلها. 2“ م
-(افسسه: “(Yo (ماركيرلس الاورشليمي» العظات» القرن الرابع)
-yy
-يله نوزع الطلبة إلى أربع فرق بحيث يدم م الحوار بينهاء ونعرض النتائج :
-© الفريق الأول: تخيلوا le دوك كنيسة) كيف ترونه؟ وكيف يكون؟
-© الفريق الثاني : إذا قال أحدهم: es لا أؤمن 3 الكنيسة A (dvds لا أرى في
-oa المسؤولين عنها تصرفا واحدا يليق بقداستهك» »بم مم تجيبه؟
-© الفريق الثالث: إذا قال أحدهم: : SP الكنيسة لم تكن مقدسة إلا fea عاش كل
-أعضائها قداسة الله بالذات» ES, الأأكئرية die LSI تحب ise ما هو uh Le)
-الأخلاق الحسنة فهي مفقودة" 4 a م تجيبه؟
-hey rar 0 أحد isla call ood أذهب إلى الكيسة “fos! 2 2 تجيبه؟
-2 أبحث في خصوصيات كنيستي ضمن الكنيسة الجامعة من ناحية طقسية) cA a9
-وثقافية.... 8
-التقويم:
-Carl ب (نعم) See العبارة الصضحيحة؛ وب (لا) Sng العبارة غير الصحيحة فيما يأتي:
--١ 2 ( تشم القداسة في الكنيسة من خلال القديسين ABLE وأولهم سيدتنا مريم العذراء.
--y 0 الكنيسة مؤسسة على صخرة cold وأبواب الجحيم لا تقوى عليها؛ لذلك
-تسمى رسولية.
-ع eg Co) تتنافى مع التعدد.
-Shel صفات الكنيسة» حسب ما ورد في Og الإيمان» وأشرح عن واحدة منها.
-هل تتنافى BSG مع ‘hel Se pall ذلك.
-أستخرج من Jas الكتاب AS) صفات الكنيسة.
-ما التعددية الموجودة فى صفك؟ وكيف تتعامل معها؟
-تحتوي الوحدة الثانية بعنوان (مسيرة انتشار الكنيسة) على أربعة دروس» تتناول حياة
-الكنيسة بشكل cele ويتحدث SUN) 10 انتشار الكنيسة الأولى) عن كيفية اندشار
-الكنيسة من القدس إلى أقاصى المعمورة» ويتحدث HV pS) كنيسة الشهداء) عن أول
-شهيد في المسيحية (إستيفانوس)» وعن شهداء فلسطين بشكل (Bele ويتحدث LAN)
-: بولس رسول الأمم) عن اهتداء بولس إلى المسيحية» وعذاباته من أجل يسوع المسيح»
-أما OES :8 UD بولس Spe! فيتحدث SED ge الأربع Bett لبولس
-التسول .
-ع
-lacs) ° opal الكنيسة الاولى
-> الخلاصة التعليوية: من ill انطلق السل إلى مشارق الأرض ومغاربها مبشرين بكلمة الإنجيل»
-حسب وصية السيد المسيح .
-<< ايتوقع Gye الطلبة بعد Gyo sles الدرس OF يكونوا قادرين على: ١
-1 9© تعداد الكنائس ell BD! !
-١ © شرح مل حبة الخردل. ١
-5 ©© استنباط ضرورة انعكاس كلمة البشارة على سلوكهم؛ وحياتهم»
-١ وانتمائهم لكنيستهم» ووطنهم . ١
-| © الوعي بدورهم في نقل كلمة البشرى إلى الآخرين. 6
-لك لك ل ل ل ل ل اسه ل ل ل ل لك ل ل ا ا اد اتا ادا اتا ائكذا تكد نظا كا الفا تلظ اتتذا اتتذا الفا اكلا الفا اذا اتلذا لظا اللا اتلفا اللا تكفا اتا الفا الفا اذا اتتفا الفا الفا اكلا اكد تاي
-اذهبوا إلى العاكم AS
-وأعلنوا البشارة
-إلى الثاس أجمعين
-=— © من ترى فى Spall أعلاه؟
-© كيف ترتبط الصورة Olga: الدرس؟
-© كيف أكون من رسل المسيح؟
-© ما الأعمال التي عملها الرسلء انطلاقا من رسالة السيد المسيح لهم؟
-ES الروح القدس يحل عليكم tess لقره Op Sy لي شهودا في أورشليم واليهودية كلها
-والسامرة» & أقاصي الأرض. (أعمال (a2) L251
-dys إلى edhe Oye . بكلام الله Spt AT من مكان إلى Oats | iS المؤنون الدين A,
-flaw سمعت WY واحد إلى أقواله» les بالمسيح . وأصفت الجموع Led phe في السامرة وبدا
-BLA أناس كثيرين وهي 7 تصرح بصوت شديد. ونال Up تخرج th الأروا eS أو شاهدتها
-(A-¢ ALS (أعمال poke 23 المديئة ed المفلوجين والعرج Se كثير
-ay سابع ts pel فأرسلوا Lbs أنطاكية. EB جاء ورأى نعمة aU فرح
-tabs ii, كلهم على ott في الب يكل rib . وكان برنابا dbs KEG متنا من الوح oA
-ny نضم إلى BS SH كبير. وذهب ترنابا إلى طرسومن ERI عن Ks SHE وجده جاء
-4 إى أنطاكية. فأقاما ‘is Kn يحتمعان إلى Lola dS BELA جمعا كبيرا. وفي أنطاكية
-(ya yy ry) eo) بالمسيحيين. (أعمال a Js تسمى التلاميذ 5
-yn
-لا يعيش الإنسان ole من أجل نفسه ced بل من أجل غيره. لنا رسالة تجاه غيرنا. كان
-للمسيحيين ley QI! وهى إعلان البشرى ol أجمعين. فكيف كانوا يقومون بهذه الرسالة؟
-وكيف انتشرت؟
-Blas من القدس:
-بعد العنصرة بدأ الرسل بإعلان الإنجيل في القدس. ورأينا في الدروس السابقة» كيف lO
-استجابوا للإيمان» وقبلوا العماد ill
-HE العشاء السرى . ويقول لنا سفر أعمال
-Je) كيف C1 الجماعة المسيحية
-الاولى كانت تعيش بالفرح» والإيمان»
-والمحبة» والصلاة» والوحدة على الرغم
-من الصعوبات والمحن.
-بعد القدسء توجه LOS إلى سائر نواحي فلسطين. ويروي لنا سفر أعمال JOIN كيف بشروا
-في الجنوب ab de) غرة): (أراجع أعمال (Ee TA SEI وفي الشمال في السامرة: (أراجع
-أعمال الدسل 2005-4 وفي wv ll في “a ويافا قيصرية: (أراجع أعمال sa ei +"- 5:؛ ١ ١٠١
--4). وهكذا انتشر الإيمان في جميع نواحي فلسطين؛ واستمر فيها حتى أيامنا هذه. حمل JE
-هذه الرسالة» وحملها معهم أيضا جميع المؤمنين» ونحملها اليوم» نحن الفآسطينيين المسيحيين»
-في أرضنا المقدسة.
-ومن فلسطين إلى الشرق وإلى أقاصي الأرض:
-لم يتوقف JOS عند حدود cade بل توجهوا إلى جميع مناطق Gp والغرب: إلى أنطاكية
-(أعمال الرسل١1: OF TD od Sy cred 4
-(أعمال cay -4 :١١ Le) وإلى آسيا : ; Eg
-الصغرى (أعمال »)41-١:15 JES وإلى ea
-اليونان (أعمال LE) فصل 2.35 COA GY
-حتى وصلوا إلى روما (أعمال JEDI فصل
-(VA 7 وفي كل مكان كانوا يعملون على
-تأسيس جماعات مسيحية les تطورت
-مع الزمن لتصبح كنائس lee عريقة (أنطاكية؛ والإسكندرية؛ والقسطنطينية؛ وروماء والقدس). وكان LGN'),
-('الصف الثامن','التربية المسيحية','الوحدة الثانية: مسيرة انتشار الكنيسة','كنيسة الشهداء','الدرم + كنيسة الشهداء
-altel LEI >4 انتشرت الكنيسة الأولى بفضل شهدائها الذين امتازوا بالثبات في الإيمان حتى الموت.
-Q ع
-الاهداف: حاح ص ع ص ص حص ص حص ص ص ص ححص كح لح حلي
-يتوقع Gye الطلبة بعد الانتهاء من OF whl يكونوا قادرين على:
-زنك ذكر رسالة المسيحى فى بلادنا.
-© توضيح ما تعلموه من الشهداء في مواجهة الصعوبات في حياتهم.
-eres e عن أهم الاضطهادات للمسيحيين الأولين.
-© سرد قصة استشهاد إستفانوس.
-eee ee eee ee ee ee كك اكاك
-© عم تعبر spall أعلاه؟
-© كيف ترتبط الصورة Olga الدرس؟
-© أعبر عن كيفية اضطهاد المسيحيين الأولين.
-إستيفانوس: أول شهيد من أجل الإيمان:
-وكات إستفاثومئ Ulead من Ll والقدر» فأحد Ras العجائب OU العظيمة Gd الشعب .
-Yaad ple أعضاء المجمع المعروف بمجمع
-tal المحررين» ويهود من قيرين BAS Vy
-Bley من كيليكية ET, وأحذوا يجادلون |"
-إستفانوس» ES) الروح bel إسيفانوسن Die
-الجكمة ما جعلهم عاجزين عن sel 0
-بعضن A ليقولوا: Lae! هذا JES يجد
-على موسى وعلى “Lal فهيجوا الشعب diy
-ومعلمي الشريعة . ثم باتو it ه وجاؤوا به إلى
-vel . وأحضروا شهود زور يقولون: "هذا Jeo)
-لا LS عن JEG Lb المقدس والشريعة.
-bass Lod تقول tee: يسوع poll هذا
-AJ 235 ORI التي ورثناها GF موسى!“
-تر ol) جميغ الحادرين iis nap
-dng SIS Gey ملاك.
-فلما سمع أعضاء المجلس كلام إستفانوس Lal Su فلوبهم وصرفوا عليه s بأسنانهم . sks إلى
-ell وهو Geet من الروح القدسء فرأى aes الله (ots s واقما عن يمين الله. فقال: ”أرى
-السماء aS it ة وابن الإنسان Wily عن يمين “abl فصاحوا بأعلى أصواتهم» ey آذاتهم وهجموا
-عليه + كلهم دفعة واجدة» فأخرجوة Ge المدينة ليرجموه. وخلع الشهود rts ووضعوها Bul عند
-قدمي قنى Eel شاؤل. وأحذوا يرجمون إستفانوس وهو يدعوء فيقول: “أيه اليب يسوع, CEB
-“Noy وسجد del Eley صوته: ”يا ربء لا tod عليهم هذه الخطيئة!“ قال هذا ومات.
-( أعمال التسلة: م - 4١5 7: 4ه- (Ae
-ا
-عاش المسيحيون 5 في القرون الأولى 0 صعبة» فقد قاوم أناس كثيرون بشرى (pares وراحوا
-يضطهدون المؤمنين الجدد حتى الموت. فكيف فكيف واجه المؤمنون الاضطهادات؟
-slageut ا
-واجه OMI LUI مقاومة شديدة من جانب المؤمسات الديية والمدنية» فتعرض JN للسجن
-والتعذيب؛ بسبب إيمانهم AIL المسيح ورسالته (راجع أعماا ل الل re w(£Y- VV re ا
-متمسكين OL وصابرين في الضيق. إنهم يتذكرون 32 e 1-0
-كلام يسوع: "طوبى للمضطهدين من أجل البر؛ SY لمم 4
-ملكوت السماوات" . (متىه:١٠) وزادهم الاضطهاد عزما
-وجرأة وتمسكا بالإيمان» ودفاكا عنه. ولقد وصل هذا
-الاضطهاد إلى حد الاستشهاد من أجل الإيمان. كان
-إستفانوس أول شهداء المسيحية في بلادناء وتبعه يعقوب
-الرسول. ورغم ذلك» ازداد عدد المؤمنين بيسوع المسيح في كل مكان. لقد قال أحد EN
-المسيحيين الأوائل:
-"دم الشهداء هو بذرة المسيحيين" (ترتليانوس» نهاية القرن الثاني). ويذكرنا السيد المسيح Sh
-حبة الحنطة تموت في الأرض» ولكنها تثمر ثمرا كثيرا. (راجع يوحنا (ev ry)
-leg Sl الاضطهادات
-الرومانية . وراح الأباطرة ob) يلاحقون المسيحئين ف في
-جميع أنحاء الإمبراطورية؛ ويتكلون cee ويسئون القوانين SY
-J تمنعهم من ممارسة ديانتهم. كانت القرون الثلاثة |[
-الأولى موجات متلاحقة من الاضطهادات» ذهب ضحيتها ال
-الآلاف من الشهداء في كل مكان. وكان أشدها في مصر Zo إن الوم القبطي يبدأ من سنة
-9م وهو ما يدعى «تقويم الشهداء» التي شهدت قمة الاضطهادات للمسيحيين في مصر.
-شهداء فلسطين:
-في بلادناء كان أطفال بيت لحم باكورة AGEN (راجع متى (AVA) :١ وعلى أرضناء وبعد
-spc مات أول شهيد مسيحي من أجل الإيمان» وهو السشماس إستفانوس. تبعه شهداء كثيرون»
-نذكر منهم شهداء غزة. :
-في القرن الرابع» كان كثير من سكان غرة من |
-المسي لمسيحيين) وكانت فلسطين تعيش وقتها تحت الحكم
-الروماني Sag وكان الرومان يضطهدون المسيحيين» ١
-إحدى IS he واحد منهم؛ ويحرقون بالحديد الأحمر عروق إحدى أرجلهم. ترك لنا التاريخ أسماء
-بعضهم, مثل: تيموثاوس» وتيكلاء Sealy وغيرهم.
-وبيدما كان الحاكم Clegg! أوربانوس ذاهيا إلى الصيدء قدمت له مجموعة من المسيحيين» وقد
-ربطوا أيديهم, تعبيرا عن رغبتهم في الاستشهاد» وراحوا يعلنون للحاكم dil مسيحيون» فاستغرب
-الحاكم من ذلك» ووضعهم في السجن» وأمر بقطع رؤوسهم يوم 4؟ IS سنة Leto
-ساد الاضطهاد فترة من tly orl ينته إلا عندما أصبح قسطنطين إمبراطوراء حيث اهتدى هذا
-الإمبراطور إلى المسيحية» وأوقف الاضطهاد, ely المسيحيين حقوقهم» وكان ذلك سنة LAY VY
-ولكن اضطهاد المسيحيين استمر بأشكال متنوعة Geer) ومعنوياء واجتماعيا. ..)) Ars So
-شهداء في كل مكان» وعلى مدى تاريخ الكنيسة كله.
-ات
-أعبر عن إيماني :
-جاهدت بالإيمان حسئاء أيها المجاهد في سبيل المسيح» وبه
-أخزيت كفر المضطهدين.» وقربت لله ذبيحة مقبولة. إنك زرعت
-بالدموع فحصدت بالسرورء وجاهدت بالدم فئلت المسيح. » ولذلك هم
-أحرزت إكليل الظفر.
-(من طوباوية وقنداق مار جاورجيوس المظفر) as
-9 _
-للحياة :
-للحي
-لقد حافظ أجدادنا على الإيمان» وبذلوا حياتهم في سبيله, ونحافظ
-نحن أيضا على إيماننا المسيحئ» ونحيا به.
-ie
-3 اضطهاد ا (أعمال (Y) -)¥: ale
-الشجي العام ren قح أبراب الشجي في اليل وحوح eas? (BI, LM
-إلى fal وروا ال الشعت ree الحياق الجديدة» 0 له مكلو 0
-الأشل eet oy
-© استشهاد a أعال ad :1- 3(0
-يعقوب أخا Coy . فلا رأى أذ هذا a) rey oi مضا على Os ل في
-أيام القطير. Leds قيض ale ألقاة : في السجن وسلم إلى أريع فزق dyad كل 1185
-جنود. . OSs ينوي أن يعرض al) بعد عيد الفصح» » فأبقاة ذ في CS, ell الكنيسة
-Lal إلى all يلا اتقطاع من أجله.
-!© استشهاد أطفال بيت لحم Vas) له
-sh BS هيرود أن peal استهرأوا ow عضب جدا Jab IE Jeb ly في Sd لحم
-١ وجوارهاء ot ابن etic قما Op ذلك» Coe الوقت الذي تحققه من ep peal قال
-ie إرميا : Got EL" في الرامة» Caos IS كنيل راحيل SS على أولادها ولا ثريد أن
-BY Spa زالوا ء oF الوجود'' .
-نجري مقارنة بين مواجهة المسيحيين الاولين للصعوبات» ومواجهتنا نحن ومجتمعنا لهاء
-ونحاول ان نكتشف الدوافع لمثل هذه Agel gall وطرقهاء وروحها.
-Ss مقارنة بين موت يسوع وموت إستفانوس» من حيث وجه الشبه) SV, بينهما.
-res)
-Eve 5
-اجيب ب (نعم) يمين العبارة الصحيحة, وب (لا) يمين العبارة غير الصحيحة فيما ياتى:
-أ | 22١ »© كانت القرون الثلاثة الأولى موجات متلاحقة من الاضطهادات للمسيحيي
-ب- ! ١ )© 20١ كان اليونان يضطهدون المسيحيين» وينكلون بهم.
-ج- | 0١ © يوسابيوس هو المؤرخ الشهير الذي حفظ لنا معلومات عن شهداء فلسطين.
-CY انتهى زمن الاضطهاد في الامبراطورية LN عندما أصبح ترتليانوس امبراطورا.
-- يقول يسوع: ”ما كان خادم pel من سيده. فإذا اضطهدوني يضطهدونكم'' (يرحنا
-AS (0, r\o ينطبق ذلك على الشهداء؟
-ماذا نتعلم من الشهداء في مواجهة الصعوبات؟
-ما رسالة Conall فى بلادنا؟
-go'),
-('الصف الثامن','التربية المسيحية','الوحدة الثانية: مسيرة انتشار الكنيسة','بولس رسول الأمم','٠ Gil بولس رسول الآمم
-و فك of, عل اء 7 2 5 eos
-Leet التعليمية: أصبح بولس US, Sell من أركان الكنيسة الرسولية بعد اهتداء» وأنشأ
-كنائس Hales وآمن على يديه كثيرون.
-الأعداف: ااا يك
-Ge BSH ١ الطلبة بعد الانتهاء whl Ge أن يكونوا قادرين على:
-1 ®@ تعداد اهم اقوال بولس Sp Bh
-! © تذكر العذابات التى تحملها بولس بسبب إيمانه.
-© المقارنة بين حياة بولس قبل الاهتداء وبعذده.
-ع سح ع يس eee eee ع ع ده
-« من ترى فى الصورة أعلاه؟
-© كيف ترتبط الصورة Olga الدرس؟
-© هل تعرف شيئا عن هذا القديس؟
-Fr : ‘
-pas الكتاب oA A
-ee a اك
-Ul شاول» ae Lay OG تهديدا وتقتيلا إتلاميذ )25 Cds إلى رئيس BYU وطلب منة
-bly إلى مجامع Gate ليعتقل الرجال والنساء الذين يحدهم BUA على مذهب booty O59)
-بهم إلى أورشليم.
-Bye إلى الأرض» وسمع eb من السماءء hg بغتة DS سطع anes من Sail jo Lys
-الصوت: SEB يا رب؟» Sl Yaw فقال شاؤل: ae sighs لماذا Ogle Ogle له: Oya
-ale فقال وهو مرتعب galt عليك أن GhS أنت تضطهدة. sl ion Li»
-«يا Sy ماذا LF أن أعمل؟» فقال له )25 «قم وادخل المدينة» ومناك EN YE ما Loni
-أن «hed وأما رفاق Iie Ogle حائرين Oped الصوت ولا يشاهدون أحدا. ce SSS Gage
-el وفتح عينيه gay ae لا يبصر شيئا . فقادوة odes و إلى دمشق. فبقي ثلاثة ol مكفوفت pad لا
-BL ولا يسرب
-£V
-£A
-el MGS ”يا Lgl فى D4) dole Gls 4 تلميذ Gere Goby
-*نعم, يا 1S) ” فقال EN a) 2 اذهب إلى الشارع المعروف بالمستقيم» واسأل في od
-bie عن JES من طرسومن al شاؤل. «het TWN jo فيرى في he Lah KES Ua يدخل
-ويضع يديه عليه ad فأجابه حنانيا: “يا ربء أخبرني كفير من الناس كم أساء هذا الرجل إلى
-Hh في أوشليم. وهو هنا الآن وله thle من oles} الكهئة أن aes كل من يدعو Basel
-فقال له 24 cas? لأني Gos رسولا لي bes اسمي إلى ol والملوك وبني إسرائيل.
-وساريه كم Lad أن Gt (ORG الآلام في سبيل اسمي".
-25) إليك hey She على شاول وقال: ”يا أخي 455 Rb yy Gol Joy Ble Cali
-إليك وتمتلئ من الروح Sed منهاء حتى يعود Cte وأنت في الطريق التي SU 5g يسوع الذي
-818 فعادت إليه «ISIS فقام وتعمد. cad) Fad) Sley القور Lad bake من Lis aul
-a
-م El إلى ped في المجامع OL يسوع هو ابن AW
-OG السامعون Op Sad ويقولون: WI كان هذا JEN في أورشليم يضطهد كل من يدعو بهذا
-الاسم؟ Joy جاء إلى VILA ليعمقلهم ويعود بهم إلى روساء GLb ESD GEES كان Slag 558
-فى SUB coped الحيرة فى عقول opedl المقيمين فى دمشق amt الذايغة على BE al
-المسيح . (أعمال )2864 )— (ry
-يقدم لنا تاريخ الكنيسة -في كل زمان ومكان- نماذج عظيمة من المؤمنين» يمكن أن تشجعنا
-على البحث عن ذواتنا وعن شخصيتنا الإنسانية والمسيحية» والقديس بولس واحد من أعظمها.
-إهتداء cel يولس وإيمانه:
-سائرا على طريق الشام؛ ليعتقل المسيحيين» ظهر له
-Tan! وغير حياته) فبعد أن كان يضطهد الكنيسة
-أصبح إنسانا جديدا ورسولا le مبشرا SIV
-التعب والكلل. لقد امن بيسوعء ربا Lal’, وراح
-من أجله عاش » وعمل» ill, ومن أجله مات.
-© قال بولس فى نهاية حياته: ”جاهدت الجهاد الحسن» وأتممت byt وحافظت على COL
-والآن ينظ رني إكليل البر الذي سيكافتني UU Spe العادل في ذلك “el
-١( تيموثاوس (Art
-Gly cele يسوع حبا عظيما وفريداء لقد وجد معنى حياته ومركزهاء فكان يقول: "حياتي هي
-المسيح" (فيلبي )2 SN £(V) حياته لا شيء دونه.
-© احتمل بولس كل العذابات» حا للمسيح» ولخلاص BAM وكان يفيض LEB وكان ينبوع فرحه
-إيمانه بيسوع المسيح» وقوة Cy القدسء وكان يقول: ”الويل لي إن لم أبشر".
-)١١5:9 سوتنروك١(
-ai
-soy Cbiic
-كان بولس رسولا ليسوع المسيح, فمن أجل اسم يسوع:
--١ قطع الآلاف من الكيلومترات في البر والبحر.
-؟- تحمل العذابات الكثيرة من:
-أ الجلد خمس مرات.
-ب- الضرب بالعصي ثلاث مرات.
-ج- الرجم ap حيث DG بين حي وميت.
-د- واجه الصعوبات والمخاطر أثناء سفره في البحرء وكاد يغرق مرتين.
-ه- كان يجوب البلاد في الحر وفي البرد بين الأخطار بشتى أنواعها.
-و- تحمل الجوع والعطش, وبات في العراء.
-بولس مؤسس الكنائس:
-كان بولس دوما على الطدق» fos من مكان PV
-وكان كلامه يلقى قبولا في كل lS على الرغم من
-الصعوبات» فأسس جماعة مسيحية فى قولسى» وأفسس»
-وغلاطية» وفيلبى» وتسالونيكى» وكورنفوس. .., وكان Crh
-هذه الجماعات المسيحية الأولى BY le Ke ولدها
-للمسيح. وكان يسهر Lego على وحدتهم وإيمانهم ومحبتهم»
-وكتب لهم رسائل كثيرة مليئة بالحكمة والإيمان» وعددها
-أربع عشرة رسالة؛ كي يساعدهم على فهم سر المسيح»
-وكتب لهم بعض هذه الرسائل من الأسر في روماء حيث
-اعتقله الرومان. وفي روما اسشهد بعد أن ow Atl, abd
-السيف» استشهد أسوة بالقديس بطرس سنة/51م.
-eg hl الذي بكرازة القديس بولس المبارك. جعلت نور الإنجيل يشرق
-على العالم cals نتضرع إليك أن pad عليناء نحن الذين نذكر اهتداءه
-العجيب, أن نرفع لك الشكر على ذلك باتباعنا تعليمه PIR ىم
-rs oo
-يسأل القديس بولس aby قائلا: «يا Ley ماذا تريد أن أعمل». إنك تتساءل عادة:
-«ماذا أريد أنا أن أعمل؟» ما رأيك لو سألت على مثال القديس بولس:
-Cy by» ماذا تريد أنت منى أن أعمل؟», لتصغى إلى ما يدعوك CH إليه.
-ن
-© لقد اختار يسوع lll بولس؛ Bad الأمم LEG ولم يتردد في CLUS بل استجاب
-لدعوة DU والتزم برسالته Ze الموت lage لذلك يدعى (رسول الامم).
-1215 1 1 كآظ*12
-ه١
-0" قرا رسالة القديس بولس إلى أهل فيلبي (فيابي*: 4 - )07 توقف عند بعض الكلمات
-الأساسية (الربح» والخسارة)؛ ومن أجل cipal ‘el والكمال والسعي» والركض...
-الصفات التي يتحلى بها القديس بولس التي تكشفها هذه الكلمات؟ وماذا تعني لك 9
-49 راجع الفصول 8 ١4 217 2١١ من سفر أعمال ay] وانطلاقا من هذه النصوص» أعمل
-مقابلة مع القديس بولس.
-4 القديس بولس Spel يتحدث عن خبرته . (راجع ١ كور نوس (VAAN EV
-م 3
-og
-التقويم :
-اك اكمل الفراغات lad ياتي :
-|- كان بولس 66666666666 6.6666 متعصبا
-ب- قال بولس فى نهاية حياته: "جاهدت الجهاد الحسن 201111110
-le بولس جماعات مسيحية فى ا 0
-تحمل بولس العذابات )325( متها: أ-..................... نبت se eeeeeeeceeceeseeees
-حلمم ممم ce >“ 15ؤ1ؤؤ1ؤ1ؤ1ؤ110آ11آ222111111111
-تكلم Soul تعجبك في القديس بولس أكثر من غيرها؟ لماذا؟
-هل يمكن أن يكون القديس بولس نموذجا للمسيحيي اليوم؟وكيف؟
-القديس بولس يقول: ”حياتي هي المسيح"؛ و”الويل لي إن لم أعلن البشارة"؛ ما معنى هذه
-العبارات؟ وكيف عاشها القديس بولس؟
-oY'),
-('الصف الثامن','التربية المسيحية','الوحدة الثانية: مسيرة انتشار الكنيسة','رحلات بولس الرسول','A eau رحلات بولس الرسول
-| الشلاصة التعليوية: بذل القديس بولس جهودا كبيرة في سبيل انتشار الإيمان المسيحي»
-بحيث أقام OIE} عديدة تلك التى يكلمنا عنها سفر أعمال Jett
-poo oe شاش لش شاش شا شلش شاش شاش شاش شلش شل شلش ee
-| يكونوا قادرين على: SI من الدرس ely الطلبة بعد Ge Be ١
-| «الويل لي إن لم أبشر». Syl توضيح المقصود بقول بولس Q 7
-| القديس بولس بالتفصيل. SHE} التحدث عن إحدى © |
-IES الذي قام به القديس بولس في GL استنتاج العمل © ١
-1 المسيح. CEU بولس» في خدمتهم ll بأعمال hth © |
-0-0-5 © من ترى فى الصورة أعلاه؟
-© كيف ترتبط الصورة Olgas الدوس؟
-Gus Le الرحلات التي قام بها هذا البسول؟
-og
-مع بولس في إحدى رحلاته الرسولية:
-تيموثاوس يرافق بولس:
-ogy بولمن إلى HHS ولسترة. وكان في Sal تلميذ Mel تيموثاوس» وهو Boggs Lal مؤمنة
-وأبوة يوناني . Sad GE SY Oy وأيقونية Saleh J Oger حسنة das SEL, oh dy sb.
-Nias جميخ لبود ماك كنا تعفوة أن أل ناي + وكانرا لغوت امون ند ثرورهم في
-الإيمان ويزداد عددها يوما بعد يوم. (أعمال (o- \ Ve)
-رؤيا في ترواس:
-يوا بنواحي Bes وغلاطية؛ OY الروح ill متعهم من ell يكلام a في آسية. فلما
-os 8
-اقتربوا من ميسية حاولوا أن يدخلوا cha فما سمح لهم روح يسوع. فاجتازوا ميسية وترلوا إلى
-cela وفي الليل رأى Bly رؤياء فإذا رجل مكدونيي واقفت LE gs إليه بقوله: Sool إلى مكدونية
-وساعذنا! ” فلما Kh بول هذه ust طلبنا Gt فى الحال إلى مكدونية, les A ST seeks
-)٠١- 5 el فيها. (أعمال patel إلى
-els توا متجهين إلى ساموثراكية» وفي الغد إلى نيابوليس ومنها إلى Ue Bat Ly
-cd بضعة يام فيها. وفي يوم Lal وهي أكبر مدينة في ولاية مكدونية ومستعمرة رومانية»
-فجلسنا تتحدت EU Voy US BLA oS أن Set الت de من المدينة إلى Legs
-fod إلى النساء المجتمعات هناك . وكانت فيهن امرأة تصغي إلينا اسمها ليدية من مدينة ثياتيرة»
-IB class (daly تعمدت هي OB gly إلى كلام eel قلبها MU es a sy الأرجوان
-لنا راجية:
-LEP بيني وأقيموا فيه إذا GES تحسبوني LL Lak فأجبرتنا على Sob دعوتها.
-(vo -1١ 219 63) (أعمال
-هه
-كه
-طيلة عشرين عاما تقريياء قطع القديس بولس عشرات الآلاف من الكيلومترات في البر والبحر؛
-لتقل البشرى السارة pl وكان يتعامل مع أي منطقة أو مدينة sh إليها حسب الظروف القائمة
-cles فيستعمل الأسلوب الملائم لكل ty إنه لا يطلب Ee بل يعمل بيديه؛ ليسد حاجته, AB
-كان يصنع الخيام. ما يهمه هو أمر واحد: التبشير بيسوع المسيح. وفي كل مكان نشأت فيه جماعة
-مسيحية» كان القديس بولس يضع على رأسها أحد المسؤولين؛ ليتابع هو السير إلى مكان آخر. وكان
-القديس بولس يحب هذه الجماعات المسيحية الأولى Le جما لأنه ولدهم للإيمان» كما كان
-يقول» وبعد كل رحلة» كان يعود إلى القدس؛ ليلتقي هناك LOY والمؤمنين» وكان يحب الجماعة
-المسيحية في sl إلى حد أنه كان يجمع المعونات» أثناء سفره) للمحتاجين منهم .
-الرحلات الأربع:
-يروي قسم كبير من سفر أعمال OES JET بولس الرسولية؛ لإعلان بشرى الإنجيل» وهي أربع
-رحللات:
-Uri © الاولى (راجع أعمال 05[ فصل ١٠ - ؛4)): بدأها حوالى عام ety بصحبة برناباء
-ويوحناء os (الذي تركهم عائدا بعد
-اسيا الصغرى» وكان من عادة بولس أن يدخل
-piel lags eer فيه» ولكنه كان يتوجه
-أيضا إلى الوتيينء فاهعدى عدد من الونسين
-إلى الإيمان المسيحئ .
-UAH © الثافية (راجع أعمال VY VA 485 :15 LO خرج الرسول بولس ومعه سيلا في
-رحلته الثانية حوالي سنة .هم من أنطاكية إلى Ce ١
-لسترة. وفي لسترة» انضم إليهما تيموثاوس» He ١|
-وفي ترواس» انضم إليهم لوقا. وبعد ثمانية 7
-عشر شهرا قضاها في كورنتوسء عاد Spi 7
-بولس إلى أنطاكية حوالي عام per وفي هذه |"
-pa يكتف بولس بالذهاب إلى آسيا
-cas Ae بل تعداها إلى اليونات» حيث حل |
-في مدنها الرئيسة» وكان في طريقه يشدد عزائم و Pan 5
-المؤمنين من dee ويعمل على هداية كثير من الناس إلى الإيمان المسيحي من جهة أخرى.
-ov
-LOVE) YY Vs LES) (أعمال BIW AEB ©
-وهي أطول owe) بولس الرسولية وقد بدأها عام لدم متوجها منفردا إلى أفسس» حيث
-مكث مدة عامين. وفي ترواس رافقه Og gles من BAS كنائس » سافروا (Ane حاملين معهم
-FON YA 7ك ry) foo الرابعة (أعمال UY ©
-ae * Eee, 4
-وهي رحلته إلى روماء بعد القبض عليه في اورشليم. قضى عامين في سجن قيصرية» والتمس
-بولس أن تتم محاكمته أمام القيصر. وفى اب سنة ceed أبحر بسفينته إلى ميناء ميراء» حيث تم
-تبادل المسافرين بين السفن. تحطمت السفينة على جزيرة مالطة» ولكن بولس حط JS أخيرا
-في روماء حيث استشهد في عهد الإمبراطور نيرون.
-دور 2
-HI عن إيماني :
-يا Gy المعرفة ورازق الحكمة: BB) تنير الظلمة, وتعطي الكلمة للمبشرين بقو
-عظيمة. ومن فيض جودك, دعوت بولس ليكون إناء مختاراء ورسولاء وداعياء ie
-بإنجيل ملكوتك. أيها المسيح إلهناء أيها الصالح محب البشر أنعم عليناء وعلى
-شعبك بعقل كامل» وفهم نقي؛ لكي نعلم منفعة تعاليمك المقدسة التي قرنت
-علينا الآن من cahd ونفهمها. كما تشبه بك أنت, يا رب الحياة» aA
-نحن Ua مستحقين أن نتشيه به في العمل والإيمان. 20
-(من الصلوات a ea
-لا أستطيع أن أعيش حياتي لنفسي فقط. بل من أجل الاخرين أيضاء عددما أخدم
-الآخرين» pad ش: ني نموا حقيقيا. وفي هذه المرحلة من حياتي » أبحث عن
-المجال الذي أريد أن أخدم فيه الآخرين, وأبدأ من اليوم ضمن إمكاناتي ووقتي.
-uly UI © تحمل كل شيء, حبا للمسيح, وبين لنا بصورة فريدة ما هو الإنسان,
-وكم هي رفيعة طبيعتناء وكم هو قادر هذا الكائن الحى على الفضيلة.
-(من مواعظ مار يوحنا الذهب الفم؛ عظة؟ في مديح القديس بولس)
-أملا الجدول AI بما يناسبه:
-aE; القديس EW | AL | ly الثانية | AEH الثالثة | AL الرابعة
-الزمان
-المكان
-أهم الأحداث
-الأشخاص الذين رافقوه
-الصعوبات J واجهتم
-Ue) نتيجة
-Lee 4 نعمل في MEH ode من عمرنا- على الإعداد لحياتنا في المستقبل» تفكر في أنواع
-الحياة المختلفة المطروحة امامنا:
--١ الحياة من أجل أنفسنا.
-؟- الحياة من أجل غيرنا.
-+- الحياة من أجل قضية ما في المجتمع (قضية المعاقين» أو المسئين...).
-نضع هذه العناوين على ثلاثة أعمدة» ونضع في كل عمود خواص كل نوع من هذه الأنواع
-lal) وتأثيرها على صاحبها وعلى المجتمع)» وارتباط هذه النماذج بعضها مع بعضء وتكاملها؛
-كي تجد الطريق المميز لحياتك انت.
-نا بالعودة إلى الدماذج dle! في أي عمود نضع القديس بولس؟ لماذا؟ وما صفات التموذج
-الذي يحتله؟ وماذا يعني لنا ذلك اليوم؟
-og
-التفويم:
-أختز الإجابة الصحيحة فيما يأني:
--١ كان بولس pel يعمل بيده؛ ليسد حاجته؛ حيث كان:
-أ- يصطاد السمك. ب- يعمل بالتجارة ج- يصنع الخيام د- يرعى الغنم.
-؟- استشهد بولس في عهد الإمبراطور:
-أ- بيلاطس . ب- هيرود س . ج- نيرون د. نيروز.
-= اصطحب القديس بولس سيلا معه في الرحلة:
-أ- الأولى. ب- BIg sb) د. all
-لع ما العمل LY الذي قام به القديس بولس فى IEG وكيف قام به؟
-تكلم كيف تستطيع أن تكون على مثال القديس بولس في tell بيسوع المسيح وخدمة الآخرين؟
-bhai عن إحدى EG القديس ly بالتفصيل.
-VY
-تحتوي BEB الثالثة بعنوان: (القداسة في الكنيسة) على ثلاثة دروس» تتناول حياة
-القداسة في الكنيسة» ف (الدرس 14 على درب القداسة)؛ يتحدث عن القديسين» ويعطي
-فكرة مبسطة عن قديسي بلادنا فلسطين؛ و(الدرس١٠: JEN القديسون)» يتحدث عن
-عمل 24 القديسين» وكيفية انطلاق البشارة. أما (الدرس١١: آباء الكنيسة)» فيتحدث
-عن آباء الكنيسة الذين تركوا لنا كنورا للإيمان المسيحيئ» من خلال كتاباتهم» Fy
-حياتهم» ونشرهم كلمة الله.'),
-('الصف الثامن','التربية المسيحية','الوحدة الثالثة: القداسة في الكنيسة','على درب القداسة','الدرمث 4 على درب القداسة 1
-Al التعليوية: alll قدوس, يدعونا من خلال كلامه فى الكتاب pA إلى القداسة
-في حياتنا المسيحية .
-الاهداف: سلس ل لس ل ا ا شا شا شاش ل pee
-|ن الطلبة بعد oles من OF SON يكونوا قادرين على : |
-Gea @ '' القداسة والقديسين. ''
-SG ٠ بعض قديسي بلادنا. |
-; | تعداد طرق الوصول إلى القداسة. 1
-| 9© تنمين Bal مكانة مريم العذراء بين القديسين. 1
-© كيف ترتبط الصورة olga الدرس؟
-0 كيف نكون قديسين؟
-© اسمى بعضا من ces بلادي.
-WY
-تبارك EI yl AW المسيحء باركنا في المسيح كل بركة Boy في السماوات» فاختارنا
-فيه قبل إنشاء العالم She OS) قديسين بلا لوم في Boll (افسس١: »م - 4)
-فمن مارم تعرفوتهم. ما كل من يقول لي: يا رب» يا رب! uy ملكوت LE بل
-من يعمل بمشيئة أبى الذي فى السماوات. سيقول لى كنيد من الثاس فى يوم الجساب: yb
-يا Wl Sy باسك Solel Wabi وباسمك طردنا (bbs وباسمك Let العجائب الكثيرة؟
-UI Bb ما عرفتكم he ابتعدوا fe يا أشرار! فمن سمع كلامي هذا وعمل به يكو مثل JAS
-ile بنى بيه على Heal Ops ll وفاضت aay Uy tl الرياح على cal US فما سقط
-GLI OY على Uy All سمع كلامي هذا وما عمل به يكوث es رجل ES Ee على
-«HI فترل ea وفاضت Sy وهبت EU على heed Qo) US وكان سشقوطة عظيما.
-Ve) :0070م
-القداسة والقديسون
-فى هذه المرحلة من حياتك» تسعى إلى النمو من جميع جوانب حياتك (الروحية» والعقلية»
-والاجتماعية» والجسمية...). إن alll يدعونا إلى القداسة» وإلى النمو في علاقتنا بالسيد المسيح»
-وهذه مسيرة تدريجية) وسعية مستمر.
-الله فدوسء والقداسة صفة أساسية في call ويدعونا alll إلى القداسة: ”كونوا قديسين؛ UN
-SY إلهكم cr :15 ce Weg والإنسان» هل يمكن أن يكون CEL نعم. OL الوح Ce
-يغير قلب الإنسان» ويجعله يشترك فى قداسة call إن aU) قدوس
-وينبوع كل قداسة؛ إن كل مسيحي مدعو إلى القداسة» مهما كان
-وضعه أو عمره أو ثقافته: ”كونوا كاملين كما أن أباكم السماوي
-be (متى (on ve وللوصول إلى القداسة» يجب أن نعيش أكثر
-ما نستطيع في محبة call ونقبل في قلوبنا بشرى الإنجيل» ونواظب
-بانتظام على قبول الأسرار» خاصة سي التوبة» والقربان الأقدس.
-القديسون:
-eae السيد المسيح كنيسته.» لذلك ندعوها (الكنيسة
-المقدسة). OL القديسين هم المؤمئون الذين أنموا بذور SEB في
-حياتهم؛ وعاشوا في اتحاد مع المسيح؛ وهم Brad هذه القداسة» 1
-وهم زينة الكنيسة على مدى الأجيال» إنهم من جميع الفئات: |
-بينهم Sle والنساءء والشبان» والمستون» والفقراء» والأغنياء. | 4
-والعلماء؛ وغير المتعلمين. وعلى مدار السنة تذكر الكنيسة أهمهم
-في أعيادهاء ويهتم بنا القديسون» ويتشفعون لناء ويصلون معنا وهم
-sled Sle
-nw)
-VW
-وبين هؤلاء القديسين تحتل مريم العذراء مكانة ele لذلك ندعوها (سلطانة جميع القديسين).
-تحتفل الكنائس المسيحية) فى تقويمها السنوي» بعيد جميع القديسين» وعلى مدار السنة» sa
-إن أرضنا لني قدسها ESI المسيح ny و وحياته وموته وقيامته» غنية بالقديسين العظام وأول
-هؤلاء القديسين مريم العذراءء ابنة بلادناء والرسل الأطهارء والقديسون الأوائل: اسطفانس» وفيليبس»
-وغيرهم. Gey بعد عهد Ji! لم يتوقف عطاء القداسة في بلادنا.
-إن ed ool بلادنا: ماريوستينوس الثابلسي الذي عاش ذف في القرن الثاني » ويعد أول فيلسوف
-مسيحئ» ومار سابا )£4 - 55وم), الذي عاش
-في الصحراء؛ حيث يقع اليوم دير مار ساباء والقديس
-برفيريوس (pty TEV) أسقف BE والقديس كيرلس
-الأورشليمي c(APAT — Yo) الذي ترك لنا مواعظ
-شهيرة» ومارجريس الذي ولد في للد وكان جنديا
-رومانياء والقديس إيلاريون (المتوفى سنة 1م)»؛ وهو
-من غرة وأدخل الحياة الرهبانية في فسطينء ly
-صفرونيوس ( اا بطريرك القدس إبان الفعح
-العربي لمدينة القدسء والقديس يوحنا الدمشقي الذي
-عاش في دير مار ساباء والققديسة ماري ألفونسين غطاس ١847( _ 1977م) مؤسسة رهبنة الوردية»
-والقديسة مريم يسوع المصلوب AEN) 1878م) مؤسسة دير الكرمل في بيت لحم, وغيرهم AS
-لم تتوقف حياة القداسة في بلادناء بل هي مستمرة إلى أيامنا code وقد أعلنت بعض الكنائس
-تطويب بعض أبناء بلادنا.
-قديسون وخطأة:
-المسيح قدوس لا عيب cd وهو يقدس كنيسته باستمرار» وهي مقدسة؛ لكنها تحوي في حضنها
-أعضاء cals إذ يمترج فيها القمح الجيد والزؤان. (راجع متى1١: Ve -2.0) لا يخلو تاريخ الكنيسة
-من خطأة. وهذا ما يدعو الكنيسة دوما إلى الاهتداء والتوبة والتجدد» بفضل نعمة المسيح التي تسكن
-cles وتجدد شبابها باستمرار» لذلك نصلي دائما مع الكنيسة: ”اغفر لنا خطايان".
-yt
-SF FeAl إيماني:
-أيها cr إنك مجيد في pees AB إذ SS هباتك عندما ISS استحقاقاتهم.
-وإنك لتجعل من سيرتهم قدوة لنا ومثالاء ومن اتحادنا بهم شركة, ومن شفاعتهم
-سندا وحماية» فإذا ما أحاط بنا هذا الجمع الغفير من الشهود, جرينا مثلهم بعزم في
-ميدان التجربة» Wig معهم إكليل مجد لا يذوي بالمسيح ربنا. rr
-(الصلوات الليتورجية) ee
-القداسة في حياتك اليومية هي اتباع السيد المسيح, Bylaw Vy بتعاليمه المقدسة
-في ظروف حياتك AMI والتقوية بالاسرار المقدسة -خاصة القداس الإلهى-
-التى تدمى فيك بذور القداسة» والسير على دروب LB المستمرة.
-© مار سابا )£%4- (ory
-ولد سابا فى Let الصغرى سنة 1759م. ولقد pes من صغره بميل كبير إلى
-الحياة الكدسية. وفى الثامنة عشرة من عمره» سافر إلى القدسء حيث التقى
-الراهب أفتيموس الذي وجهه إلى الحياة الرهبائية الجماعية. وبعد فترة من GEES
-والتدريب» انقطع للتدسك وحيدا فى إحدى ASI القريبة من الدير» ثم جاء إلى
-الصحراء شرقي بيت لحم؛ ليعيش في الوحدة والصلاة. وسرعان ما جاءه التلاميذ
-تر شدونه» فبلغ عد ٠ راهبا. 27
-يستر'' ونهء فبلغ GAS سيميرن Ay 0
-VW
-VA
-م
-كان مار سابا مرشدا لهم وراعياء كما راح يعمل على تنظيم حياتهم الرهبانية والليتورجية.
-pales بطريرك القدس إلى الكهنوت, فراح يؤسس الأديرة في كل مكان» متحملا الصعوبات
-ISG أنواعهاء إذ راح البعض يحسدونه» ما جعله يبتعد عن أديرته لمدة خمس lyin ولكنه
-ما لبث أن cole وفصل بأمر البطريرك مجموعة من الرهبان المتمردين. وكان له تأثير كبير
-على boul الإمبراطوري في القسطنطينية» خاصة لدى الإمبراطور يوستينيانوس. ولقد استفاد
-من هذه الشهرة لوضع السلام» وإغاثة الفقراء. وقد اشتهر بإيمانه القويم» إذ حارب البدع
-بغير هوادة» ودافع عن العقيدة المسيحية. وفي آخر حياته» ذهب إلى cdl وسجد في
-الأماكن المقدسة» وكأنه يودعها. وعند عودته إلى ديره» أصابه المرض» فأسرع الأسقف cA]
-وحمله إلى cate وراح يعالجه بنفسه؛ ولما علم مار سابا بقرب اجله. توسل إليه OF يعيده إلى
-tops كي يموت ttle فاستجاب الأسقف called فبقي هناك أربعة coll لفظ بعدها أنفاسه
-الأخيرة» وهو يقول: ”بين يديك»
-ويبقى دير مار سابا Se اليوم شاهدا على هذا القديس العظيم الذي تفخر به بلادنا.
-يا chy أستود ع روحي 3 “» وكان ذلك سنة دم
-يله نضع على السبورة كلمات» مثل (النمق oles وقرار» وضمير) : ماذا توحي لك هذه
-ee لمان يميا بع Re تترجم هذه الكلمات في
-اه أجري بحن عن أحد eit أنرى alll ميقن عمد OLA المهمة
-ني اتخذهاء mae oA, حياته كلها . كما oS نشاهد معا شريطا مصورا عن أحد
-أنه إذا كان اسمك in القديسين (تحمل اسم (ld ابحث عن سيرة حياته.
-التقويم:
-Col I ب GQ) يمين العبارة الصحيحة؛ وب (لا) Gees العبارة غير الصحيحة فيما يأتي:
-)- ) ) القداسة صفة ثانوية في الله.
-؟- ١ © من قديسي بلادنا مريم يسوع المصلوبء وماري ألفونسين.
-«- 2 © بعض المؤمنين مدعوون إلى القداسة.
-؛- 0١| »© من يسمغ كلام الله ويعمل به يكن مغل الرجل الذي بيني بيته على الرمل.
-vu ماذا تعني كلمة (قداسة)؟
-ما أهمية القديسين بالعسبة لنا؟
-يق ماذا تعنى القداسة فى حياتنا اليومية؟'),
-('الصف الثامن','التربية المسيحية','الوحدة الثالثة: القداسة في الكنيسة','الرسل القدّيسون','الرسل القديسون 1
-Shey وأقامهم SI المسل هم تلاميذ المسيح الاثني عشر الذين اختارهم Kagel! LES
-ليتقلوا الإيمان» ويكونوا قدوة لنا.
-i
-a
-‘
-Ge GE الطلبة بعد clas من 5 أن يكونوا قادرين على:
-; © ذكر عمل الرسل القديسين؛ لنشر الإيمان. |
-© التحدث عن اختيار يسوع للتلاميذ AY عشر.
-1 © تعليل قول المسيح: "من سمع منكم فقد سمع مني". I
-: © شرح: من هم الاباء SED :
-1 © توضيح من خلف JON في نشر الرسالة. 1
-© كيف ترتبط الصورة Ope الدرس؟
-Hal Lo الزسل القديسين في حمل الرسالة؟
-tay إلى الجبل ودعا الذين أرادهم Ly ad إليه. ABLE منهم LS pale Ge Bl يرافقوتة
-Say Olde ied phe الشياطين. وهؤلاء الاثنا Opeth) مبشرين» ولهم سلطان به GL
-وفيلين Sealy يسوع بطرس, ويعقوب ويوحتا ابنا 65 وسماهما بواتنجسء أي ابتي الرعدء
-ويهوذا أسخزيوط sail Sob sll وبرثولوماؤس» ومتى وتوماء ويعقوب بن حلفى وتداؤس وسمعان
-)١9 -1 (مرقس": Ed lel الذي
-vi أرساتهم إلى pila كما | dle إلى ty «pl أجلهم أقدئ تفسي Nps Ze هم
-أيضا في God) لا ULI لأجلهم وحدهم» بل LI أيضا لأجل من BOS Id فآمنوا بي
-(Ys VA :١ا/انحوي(
-tal ايوخ ul cbs is Zyl الشيخ ge والشاهد لآلام المسيح وشريك المجد
-لذي Jab قريباء أن ترعوا all Be التي في age ويتحرسوها VE gb جبراء كما يريد الله لا
-رعبة في Ee aed ASG بحماسة . ولا ILLES على oh Goll في عنائيكم» بل كونوا قدوة
-Evel 3. ومتى ظهر راعي sle4s\ تنالون SUSI من sel لا )4-1١ :هسرطب١( bag
-الا
-vy
-الرسل القديسون
-الحياة رسالة» وكل واحد منا يحمل رسالة ما في الكنيسة والمجتمع. LET) الاثنا عشر هم LEN
-oS الذين تسلمنا منهم الإيمان بيسوع المسيح.
-من هم الآباء SSE
-25 هم تلاميذ السيد المسيح الاثنا عشر
-opal اختارهم Op وأقامهم CL) وهم من
-فئات المجتمع المختلفة» منهم الصيادء والعشار»
-وغير ذلك. وقد وردت أسماؤهم في: Bane)
-ومرقس ١١: -5١4؛ ولوقا )١5 - ١4:5 يضاف إليهم
-القديس متياس Spell الذي اختاره JED ليحل
-محل يهوذا الإسخريوطي. (أعمال :١ Qe) 15-
-)4 وكذلك القديس بولس الرسول الذي اختاره
-ارب بعد could بظهوره في الطريق إلى دمشق؛ |()
-ليكون رسولا للأمم. :
-هؤلاء [oN اختارهم السيد المسيح» وأرسلهم؛ ليتابعوا رسالته (يوحنا .)0١ :٠١ تتلمذ الرسل على
-يدي WEN المسيح طيلة فترة خدمته على الأرضء فعلمهم كل ما يختص بالملكوت. وبعد صعوده
-إلى السماء أرسل إليهم الروح القدسء فملأهم من القوة الروحية ليباشروا حمل الرسالة.
-© يقول يوسابيوس المؤرخ» في كتابه (تاريخ الكئيسة): LON SP تحت تأثير القوة السمائية» وبتعاون
-إلمي» أناروا كل العالم ple المخلص كأشعة الشمس» وفي حين خرج صوت الإنجيايين
-boy الملهمين» وسرعان ما تأسست الكنائنس في كل مدينة وقرية» وامللات بالجماهير SAS
-© انطلق البسل للبشارة والكرازة بالإنجيل في القدس ١ My
-ثم إلى جميع أنحاء فلسطين» وبعد ذلك في أنطاكية»
-واسيا الصغرىء واليونان» وروماء والإسكتدرية» وشرقا
-إلى العراق» وإيران» والهند؛ بإرشاد الوح القدس الذي |
-mH بالعجائب والايات» وحياة الفضيلة والمحبة
-التي عاشها JEN مع المؤمنين.
-© على مغال السيد المسيح » كان اسل يعملون ويعلمون .
-لقد cpllll pele عملا بوصية EES المسيح:
-ar pale” أن يحفظوا ما أوصيتكم به» (متى (Ye: YA
-كما عملوا على خلاص pl بشفائهم من خطاياهم
-وأمراضهم. ولقد علم اليسل ذ في أول الأمرء تعليما
-Byte ثم دونوا تعليمهم بأنفسهم» أو عن طريق تلاميذهم أسفار العهد الجديد؛ = قاعدة
-للإيمان. eb, مكانة عظيمة في الكنيسة ؛ لأتهم شهود على قيامة AGES المسيح» وهم أركان
-كنيسته» وحراس كلمته.
-قضى الرسل agile في خدمة المؤمنين ورعايتهم في طريق القداسة بوساطة الأسرار المقدسة»
-وممارسة الصلوات. وقد بذل آباؤنا الدشل حياتهم ودماءهم من أجل نشر الإيمان» واهتموا برسامة
-الأساقفة (وكذلك الكهنة والشمامسة)؛ لمواصلة عملهم؛ وأوصوهم بالسهر على القطيع» وأن يرعوا
-كنيسة الله. (١بطرسه: ١ - 4)» فالأساقفة هم خلفاء JEN
-vy
-37”
-م 2
-عبر عن إيماني :
-أرني طريق فرائضك» فاحفظها يا رب إلى النهاية.
-فهمني شريعتك فاحفظهاء وأرعاها بكل قلبي.
-أهدني سبيل وصاياك؛ لأني بها سررت.
-على مثال JOIN القديسين» نحن مدعوون إلى أن نعيش الإيمان
-المسيحيئ. نتأمل في الإنجيلء ونتمثل بالآباء الرسلء وبإيمانهم؛ لنكون
-سفراء الإنجيل فى مجتمعنا بالقدوة الحسنة, والكلام الطيب» والتصرف
-dio ”الاباء Td هم الأساقفة الذين جاؤوا مباشرة بعد JLB) (أمثال كلمندوس في
-روما واعناطيوس الانطاكي وبوليكاربوس...).
-SIO شيوخ الكنيسة: هم الرؤساء Ope gill الذين أقامهم BJM إدارة الكنيسة المحلية»
-بالمحافظة على وديعة الإيمان والاسرار» وكانوا يسمون أساقفة.
-(معجم الإيمان المسيحئ» ص (V9) م
-1 عه .1ه
-لين نتعرف إلى أساقفتنا في الأرض المقدسة.
-on £8 القدس قاد الكنيسة في عصر LO لنشر “Oly أعمل lise, في ذلك من
-خلال قراءتي لسفر اعمال JEDI
-هه أجري be عن رسالة المؤمنين العلمانيين عامة في الكنيسة.
-التقويم:
-تل أجيب ب (نعم) يمين العبارة الصحيحة, وب (لا) Gans العبارة غير الصحيحة فيما يأتي :
-DI كتب يوسابيوس المؤرخ OLS بعنوان تاريخ الكنيسة).
-eh Ce الذي حل محل يهوذا الإسخريوطي هو توما.
-١ ae »© الآباء Og هم الذين خلفوا JL مباشرة.
-د- Cy انطلق 5 للبشارة والكرازة بالإنجيل في أنطاكية Nf
-تكلم لماذا دعا CE المسيح SLO وكيف أعدهم لمتابعة رسالته؟
-م من سمع منكم. فقد سمع مني": ما معنى ذلك بالنسبة SOU
-م ماذا عمل [AS القديسون؛ لنشر الإيمان؟
-Vo'),
-('الصف الثامن','التربية المسيحية','الوحدة الثالثة: القداسة في الكنيسة','آباء الكنيسة','vi
-آباء الكنيسة 1
-مية: Zoi آباء الكيسة بالقداسة والعلم» CELA كلمة SGN من خلال حياتهم»
-وفضائلهم» ومؤلفاتهم.
-الأهداف:
-سس ةس هن هن سس pee ee ee ee
-r 4
-BI ين الطلبة بعد الانتهاء من OF ill يكونوا قادرين على:
-; © تعداد صفات آباء Leg! 1
-; © توضيح seal اباء الكنيسة بالنسبة للإيمان المسيحي . 1
-I @ استنتاج كيفية جعل الإيمان الذي ورثوه إيمانا شخصياء وقناعة داخلية. ١
-l تصنيف oll الكنيسة. I
-ii i i i i eB BP le ll
-cr geet
-المدافع عن الإيمان
-© كيف ترتبط الصورة Geil Olgas
-© ما رسالة آباء الكنيسة؟
-© ما أثر آباء الكئيسة على إيماننا المسيحه؟
-Dy تعيشوا Ol وشجعناكم وناشدناكم جميعا on
-= الذي يدعوكم إلى ملكوته ومجده. al Sos Lie
-wale لما SY نحمد الله 4 اتقطاع» BS
-لا على أله كلام بك بل على أل بالحقيقة كلام لل يعت Sys cE page كلام الما 3
-Oy 4 :؟يكينولاست١( المؤمنين. A) فيكم
-لا GST هذا Sle تخجلون» بل (SREY تصيحتي BEY الأحباء. Gb كان لكم في
-التسيح عسرة آلافب tet فما لكم آباغ كثيرونء لأني أنا الذي ولدكم : في المسيح Epi باليشارة
-أي ختثه .اك أ أن تقتدوا بي. (١كورنفوس؟: CVV = VE
-a ad يليم JO) واليوم وإلى الأبد. لا ادا pA Ge sah es
-(4 7 :1١؟نييناربع(
-VY
-لقد وصل إلينا الإيمان من خلال أجدادنا وأهلناء Lily نفتخر بهذا الميراث. لعب آباء الكنيسة
-في القرون INI دورا ELT شرح OY ونقله إلينا.
-من هم آباء الكنيسة؟
-آباغ الكنيسة هم الأشخاص ll تميروا في القرون الأولى بقداسة حياتهم» وغزارة علمهمء
-وكثرة كتاباتهم ll شرحوا فيها الإيمان المسيحي القويم؛ ليصل إلينا نقيا سليما لا عيب فيه.
-Sys الكنيسة المقدسة إلى هؤلاء col تسبير بتعاليمهم؛ GY شهود على الإيمان القويم.
-VA
-ويمكن تصنيف آباء الكئيسة فيما يأتى:
-© الاباء الرسوليون: وهم الاباء القديسون الذين اتصلوا برسل المسيح القديسين؛ وتعلموا منهمء
-وخلفوهم في رعاية الكنائسء وتركوا لنا الكتابات المهمة؛ أمثال: أغناطيوس الأنطاكي» وإكلمندس
-الروماني » وبوليكاربوس.
-© الاباء المدافعون عن الإيمان: وهم الذين دافعوا عن المسيحية أمام الوتيين والهراطقة ومنهم:
-يوستينوس النابلسي الشهيد» والقديس يرونيموس» والقديس اثناسيوس .
-© اباء الكئيسة : : وهم القديسون والعلماء الذين شرحوا الإيمان المسيحي ف فى القرون الأولى
-للمسيحية) منهم من من BEN القديس أثناسيوس الإسكندري» وكيرلس aS وباسيليوس
-وغريغوريوس» ويوحنا pil AM ومن الغرب: كبريانوس » وأمبروسيوس» ويرونيموس» وأغسطينوس .
-كتاباتهم:
-يقول القديس باسيليوس: إثنا نجد فى كتابات UY تفسيرا سهلا للكتاب المقدس بمعانيه
-الحرفية أو السرية أو الروحية؛ ما يرفع عقولنا إلى hey call حياتنا الروحية. فلقد فسر القديس يوحنا
-gel الفم العهد الجديد» وهكذا فعل القديس أثناسيوس» وأغسطينوس» وأفرام السرياني وغيرهم .
-عالج آباء الكنيسة المشكلات الواقعية الي واجهها المؤمنون» وكان هدفهم في كتاباتهم أن
-يغذوا الإنسان المؤمن بالحياة Le gl والإيمان القويم» وكانوا -بالإضافة إلى ذلك- قدوة للمؤمنين
-لقد ترك آباء الكنيسة ميرانا فكريا وروحيا هائلا وعظيماء ولا يزالون حتى اليوم مرجما BLN
-vA
-طم 2
-عبرعن إيماني :
-لقد Cakes نعمة فيك كمصباح, فأنارث المسكونة, ووضعث في العالم كنور
-snip في حب Sls وأظهرت لنا سمو الاتضاع. فيا أيها الاب المؤدب بأقوالك»
-يوحنا الذهبي الم اشفع إلى الكلمة المسيح الإله في خلاص نفوسنا. aA 959
-(طوباوية مار يوحنا الذهبي 2
-© من آباء الكنيسة الشرقية القديس يوحنا الذهبي:
-ولد بين سنة SATE VEE أنطاكية من عائلة شريفة. فقد
-والده سوكوندس الذي كان من قادة قوات SBN فور ولادته i
-ae وبقيت أمه Hy te عشرين سنةء رافضة الزواجء
-الدراسة» day علومه ws درس “ills كم أراد أن يعيش
-الحياة Asal غير أن aul كانت cal Joby فبقى معها.
-واصل الدراسة» ودخل فى خدمة كنيسته المحلية» حيث ade أسقف أنطاكية GB وبعد
-وفاة cad اعتنق حياة السك. وبعد سنتين رسمه الأسقف ملانيوس شماسا عام ١*م» (وكان
-عمره آنذاك (iw te وأصبح ler للتعليم المسيحي للموعوظين المستعدين للمعمودية.
-وبعد خمسة أعوام» رسمه الأسقف فلانيانوس CALS (TAN) وبعد اثنتي عشرة سنة من حياة
-الكهنوت في AS Usd رسم أسقما by بطريركا على القسطنطينية» حيث اكتسب لبلاغته لقب
-(الذهبي Geil فكان يعلم العقيدة القويمة» ويشرح الكتاب المقدسء ويرسخ قواعد الأخلاق»
-كما أقدم على إصلاحات عديدة في الكنيسة» واتخذ مواقف جريئة أثارت عداء بعض Ol
-عليه ما أدى إلى عزله عن كرسيه الأسقفى. وبعد عودة قصيرة من المنفى» فى ثانية؛ لتحديه
-تصرفات السلطة» وتوفي في طريقه إلى منفاه. BW) yet إلى القسطنطينية» حيث كان الشعب
-يطالب بعودته؛ وأعلن قديسا هناك.
-© من اباء الكنيسة الغربية القديس أغسطينوس (pets - ot)
-القديس أغسطينوس من أعظم اباء الكنيسة» فلقد ترك ترانا لاهوتيا كبيرا لا تزال الكنيسة
-تهتدي به حتى اليوم. ولد في تاعست في شمال إفريقيا من أم مسيحية وأب Sey وكان
-Wy بالعلم والدراسة» حيث واصل تعليمه في قرطاجة. كان طائشا في cae لكنه لم
-يكن LEG وقد قال فى أحد كتبه: Ladle” لك يا
-oly وسيبقى قلبنا مضطريا حتى يستريح فيك". لقد
-قاده العلم والدراسة إلى مدينة ميلانو» حيث التقى
-بأسقفها العظيم» أمبروزيوس الذي ترك في نفسه أثرا
-عظيما. وعلى الرغم من catch كانت نعمة الله
-تعمل cab خاصة بفضل أمه القديسة مونيكا التي
-كانت ترافقه بصلواتها ودموعها. ly اهتدى إلى
-الإيمان» وقبل العماد في ميلانو على يد أمبروزيوس» وقد وصف مسيرته الروحية في AS
-اسمه (الاعترافات). وعند عودته إلى شمال إفريقيا» سيم ¢ cial وأصبح فيما بعد ffi
-هبونا لمدة 84 عاماء حيث كان يعلم الشعب بالوعظ» ويشرح الإيمان» ويدافع عنه بالكتابة.
-وقد توفى عام cette حينما كان البرابرة يحاصرون مدينته. م
-AY
-بثك أعمل the عن أحد اباء الكنيسة.
-42 لقد كل | الينا أجدادنا وأهلنا الإيمان eos وها ما نفتخخر يه we لا ran
-التقويم :
-: ب (نعم) يمين العبارة الصحيحة؛ وب (لا) يمين العبارة غير الصحيحة فيما يأتي Leer
-cle وأكلمندس الروماني من الآباء SIL bleh CO ١
-نجد في كتابات الآباء تفسيرا سهلا للكتاب Bs ب- 202 © يقول القديس أغسطينوس:
-المقدس.
-ونقله إلينا. OLY لعب آباء الكنيسة دورا أساسيا في شرح C0 جب
-القديسون يعدون من آباء الكنيسة. WO © ١1١3 د
-الكنيسة؟ ell lis ما
-ما 25 اباء الكنيسة بالنسبة للايمان المسيحي؟
-كيف يصبح الإيمان Gall ورثته إيمانا شخصياء وقناعة داخلية؟
-dig SH الرابعة (الكنيسة مسيرة حياة وعمل) ثلاث دروس تتحدث عن LZ J gles
-وحياتهاء ومسؤولياتهاء وعملها.
-ف Sul) ؟1: الحياة (RILEY يتحدث عن نشأة الحياة MiLAN ودورها الفعال
-فى الكنيسة» و(الدرس vy الحياة الليتورجية)» يعرض تطور الطقوس الكنيسة بعاداتها
-وتقاليدهاء و(الدرس :١4 الكنيسة والعمل (GEL يتحدث عن نمو عمل الكنيسة
-الاجتماعك» مركرا بذلك على الضعفاءء col dilly والمهمشين.
-1 TL ay الحياة
-Gas Megha! ADEN >1 آباء iS) بالقداسة والعلمء GIS GELS الله من خلال حياتهم»
-وفضائلهم» ومؤلفاتهم.
-Ba من الطلبة بعد الانتهاء من ن SI il يكونوا قادرين على:
-© تعداد مبادئ الرهبنة. 00
-© توضيح نشأة الحياة lel
-© ماذا ترى فى الصورة أعلاه؟
-© كيف ترتبط الصورة Olga: الدرس؟
-© ما al الحياة Ley! فى الكنيسة؟
-5 Sb «a ”من أراد أن eho يسوع UB,
-يريد أن file geld يخسرهاء Ey الذي يخس
-Slo في سبيلي يجدها. OLY oo Isley لو
-5 العالم AE وخر تفسه؟ ويماذا يفدي DLs
-نفسة؟» (متى"1: (Vu YE
-وقال له بطرس: “ها تحن تركنا كل er
-ed تصيينا؟" فأجات OS فماذا SS,
-ابن الإنسان على eke أقول لكم: متى Be
-pl تجلسون cet IS wid عند set عرش
-أو إخوة Byer وكل من ترك phe عشائر إسرائيل الاثني Nd عرشا phe الذين تبعوني على اثني
-260-117: 8a) GAN Oped AM Gay آخرين» Ome الاؤلين Ge وكثير
-pes Joly Vig 5 ولا BLEW في oS OS Bes SAI المتسابقين في I Og Ul
-فاجروا Go dee abl تفوزوا. وكل مسابت BB Hb old شيء من أجل إكليل oi
-Ge, فمن BT إكليل لا ae فأنا لا أجري كمن لا Ga الهدفء ولا ألاكم SAS يضرث
-الهواة» بل أقسو على جسدي وأستعيده OTD بعدما بسرت غيريء من الخاسرين.
-(VY — YE :9سوشنوك١('),
-('الصف الثامن','التربية المسيحية','الوحدة الرابعة: الكنيسة مسيرة حياة وعمل','الحياة الرهبانية','AN
-الحياة الرهبانية فى الكنيسة
-ترى رهبانا في كنيستك» » ”إن كانت الحبة من الحنطة لا تقع في الأرض وتموت» تبقى وحدها.
-وإذا ماتت أخرجت حبا (yer) ley) eS تنطبق هذه الآية الإنجيلية على الحياة GLA
-كيف ذلك؟
-"ذا أردت أن eo فاذهب وبع ما تملكه ووزع قسن
-على الفقراء» فيكون لك IES في السماوات» وتعال “gol
-(متىة١: .)١١ وكان أبوه قد مات تاركا له ثروة عظيمة.
-فوزعها على الفقراء» وبحماس روحي» ذهب إلى الصحراء
-يعبد الله. وخلال عشرين «like ذاعت cables والآيات
-التي كانت تجري على يديه؛ فاتى إليه كثيرون» وتتلمذوا
-على يديه فأسس لهم ديرا. وسرعان ما انتشرت الرهبنة» ١|
-وتوطدت alee Gabi وفضل القديسين باخوميوس |
-ومكاريوس» ثم انتشرت في فلسطين عن طريق القديس |
-هيلاريون» وفي القسطنطينية بوساطة القديس باسيليوس»
-وفي الغرب عن طريق القديس بندكتسء وغيره» وشملت |
-الرجال والنساء ممن فضلوا ale الفضيلة والسك poll
-فى محبة call بعيدا عن الشهوات والأهواء» منقطعين للصلاة» والزهد» والطاعة» وعبادة الله. بهذه
-الطريقة» يصل الرهبان إلى نقاوة القلب» والفكرء ومحبة الله. ومع نمو الرهبنة انتشرت الرهبانيات
-الخادمة للمجتمع بجوار المتعبدين call وأصبحت الرهبنة مركز إشعاع روحي وحضاري» ونمت
-للحفاظ على العقيدة» والمثل السامية» ودافعت عنها.
-cole الرهبنة:
-تقوم الرهبنة على عدة مبادئ» منها:
-© البتولية: أي حياة العفة Gas بالسيد المسيح» لا احتقارا
-للزواج» بل زهدا ونسكا للتفرغ الكامل لعبادة الله.
-© الزهد: أي الفقر led! والتحرر من المال والمقتنيات؛
-للتخلص من الاهتمامات المادية» والارتباط cally لا سواه.
-© الطاعة: الطاعة لمشيئة الله ولتنفيذ وصاياه تحت إشراف
-رئيس الدير» والمرشد الروحي .
-© الصلاة والعمل: (dsl LIL ينمو الإنسان في الروح» وبالعمل يطعم نفسه» ويخدم إخوته)
-ويجد ما يقدمه للآخرين من collar ويقي نفسه من الفراغ.
-دور الحياة BLA! في الكنيسة والمجتمع:
-الحياة الرهبانية مثال على الفضيلة والقداسة» من خلال سلوك الرهبان» وحياتهم» وقدوتهم. كما
-يقوم الرهبان والراهبات بتفسير كلمة call والكتابة
-في شتى المجالات الروحية» خدمة Ang
-والمجتمع (مدارس» ومستشفيات» وبيوت مسنين
-ومعاقين...). ويقوم الرهبان والراهبات بخدمة
-المجتمع» والكنيسة في GER المجالات العلمية» ٠١
-والصحية» والاجتماعية بروح التضحية والمحبة.
-كما أن للحياة الرهبائية دورا مهما في الكنيسة؛ وينقسم هذا الدور إلى نوعين» هما:
-a الحياة الرهبانية REN وفيها ينقطع الرهبان والراهبات إلى الصلاة» والعمل في الصمت
-والخلوة. (على سبيل المثال: دير اللطرون» وأديرة الكرمليات).
-a الحياة الرهبانية الرسولية: وفيها يكرس الرهبان والراهبات حياتهم لخدمة الكنيسة lly
-أجمعين في العمل الرعوي» أو في المستشفيات؛ أو في المدارس» أو ملاجئ Fa أو في
-خدمة المعاقين. . .
-AY
-AA
-يا Sy ما أجمل أن أراك مغيرا فى حياتى. ما أجمل أن أراك Anis لى عن ذاتى.
-إن شعوري Uh بالقرب منك يفوق من وجدوا مناجم الذهب والألماس. CG
-(طوباوية مار يوحنا GPa الفم). as
-تأمل في هذا القول للقديس أنطونيوس الكبير: ”ذلك الروح القدس العظيم
-الذي ad أنا اقبلوه أنتم أيضا. Lal إذا أردتم أن تقبلوه. ويسكن فيكم, فقدموا أولا
-أتعاب الجسد, وتواضع القلب. وارفعوا أفكاركم إلى السماء في SDI والنهارء
-واطلبوا باستقامة قلب هذا Ca الناري".
-(من رسائل الأنبا أنطونيوس)
-© أبو الرهبان ذ في الشرق أنطونيوس الكبير (١1؟5ه-5ه"م):
-القديس أنطونيوس الكبير (57-91م) مؤسس الرهبنة. Wy
-في صعيد tae سمع يوا ما في إحدى HE الإسكدرية
-الاية الإنجيلية التي تقول: ”أذهب ise ما لك» واتبعنى
-فعمل بها حرفيا. ترك العالم» وعاش في بيئة قريبة من col
-ثم ابتعد» وعاش في الصحراء؛ وعندما تبعه كثير من CLA
-توغل أكثر في صحراء مصرء وعاش مع تلميذين مدة أربعين
-عاماء J وفاته» كان هدفه الأول الاتحاد بالله cle ونقاوة ol. dll يكتب قانوثا للرهينة؛
-لأنه كان هو القانون الروحي «oul ومازالت العائلات GLA الكبرى تستلهم حياته» ومثاله.
-توفي عن عمر تعدى مئة عام. وكتب حياته القديس أثناسيوس الذي عرفه شخصيا.
-أبو الرهبان في الغرب القديس بندكتوس (0٠5417-48م):
-إن أب الرهبان الغربية هو القديس بندكتوس (ولد سنة (pt. الذي
-ترك العالم ليختلي في مغارة سوبياكو (جنوب روما) فتبعه التلاميذ
-Sy على الطلاعة في اللحياة الإزهيالية. وما es انسم بعد ope هرو
-قانون الرهباني المبني على ”البحث عن الله'' gay ما زال المرجع
-الأساسي للحياة Shag في الغرب والعالم. وحسب هذا القانون
-يتم البحث عن Ai في الصلاة والعمل والصمت.
-أبو الرهبان في فلسطين القديس هيلاريون (8707-141م):
-Al وتعلم في الإسكندرية» وبعد أن cava) القديس هيلاريون قرب غزة بفلسطين عام Ms
-القديس أنطونيوس الكبير» فذهب إليه مدفوعا بغيرة إلهية لطريق القداسة St دراسته» سم
-التي نما فيهاء حت أسماه القديس أنطونيوس (نجمة الصبح). عاد إلى فلسطين حاملا في قلبه
-ديرا في غزة. ثم نمت الرهبنة عن طريقه ily Blatt الرسالة
-في كل فلسطين» واتعشرت الأديرة فيهاء وكان أشهرها دير ما ساباء
-ودير وادي القلط. ومار خريطون» ومار أفتيموسء والقاديسة كاترينا
-(في صحراء سيناء). كانت هذه المراكز تجمعات روحية كبيرة
-حافظوا على الإيمان القويم في عصر الهرطقات pail للرهبان» وهم
-حول طبيعة المسيح الإلهية. ثم إن هذه الأديرة كانت مهد التراث
-العربي المسيحى الذي ازدهر بين القرن الثامن والقرن الرابع عشر
-للميلاد» وهي لا تزال في بلادنا شهادة للبحث عن الله والصمت» سل
-Oley بعد أن أصبح تلاميذه الرهبان ب ery والتقشف . وقد انتقل إلى السماء سنة Lally
-على سلاميس بقبرص. Ubi م ra ” بالآلاف . كتب سيرته العطرة القديس أبيفانيوس الذي
-عع .1 1ب
-AA
-اله نكتب be عن أحد ap الرهبانية» ونحاول أن Gale asl الفوتوغرافية.
-v4
-له ندعو أحد الرهبان أوإحدى الراهبات ؛ لكي يحدثوناعن حياتهم: وعن الحياة الرهبانية» وأسسها.
-أنه ths زيارة لإحدى الأديرة في بلادنا.
-التقويم :
-Rol دائرة حول رمز الإجابة الصحيحة فيما يأتي:
--١ انتشرت الرهبنة في فلسطين عن طريق القديس:
-Ogee -| ب- باسيليوس. ج- انطونيوس. د- افتيموس.
-؟- الزهد يعني:
-pall - الكامل لعبادة Al
-ب- العمل بمشيئة الله.
-ج- الفقر الاختياري؛ والتحرر من المال.
-د- خدمة الإخوة» وإيجاد ما يمكن تقديمه للآخرين.
-+- من قائل هذه العبارة: ”ها نحن تركنا كل شيء وتبعناك فماذا يكون نصيبنا":
-أ- أنطونيوس . ب- يسوع. ج- بطرس . >- يوحنا الحبيب .
-كيف oles الحياة BLA! ونمت؟
-ما الهدف من الحياة Zila والخدمات التي تؤديها؟
-CLA Coole ما أهم'),
-('الصف الثامن','التربية المسيحية','الوحدة الرابعة: الكنيسة مسيرة حياة وعمل','الحياة الليتورجية','a -
-1 الحياة الليتورجية Vy gal
-الإفخارستية والعماد Lope التعليمية: تكرنت الحياة الليتورجية حول الأسرار» وخاصة Lod
-ومن خلالها يقبل المؤمنين نعمة المسيح» فتوحدهم, وتقدسهم., وتباركهم.
-nen
-! أن يكونوا قادرين على: HA Ge الانيهاء SRS الطلبة Ge GH
-Lf ذكر مكونات الحياة الليتورجية. @
-: . التحدث عن تطور الحياة الليتورجية في الكنيسة ©
-الهدف من الأعمال الليتورجية. اا ci! ©
-الحياة
-© عم تعبر الصورة أعلاه؟
-e كيف ترتبط الصورة Olga: الدرس؟
-© ماذا تعني هذه الرموز؟
-ay
-raed es ¢ oo) \
-9 tal SoS الذي a ton م a
-في 17 ul sod, tet, ne اهناك 5 soy
-=o 1) git SV) هذا الخبز الواحد.
-QY
-byt by في آخر يوم من العيد gay اعظم
-cat فقال بأعلى صوته: DST phe OP فليجئ
-GA Uy pd I بي» كما قال fai AS
-(YA— YY ماء حي" . (يوحنالا: AY abe من
-Lj Laney ذلك US عظيما Spe Ss جمهور كبير في السماء 3a ”مذاويا! لإلهنا
-العلامن والمجد a, أحكامة Jae, BS .. وقالوا Soles YES tuple” gt أبد
-ر". فرع الوح BS SUIS, Otay be SI الأربعة وسجدوا el الجاليس على PA
-ل "آمين! Wy وخرج من العرش صوت ball late” De يا جميع gabe والذين”
-Biles من ghee وكبار ".م سمعت ما Spe hal جمهور Leh Jas ياو Base أو mt 155
-ad يقول: lls” 1 الملك لات ب إلهنا القدير! ee وتبتهج! ! oe oN seat, الحمل ale
-وو «
-)0-١ sabes وقته...“. ( رؤيا
-فى حياتنا اليومية والاجتماعية عادات وطقوس كثيرة» نعبر فيها عن مشاعرناء» ونتصل من
-خلالهما بالآخرين. والطقوس المقدسة (الليتورجية) هى تلك الطقوس ll تضعنا فى صلة بالله
-وبالجماعة المؤمنة» وتدمى حياتنا المسيحية.
-كلمة ليتورجية يونانية» تعنى: الطقوس المقدسة» والصلوات العامة Cll تقوم بها الكنيسة
-والاحتفال Glee والأزمنة الليتورجية» وأعياد LEI المسيح» والقديسين..
-الهدف من الأعمال الليتورجية هو:
--١ تقديم العبادة الجماعية All 7- تقديس المؤمنين.
-تتكون الحياة الليتورجية من:
--١ الاحتفال بالأسرار» خاصة الإفخارستية» والأزمنة الليتورجية
-(يوم EY والصيام الأربعيني» وزمن العنصرة...).
-¥- الفرض الإلهى (صلاة الساعات) .
-#- الأعياد (hal) وأعياد والدة الإله» والقديسين.
-تطور الحياة Ler yell في الكنيسة
-يذكر سفر أعمال )164 كيف أن الحياة
-الليتورجية فى الكنيسة oly تأخذ مجراها فى
-حياة المؤمنين» انطلاقا من وصية الب . وتركزت
-بشكل أساسيم على الاحتفال بالإفخارستياء
-وسريي LN والميرون الحقدسء وكذلك يوم
-الأحد. ونشأت لهذا الغرض Sp العبادة»
-وانطلاقا من الثواة الأولى Sle yg بلادناء
-تطورت الحياة الليتورجية بعد ذلك فى الكنيسة .
-ay
-ولما انتشرت المسيحية في المناطق UE من العالم» تحسدت في حضاراتها وثقافاتها.
-فنشأت الطقوس WEI حسب عادات الشعوبء وثقافاتهاء ولغاتهاء ob, ببعضها بعضا. ففى
-مصرء colt بالحضارة المصرية» وفى بلاد الشام بالحضارة السريانية» وفى القسطنطينية بالحضارة
-اليونانية» وفى بلاد ما بين النهرين بالحضارة الأشورية والكلدانية» وفى أرمينيا بالحضارة ia VI وفى
-روما بالحضارة الغربية . وهكذا تطورت في جميع هذه المناطق» الاحتفالات» والأعياد» وطقوس
-الأسرار» وغيرها من الأعمال الليتورجية . وتترعت الطقوس بتنوع الحضارات» والثقافات» والشعوب»
-واللغات.
-3 العناصر الأساسية فى الليتورجية ately وقد hy فى eal غير OF التعبير عن هذه
-العناصر يختلف من منطقة إلى ssl ومن كنيسة إلى أخرى. حسب البيئة التي نشأت فيها. Wing
-cal الليتور.جي هو غني في الكنيسة» لا يتنافى مع وحدتهاء وهو cal الواسع الذي odes في
-الكنائس الأرثوذكسية, والكاثوليكية» والإنجيلية.
-وو 2
-$2 عن إيماني :
-نشكرك أيها ool إله ong الذي ES oY wal الآن لدى مذبحه AR ونجثو
-مستعطفين رأفته على خطايانا وجهالات الشعب. فتقبل eu طلبتناء» وأهلنا لأن نقدم لك
-طلبات وابتهالات وذبائح غير دموية» لأجل شعبك كله. وبقدرة روحك القدوس, اجعلنا
-نحن cpl أقمتهم لخدمتك هذه OY BUS ندعوك فى كل زمان ومكان, بلا ديئونة ولا BRE
-وبشهادة ضميرنا (doll! فتسمعنا وتكون لنا غفورا بوفرة صلاحك لانه لك 2
-كسا <<
-ينبغي كل مجد وإكرام وسجود, أيها الآب والابن والروح القدسء الآن وكل أوان س2
-وإلى دهر الداهرين» آمين. (من الصلوات الليتورجية) as
-— للحاة ٠: سس سس سس سس سس سس سس سس سس سس سس سس لس poe ee
-6. ’
-ae
-نشارك فى صلوات الكنيسة, لا سيما فى يوم الأحد والأعياد الكنسية باستعداد
-وحرص وحب. وهذا ينمى حياتنا المسيحية.
-© أحد الشعانين في pail
-في الساعة السابعة إذن» يصعد الشعب كله مع الأسقف إلى جبل الزيتون؛ أي الإيليوناء
-إلى الكنيسة» فينشدون ترانيم وأنديفونات مناسبة
-للزمان والمكان» وكذلك قراءات. وعندما تحين
-الساعة التاسعة» يتوجهون إلى أنغام الترانيم إلى
-الإمبومون؛ أي الموضع الذي صعد منه NB
-cole وهناك يجلسون؛ OY الجمع يدعى دائما
-4o
-إلى الجلوس» بحضور aE ويبقى الشمامسة وحدهم واقفين. وهنا أيضا تنشد الترانيم
-والأنديقونات المناسبة للمكان OL, وكذلك القراءات cl تخللهاء والصلوات. وعندما
-تحين الساعة الحادية ate يتلى Gai الإنجيل» فيسارع OVNI حاملين أغصانا Laney
-أمام الرب قائلين: ”مبارك SY باسم LO فيقف الأسقف في Sect ومعه الشعب
-cl! وينحدرون من قمة جبل الزيتون سيرا على الأقدام. وعلى أنغام الترانيم والأنديقونات»
-يسير الشعب كله أمام aE مرددين على الدوام: ”مبارك SU باسم LEM وجميع
-الأولاد الصغار في البلد» حبى الذين لا يقوون على السير؛ لصغر سنهمء فيحملهم والدوهم
-على أكتافهم» جميعهم يمتشقون lath هؤلاء من النخيل» وهؤلاء من الزيتون» ويواكبون
-هذا الأسقف على نحو ما واكب الشعب SN يسوع في ذلك النهار. فمن أعلى الجبل
-إلى المدينة» ومن هناك عبر المدينة؛ إلى كنيسة القيامة» يسير على الأقدام» SNES Bo
-والأعيان» يواكبون الأسقف مرددين اللازمة أو !)535 وهكذا يسيرون بهدوء ورفق؛ “YS SW
-الشعب» فلا يبلغون كنيسة القيامة إلا وقد مال النهار. ولدى وصولهم» وإن كان الوقت
-معالعراء تقام مع ذلك رتبة الإضاءة» تليها صلاة في كنيسة الصليب» ثم يصرف الشعب.
-(إيجيريا» يوميات (ale) القرن الرابع)
-أنه أكتب te عن القداس الإلهي حسب طقس كنيستي, مستعينا بكتاب القداس الإلهي»
-وما تراه في الكيسة. 00
-لإ أكتب بحدا عن عادات بلادي التي تجري أثناء حدوث بعض الأعياد» مثل (عيد انتقال
-السيدة» مار جاورجيوسء وبربارة» وأحد الشعانين» وسبت التور» ومار سابا...)» وأكتشف
-معناها بالنسبة لى .
-أنه eel مقابلة مع كاهن رعيتي» مستفسرا عن الأمور الليتورجية التي لا أفهمها.
-التقويم:
-: ب (نعم) يمين العبارة الصحيحة. وب (لا) يمين العبارة غير الصحيحة فيما يأني Carl
-J ) ¢ تركزت الحياة الليتورجية في الكنيسة بشكل أساسي على الاحتفال بسري
-الكهنوت والزواج.
-ب-+ 2059 ) العناصر الأساسية في الليتورجيا Bly وقد بدأت في أنطاكية غير أن
-التعبير عن هاده العناصر يختلف من منطقة إلى أخرى .
-ب 202 © الأعياد RAEN هي جزء من الحياة الليتورجية.
-كلم Gel المقصود بالليتورجيا.
-ما الهدف من الأعمال الليتورجية؟
-BB أذكر مكونات الحياة الليتورجية.
-dL IZ عن jl الحياة الليتورجية باختصار.
-vv'),
-('الصف الثامن','التربية المسيحية','الوحدة الرابعة: الكنيسة مسيرة حياة وعمل','الكنيسة والعمل الاجتماعي','4A
-الكنيسة والعمل الاجتماعن
-الكنيسة تهتم بالفقراء ploy منذ نشأتهاء Ee يومنا هذا.
-الأعداف: سس سس يس ع ع سس eee ee ee
-Ge BS | الطلبة بعد HSC Ge ole أن يكونوا قادرين على: 1
-| © ذكر الخدمات dl تقوم بها الكنيسة من أجل الإنسان. on
-1 © تعداد مجالات العمل الاجتماعئ. ا
-١ @ شرح قول المسيح: "كل ما فعلتموه بأحد هؤلاء الصغارء فلي فعلتموه". أ
-١ © استنتاج Sal المؤسسات الاجتماعية الكنسية. /
-« من ترى فى الصورة أعلاه؟
-© كيف ترتبط lps Hp)! الدرس؟
-0 كيف أكون من رسل المسيح؟
-© ما الأعمال التي عملها الرسل انطلاقا من رسالة السيد المسيح لهم؟
-fall المجيدء وتحتشد abe على Lola! KID ومعة جميع tet في OLY! جاء ابن ty
-babs عن عض pa جميع الشعوب» فيفر
-| ارات Mind عن الجداوء Gall ott ig
-Spl ويقول الملك Lat والجداء عن sand عن
-| Sa If) sl يا من باركهم lglg عن يمينه:
-Yee إنشاء العالى لأني Le Se الذي
-ue سفيثموني» وكنت Cakes أطعمئموني»
-ومريضا فررئموني» SiS فاويشموني» وغريانا
-| متى Sy Up ant) فجتثم Cy
-رأيناك جوعان فاطعمناك؟ أو PALES Olas متى
-يناك عريبا فاويناك؟ أو MGS CLE ومتى رأيناك
-مريضا أو teas C''s ee الملك: الحق أقول
-لكم: the oh I هذا لواحد من إخوتي NB
-eel فلي عماتمو!. (متىه؟: 71١ -40)
-Bell Liye Loy حين SS المسيح بنفسه UY فعلينا bgt Fe Ol fod لأجل إخوتنا.
-من كانت J خيرات العالم ورأى أخاة محتاجا Gleb قلبه he فكيف 245 ll Hs فيه.
-(Y= 15 :مانحوي١(
-a4
-العمل الاجتماعيئ فى الكنيسة
-نشاهد حولنا متألمين كثر (مرضى» ومعاقين» ومسنين» وأيتاما. ..)» ولا نستطيع chs ol غير
-مبالين أمامهم. وعلى مفال EN المسيح» اهتمت الكنيسة» على مدى الأجيال» بالمتألمين»
-كان السيد المسيح يجول في كل المدن والقرىء يعلم» handy ويشفي IS مرضى وضعف في
-الشعبء فقد أشبع الجياع» وشفى المرضى والعميان والكسحان والبرص» وأقام الموتى» وشفا التاس
-من الخطيئة؛ ودعاهم إلى التوبة. علمنا BEI المسيح أن OSG رحماء بالآخرين إذا أردنا أن يرحمنا
-cab وعلمنا أن تعطي بفرح. لقد عدمنا العطاء عن wb أمثلة كثيرة (السامري الرحيم, ke وقد
-قال لنا: ”كل ما فعلتموه بأحد هؤلاء الصغار فلي فعلتموه". (متى 0:18 4)
-العمل الاجتماعين فى الكنيسة:
-dee البداية» اهتمت الكنيسة بالمتألمين بشتى أنواعهم.
-يقول سفر أعمال الرسل أن كل شيء كان مشتركا بين
-المسيحيين؛ لسد حاجات المحتاجين» خاصة الأرامل»
-والينامى. وقد تلا الشمامسة eo ليهتموا Ne 5
-ويورعوا المعونات عليهم (أعمال ١ :5 LOSI - 0). ولقد |
-Cd فيما بعد» بجانب بيوت العبادة» أمكنة Berd فيها
-التبرعات العيثية للفقراء.
-وفى القرون LEW! استمرت الكنيسة فى تطوير هذا العمل» فكانت الأديرة التهبائية faced
-ae م أديرتها؛ لمعالجة المرضى» ومساعدة الفقراء. ويذكر لنا تاريخ الكئيسة أن بعض الآباء
-etl باعوا الأواني المقدسة؛ Id بثمنها حاجات الفقراء والمعوزين. ومع الأيام» شادت
-الكئيسة ua tell والمستشفيات»؛ والعيادات» وبيوت الأيتام» وغيرها من المؤسسات الاجتماعية.
-واليوم» SF الكنيسة» في خدمتها OLS على العمل من أجل العدل والسلام» والدفاع عن حقوق
-الإنسان» وحماية البيئة» والأوضاع السياسية والاقتصادية لني تؤدي إلى الفقر.
-العمل الاجتماعين فى كنائسنا:
-مجال العمل tele في كنائس الأرض المقدسة aves el ويشمل مجال التعليم
-(المدارس» والكليات» والجامعات) للجميع بغير /
-استثناء» والرعاية الصحية (المستشفيات» والعيادات»
-وبيوت المعاقين...)» والحاجات الخاصة SVEN)
-ele Yl والإعاقات الجسدية» والعقلية» والنفسية»
-والأيتام؛ والمسنين؛ وغيرهم)» والاهتمام بالفقراء عن
-طريق التنمية» أو المساعدات الخيرية (حاملات
-al وكاريتاس» والاتحاد اللوثري» وغيرها).
-أيها ON القدير, يا من BLES شعبك في جميع ضيقاتهم, استمع لنا ونحن نصلي
-لأجل المتألمين» والمهددين بعيشهم بالحرمان» والجياع والمشردين والمظلومين»
-والذين هم تحت ضخغوط مختلفة. ارحم, اللهم. الذين لا مأوى cog) وامنحهم
-تعزية؛ ليستطيعوا بفضل بركتك عليهم وعلى جميع الذين يحاولون ممم
-إسعافهم , أن يجدوا طمأنينة وسلاما بربنا يسوع المسيح. آمين. ذا 2
-Zs
-نحاول Jad! على تخفيف الام المحيطين by بالكلمة الطيبة» والمساعدة
-الصادقة بروح Jit والحب؛ لنعمل على بناء مجتمع أفضل .
-© الاهتمام بالفقراء (نصوص):
-يها الأغنيائ» I ونوحوا على By Ue al Bhat . أموالكم 05 وثيابكم si
-Say (SS ea يعلوهما Sy Sle ges tis أجسادكم كالثار . تحرنون للايام
-اللأخيرق» Mens tI sel, للعمال الذين حصدوا حقولكم التي سلبثموها tly aij
-Ele, الحصادين choy إلى S5 gle الجنود. the على el في SA, eal
-ghastly فلوكم Joa مسمن ليوم الذبح. حكمثم على البريء وقتلئموه op SAY jay
-(يعقوبه: \ — 1(
-boas
-|
-فلو كان فيكم 21 Sus أو أخت VOLE قوت لهماء فماذا Aas قولكم lags
-Last? يسلام! استدفئا واشبع". إذا ped لا Liked شيئا SLES all Zl tas
-ا (يعقوب؟: )١5١- 1١٠
-الامتناع عن جعل الفقراء يشاركون خيراتنا الخاصة سرقة cog) واستلاب لحياتهم»
-والخيرات ll نحوزها ليست لناء Lally لهم.
-لا بد Vol من تلبية مقعضيات العدل» Bye من أن نوهب كعطية محبة ما هو واجب
-من باب العدل. (من أقوال مار teal Ley الفم)
-عندما نعطي الفقراء الأشياء all لا غنى عنهاء فنحن لا نجود عليها بهبات» ولكن نعيد
-إليهم ما هو لهم. Lil نقوم بواجب Bide أكثر مما تقوم بفعل محبة.
-(من أقوال القديس غريغوريوس الكبير)
-وهذا هو المعنى نفسه OU ates sal النبي أشعيا )241 cy -١ وراجع لوقاء: 1١ -15)
-الي قرأها يسوع يوما في مجمع الناصرة» وطبقها على نفسه: ”روح IN cele ON مسحني
-AA المساكين» Gt dol للأسرى all ety Oley GAIL إليهم» لحر
-المظلومين» وأعلن الوقت الذي فيه يبل الب شعبة". قرأ ذلك» ثم أضاف: ”اليوم تمت
-هذه BY بمسمع منكم". ils في عام الألفين في هذه الآيات؛ لتكون دليلنا إلى الحرية
-الحقيقية» حرية خادمة col dal والأسرىء heady والمظلومين.
-(من رسالة رؤساء الكنائس المسيحية في الأرض المقدسة بمناسبة اليوبيل الكبير) eC.
-by CS PY عن أحد الشخصيات eI التي قدمت خدمات كبيرة للمجتمع أو الإنسانية.
-له أكتب bow عن إحدى المؤسسات الخيرية الموجودة في كنيستي أو مجتمعي » أو أقوم
-انا وزملائي بزيارة ميدانية إلى إحدى المؤسسات الاجتماعية؛ لتقم لنزلائها ما يفرحهم.
-م 3
-التقويم:
-أختار الإجابة الصحيحة فيما يأتي:
-من الأمثلة لني استخدمها يسوع ليعلمنا الرحمة:
-أ- السامري الرحيم. 2 ب الفريسي الرحيم. ج العشار الرحيم. «- اللاوي الرحيم.
-© شادت الكنيسة عدة مؤسسات اجتماعية» مثل:
-أ- المدارس. ب- المستشفيات. 2 جه بيوت الأيتام. 2 «- جميع ما ذكر.
-ه تلا )64( ليهتموا بالأرامل» ويورعوا المعونات:
-أ- الأساقفة . ب- المعلمين. ج- الشمامسة. د- الكهنة.
-كيف قدم HEN المسيح ذاته قدوة لنا في العمل الاجتماعي؟
-كيف سارت الكنيسة على خطا السيد المسيح في المجال الاجتماعت؟
-LL ER مجالات خدمة الكنيسة في المجتمع seed اليوم؟
-تحتوي 5 B42 الخامسة (الوحدة فى الكنيسة) على خمسة دروس» تتحدث Ue تعرضت
-له الكنيسة من صعوبات داخلية (البدع» والانقسامات)» وما قامت به لمواجهة هذه الصعوبات»
-من خلال المجامع المسكونية» والعمل الدؤوب لاستعادة وحدتها. ف (الدرس :١١ احفظ وديعة
-الإيمان)؛ يتحدث عن الهرطقات J مست شخص المسيح ومريم العذراء والروح call وكيفية
-لد على هذه الهرطقات» من خلال المجامع المسكونيةة. و(الدرس VV المجامع المسكونية)»
-يتحدث عن رد الكنيسة في وجه البدع والهرطقاتء و(الدرس 17: قانون الإيمان) يلخص إيماننا
-(ternal وعقائدنا المسيحية المهمة» ply الانقسامات في الكنيسة)؛ يتحدث
-عن الاتقسامات في eee) وكيفية مواجهتهاء من خلال إيماننا call واتحادنا بعضنا مع بعض»
-و(الدرس 214 AEN إلى التقارب والوخدة- الحركة المسكونية)» يتحدث عن دور الكنيسة
-الفعال؛ من أجل تقارب copra والاتحاد فيما بينها من أجل اتمام مسيرة الإيمان.'),
-('الصف الثامن','التربية المسيحية','الوحدة الخامسة: الوحدة في الكنيسة','أحفظ وديعة الإيمان','أحفظ وديعة الإيمان
-Beal Lesa نشأت بدع مخالفة للتعليم المسيحي القويم» ولكن الكنيسة حافظت
-على الإيمان القويم.
-يتوم من الطلبة بعد الانتهاء من الدرس S| يكونوا قادرين على:
-توضيح مفهوم og ddl deb gl وديعة الإيمان.
-ذكر أشهر الهرطقات في القرون الأولى.
-شرح المقصود بالآية ASV يا تيموثاوس» احفظ Gago)
-استنتاج كيف حافظت الكنيسة على الإيمان.
-اانه
-) =
-e من ترى في الصورة أعلاه؟
-كيف ترتبط الصورة Olga الدرس؟
-من قائل: احفظ وديعة الإيمان؟
-كيف نحفظ وديعة الإيمان؟
-Set le bu غير ذلك وخالف الأقوال
-الصحيحة» أقوال ES يسوع المسيحء pele الموافق
-RABI ES jad cos al الكبريائ ولا BS Aga به
-SLILLL Gis والمماحكات Shad I عنها
-الحسد Gleb, والشتائم Cte jelly EN 5 gba
-oe قوم ila ols وأضاعوا الحق وحسبوا
-التقوى سبيلا إلى الربح. 2 (اتيموثاوس6:-0)
-Sst يها الإخوة» أن تكونوا على HE
-Oya Gl y الخلاف والمصاعب بحروجهم
-على Jd) الي تلقيثموها. ابتعدوا SY 6p bd
-أمنال مولاء لا Opes المسيح ريناء بل بطوتهم»
-ويخدعون sll والكلام المعسول Blass القلوب . (رومية15: QA VV
-al gu svi والمسيح يسوع الذي سيدين Sy My cle NI عند ظهور ومجيء ملكوته Gd
-بكلام abl ولح في إعلانه ay أو casks he وأن iby AIG وتعظ صابرا كل الصبر في اتام . ged
-ay لا ates فيه JU التليم الصحيح» Opts Jp أهواءهم ويتذون معلمين يكلمونهم بما GIT Le
-ple U6 Ghat البق إلى ple الخرافات. bet CIS في كل الأحوال, واشمرك في الآلام واعمل
-عمل gy Adal بخدمتك خير قيام. (/تيموثاوس؟: ١ - ه)
-عع
-\-¥v
-الهرطقات في تاريخ الكنيسة
-al tp as جماعة دينية إلى تحديات وصعوبات فى مسيرتهاء وإلى انحرافات فى تعليمها. وهذه
-كلها مناسبة؛ كي aby هذه الجماعة إيمائها وتعليمهاء وتواصل السير في BLY لله. وهذا ما
-تعرض له المسيحيون في تاريخهم
-مدعون النبوة
-o
-&
-“he
-ع
-LEU few المسيح تلاميده من مدعي Shell الذين يزرعون الشقاق والضلال بين المؤمنين»
-وكذلك JI لا OS في رسائلهم عن plow المؤمنين منهم ومن تعاليمهم: «هناك قوم يلقون
-البلبلة بينكم» ويغيتهم أن Ie بشارة المسيح» (غلاطية :١ /0. ويناشد ual بولس تلميذه
-تيموثاوس قائلا: «يا تيموثاوس» احفظ الوديعة» (١تيموثاوس 25 .)٠١ وهذه الوديعة هي وديعة الإيمان
-لني ele من BEN المسيح» ونقلها إلينا Yess SEN الكنيسة lhl) ©
-الهرطقات
-بيدما يدمو الإيمان وينتشرء يتعرض Lead للانحرافات. وفي التعبير المسيحي؛ ندعو هذا الانحراف
-(هرطقة), وهي LIS مشتقة من اليونانية» وتعني:
-abel المخالف للعقيدة المسيحية. فمنذ بداية | ,
-تاريخ الكنيسة؛ pul gb كثيرون يعلمون حقائق |
-مخخالفة للإيمان. وقد عمل هؤلاء على تمزيق وحدة J
-الكنيسة: By الفوضى والاضطراب بين المؤمنين.
-وكانت هذه الهرطقات تمس الإيمان pat
-WEE المسيح, والروح القدس وعمله؛ والسيدة |
-العذراء. وفي كثير من COLE كان الكبرياء البشري والمصالح الشخصية والأسباب السياسية
-والثقافية وراء هذه الانحرافات.
-أشهر الهرطقات:
-الأريوسية: كان آريوس رجل دين فى الإسكندرية GPA - Yes) وقد نادى بهرطقة (SS
-ألوهية EI المسيح» قاوم wal أثناسيوس الإسكندري SG آريوس» وأعلنه خارجا عن الإيمان
-القويم. هكذا فعل أيضا المجمع المسكوني الأول الذي عقد في نيقية عام coryo وكذلك مجمع
-القسطنطينية عام PFA)
-النسطورية: وهى هرطقة تبت لنسطوريوس بطريرك القسطنطينية (per) - eA) الذي أنكر
-الطبيعة الإنسانية في السيد المسيحء علما أن الكنيسة تعلم OF السيد المسيح إله حق» وإنسان ce
-استنادا إلى كلمة الله وحارب هذه البدعة القديس كيرلس الإسكندري» وأعلن مجمع أفسس (١47م)
-أن الهرطقة التسطورية مخالفة للعقيدة المسيحية.
-كانت الكنيسة تواجه هذه الهرطقات
-فى المجامع المسكونية, حيث كان
-يجتمع أساقفة الكنيسة ويحددون -بالحوار»
-والإجماع- دستور الإيمان» حفاظا على
-التعليم الرسولي. واليوم نشاهد انتشار
-كثير من البدع التي تهدد جوهر, الإيمان |
-المسيحئ » (كشهود يهوة) والسبتيين»
-والمورمون» وغيرهم) . ونواجه هذه الهرطقئات
-بالتمساك بالإيمان القويم الذي تسلمناه من
-bei
-pop
-و 2
-FI عن إيماني :
-ربى وإلهى, أنا أومن إيمانا JS GE الحقائق التى Gol كنيستك
-المقدسة؛ GUY أنت أوصيت بهاء ووعدت كنيستك an” By
-الجحيم لن تقوى عليها. يا رب إني أؤمنء ولكن زدني إيمانا. key
-قد يطرق باب بيتكم شخص غريب يبدأ بالتشكيك بالكنيسة» ومن ثم يعمل
-على إقناعكم بتعاليم مخالفة للإيمان المسيحئ, مستغلين جهل الثاس. نقاوم هذه
-البدع المنتشرة حولنا بالتعمق في إيمانناء وتغذيته بالمطالعة Ry والمداومة
-على الاجتماعات الروحية في كنائسناء وتجثب التعامل مع هؤلاء الثاس
-7 بأدب, وحزم.
-© حافظ على وديعة الإيمان:
-جاهد الجهاد الحسن ("تيموثاوس؛ : PV سبيل نفسكء ولا سيما في هذه الأيام» lade,
-بالقراءات المقدسة؛ OY الث el لك مائدة “By tay في نفسك مع صاحب المزامير:
-o> راعي فلا Set sig في مراع Bole ud pe يوردني. Gia ٠. نفسي»
-يهديني ir we من أجل اسجمهة» . (Y -) YY yp)
-احفظوا وديعة الإيمان cop وخوف من أن ينتزع العدو بعضهاء أو يضعف من قوتهاء أو
-أن يشوه الهرطوقي et مما سلم إليكم « والايكان هو إيداع الفضة في مصرف CCV VAG!)
-وهذا ما فعلناه الآن» سيحاسبكم ab على الوديعة لني عهد بها إليكم على o> قول الدسول بولس
-في رسالته إلى أهل تيموثاوس (١تيموثاوس: :)١6 - ٠١ «أوصيك GUE الله الذي يحبي
-IE شيء Ally المسيح يسوع الذي شهد أحسس شهادة wal بيلاطن الببطيئ» Bins Of
-الوصية oo et العيب واللوم إلى يوم ظهور رينا ped & المسيح».
-(مار كيرلس الأورشليمي» العظاتء القرن الرابع»
-4 أكتب boy عن إحدى البدع العي تحاول تشويه الإيمان المسيحي» (كشهود يهوة»
-والسبتيين» والمورمون» وغيرهم).
-أن ol رومة SVT EY ”7 كورنفوس١١: ” - 4؛ ١ وتيموثاوس١: 4؛ ”تيموثاوس “Vk
-68 وغلاطية 4٠١١-9 :٠١ةيمورو SA :١ #_ابطرس5: -1١ ”2 واسجلها فى دفتري؛
-كي استنير بها في مقاومتي للبدع AREAS
-التقويم:
-: الفراغات الانية Sui
-8 الهرطقة تعني :
-19 كانت الهرطقات تمس الإيمان بشخص: -١
--Y
-البدعة الأريوسية أنكرت
-ا cd البدعة النسطورية إلى
-وأنكرت
-ا كانت الكنيسة تواجه الهرطقات من خلال
-9 الذي قاوم البدعة الأريوسية:
-كيف يمكن أن نقاوم الهرطقات والبدع؟
-”احفظ وديعة الإيمان». ماذا تفهم من هذا القول؟'),
-('الصف الثامن','التربية المسيحية','الوحدة الخامسة: الوحدة في الكنيسة','المجامع المسكونية','١١ gal المجامع المسكونية
-Begala Losey 1 عقدت المجامع المسكونية؛ من أجل توضيح العقيدة المسيحية القويمة
-دا على البدع والهرطقات التي هدرت وحدة الكنيسة؛ وسلامة عقائدها.
-الأعداف:
-شل سس سس سس سس لس pee eee
-r 1
-Gye G8 الطلبة بعد الانيهاء من OF SAU يكونوا قادرين على:
-© تعريفي المفاهيم rep الأبرشية» aid, ومجمع. ,
-oe © المقصود بالمجامع المسكونية . 00
-© التحدث عن المجامع المسكونية J عقدت Ib) على الهرطقات في الكئيسة. .
-ه get كيف يمكن أن يكونوا أعضاء فعالين ونضطين في جماعة المؤمنين. .
-© كيف ترتبط الصورة Olek الدرس؟
-© ماذا تعرف عن المجامع المسكونية؟
-ir
-أو Blaby st US EB Se cont
-شاهدين Gad) OF dw) أن Rod
-YB oe للكبيسة, Oly رفض أن يسمع
-للكنيسةء de كانه Ay أو جابي
-ضرائت. Sell أقول لكم: ما تربطوتة
-في الأرض bye 5S في cll
-وما “LS في الأرض يكون محلولا في
-السماء. Godt أقول لكم: إذا oll Gal
-عليها من ol الذي في السماوات. Lab
-اجتمع lel أو BW باسميء Me ES
-cra
-(Ys = Yo tV Ace) . تينهم»
-ومتى جاء Se الذي أرسله إليكم من elt) I من OW فهو MES لي.
-فمتى جاء By الحق SOE إلى الحق كله؛ VEY يتكلم بشيء من cose بل يتكلم Ley يسمع
-ly ess سيحدث. (يوحناه :١ 475 18:15)
-ليس العمل الجماعي سهلاء ولكنه cot ومهم؛ لأنه يجمع جهود كثيرين لهدف واحد. وكانت
-المجامع المسكونية dab من طرق العمل الجماعي في الكنيسة.
-من JN إلى الأساقفة:
-Seca] المسيح هو رأس الكئيسة sly ولكثه
-يريد أن يعاوته البشر فى رعاية كنيسته» لذلك
-اختار LF الاثني عشر. أما خلفاء الرسل فهم
-الأساقفة. إن اللأسقف هو راع ply جماعة
-مسيحية محلية ندعوها (الأبرشية) . تسهر
-الجماعة المؤمنة بكاملها على الإيمان المسيحئ تحت إشراف الأساقفة الذين أوكل إليهم SEES
-المسيح بشكل خاص المحافظة على الإيمان القويم.
-ND ففي الكنيسة الأرثوذ Ad Fe كل كنيسة مستقلة يرأسها Seed ويرعى شؤونهاء
-وتجمعه مع سائر البطاركة الأرثوذكس شراكة الايمان والمحبة.
-9 وفي الكنيسة الكاثوليكية» GAA هو راعي أبرشية» والكنيسة الجامعة bey بابا روما
-الذي يسهر بسلطته على وحدة الإيما» والمحبة في الكنيسة جمعاء.
-9 رفي الكنيسة الأسقفية TIS) يرعى الكنيسة GEN الذي يدعى راعي
-الأبرشية» ويرأس AS الكتسيء وله شراكة مع أساقفة العالم.
-9 وتعتمد الكنيسة اللوثرية على AE ASI لإدارة الكنيسة تحت إشراف BEN
-راعى الرعاة» الذي تكون مهمته الحفاظ على صحة الإيمان» وسلامة الأسرار المقدسة
-tia) والتغبيت). ولكل كنيسة لوثرية شراكة مع الكنائس اللوثرية في العالم» من خلال
-الاتحاد اللوثري العالمي.
-\\o
-المجامع المسكونية:
-تدمو الكنيسة باستمرار في التاريخ. وفي هذه المسيرة التاريخية» حصلث في الماضي نقاشات
-كثيرة حول الإيمان المسيحئ في ظل الظروف السياسية came والثقافية السائدة SILT
-وواجهت الكنيسة صعوبات كثيرة. :
-ولمواجهة هذه الحالات» كانت
-الكنيسة تعقد المجامع المحلية. وإذا )
-انتشرث هذه النقاشات والصعوبات»
-كانت did المجامع المسكونية؛ لتنوير
-الشعب المؤمن» ومواجهة الصعويات
-والهرطقات» لتواصل مسيرتها في
-الأمانة لله وتعاليمه المقدسة. وكلمة
-(مسكونية) تأتي من كلمة (مسكونة)؛ أي العالم.
-والمجامع المسكونية هي اجتماع جميع أساقفة العالم لمعالجة شؤون الكنيسة؛ والحفاظ على
-الإيمان tdi!
-ك مجمع نيقية (75"م): حدد أن Renal هو (Ge all استنادا إلى تعليم eda J
-Css القسطنطينية GOVAN) اعتمد على تعليم اليد
-المجمعين CS (قانون الإيمان) الذي نعرفه اليوم» ونتلوه
-فى كنائسنا وطقوسنا. 5
-ك مجمع أفسس c(t) حدد أن المسيح إله حي | له
-وإنسان Sly Ge مريم العذراء هي Le والدة FY
-انطلاقا من كلمة الله.
-© مجمع خلقيدونية (451م): أعلن BV في المسيح أقنوم ely وطبيعتان (الطبيعة الإلهية»
-والطبيعة الإنسانية)» استنادا إلى أقوال السيد المسيح وأعماله.
-علما OF كل هذه المجامع المذكورة سلما تمت في الشرق.
-تعترف الكنائس الأرثوذكسية الشرقية قية (الأقباط» والسريان» والأرمن) بالمجامع Small
-الثلاثة الأولى. والكنيسة الأرثوذكسية تعترف بالمجامع السبعة الأولى. أما الكنيسة TESS IN
-فإنها استمرت في عقد المجامع المسكونية بعد (SLES وعقدت إلى الآن واحدا وعشرين dae
-مسكونيا آخرها المجمع الفاتيكاني الغاني \4ea) --1555م)» حيث Soke حياتها في الداخل»
-كما Sole علاقتها بالعالم الحالي» glory الكنائس المسيحية, وبسائر الأديان. أما GALEN
-الإنجيلية؛ فإنها تعترف بالمجامع المسكونية السبعة الاولى» وتحترم قرارات المجامع EAM
-NS CON CLLIVM 333 en a ede ةا ل
-Mie ae ween ay dle cay ae We
-i.
-a / 2
-١ ‘ A
-A
-\\v
-و 2
-عبرعن إيماني :
-أيها الرب القريب المجيب, ليردهر في كنيستنا المحلية» وليستمر على
-الدوام ILS الإيمان» وقداسة GEN والحب الأحوي, والعبادة الصادقة.
-ويا من تخذينا بجسد المسيح وكلمته, لا تكف عن رعايتنا وحمايتنا. Cr
-بالمسيح Ly آمين. (من الصلوات الليتورجية)
-Zy
-بالعماد والميرون المقدس (التثبيت) يصبح كل واحد منا jae فعا
-ونشطا فى جماعة المؤمنين» ومسؤولا عن المحافظة على الإيمان.
-في القرن الرابع» قام أريوس» وراح ينكر ألوهية EE المسيح؛ ما وضع الاضطراب في
-العالم المسيحي . وإزاء هذه البدعة الخطيرة» دعا الإمبراطور قسطنطين إلى COA مسكوني
-عام ؟"م؛ للنظر في تعاليم آريوس المخالف للإيمان المسيحئ.
-اجتمع أساقفة الكنيسة PVA) أسقما) في مدينة نيقيا (وهي من مدن آسيا الصغرى)»
-فحرم المجمع هذه البدعة الخطيرة. وفي ختام جلسات as (gabe) جميع الآباء على
-الاعتراف بالإيمان القويم الذي ISG التمسك بإيمان الآباء «LEAT وتعليم كنيسة المسيح»'),
-('الصف الثامن','التربية المسيحية','الوحدة الخامسة: الوحدة في الكنيسة','قانون الإيمان','وهو ما نسميه (قانون الإيمان) الذي نتلوه يوم الأحد. وأهم فقرة فيه هي تلك لني
-تؤكد WGI مساو لاب في الجوهر. وقد وضع هذا المجمع قوانين أخرى مهمة
-خاصة فيما يتعلق بتاريخ عيد الفصح الذي يسير عليه المسيحيون إلى اليوم (وإن كان
-الاختلاف في التقويم حول تاريخ Le الفصح يعود إلى اختلاف طريقة التقويم بين
-SEI والغرب). إن مجمع نيقية هو II المسكوني الأول في تاريخ الكنيسة بعد
-مجمع أورشليم الذي يخبرنا عنه سفر أعمال GEE م
-كه eat)
-Cole the LS fy حول أحد المجامع المسكونية الأولى» ونحاول في هذا البحث تطبيق
-لاه نحاول أن نبين القضايا all نواجهها في كنائسناء والتي تحتاج إلى عمل جماعي. فما
-هذه القضايا؟ وما الطريقة الجماعية التى يمكن أن نواجه بها هذه القضايا؟
-إن ''فكر في إحدى القضايا الملموسة في مدرستنا؛ لكي نعمل le Eye مواجهتها بشكل
-جماعى» واتخاذ القرارات بشانها.
-||
-التقويم :
-Bk, رمز الإجابة الصحيحة فيما jul
-حدد مجمع نيقيا أن السيد المسيح هو:
-أ- a ب- إنسان حق. جد إله Ge وإنسان حق. «- المسيح أقنوم ely وطبيعتان.
-ore Lie القسطنطينية عام:
-“rye د- bole AAV aryl
-الكنائس الارثوذكسية تعترف ب:
-3 ثلاثة مجامع . ب- سبعة مجامع. ج- بواحدة وعشرين مجمعا. د- أربعة مجامع .
-اكمل الجدول الاتي:
-المجمع نيقية القسطنطينية أفسس خلقيدونية
-السئة
-الهرطقة
-> علق
-الهرطقة
-|- ما المجامع المسكونية؟
-ب- ما أهمية المجامع المسكونية في تاريخ الكنيسة؟
-كيف ترى العلاقات بين LAI والكهنة والمؤمنين فى كنيستك؟ وما العمل» فى رأيك؛
-كي يتعاونوا fle
-كيف OS بشكل ملموس» عضوا vel في رعيتك ؟
-و
-a
-ee
-we)
-م من الطلبة بعد الانتهاء Gye الدرس ST يكونوا قادرين على:
-© تعريفي قانون الإيمان النيقاوي القسطنطيني .
-@ تعداد بنود قانون الإيمان.
-© تبع أحداث نشوء قانون الإيمان.
-9© الوعي Bl المحافظة على قانون الإيمان.
-اا بال لم0
-الإيمان BS ا 0
-ا 01
-شرع الو أعلاه؟
-كيف ترتبط الصورة بعنوان الدرس؟
-© ماذا تعرف عن قانون الإيمان؟
-iv
-Oe
-all كات من cad! الذي سمعناه ورأيناه
-ot الذي Eas, sth أيدينا من BIS
-الحياق» والحياة OV, wuts E155 تسهد id
-ومركم بالحياة الآبدية Ji كائت hs الآب
-che, لناء الذي tly وسيعناة يشركم به
-لتكونوا el أيضا شركاءناء كما t ic شركاء
-الآب وابيه Eyed المسيح. LES إليكم بهذا
-)4-1١ :١انحوي١( us 33 3,55
-سيظهر فيكم معلمون كذابون Opes
-Oy Soy YS! Calis اليب الذي افتداهم
-فيجلبون على reel الهلاك السريع. وسيتبع
-كثير lll Ge فجورهم ويكونون سببا pend الناس على A الحق. وهم في rey
-USI Oey ويتاجرون aS . ولكن SSS عليهم me oe الزمان لا ro, bs لا Jae
-(Y=) :؟سرطب١ ) oe
-ففي lll كثير من المصللين: وفيهم من لا يعترون omy يسوع المسيح في الجسد. هذا
-a المضلن والمسيح SEU . فكونوا على حدر |p cod Id ثمرة أعمالناء بل TIS US Ltd
-من تطاول وما ES على تعليم المسيح؛ » قلا WSS § ومن ES على تعليم الممسيح» فله SW
-Gy معا. إذا Sele أحد ky هذا pat فلا تقبل by عندكم ولا تقولوا له: ele PEN من
-SGU ade gle في أعماله Q\ =V :١انحوي؟( EEN
-المجامع المسكونية —<—
-ينمو كل واحد مثا فى شخصيته وفى إيمانه وسط الصعوبات» وهذه Cb wall هى مناسبة لتقوية
-الشخصية والإيمان» ويواجه إيمان الشباب اليوم صعوبات متعددة . فكيف نواجه هذه الصعوبات؟
-المحافظة على الإيمان:
-يتعرض الإيمان في كل Ob ومكان للتحريف من بعض الناس ell راحوا يفسرون المعتقدات
-المسيحية كما يشاؤون. لقد EGE الكنيسة دوما هؤلاء cpl وحدرت المؤمنين منهم. وفي
-القرون الأولى» راح بعض هؤلاء يزرعون الفتن والضلال بين المؤمنين» فوقف أساقفة الكنيسة؛ وهم
-فى pene) المدافعين عن الإيمان الصحيح» ودافعوا عن الإيمان» وعقدوا المجامع المسكونية لهذا
-الغرض .
-قانون الإيمان
-تدمو جماعة المؤمنين في التاريخ؛ وفي مسيرة هذا
-النمو» تعمل الكنيسة على توضيح إيمانها وتلخيصه.
-في GLY للسيد المسيح وتعاليمه؛ كي يكون نورا
-للمؤمنين في حياتهم. وفي قانون Ole يجد
-المسيحيون LEAL. لإيمانهم في:
-- اللهء الواحدء الخالق» الآب.
-- السيد المسيح, ARAL الفادي, OU المساوي SH الجوهر.
-- الروح القدسء المحبي والمساوي SW والابن في الجوهر.
-- الكئيسة المقدسة» الواحدة» الجامعة» الرسولية.
-- الأسرار» وخاصة stall فاتحة الأسرار.
-- الحياة الآبدية؛ لإحياء الرجاء في القيامة.
-0 م
-Tel OCHS KONA ود لاوطلا
-ae SAVPOOENTA TVA FinG CNUMONT RS TAA TOY 1
-يعود هذا التص إلى القرن الرابع. وفي تلك الفترة» راح أناس يقسرون الإيمان المسيححك كما
-يشاؤون. فأنكر بعضهم ألوهية المسيح ed والبعض الآخر ألوهية الروح ill (مقدونيوس)»
-فاجتمع أساقفة الكنيسة كلها هذا ما ندعوه ally المسكوني) Vol سنة pre في نيقية (في آسيا
-الصغرى؛ أي تركيا حاليا) ومن BS عام ١1م في القسطنطينية» ووضعوا (قانون الإيمان) pons
-على تعليم الرسل الأطهار؛ ليهتدي به المؤمنون. لذلك ندعوه (القانون النيقاوي القسطنطيني). وفي
-كل يوم أحدء oe فرح eat La الذي bal من 24« وتعمل على المحافظة cide وتسليمه
-من جيل إلى جيل. وفي التعليم المسيحئ ندمو في فهمنا لقانون الإيمان؛ كي يكون نورا لحياتناء
-ومصباحا لطريقنا.
-FEI عن إيماني :
-cally Sash الآب القادر على كل cece خالق السماء والأرض. وبيسوع المسيح
-ابنه الوحيد ربناء الذي جيل به من الروح القدسء WSs من مريم العذراء وتألم
-على عهد بيلاطس البنطي» cheery ومات, ودفنء وانحدر إلى Fle الموتى» وقام
-فى اليوم الثالث من بين الأموات» وصعد إلى السماءء وجلس عن يمين SY cA
-القادر على كل coped وسيعود من هناك؛ ليدين الأحياء والأموات. أومن بالروح
-القدسء وبالكنيسة الجامعة المقدسة, وبشركة القديسين» ومغفرة الخطاياء وقيامة
-الجسد, والحياة RS آمين.
-يا
-نصلي ونقول: ربء VAST في طريق الحق. ليكن AR pa ley)
-على المسيح. صخرة خلاصناء Fen yh فيه ثابتين غير متزعزعين. as
-ننمو في معرفة إيماننا وفهمه؛ كي يترسح في قلوبناء ويتحول إلى حياة ورسالة. فلا
-يكفي أن نواجة البدع الكثيرة cll تحاول أن تبعدنا عن الإيمان القويم بل نعمل
-أيضا على تطوير إيماننا وإحيائه؛ ليكون نورا لحياتناء وللمحيطين بناء وفي بلادنا.
-© حفظ قانون oles! والمحافظة عليه:
-أكتسب الإيمان الذي تتلقاه بالتعليم والكرازة» وأحافظ عليه هذا الإيمان الذي تستودعه
-إياك الكنيسة COM الإيمان الذي يدعمه كل الكتاب cee وبما أن الجميع لا يستطيعون
-أن يطالعوا الكتب المقدسة, 3 فبعضهم غير متعلم» والآخر منشغل » بحيث ليس لديه الوقت
-cys as فقد لخصنا كل عقائد الإيمان فى OUT قصيرة؛ لكى لا تهلك nl بسبب
-\Yo
-جهلها. وأود” بعد هذا الدرس أن تحفظوا الملخصء لا بكتابته على الورق» بل بنقشه فى
-قلوبكم بوساطة الذاكرة... ليكن لكم هذا الإيمان كزاد لمدة حياتكم كلها.
-إن عقائد الإيمان لم تجمع كاراء بشرية» بل Cad حقائق الإيمان الأكثر ial
-لتأليف تعليم واحد للإيمان. وكما تحمل بذور الخردل Clash كثيرة في حبة صغيرة»
-كذلك يتضمن Og B الإيمان ذاته» فى OLAS قليلة» كل معرفة التقوى A ينضوي عليها
-العهد القديم» والعهد الجديد. فانظروا إذن» يا إخوة» وتمسكوا بالتقاليد A تتلقونها الآن
-(؟تسالونيكي؟: ))١١ وسجلوها في أعماق نفوسكم . (أمغال7: cy
-(مار كيرلس الأورشليمي» العظاتء القرن الرابع»
-nw
-5 اه
-- نشطة:
-ma a
-ل ننتورع إلى عدة فرق» تعمل كل BE على إعداد بحث بسيط حول بند من بنود قانون
-الايمان.
-أ Cas الكتاب AEN) عن ايات تفسر كل بند من بنود قانون الإيمان.
-التقويم:
-Geer! ب (نعم) يمين العبارة الصحيحة, ب (لا) يمين العبارة غير الصحيحة فيما ياتى:
-١ -١ © أنكر أريوس ألوهية الروح القدس.
-؟- ١9 © يعود نصص قانون الإيمان إلى القرن الخامس.
-Lue ( ) -r مجمع نيقية عام م
-SIC) -4 مقدونيوس ألوهية الروح till
-ما hal (قانون الإيمان)؟ وكيف نشأ؟
-لا كيف تحافظ على الإيمان فيك وفي بينك؟
-ما أهم بنود (قانون الإيمان)؟'),
-('الصف الثامن','التربية المسيحية','الوحدة الخامسة: الوحدة في الكنيسة','الانقسامات في الكنيسة','\YA
-VA geal الانقسامات فى الكنيسة
-الخلاصة ORS تعرضت الكنيسة في تاريخها لانقسامات تتنافى مع إرادة EI المسيح.
-الأهداف:
-pee eee ee ee
-ua من الطلبة بعد الانتهاء us ¢ الدرس ST يكونوا قادرين على: 2
-© توضيح أهم الانقساماتي حصلت في الكنيسة على مدى التاريخ . oy
-ols @ أفضل الطرق لمواجهة الانقسامات في بلادهم فلسطين. ما
-© استنتاج كيفية تأثير LLB على شهادتهم المسيحية في بلادهم فلسطين. |
-aT
-© كيف ترتبط الصورة Olgas الدرس؟
-© ما معنى انقسام فى جماعة معينة؟
-فاطلب إليكم, أنا السحين OFS أن تعيشوا Line تليق Spey التي SES الله إليهاء Oly تكونوا
-متواضعين ولطفاء Cures فاحتيلوا بتعضكم بعضا toe واجمهدوا في المحافظة على Boj الروح برباط
-السلام. فانتم AO واحد وروح واحدء مثلما دعاكم الله إلى gle} واحد. ولكم 5 واحد وإيمان واجد
-ومعمودية واحدة Ny واحد اب إلجميع وفوقهم» es فيهم جميعا وهو فيهم جميعا .(أفسس؛: (A=)
-KS يكون Sly في الي eth المسيح, أن تكونوا جميما EELS باسم SY UG Sha
-الإخوة أن UN أخبروني BE co فأهل Daly وفكر oly تامء لككم روح By كونوا على Ip Side
-و«أنا مع «et و«أنا مع apg a مع بوأس» و»أنا bly يقول: Se sols 4s ji خلاقاء أعني Kg
-هل بول هو الذي صلب من أجلكم؟ أو باسم بول تعمدتم؟ nil المسيح». فهل المسيح
-(Y= Ve :١سوفنروك١(
-TYR
-الانقسامات في الكنيسة
-Lass الاتقسامات في المجتمع وبيننا لأسباب كثيرة» مثل (سوء BIE ead وزعامة...
-ولأن الكئيسة تعيش في العالم المليء بالصراعات RE لذلك فإنها أيضا aa اه
-لني SS إلى اتقسامات داخلها. نطلع على هذه الانقساماتء ونفهمهاء By في كيفية
-مواجهتها ومعالجتها.
-على eH! من الصعوبات» كان المسيحيون
-في القرون INI متحدين فيما بينهم. كان
-الإيمان بالمسيح يحمعهم, ويوحد كلمتهم؛ على
-الرغم من بعض الانحرافات التي كانت تحصل هنا
-وهناك منذ أيام LEB
-وفي القرن الرابع» قام في الإسكندرية كاهن»
-اسمه آزيوس» راح Sa SE المسيحء فحرمه
-المجمع النيقاوي الأول BE ply (ervey لهذه
-الهرطقة من أتباع. وفي القرن الخامس» قام
-نسطوريوس» وهو بطريرك القسطنطينية» وحارب
-لقب (والدة (AY فانعقد مجمع أفسس (١47م)»
-ES, هذا اللقب المريمي . أما نسطوريوس (AB
-Jb, أتباعه يعرفون بالنساطرة (الأشوريين (sd)
-وفي القرن نفسه؛ قام راهب من القسطنطينية اسمه
-أوطيخاء وأنكر OL المسيح هو إله Ge وإنسان
-حق. وعقد مجمع مسكوني في مدينة خلقيدونية
-سنة (451م)» وأكد على OF المسيح هو إله حق» وإنسان حق. أما المسيحيون الذين لم يتقبلوا
-قرارات eel لأسباب سياسية» ولاختلافات حول معنى الكلمات والتعابير المستعملة» فقد
-أصبحوا كنائس be (Alize (السريان» والأرمن» bY, والأحباش).
-كثيرا ما كانت SBE السياسية تؤدي إلى الخلاف الديني» والانقسامات . ففي القرن التاسع»
-حدث Gal بين روما حيث يقيم البابا» والقسطنطينية حيث يقيم بطريرك هذه المدينة؛ لاسباب
-سياسية» وثقافية» لكر هذه الخلافات السياسية تطورت إلى خلافات دينية حول بعض Oe
-ك (استعمال خبز الفطير فى القداس» وزيادة كلمة (الابن) فى قانون الإيمان» وما شابه). وأدى
-هذا التعافس إلى القطيعة النهائية سنة (4١1م). AS EBS كنيسة dass cc eM الانشقاق
-بين الكنيسة (SSE) ASA والكنيسة الغربية (الكاثوليك). واليوم؛ هنالك محاولات جادة
-للتقارب بين الكنيستين» ابتداء من اللقاء التاريخبي بين البابا بولس السادس» والبطريرك المسكوني
-أثماغوراس سنة 574١م في tll وهي محاولات مستمرة منذ ذلك الوقت.
-yuh
-فى الكنيسة الغربية:
-في القرن الخامس عشرء كانت الكنيسة debe إلى تجديد وإصلاح. وقد نشأث حركات
-كثيرة Gag إلى تجديد الكنيسة» منها ما قام به راهب ألماني اسمه مارتن Cid داعيا إلى إصلاح
-الكنيسة» (bees خلاف حاد بينه وبين كنيسة روما حول أمور كنسية (Radic فحدث انشقاق
-جديد فى الكنيسة الكاثوليكية» انبغقت عنه الكنائس الإنجيلية» وكان ذلك سنة 1519١م.
-ولا بد من القول: إن جميع الكنائس المسيحية تتقارب اليوم بعضها من بعض» وتعمل على حل
-الخلافات بينهاء عن طريق التلاقى والحوار. وقد 95 CLS هذه الكنائس إلى اتفاقات Gods مهمة
-ولا تزال تسير على eter Gib على el من الصعوبات .
-لا bed الكنيسة المنقسمة على ذاتها شهادة صادقة للسيد المسيح الذي أسسهاء لذلك»
-WEI Le المسيح من أجل وحدة كنيسته, وطلب من OW أن AH الكنيسة وأبناها؛ ليكونوا
-واحدا؛ كي يؤمن العالم.
-وفي بلادنا (خاصة (pill تعيش SW من معظم الكنائس المسيحية, وأهم هذه الكنائس:
-الروم الارثوذ كسء واللاتين» والروم AI SIT بالإضافة إلى الارمن» والسريان؛ والاقباط» والاحباش»
-والموارنة الأسقفيين» واللوثريين» وغيرهم. ولم تكن العلاقات بين هذه الطوائف طيبة في الماضي؛
-بسبب بعض النزاعات (حول الأماكن المقدسة» Ole ومنذ oly أخذث هذه العلاقات
-تعحسن» ويحاول الجميع التقارت بعضهم من بعضء في المحبة والألفة؛ كي يعطوا صورة صحيحة
-عن المسيح الذي يؤمنون به. وهذه هي الأجواء من التقارب والتلاقي Eth A لجميع هذه
-الكنائس أن joi بيانات مشتركة في مناسبات كثيرة» مثل (مناسبة الاحتفالات باليوبيل الكبير عام
-للم Oke
-أعبر عن إيماني :
-أيها CH يسوع المسيح, يا من CB لرسلك: السلام أستودعكمء
-dle أمنحكم: لا GBS إلى خطاياناء بل إلى إيمان كنيستك. فتنازل»
-وأولها BSB والسلام. حسب مشيئتك. أنت الحي سك Ar
-إلى دهر الدهور. امين. as
-نتدرب على مواجهة الانقسامات clay وفى مجتمعنا بروح مسيحية2 وإنسانية»
-بعيدا عن الحقد, والتعصب. والعدوانية, وبروح الحوار» (realy والمسامحة,
-والاحترام» وتقبل الاخرين.
-© القديس أثناسيوس المدافع عن الإيمان:
-بابا وبطريرك الإسكندرية» وأحد آباء الكنيسة YA)
-COTY رسمه البابا ألكسندروس رئيس شمامسة» وجعله
-سكرتيرا له.»درس فى مدرسة الإسكندرية اللاهوتية» وتتلمذ
-على يد lll أنبا أنطونيوس الكبيرء ثم كتب عنه BES
-صار Ke في معرفة العالم بحياة الأنبا أنطونيوس» والاقتداء
-بها.
-ill كتاب (رسالة ضد الوتيين)» أظهر فيه قوة الحجة
-١ 0 القديس أثناسيوس الرسولي
-والمنطق» ثم اصطحبه البطريرك الكسندروس إلى “Gy SHU) et
-yy
-نيقية Alor np rely (eV yo) ولاهوته على حمل المحمع على تحريم البدعة
-الأريوسية» وإقرار قانون الإيمان النيقاوي. رسم بطريركا بعد وفاة سلفه في pV vo/o/o
-وجاهد [ones فى التعليم» iS, cle So والدفاع عن الإيمان» ما كان سببا فى نفيه»
-وإبعاده خمس مرات عن كرسيه من الأريوسيين» والإمبراطور. ولكنه cole واستقبله شعبه
-بالحفاوة والإكرام. ويرجع إليه الفضل في ترسيخ الإيمان القويم في أثيوبياء وهو أول من
-ae} لها مطرانا. أرسل Be تبشيرية tag وكتب عددا من المؤلفات» منها LESS)
-CASI و(الدفاع عن الإيمان) ود(الرد على الاريوسيين)» و(رسائل في CAB! CSB
-ووضع عددا من القوانين الكنسية عن الكهنوت, والرهبنة» وتربية الأبناء. انتقل للسماء في
-مه /"امم. ويحتفل الغرب بعيده في ؟ مايو من ple US ©
-».. والوسطاء. aay حول الطريقة العشائرية لمواجهة المشاكل: العطوة» Lo Cas BY
-هذه الطريقة في إيجابياتها وسلبياتها. sls ثم
-by OS 4 حول الكنائس المتواجدة فى thay لنرى نقاط الاتفاق» ونقاط الاختلاف
-التقويم:
-أختار رمز الإجابة الصحيحة فيما يأتي:
--١ حدثت القطيعة النهائية بين الكنائس ASN والغربية سنة:
-أ 4.وام. ب- 4ه١ام.
-Le) bene د .ع6وام.
-؟- حدث تنافس بين روما والقسطنطينية؛ لأسباب:
-أ- ليتورجية وسياسية. ب- لاهوتية وسياسية.
-ج- ليتورجية ولاهوتية. د- سياسية وثقافية.
-3 الذي حارب لقب والدة AY) هو:
-أ- نسطوريوس . ب- مقدونيوس.
-= أوطيخا. د- أريوس .
-برأيك» ما أفضل طريقة لمواجهة الانقسامات بين الكنائس؟
-ما أهم الاتقسامات لني حصلت في الكنيسة على مدى التاريخ؟
-هل تؤثر الانقسامات على الشهادة المسيحية في بلادنا؟
-\Yo'),
-('الصف الثامن','التربية المسيحية','الوحدة الخامسة: الوحدة في الكنيسة','السعي إلى التقارب والوحدة - الحركة المسكونية','02020 | السعى إلى التقارب والوحدة - الحركة المسكونية
-haba LEI سعت الكنيسة إلى sg فى الإيمان والشهادة المسيحية المشتركة»
-انطلاقا من وصية المسيح.
-الأعداف:
-ا ا pee eee
-r 1
-wo
-درم و
-Gye 8558 الطلبة بعد ely من الدرس ST يكونوا قادرين على:
-@ تعريف مفهوم الحركة المسكونية.
-© ذكر أهم الأعمال J تسعى إليها الحركة المسكونية في العالم fst,
-© استنباط الطرق I تقودنا نحو التقارب Egy المسيحية.
-@ تشمين دورهم كشباب من أجل وحدة الكنيسة.
-! © الوعي ESL الانفتاح على الآخرين» Easy التقوقع والتطرف الطائفي. :
-© كيف ترتبط الصورة أعلاه Olgas الدرس؟
-© ما دورهم الأساست؟
-© لماذا يجتمعون؟
-elie كلامهم فآمنوا بي. UB أيضا لأجل من Lp ghey لأجلهم LY
-العالم أنك sags وأنا فيك 23 Gat Ll OW Ui واحدا ليكونوا واحدا فيناء ge
-أنا فيهم daly وأنا Cal ليكونوا واحدا مثلما elect أعطيتهم المجد الذي uly dle i
-أنت od مثلما Hed وأنك cle العالم نك Spy MS وأنت في لتكون وحدتهم
-BN المجد on Shel أكون ليروا ما ds أن يكونوا ممعي phils Sih ليء eb
-وعرف Ls أنا IS » rele] SN Lgl « cpl ما عرقك . Ale قبل أن يكون tte |
-أنا OST, لي Deas لهم لتكوث فيهم Sgbley اسمك» Ag S أظهرت . lah UFؤلاء
-(yi = Ye :١الانحوي( فيهم.
-فنسموا قرحي Ob تكونوا على رأي واحد Bondy واحدة وقلب واحد وفكر واحدء مترهين
-عن Gaels «ally OS في تفضيل SV على Keb ناظرين لا إلى (peas
-if إلى aks غي ركم . ( فيلبي؟: (EY
-\Yv
-يقترب البشر اليوم بعضهم من بعض؛ لأسباب كثيرة» وهذا يؤدي في بعض الأحيان إلى النزاعات
-والحروب» ولكن قد يؤدي ذلك أيضا إلى التعاون والتفاهم. إن كنائسنا مدعوة إلى الاتحاد فيما بينها؛
-لتساهم في التقارب بين البشر.
-الحركة المسكونية:
-إن كلمة (المسكونية) GE من (سكن).
-والمسكونة هي العالم حيث يسكن الثاس.
-CL هذه الكلمة في التاريخ لتعني المناطق
-المأهولة IKE وفى العهد الجديد, استخدمت
-المسكونة أو المعمورة ؛ لتعني الإمبراطورية الرومانية
-By) ؟: .)١ وفي القرن الرابع» أصبحت الكلمة
-ستخدم بمعنى لاهوتي» وأطلقت على المجامع
-المسكونية الأولى؛ لأنها مجامع دعي إليها الأساقفة
-من العالم aS أما الحركة BSI فهي الحركة
-المسيحية AI تسعى إلى LE المسيحيين في
-العالم كله إن البحث عن SGN المسيحية ملازم
-لحياة الكنيسة» وازداد هذا البحث اليوم قوة؛ لوعي المسيحيين بضرر انقساماتهم.
-إن الحركة المسكونية بمعناها الحديث ترجع إلى بداية القرن التاسع عشرء ويرى كثيرون OF
-المؤتمر الإرسالي العالمي الذي عقد في أدنبرة ple ١٠14م» هو بداية الحركة المسكونية الحديثة.
-فقد agi كثيرون من HE الكنائسء OF المسيحيين لا يستطيعون أن يبقوا في حالة قرقة وانقسامء
-فراحوا يعملون على تقريب الكنائس بعضها من بعض. وقد اتسعت هذه الحركة» وأصبحت تعرف
-ب (الحركة المسكونية) J قبت الكنائس
-بعضها من بعضء sy إلى الحوار
-بأشكاله AER حوار المحبة (مبادرات
-للتعارف» والتقارب» والألفة)» والحوار
-اللاهوتي الذي يهدف إلى التفاهم حول
-نقاط الخلاف المتعلقة بالعقيدة المسيحية. أ ٠
-وقد توصلت الكنائس إلى عدة اتفاقات في هذا المجال. أما في EN فقد تأسس مجلس كنائس
-الشرق الأوسط الذي يضم معظم كنائس SAI
-نعترف فى قانون الإيمان بوحدة الكنيسة قائلين: (نؤمن بكنيسة واحدة). فالعمل المسكونى
-هو كل عمل يهدف إلى التقريب بين
-المسيحيين» تمهيدا للوحدة الشاملة.
-وللعمل المسكوني» على الصعيدين
-العالمي والمحلي» al كبيرة في حياة
-الكنائس المسيحية. Of أهم المواضيع»
-Gall تسعى إليها الحركة المسكونية في العالم Sy هي:
-السعي لوحدة الكنيسة» بناء على دعوة السيد المسيح الذي Le من أجل وحدة
-المؤمنين به.
-السعى للتغلب على الطائفية والتعصب الطائفى الذي يضعف الكنيسة وشهادتهاء
-في احترام التعددية الثقافية والحضارية في الكنيسة.
-العمل المشترك فى مجالات السلام والعدالة Melee والبيئة» وسلامة ALS
-والحوار» ويركر مجلس كنائس BAI الأوسط على مواضيع تهم SII العربي» منها:
-الحوار المسيحئئ ALY والحضور tel في BEI وخدمة اللاجئين
-الفآسطينيين» والقضايا العربية
-ااا
-eh]
-Ne رو
-يقوم روح العمل المسكوني على ما يأتي:
-تجديد الكنائس من الداخل؛ كى تتجاوب أكثر فأكثر مع تعاليم LEN المسيح.
-توبة القلب عن كل أخطاء الماضى؛ كى يعيش المسيحيون فى الأخوة والمحبة.
-روح المسامحة والمصالحة؛ كي eas الكنائس نتائج خلافاتهم القديمة.
-التعارف GSW المتبادل؛ للاطلاع على الغنى الموجود في كل كنيسة.
-الصلاة من أجل GE) وقد Gal جميع المسيحيين على تخصيص أسبوع
-للصلاة» ogee (أسبوع الصلاة من أجل OSG المسيحية)؛ (من ١8 إلى Yo
-كانون الثانى من IS سنة).
-- won
-: عبر عن إيماني
-أيها ارب يسوع, يا من في ليلة موتك من أجلناء صليت؛ لكي
-يكون تلاميذك بأجمعهم واحداء اجعلنا lid لانقساماتناء ونعمل
-لإعادة الوحدة إلى كنيستك؛ كي نكون معا شهودا حقيقيين rr
-لإنجيلك بين (ll فنسبحك أنت الإله الحقيقي SON
-=
-نصلي من أجل وحدة المسيحيين» ونعمل على YS ما A بين جميع الفئات
-الاجتماعية والدينية في مجتمعناء فنساهم في التقارب والوحدة بين جميع
-© مجلس الكنائس العالمى:
-day الحرب العالمية cA وفى ظل متغيرات عالمية كثيرة»
-2 تشكيل مجلس الكنائس العالمي من الكنائس الأرثوذكسية 0 ov
-والإنجيلية. وقد كان التعريف الأول لهذا المجلس: أنه مجلس م &
-على fell al المشترك بين الكنائس. وقد ابتدأ عمله على
-ضيق» أخذ يتسع مع الوقت. ويضم المجلس اليوم كنائس من
-أكثر من ١١١ بلدا تمثل ما يقارب ٠ مليون tee فى
-oS! بعد ee الفاتيكاني الثاني -١575( 575١م)» تتعاون
-الكنائس الكاثوليكية مع هذا المجلس» وتشترك فى بعض لجانه» ومقره اليوم هو مدينة جنيف.
-© مجلس كنائس Bis) الأوسط:
-لقد تشكلت مجالس كنسية على الصعيد الإقليمى فى عدة
-مناطق من العالم. وفي عام cp ave تم تشكيل مجلس كنائس
-GAN الأوسط على أساس العائلات الكنسية:
-aw العائلة الشقية: SIG والسريان» والأرمن.
-OD العائلة الأرثوذ كسية: بطريركية الإسكندرية» والقدسء وأنطاكية.
-aw العائلة الكاثوليكية: الكنائس الكاثوليكية EL في الشرق: (موارنة» وسريان»
-وأرمن» وكلدان» وروم SES ولاتين) .
-. العائلة الإنجيلية: (الأسقفيون, واللوثريون) في الشرق العربي aw
-وأهم ما يعمل من أجل المجلس اليوم هو الحضور المسيحي في SPE والتعاون بين
-الكنائس» والتقارب بين الأديان» خاصة الإسلام والمسيحية في العالم العربي.
-Bia (Ss “ae |
-oy ES £y مطولا عن الحركة المسكونية» وعن وجودها في بلادنا.
-nw
-4 نجري مقابلات مع رجال دين من الكنائس المخدلفة في بيئتنا حول IEG المسيحية.
-ey OS PE عن مجلس كنائس BE الأوسط» وندعو أحد العاملين فيه؛ ليحدثنا عنه.
-التقويم:
-\
-جيب ب (نعم) يمين العبارة الصحيحة, وب (لا) يمين العبارة غير الصحيحة فيما BY
-. يقوم بعمل الحركة المسكونية SA المجلس الكنسي الذي تشكل في © 01١ -١
-Gy شكل المؤتمر الإرسالي العالمي الذي 4 في أدنبرة عام cpvars نهاية
-للحركة المسكونية الحديثة.
-ع-! 1١ ) المسكونية هي العالم حيث يسكن lll
-(vk فهم كثيرون من GEES الكنائس OF المسيحيين يستطيعون أن يبقوا بحالة
-فرقة وانقسام.
-2١1١ =e © البحث عن EY المسيحية ملازم لحياة الكنيسة.
-ماذا نعنى بالحركة المسكونية؟
-ما all tbl نستطيع بها أن نتقدم على طريق التقارب EB, المسيحية؟
-ماذا تعرف عن مجلس الكنائس العالمي» ومجلس كنائس SEI الأوسط؟
-yey
-تحتوي EG السادسة (إلى أقاصى الأرض) على أربعة دروس» تتحدث عن انتشار
-الكنيسة في العالم AS وتتوقف SEB بشكل خاص عند تاريخ الكنيسة» وواقعها الحالي في
-العالم العربي» وفي بلادنا فلسطين. ف :١ INN) في الأرض US يعحدث عن HAS
-انتشار الكنيسة فى القرون الأولى» وإعلان البشرى فى الإمبراطورية Ml Gl والتى امتدت
-إلى معظم العالم المعروف اليوم. و(الدرس )1 الكنيسة في (TAN يتحدث عن كيفية
-نشوء الكنيسة في السرقء وبذلك شكلت بلدان GEN العربي Ge من الهوية المسيحية
-وثقافاتها. ivy Jay كنيسة (LN A) Goal يتحدث عن انتشار الكنيسة فى
-Myf pai من خلال إعطاء Aart الروح القدس Eo صهيون (العنضرة). أما Sal)
-(hej sy فيتحدث عن الخلية الأولى ألا وهى Gal Ze ينتمى إليها كل إنسان
-مسيحي » ويتطور هذا المسيحي من خلال رعيته التي يشكل جزءا منها.'),
-('الصف الثامن','التربية المسيحية','الوحدة السادسة: إلى أقاصي الأرض','في الأرض كلّها','يتوقع Gye الطلبة بعد ols! من OI whl يكونوا قادرين على:
-© ذكر من hy ol الكنيسة بإعلان البشارة.
-© تعداد الطرق all يجب أن يتعاملوا بها مع ABEL عنهم. 10
-@ استنتاج Gal توافد الحجاج من كل أنحاء العالم إلى أرضنا المقدسة.
-geo © دور الجهد التبشيري في نشر الإيمان المسيحي في الارض كلها.
-« عم تعبر ac الصورة أعلاه؟
-e كيف Los الصورة Olek الدرس؟
-e ما المقصود «pall Olga والصورة؟
-\go
-yen
-وظهر آخر مرة لتلاميذه phy he SEN ©
-يتتاولوت الطعام.... وقال reg «اذمبوا إلى 211805098 "9
-العالم كلو وأعلنوا اليشارة إلى التاس اجمعين. بويجلا وكيجي زر srrover
-oe BF فى ع ANDREW ss oe aja Aber 51
-كل من Ge ويتعمد يخلصء CARY Gay
-SBN AS Lady. Shes يسوع BLA رفع
-إلى السماء وجلس عن يمين Lely AW التلاميذ,
-ذهبوا ييشرون في peed Sy IS JF
-egy كلامهم ould Ly من الآيات».
-(Ye — VE :١١سقرم(
-oi led SILL cist By Wes ولما
-يسكن Sey مع الجندي الذي ations .. وأقام
-بول ALS gene في pall الذي IK SES Scheel من aad By OS يملكوت الله
-Gls yds IS We في «cern & gent SH (أعمال (Wye 415 YALE!
-1 AI تقيموا الدعاء والصلاة والآبتهال والحمد من أجل جميع OF شيء US Js Clb
-جميع الناس ويبلغوا إلى معرفة الحق gales أن Lg الله مخلصنا الذي Lc فهذا حسن ومقبول
-بنفسه Sb الذي OLY يسوع fell والئاس واحد هو all Se والوسيط ety a OY
-)0- م4١ :؟سواثوميت١( فدى لجميع التاس.
-انتشار الكئيسة على مدى الأجيال
-يتوافد الحجاج إلى أرضنا المقدسة من كل أنحاء العالم» ومن القارات الخمس: من إفريقياء
-وآسياء وأوروباء وأمريكاء وأستراليا. ويذكرنا هؤلاء الحجاج OF الكنيسة متواجدة في كل أنحاء العالم.
-فكيف حصل ذلك؟
-في القرون الاولى : انتشار المسيحية في حوض البحر المتوسط:
-oly الكنيسة؛ فى القرون IM بإعلان البشرى أولا فى الإمبراطورية AN ly كانت
-تمت على معظم العالم المعروف
-في ذلك cbs فوصلوا إلى
-شعوب كثيرة» وفي وقت قصير.
-كان LEG! يتوججهون إلى اليهود
-Egy انعشر المسيحيون الأولون
-في جميع الطبقات الاجتماعية)
-فكانوا ne وأحراراء أغنياء وفقراء»
-متعلمين وبسطاءء WES وجنوداء
-وغيرهم» وتواجدوا أولا في المدن» ثم اتدشروا في GUM والقرى.
-بدأ الإنجيل من بلادنا من cell ومنها اندشر في جميع أنحاء فلسطين» ثم إلى SN
-الأوسط. Shes كنائس عريقة أغنت المسيحية Whe الديني والروحي والليتورجي» وهي الكنائس
-التى لا تزال قائمة إلى اليوم فى مصرء والعراق» وبلاد celal وغيرها. ومن EM انتشر الإنجيل
-في جميع أنحاء الإمبراطورية GLYN في المدن والقرى» ووصل إلى روما عن طريق cede: SF
-yey وكانت الكنائس الكبرى (الإسكندرية» والقسطنطينية» وأنطاكية» وروما) مراكز لإعلان بشرى
-الإنجيل» فسمى أساقفتها بطاركة؛ لأهميتها.
-yey
-في اوروبا:
-أرسل البابا غريغوريوس الكبير عام pea راهبا اسمه أغسطينوس إلى بلاد الإنجليز؛ كي يبدأ
-بإعلان البشرى بين شعوبها. وهكذا بدأ أغسطينوس وأربعون من الرهبان في نشر الإنجيل في تلك
-المناطق» وحصل الشيء نفسه في المناطق الجرمانية» حيث عمل الراهب بونيفاسيوس على التبشير
-فيها في تلك الفترة Lah وهكذا انتشرت الكنيسة في جميع أوروبا الشمالية.
-انتشرت LS في أوروبا الشرقية في القرن التاسع عن طريق رسولين عظيمين» هما: كيرلس»
-على تطوير اللغة السلافية وحروفهاء ونقلا الكتاب SES) إلى تلك اللغة.
-أما فى yl الشمالية والجنوبية» فقد
-ترامن Stel البشرى فيها مع اكتشاف هذه
-المناطق في القرن الخامس عشرء فقد وصل
-إليها OL SI غداة اكتشافها عن طريق
-الجمعيات الرهبائية والجماعات المسيحية
-المتعددة المتوافدة من أوروبا؛ ما جعل معظم
-سكان القارة الأمريكية من المسيحيين.
-وفي آسياء وصل الإنجيل حتى بلاد الصين منذ القرون الأولى عن طريق الكنائس في بلاد ما
-بين cor tell وبقي هؤلاء المسيحيون إلى اليوم على شواطىء الهند. أما البعيدون فقد انقرضوا مع
-الوقت. وفي القرن السادس عشرء تم اكتشاف الطرق المؤدية إلى جنوب شرق آسيا (الهند» والصين»
-«(SLL وقد قامت الكنيسة بإرسال الرشل؛ ليعلنوا كلمة الإنجيل هناك فوصل الإنجيل إلى cg
-والصين» ثم COLL وجميع بلدان Cpe شرق آسيا. واليوم يتواجد المسيحيون» ولو بأعداد قليلة
-بالنسبة لكثرة السكان» في جميع تلك البلدان.
-في إفريقيا:
-في القرون الأولى» انتشرت المسيحية في إفريقيا الشمالية حيث ازدهرت الكنيسة» وكان Seth
-أبنائها eal أغسطينوس. وعملت كنيسة الإسكندرية على نشر الإنجيل فى البلدان المتاخمة
-لمصر (خاصة في إثيوبياء وإرترياء والسودان). أما إفريقيا السوداء» فلم تكن معروفة» ولم يتم
-اكتشافهاء والتع''فت إليهاء إلا في القرن التاسع عشرء فانتشر المرسلون منذ ذلك الوقت في جميع
-أنحائها؛ للتبشير بالإنجيل؛ على الرغم من الصعوبات الجمة من حيث المناخ» وطبيعة الأرضء ولغة
-السكان» وغيرها. واليوم يؤمن عدد كبير من سكان إفريقيا بالمسيحية.
-تعمل الكنيسة اليوم على فهم الحضارات والثقافات المحلية في جميع هذه المناطق؛ لتجسيد
-الإنجيل فيهاء في ظل احترام ثقافة شعوبهاء خاصة في بلاد العالم الغالث» حيث يتواجد اليوم عدد
-كبير من المسيحيين.
-pep
-1١ه.
-yt
-BI
-إيماني:
-أنشدوا للرب نشيدا جديدا؛ لأنه Gone ane فريدا.
-أعلن المولى خلاصه. كشف لأبصار الأمم بره
-إن أقاصي الأرض جميعها شهدت خلاص إلهنا.
-اهتفي Dy أيتها الأرض جميعاء ممم
-اندفعي بالأهازيج, وأنشدي وأشيدي. اد
-(من مزمور rae] (M4
-نتعامل مع جميع البشر باحترام ومحبة» ولا نميز بينهم بسبب العرق» أو
-اللغة, أو con أو اللون.
-© مساهمة الكنيسة في الحضارة الإنسانية:
-انتتشرت الكنيسة في جميع بقاع الأرض» وتفاعلت مع حضاراتها وثقافاتها وشعوبها.
-وقد Les في كل منطقة تراث مسيحي محلي متجسد في البيئة المحلية؛ بما فيه من طقوس
-وفكر» وفولكلور شعبي» وغيره. 1
-وقد ساهمت الكنيسة فى الحفاظ
-على التراث الحضاري القديم» إذ كانت
-الأديرة مراكز علمية وثقافية» وما فيها من
-مكتبات أغنت Stal الفكري للإنسانية»
-كمكتبة الإسكندرية بشكل elt وعملت
-الكنيسة في كل مكان على بناء المدارس» وتطوير الزراعة» والأرياف. ولقد عملت في
-بعض البلدان على تطوير اللغات» ووضع الأبجديات للشعوب» كما هي الحال بالنسبة
-للحضارة الأرمنية» والبلدان السلافية. ولا تزال الكنيسة تهتم بالثقافات المحلية» وتعمل
-اليوم ببوع خاص على تجسيد الإنجيل في مختلف الثقافات المحلية. م
-dai $Y على اللوح العبارات الآنية: (الأفكار المسبقة والتصنيفء والتعميم؛ والإدانة» والعنصرية»
-وعقدة الاعتلاء والنتقصء والتعصب)» ونجري نقاشا حولها: ما معناها؟ وهل تعرف أمثلة عنها
-من حياتنا وبيئتنا؟ وما العمل للتخلص منها؟
-42 نكتب bow عن إحدى المشاكل call تعاني منها البشرية اليوم» وكيف يساهم المسيحيون
-في مواجهتها وحلها؟
-\o\
-التقويم :
-Sue بين العمود الاول والثاني بالأرقام حسب ما يلائم كل جملة مما يأتي:
--١ وصل الإنجيل إلى روما على يد كيرلس» وميتوديوس.
-؟- وصل الإنجيل إلى أمريكا على يد كنائس بلاد ما بين النهرين.
-*- وصل الإنجيل إلى المناطق الجرمانية على يد - الرسولين بولس» وبطرس.
--t وصل الإنجيل إلى أوروبا AN على يد الراهب بونيفاسيوس.
-ه- وصل الإنجيل إلى بلاد الإنجليز على يد الراهب أغسطينوس.
-5 وصل الإنجيل إلى آسيا على يد الجمعيات ELSI والمسيحيين
-المتوافدين من أوروبا.
-لماذا bs الكنيسة الإنجيل فى كل مكان؟
-ليا كيف حصل انتشار الكنيسة فى SAN
-كيف نتعامل مع GERI عا باللون» أو العرق» أو اللغة؟
-\oy');
+(النبأ:04)');
 update public.lessons l set content = i.content
 from imp i join public.grades g on g.name = i.grade and g.curriculum_id = (select id from public.curricula where slug = 'palestinian') join public.subjects s on s.grade_id = g.id and s.name = i.subject
   join public.units u on u.subject_id = s.id and u.title = i.unit
-where l.unit_id = u.id and l.title = i.lesson and coalesce(l.content, '') = '';
+where l.unit_id = u.id and l.title = i.lesson
+  and (coalesce(l.content, '') = ''
+    -- text cut at 8000 characters by the first import: take the longer text (2026-12-10)
+    or (length(l.content) between 7000 and 8000 and length(i.content) > length(l.content) + 300));
 commit;
 select count(*) as lessons_with_content from public.lessons where coalesce(content, '') <> '';

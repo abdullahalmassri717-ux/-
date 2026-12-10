@@ -108,7 +108,7 @@ select (select count(*) from public.grades g join public.curricula c on c.id = g
 OUT.write_text(sql, encoding="utf-8")
 print(f"{OUT}: {len(values)} rows, {len(sql):,} chars")
 
-# Lesson text: fills only lessons whose text is still empty.
+# Lesson text: fills lessons whose text is still empty, or was cut at 8000 characters by the first import.
 for old in CONTENT_DIR.glob("*.sql"):
     old.unlink()
 CONTENT_DIR.mkdir(exist_ok=True)
@@ -129,7 +129,10 @@ insert into imp values
 update public.lessons l set content = i.content
 from imp i {G} join public.subjects s on s.grade_id = g.id and s.name = i.subject
   join public.units u on u.subject_id = s.id and u.title = i.unit
-where l.unit_id = u.id and l.title = i.lesson and coalesce(l.content, '') = '';
+where l.unit_id = u.id and l.title = i.lesson
+  and (coalesce(l.content, '') = ''
+    -- text cut at 8000 characters by the first import: take the longer text (2026-12-10)
+    or (length(l.content) between 7000 and 8000 and length(i.content) > length(l.content) + 300));
 commit;
 select count(*) as lessons_with_content from public.lessons where coalesce(content, '') <> '';
 """
