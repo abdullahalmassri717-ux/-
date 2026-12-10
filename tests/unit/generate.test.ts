@@ -90,3 +90,55 @@ test('an English subject asks for English questions, an Arabic one for Arabic', 
   assert.match(seen[0].text, /بالعربية الفصحى/);
   assert.match(seen[0].text, /انقلها كما وردت في محتوى الدروس/);
 });
+
+test('notes that name parts limit the questions: writer, checker and every batch get them', async () => {
+  const { fitLessonContent, scopeInstruction } = await import('../../supabase/functions/_shared/aiTools/tools.ts');
+  // A long unit: the named part (far after the first pages) is kept when the text is cut.
+  const filler = Array.from({ length: 40 }, (_, i) => `فقرة عامة رقم ${i} عن موضوع آخر تماما.\n`.repeat(8)).join('\n');
+  const unit: LessonContext = { ...lesson(1), content: `${filler}\nالكسور العشرية وجمعها وطرحها: أمثلة وتمارين.\n${filler}` };
+  const [cut] = fitLessonContent([unit], 'فقط الكسور العشرية', 3000);
+  assert.ok(cut.content.length <= 3100, `cut to budget (${cut.content.length})`);
+  assert.match(cut.content, /الكسور العشرية وجمعها/);
+  // Without notes it keeps the start, as before.
+  assert.equal(fitLessonContent([unit], '', 3000)[0].content, unit.content.slice(0, 3000));
+  assert.equal(scopeInstruction(''), '');
+
+  const seen: { system: string; text: string }[] = [];
+  const model: ToolModel = {
+    async json(req) {
+      const text = (req.content[0] as { text: string }).text;
+      seen.push({ system: req.system, text });
+      if (req.system.includes('مراجع مناهج')) {
+        const n = text.split('الأسئلة:\n')[1].split('\n').length;
+        return { data: { results: Array.from({ length: n }, (_, i) => ({ index: i, inside_lessons: true, lesson_id: '', outcome: 'ن', reason: '' })) } as never, usage: { model: 'm', inputTokens: 1, outputTokens: 1, costUsd: 0 } };
+      }
+      if (req.system.includes('صمّم هيكل')) return { data: { sections: [{ kind: 'short_answer', count: 10 }] } as never, usage: { model: 'm', inputTokens: 1, outputTokens: 1, costUsd: 0 } };
+      const n = Number(/المطلوب: (\d+)/.exec(text)?.[1] ?? 1);
+      return {
+        data: { questions: Array.from({ length: n }, () => ({ lesson_id: lesson(1).id, outcome: 'ن', text: `سؤال ${Math.random()}`, type: 'short_answer', max_score: 1, model_answer: 'ج', criteria: [] })) } as never,
+        usage: { model: 'm', inputTokens: 1, outputTokens: 1, costUsd: 0 },
+      };
+    },
+    async chat() {
+      throw new Error('unused');
+    },
+  };
+  const config = { mainModel: 'cheap', checkModel: 'cheap', fastModel: 'cheap', strongModel: '' } as ToolModelConfig;
+  const lessons = [1, 2, 3, 4].map(lesson);
+  await generateQuestions(model, config, {
+    lessons, count: 10, difficulty: 'medium', purpose: 'homework', subjectName: 'ر', gradeName: 'ص', numerals: 'arabic', language: 'ar', note: 'فقط من الدرس الثالث',
+  });
+  const writes = seen.filter((s) => s.system.includes('أنت مساعد مدرّس'));
+  const checks = seen.filter((s) => s.system.includes('مراجع مناهج'));
+  assert.equal(writes.length, 2);
+  for (const w of writes) {
+    assert.match(w.text, /هذه الجزئيات وحدها هي نطاق الأسئلة/);
+    assert.match(w.text, /«فقط من الدرس الثالث»/);
+    // Every batch sees all chosen lessons, so the named one is never missing.
+    for (const l of lessons) assert.ok(w.text.includes(l.id));
+    assert.doesNotMatch(w.text, /وزّع الأسئلة على كل الدروس/);
+  }
+  assert.match(writes[0].text, /الدفعة 1 من 2/);
+  assert.match(writes[1].text, /الدفعة 2 من 2/);
+  for (const c of checks) assert.match(c.text, /نطاق المدرّس \(من ملاحظاته\): «فقط من الدرس الثالث»/);
+});
