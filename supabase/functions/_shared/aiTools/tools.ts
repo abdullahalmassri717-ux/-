@@ -101,6 +101,7 @@ export function pickSourceExcerpts(
   sources: TeacherSourceContext[] | undefined,
   lessons: LessonContext[],
   budget = SOURCES_BUDGET,
+  note = '',
 ): TeacherSourceContext[] {
   const fit = sourcesFor(sources, lessons);
   const total = fit.reduce((n, s) => n + s.content.length, 0);
@@ -115,6 +116,8 @@ export function pickSourceExcerpts(
     [...l.terms, ...l.symbols].forEach((t) => add(t, 2));
     add(l.title, 3);
   }
+  // The parts the teacher named in the notes matter most.
+  add(note, 4);
 
   let left = budget;
   const chosen = new Map<string, Set<number>>();
@@ -196,6 +199,57 @@ export interface ToolResult<T> {
 
 const QUESTION_TYPES = ['multiple_choice', 'short_answer', 'problem_solving', 'essay'] as const;
 
+/** Characters of lesson text sent with one generation request (all lessons together). */
+export const LESSONS_BUDGET = 60000;
+
+/**
+ * Gives every lesson a share of LESSONS_BUDGET (a final exam can cover many
+ * lessons). A lesson longer than its share keeps its start, unless the teacher
+ * named parts in the notes: then the pages that talk about those parts are kept
+ * first, in book order, so the AI sees the part the teacher asked for.
+ */
+export function fitLessonContent(lessons: LessonContext[], note = '', budget = LESSONS_BUDGET): LessonContext[] {
+  const per = Math.max(1500, Math.min(20000, Math.floor(budget / Math.max(1, lessons.length))));
+  const wanted = new Set(matchWords(note));
+  return lessons.map((l) => {
+    if (l.content.length <= per) return l;
+    const parts = pieces(l.content);
+    const scored = parts.map((text, i) => {
+      const seen = new Set<string>();
+      for (const w of matchWords(text)) if (wanted.has(w)) seen.add(w);
+      return { i, text, score: seen.size };
+    });
+    if (!scored.some((p) => p.score > 0)) return { ...l, content: l.content.slice(0, per) };
+    const keep = new Set<number>();
+    let left = per;
+    for (const p of [...scored].sort((a, b) => b.score - a.score || a.i - b.i)) {
+      if (p.text.length > left) continue;
+      keep.add(p.i);
+      left -= p.text.length;
+    }
+    const out: string[] = [];
+    parts.forEach((text, i) => {
+      if (keep.has(i)) out.push(text);
+      else if (out[out.length - 1] !== '…') out.push('…');
+    });
+    return { ...l, content: out.join('\n') };
+  });
+}
+
+/**
+ * The teacher's notes, as the exam's limits: when they name parts of a lesson
+ * or unit (sub-lessons, topics, pages, exercises), every question comes from
+ * those parts only. Other wishes (question types, style) are followed too.
+ */
+export function scopeInstruction(note: string | undefined): string {
+  const n = note?.trim();
+  if (!n) return '';
+  return [
+    `ملاحظات المدرّس (التزم بها حرفياً، وهي مقدَّمة على أي قاعدة توزيع أخرى):\n«${n}»`,
+    'إذا حدّد المدرّس فيها جزئيات معينة من الدرس أو الوحدة (دروساً داخل الوحدة، أو مواضيع، أو فقرات، أو صفحات، أو تمارين، أو قواعد، أو كلمات): فهذه الجزئيات وحدها هي نطاق الأسئلة. اكتب كل الأسئلة منها فقط ومن محتواها في نص الدرس، ولا تسأل عن أي جزء آخر من الدرس أو الوحدة حتى لو كان ضمن الدروس المعطاة. إن لم تجد الجزئية بالاسم نفسه فابحث عنها في نص الدرس بمعناها.',
+  ].join('\n');
+}
+
 function renderLessons(lessons: LessonContext[]): string {
   return lessons
     .map((l) =>
@@ -261,11 +315,12 @@ ${KINDS_HELP}
 - lesson_id يجب أن يكون أحد معرّفات الدروس المعطاة حرفياً، وoutcome نص ناتج التعلّم الذي يقيسه السؤال.
 - اكتب نموذج إجابة كاملاً وواضحاً، ومعايير تصحيح قابلة للقياس على ورقة الطالب، ومجموع نقاط المعايير يساوي max_score.
 - السؤال يُحلّ على الورق: لا رسومات تفاعلية ولا روابط.
-- نوّع الأسئلة بين الدروس المختارة قدر الإمكان.
+- نوّع الأسئلة بين الدروس المختارة قدر الإمكان، إلا إذا حدّد المدرّس جزئيات معينة: فالأسئلة كلها منها فقط.
 ${ANSWER_LINES_RULE}`;
 
 const CHECK_SYSTEM = `أنت مراجع مناهج دقيق. تتأكد أن كل سؤال امتحان يقيس ناتج تعلّم من الدروس المعطاة فقط.
 اعتبر السؤال خارج الدروس إذا احتاج الطالب لمعرفة أو مهارة لم ترد في محتوى الدروس أو نواتجها.
+وإذا أُعطيت «نطاق المدرّس» وفيه جزئيات معينة من الدرس أو الوحدة (دروس داخل الوحدة، مواضيع، فقرات، صفحات، تمارين، قواعد)، فالسؤال الذي يقيس جزءاً آخر غيرها خارج الدروس (inside_lessons=false) واذكر ذلك في السبب. أما ما في النطاق من طلبات عن نوع الأسئلة أو أسلوبها فليس من شأنك.
 أرجع نتيجة لكل سؤال برقمه (index يبدأ من 0)، مع lesson_id الأقرب ونص الناتج الذي يقيسه وسبب مختصر بالعربية.`;
 
 /** Spreads rounding so criteria always add up to the question's score. */
@@ -574,11 +629,14 @@ export async function generateQuestions(
       : o.purpose === 'homework'
         ? 'هذه أسئلة واجب منزلي ورقي يحله الطالب في البيت بعد شرح الدروس، ثم يصوّره ويرسله فيصحّحه الذكاء الاصطناعي ثم المدرّس. اجعلها تدريباً وتطبيقاً على ما شُرح، على نمط «تدرّب» و«أسئلة الدرس» وتمارين الكتاب، متدرجة من الأسهل، وبدون أسئلة تعجيزية.'
         : 'هذه أسئلة امتحان ورقي يصحّحه الذكاء الاصطناعي ثم المدرّس.';
-  const promptFor = (n: number, lessons: LessonContext[], kinds: SectionKind[], share?: number) =>
+  const note = o.note?.trim() ?? '';
+  const sourcesFor = (lessons: LessonContext[]) => pickSourceExcerpts(o.sources, lessons, undefined, note);
+  const promptFor = (n: number, lessons: LessonContext[], kinds: SectionKind[], share?: number, part?: { n: number; of: number }) =>
     [
       `المادة: ${o.subjectName} — الصف: ${o.gradeName}`,
       `الدروس المسموح بها:\n${renderLessons(lessons)}`,
-      pickSourceExcerpts(o.sources, lessons).length ? `${SOURCES_RULE}\n\n${renderSources(pickSourceExcerpts(o.sources, lessons))}` : '',
+      sourcesFor(lessons).length ? `${SOURCES_RULE}\n\n${renderSources(sourcesFor(lessons))}` : '',
+      scopeInstruction(o.note),
       `المطلوب: ${n} أسئلة ${level}. ${purpose}`,
       kinds.length
         ? `اكتب البنود بهذا التوزيع بالضبط (section لكل بند):\n${describeKinds(kinds)}`
@@ -589,9 +647,12 @@ export async function generateQuestions(
       share
         ? `علامة الأسئلة كلها معاً: ${share} درجة بالضبط. وزّعها على الأسئلة حسب صعوبة كل سؤال وطول حله (بنود الاختيار وصح وخطأ والفراغ علامة واحدة أو نصف علامة عادة، والمسائل والأسئلة المقالية درجات أكثر)، واستخدم أعداداً صحيحة أو أنصاف درجات فقط. ثم اكتب معايير تصحيح كل سؤال بحيث يساوي مجموع نقاطها درجة السؤال، وكل معيار جزء واضح من الحل يستحق نقاطه.`
         : '',
-      lessons.length > 3 ? 'وزّع الأسئلة على كل الدروس والوحدات المذكورة بشكل متوازن، ولا تركّز على درس واحد.' : '',
+      lessons.length > 3 && !note ? 'وزّع الأسئلة على كل الدروس والوحدات المذكورة بشكل متوازن، ولا تركّز على درس واحد.' : '',
+      part && part.of > 1
+        ? `هذه الدفعة ${part.n} من ${part.of} تُكتب في الوقت نفسه مع غيرها من النطاق نفسه، فلا تكرر أسئلتها: اختر أفكاراً من الجزء رقم ${part.n} من ${part.of} من الجزئيات المطلوبة بترتيبها في الدرس (أو ما يليه إن لم يكفِ)، ونوّع.`
+        : '',
       'اجعل نموذج الإجابة ومعايير التصحيح مختصرة وواضحة.',
-      o.note?.trim() ? `ملاحظات المدرّس: ${o.note.trim()}` : '',
+      note ? `تذكير: التزم بنطاق المدرّس وملاحظاته: «${note}»` : '',
       o.avoid?.length ? `لا تكرر هذه الأسئلة:\n${o.avoid.slice(0, 30).map((t) => `- ${t}`).join('\n')}` : '',
     ]
       .filter(Boolean)
@@ -599,24 +660,32 @@ export async function generateQuestions(
 
   // One batch: cheap model first; if fewer than half of its questions pass the
   // curriculum check, the stronger model writes that batch again.
-  const runBatch = async (n: number, lessons: LessonContext[], kinds: SectionKind[]) => {
+  const runBatch = async (n: number, lessons: LessonContext[], kinds: SectionKind[], part?: { n: number; of: number }) => {
     const share = o.totalScore ? Math.round(((o.totalScore * n) / count) * 2) / 2 : undefined;
-    const prompt = promptFor(n, lessons, kinds, share);
-    const sources = pickSourceExcerpts(o.sources, lessons);
-    const first = await writeAndCheck(model, config, config.mainModel, prompt, lessons, lessonIds, o.numerals, o.language, sources);
+    const prompt = promptFor(n, lessons, kinds, share, part);
+    const sources = sourcesFor(lessons);
+    const first = await writeAndCheck(model, config, config.mainModel, prompt, lessons, lessonIds, o.numerals, o.language, sources, note);
     const strong = config.strongModel;
     if (first.data.questions.length * 2 >= n || !strong || strong === config.mainModel) return first;
-    const second = await writeAndCheck(model, config, strong, prompt, lessons, lessonIds, o.numerals, o.language, sources);
+    const second = await writeAndCheck(model, config, strong, prompt, lessons, lessonIds, o.numerals, o.language, sources, note);
     const usage = [...first.usage, ...second.usage];
     return second.data.questions.length >= first.data.questions.length ? { ...second, usage } : { ...first, usage };
   };
 
   // The paper's structure first (a quick, cheap call), then the items are written
   // in parallel batches, so a 25-question exam takes about as long as a 5-question one.
-  const planned = await planExam(model, config, o, count);
-  const batches = planBatches(count, o.lessons);
+  // The book text of long lessons is cut to fit; the parts named in the notes are kept.
+  const lessons = fitLessonContent(o.lessons, note);
+  const planned = await planExam(model, config, { ...o, lessons }, count);
+  // Notes may name parts of any chosen lesson, so with notes every batch sees
+  // all the lessons (and takes its own share of the named parts).
+  const batches = note
+    ? planBatches(count, lessons).map((b) => ({ ...b, lessons }))
+    : planBatches(count, lessons);
   const kinds = planned.plan.length ? dealPlan(planned.plan, batches.map((b) => b.count)) : batches.map(() => []);
-  const settled = await Promise.allSettled(batches.map((b, i) => runBatch(b.count, b.lessons, kinds[i])));
+  const settled = await Promise.allSettled(
+    batches.map((b, i) => runBatch(b.count, b.lessons, kinds[i], note ? { n: i + 1, of: batches.length } : undefined)),
+  );
   const ok = settled.filter((r): r is PromiseFulfilledResult<Awaited<ReturnType<typeof runBatch>>> => r.status === 'fulfilled').map((r) => r.value);
   if (!ok.length) throw (settled[0] as PromiseRejectedResult).reason;
   const seen = new Set<string>();
@@ -638,6 +707,7 @@ async function writeAndCheck(
   numerals: Numerals,
   language: SubjectLanguage,
   sources: TeacherSourceContext[] = [],
+  note = '',
 ): Promise<ToolResult<{ questions: DraftQuestion[]; rejected: { text: string; reason: string }[] }>> {
   const o = { lessons };
   const gen = await model.json({
@@ -664,7 +734,7 @@ async function writeAndCheck(
           sources.length
             ? `\n\nمواد شرحها المدرّس لهذه الدروس (تُعدّ من محتوى الدروس، فالسؤال المبني عليها داخل الدروس ما دام يقيس ناتج تعلّم منها):\n${renderSources(sources)}`
             : ''
-        }\n\nالأسئلة:\n${drafts.map((q, i) => `[${i}] ${q.section ? `(${q.section.replace(/\s+/g, ' ').slice(0, 600)}) ` : ''}${q.text.replace(/\n+/g, ' ')}`).join('\n')}`,
+        }${note ? `\n\nنطاق المدرّس (من ملاحظاته): «${note}»` : ''}\n\nالأسئلة:\n${drafts.map((q, i) => `[${i}] ${q.section ? `(${q.section.replace(/\s+/g, ' ').slice(0, 600)}) ` : ''}${q.text.replace(/\n+/g, ' ')}`).join('\n')}`,
       },
     ],
     schema: CheckSchema,

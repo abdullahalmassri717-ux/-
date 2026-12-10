@@ -503,12 +503,15 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
             </label>
             <label className="space-y-1 col-span-2 sm:col-span-4">
               <span className="font-bold text-slate-700 block">ملاحظات (اختياري)</span>
+              <span className="text-[11px] text-slate-500 block leading-relaxed">
+                إذا كتبت جزئيات معيّنة من الدرس أو الوحدة، تأتي كل الأسئلة منها فقط.
+              </span>
               <div className="flex items-start gap-1.5">
                 <AutoGrowTextarea
                   ref={noteRef}
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  placeholder="مثلاً: سؤال اختيار من متعدد + مسألتان"
+                  placeholder="مثلاً: فقط من «الكسور العشرية» وتمارين صفحة 24، سؤال اختيار من متعدد + مسألتان"
                   className="flex-1 min-w-0 p-2 border border-slate-300 rounded-lg leading-relaxed"
                 />
                 <VoiceInputButton value={note} onChange={setNote} fallbackFocus={noteRef} />
