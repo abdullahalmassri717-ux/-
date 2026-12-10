@@ -44,9 +44,9 @@ async function loadLessons(db: SupabaseClient, lessonIds: string[], subjectId: s
     lesson_terms: { kind: string; text: string; sort_order: number }[];
   };
   const order = new Map(lessonIds.map((id, i) => [id, i]));
-  // A midterm or final can cover many lessons. Keep the whole prompt about the
-  // same size (and cost) by giving each lesson a share of a fixed budget.
-  const perLesson = Math.max(1500, Math.min(12000, Math.floor(60000 / Math.max(1, (data ?? []).length))));
+  // Whole lesson text; the generator cuts it to its budget (fitLessonContent)
+  // keeping the parts the teacher named in the notes.
+  const perLesson = 20000;
   return ((data ?? []) as Row[])
     .sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0))
     .map((l) => {

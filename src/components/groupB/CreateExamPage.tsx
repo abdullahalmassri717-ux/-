@@ -7,7 +7,9 @@ import type { DraftQuestion as AiDraft } from '../../data/ai';
 import { prepareImageForGrading, type PreparedImage } from '../../lib/imageResize';
 import { filesToPageImages, pdfErrorText, PAGE_FILE_ACCEPT } from '../../lib/pdfPages';
 import { estimateLines, MAX_LINES } from '../../lib/printLayout';
-import { paperPositions } from '../../../supabase/functions/_shared/examSections.ts';
+import { groupSections, paperPositions } from '../../../supabase/functions/_shared/examSections.ts';
+import { MainQuestionBox, itemLabel, viewOf } from '../common/MainQuestionBox';
+import { detachItem, insertItemAfter, setSectionAt } from '../../lib/sectionEdit';
 import { ClosePicker, defaultClosePreset, fromLocalInput, resolveClose, toLocalInput, type ClosePreset } from './SubmissionTime';
 
 /** answerLines: null = estimate from the model answer until the AI or the teacher sets it. */
@@ -127,7 +129,10 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
   const [opensAtInput, setOpensAtInput] = useState('');
   const effectiveClosePreset = closePreset ?? defaultClosePreset(examType);
   const [questions, setQuestions] = useState<DraftQuestion[]>(() => [blankQuestion(1)]);
-  const positions = useMemo(() => paperPositions(questions.map((q) => ({ section: q.section, maxScore: Number(q.maxScore) || 0 }))), [questions]);
+  const forPaper = useMemo(() => questions.map((q) => ({ section: q.section, maxScore: Number(q.maxScore) || 0 })), [questions]);
+  const positions = useMemo(() => paperPositions(forPaper), [forPaper]);
+  // The questions grouped as they will print: «السؤال الأول» + its items.
+  const mains = useMemo(() => groupSections(forPaper), [forPaper]);
   const totalScore = questions.reduce((n, q) => n + (Number(q.maxScore) || 0), 0);
   const updateQ = (id: string, patch: Partial<DraftQuestion>) =>
     setQuestions((prev) => prev.map((item) => (item.id === id ? { ...item, ...patch } : item)));
@@ -206,7 +211,7 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
     if (!selectedGroup) return notify('أنشئ مجموعة أولاً من شاشة المجموعات والطلاب');
     if (!questions.length) return notify('أضف سؤالاً واحداً على الأقل');
     const bad = questions.findIndex((q) => !q.text.trim() || !(Number(q.maxScore) > 0));
-    if (bad !== -1) return notify(`أكمل نص السؤال ${bad + 1} ودرجته`);
+    if (bad !== -1) return notify(`أكمل نص ${positions[bad] || `السؤال ${bad + 1}`} ودرجته`);
     const mismatch = questions.findIndex((q) => {
       const used = q.criteria.filter((c) => c.description.trim());
       return used.length > 0 && used.reduce((n, c) => n + (Number(c.points) || 0), 0) !== Number(q.maxScore);
@@ -638,26 +643,35 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
             className="bg-[#E8F0F8] hover:bg-[#d8e6f4] text-[#1E3A5F] px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
-            <span>+ إضافة سؤال جديد</span>
+            <span>إضافة سؤال رئيسي جديد</span>
           </button>
         </div>
 
         <p className="text-[11px] text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-2.5 leading-relaxed">
-          الأسئلة المتتالية التي لها نفس «تعليمات السؤال الرئيسي» تُطبع كسؤال واحد بفروع مرقّمة (مثل: السؤال الأول: اختر رمز الإجابة الصحيحة… ثم 1، 2، 3). اترك التعليمات فارغة ليُطبع السؤال وحده.
+          الأسئلة تظهر هنا كما ستُطبع: كل سؤال رئيسي (السؤال الأول، الثاني…) بتعليماته وتحته بنوده المرقّمة، وكل بند يُصحَّح وحده. لإضافة بند لسؤال اضغط «إضافة بند لهذا السؤال» تحته.
         </p>
 
         <div className="space-y-4">
-          {questions.map((q, idx) => (
+          {mains.map((m) => (
+            <MainQuestionBox
+              key={questions[m.items[0].at].id}
+              main={viewOf(m)}
+              sectionValue={questions[m.items[0].at].section ?? ''}
+              onSectionChange={(text) => setQuestions((prev) => setSectionAt(prev, m.items.map((it) => it.at), text))}
+              onAddItem={() => setQuestions((prev) => insertItemAfter(prev, m.items[m.items.length - 1].at, blankQuestion(prev.length + 1)))}
+            >
+          {m.items.map(({ at: idx, branch }) => { const q = questions[idx]; return (
             <div
               key={q.id}
-              className="bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs space-y-4"
+              className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-2xs space-y-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="w-6 h-6 rounded-full bg-[#1E3A5F] text-white flex items-center justify-center font-bold text-xs font-mono">
-                    {idx + 1}
-                  </span>
-                  <span className="font-bold text-slate-900 text-sm">{positions[idx] || `السؤال ${idx + 1}`}</span>
+                  {m.items.length > 1 && (
+                    <span className="bg-[#1E3A5F] text-white text-xs font-black px-2.5 py-0.5 rounded-lg shrink-0">
+                      {itemLabel(m, branch)}
+                    </span>
+                  )}
                   <select
                     value={q.lessonId ?? ''}
                     onChange={(e) => {
@@ -685,6 +699,16 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
                     <span>{isAiSuggesting === q.id ? 'جارِ الاقتراح...' : 'اقترح معايير بالذكاء الاصطناعي'}</span>
                   </button>
 
+                  {m.items.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => setQuestions((prev) => detachItem(prev, idx, m.items[m.items.length - 1].at))}
+                      title="اجعل هذا البند سؤالاً رئيسياً وحده"
+                      className="text-[11px] text-slate-500 hover:text-[#1E3A5F] font-bold px-1.5 py-1 cursor-pointer"
+                    >
+                      فصله كسؤال مستقل
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => handleRemoveQuestion(q.id)}
@@ -694,20 +718,6 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
-              </div>
-
-              {/* The main question it sits under on the paper */}
-              <div className="text-xs">
-                <label className="block text-slate-700 font-bold mb-1">تعليمات السؤال الرئيسي (اختياري)</label>
-                <textarea
-                  rows={(q.section ?? '').includes('\n') ? 4 : 1}
-                  dir="auto"
-                  value={q.section ?? ''}
-                  maxLength={4000}
-                  onChange={(e) => updateQ(q.id, { section: e.target.value })}
-                  placeholder="مثلاً: اختر رمز الإجابة الصحيحة فيما يأتي:"
-                  className="w-full p-2 bg-[#F7F8FA] border border-slate-300 rounded-lg"
-                />
               </div>
 
               {/* Question Text & Max Score */}
@@ -804,6 +814,8 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
                 </div>
               </div>
             </div>
+          ); })}
+            </MainQuestionBox>
           ))}
         </div>
       </div>
