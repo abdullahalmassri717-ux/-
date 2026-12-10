@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ScreenId } from '../../types';
-import { ArrowRight, AlertTriangle, BookOpen, Sparkles, Loader2, Printer, MessageCircle, Users, User, FilePlus2 } from 'lucide-react';
+import { AlertTriangle, BookOpen, Sparkles, Loader2, Printer, MessageCircle, Users, User, FilePlus2 } from 'lucide-react';
 import { useData, useLoad, errorMessage } from '../../data/DataContext';
 import type { DraftQuestion } from '../../data/ai';
 import type { DiagnosticRow, QuestionGradeRow, StudentHistory } from '../../data/types';
@@ -163,10 +163,6 @@ export const RemedialExercisesTool: React.FC<RemedialExercisesToolProps> = ({ on
   return (
     <div className="space-y-6 text-right max-w-5xl mx-auto pb-16">
       <div className="border-b border-slate-200 pb-4 print:hidden">
-        <button onClick={() => onNavigate('C_HUB')} className="text-xs text-slate-500 hover:text-[#1E3A5F] flex items-center gap-1 cursor-pointer font-medium mb-1">
-          <ArrowRight className="w-4 h-4" />
-          <span>العودة للأدوات الذكية</span>
-        </button>
         <h1 className="text-xl font-extrabold text-[#1E3A5F]">تمارين علاجية حسب نقاط الضعف</h1>
         <p className="text-xs text-slate-500">نحدد الدروس الأضعف من الأوراق المعتمدة، ثم يكتب الذكاء الاصطناعي تمارين متدرجة منها فقط مع مفتاح الحل.</p>
       </div>

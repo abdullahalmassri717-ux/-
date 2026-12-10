@@ -11,7 +11,6 @@ import {
   FileSpreadsheet,
   Download,
   MessageCircle,
-  ArrowRight,
   Sparkles,
   Loader2,
   UserPlus,
@@ -40,16 +39,6 @@ const Loading: React.FC<{ error?: string | null }> = ({ error }) =>
       <Loader2 className="w-4 h-4 animate-spin" /> جارٍ التحميل…
     </div>
   );
-
-const BackToSchool: React.FC<Nav> = ({ onNavigate }) => (
-  <button
-    onClick={() => onNavigate('D1')}
-    className="text-xs text-slate-500 hover:text-[#1E3A5F] flex items-center gap-1 cursor-pointer font-medium mb-1"
-  >
-    <ArrowRight className="w-4 h-4" />
-    <span>العودة للوحة المدرسة</span>
-  </button>
-);
 
 const pctLabel = (n: number | null) => (n === null ? '—' : `${n}%`);
 
@@ -321,7 +310,6 @@ export const TeachersClassesPage: React.FC<Nav> = ({ onNavigate }) => {
     <div className="space-y-6 text-right max-w-6xl mx-auto pb-16">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
-          <BackToSchool onNavigate={onNavigate} />
           <h1 className="text-xl font-extrabold text-[#1E3A5F]">المعلمون والصفوف</h1>
           <p className="text-xs text-slate-500">دعوة المعلمين، إسناد الصفوف لهم، ومتابعة كل صف.</p>
         </div>
@@ -868,7 +856,6 @@ export const SchoolReportPage: React.FC<Nav> = ({ onNavigate }) => {
     <div className="space-y-6 text-right max-w-6xl mx-auto pb-16">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
-          <BackToSchool onNavigate={onNavigate} />
           <h1 className="text-xl font-extrabold text-[#1E3A5F]">تقرير المدرسة: الصفوف × الدروس</h1>
           <p className="text-xs text-slate-500">نسبة إتقان كل صف في كل درس، من الأوراق المعتمدة.</p>
         </div>
@@ -968,7 +955,6 @@ export const TeacherComparisonPage: React.FC<Nav> = ({ onNavigate }) => {
   return (
     <div className="space-y-6 text-right max-w-5xl mx-auto pb-16">
       <div className="border-b border-slate-200 pb-4">
-        <BackToSchool onNavigate={onNavigate} />
         <h1 className="text-xl font-extrabold text-[#1E3A5F]">مقارنة المعلمين والصفوف</h1>
         <p className="text-xs text-slate-500">المتوسط، التغيّر عن الشهر السابق، أضعف درس، ونسبة تسليم الأوراق.</p>
       </div>

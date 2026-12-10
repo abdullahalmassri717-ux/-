@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ScreenId } from '../../types';
 import {
   Sparkles,
-  ArrowRight,
   BookOpen,
   Trash2,
   FileCheck2,
@@ -312,13 +311,6 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
     <div className="space-y-6 text-right max-w-5xl mx-auto pb-12">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
-          <button
-            onClick={() => onNavigate(scope ? 'B14' : 'B1')}
-            className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-[#1E3A5F] mb-2 font-bold cursor-pointer"
-          >
-            <ArrowRight className="w-3.5 h-3.5" />
-            <span>{scope ? 'العودة إلى «وين وصلنا»' : 'العودة للرئيسية'}</span>
-          </button>
           <h1 className="text-2xl font-black text-[#1E3A5F] flex items-center gap-2">
             <Sparkles className="w-6 h-6 text-indigo-600" />
             <span>{hw ? 'توليد واجب منزلي من المنهاج' : 'توليد امتحان مضبوط بالمنهاج'}</span>

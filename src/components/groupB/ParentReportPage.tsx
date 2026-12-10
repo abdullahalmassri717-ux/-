@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ScreenId } from '../../types';
-import { MessageCircle, Copy, ArrowRight, ExternalLink, CalendarClock } from 'lucide-react';
+import { MessageCircle, Copy, ExternalLink, CalendarClock } from 'lucide-react';
 import { notify } from '../../lib/notify';
 import { useActiveOrg, useData, useLoad, errorMessage } from '../../data/DataContext';
 import type { WeeklyReportRow } from '../../data/types';
@@ -66,13 +66,6 @@ export const ParentReportPage: React.FC<ParentReportPageProps> = ({ onNavigate }
     <div className="space-y-6 text-right max-w-6xl mx-auto pb-12">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div className="min-w-0">
-          <button
-            onClick={() => onNavigate('B9')}
-            className="text-xs text-slate-500 hover:text-[#1E3A5F] flex items-center gap-1 cursor-pointer font-medium mb-1"
-          >
-            <ArrowRight className="w-4 h-4" />
-            <span>العودة لنتائج الامتحان</span>
-          </button>
           <h1 className="text-xl font-extrabold text-[#1E3A5F]">التقرير الأسبوعي لأولياء الأمور على واتساب</h1>
           <p className="text-xs text-slate-500 mt-1">
             {isTeacherOrg

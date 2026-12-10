@@ -58,7 +58,6 @@ const fromDraft = (q: AiDraft, i: number): DraftQuestion => ({
   section: q.section ?? '',
 });
 import {
-  ArrowRight,
   Sparkles,
   Plus,
   Trash2,
@@ -299,13 +298,6 @@ export const CreateExamPage: React.FC<CreateExamPageProps> = ({ onNavigate }) =>
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
-          <button
-            onClick={() => onNavigate('B4')}
-            className="text-xs text-slate-500 hover:text-[#1E3A5F] flex items-center gap-1 cursor-pointer font-medium mb-1"
-          >
-            <ArrowRight className="w-4 h-4" />
-            <span>العودة لقائمة الامتحانات</span>
-          </button>
           <h1 className="text-xl font-extrabold text-[#1E3A5F]">
             إنشاء واجب أو امتحان جديد وسلالم التصحيح
           </h1>

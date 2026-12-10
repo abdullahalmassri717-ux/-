@@ -5,7 +5,6 @@ import {
   Send,
   FileSpreadsheet,
   Sparkles,
-  ArrowRight,
   ShieldAlert,
   Upload,
 } from 'lucide-react';
@@ -194,13 +193,6 @@ export const ExamAnalyticsPage: React.FC<ExamAnalyticsPageProps> = ({ onNavigate
       {showMoodle && exam && <MoodleExportDialog exam={exam} submissions={subsQ.data ?? []} onClose={() => setShowMoodle(false)} />}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div className="min-w-0">
-          <button
-            onClick={() => onNavigate('B4')}
-            className="text-xs text-slate-500 hover:text-[#1E3A5F] flex items-center gap-1 cursor-pointer font-medium mb-1"
-          >
-            <ArrowRight className="w-4 h-4" />
-            <span>العودة لقائمة الامتحانات</span>
-          </button>
           <h1 className="text-xl font-extrabold text-[#1E3A5F]">نتائج الامتحان وتحليل المجموعة</h1>
           <select
             value={examId}
