@@ -24,6 +24,7 @@ import { AutoGrowTextarea } from '../common/AutoGrowTextarea';
 import { applyNumerals } from '../../../supabase/functions/_shared/numerals.ts';
 import { fitToTotal, sumScores } from '../../../supabase/functions/_shared/aiTools/scores.ts';
 import { gatherSections, groupSections, marksWord } from '../../../supabase/functions/_shared/examSections.ts';
+import { MainQuestionBox, itemLabel, viewOf } from '../common/MainQuestionBox';
 
 interface GenerateExamToolProps {
   onNavigate: (screen: ScreenId) => void;
@@ -731,23 +732,13 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
           </div>
 
           {groupSections(items).map((m) => (
-            <div key={m.items[0].q.key} className="space-y-3">
-              <div className="bg-[#1E3A5F]/5 border border-[#1E3A5F]/20 rounded-2xl p-3.5 space-y-2" dir={m.english ? 'ltr' : undefined}>
-                <div className="flex items-start justify-between gap-2 text-sm text-[#1E3A5F]">
-                  <span className="min-w-0 break-words">
-                    <strong className="font-black">{m.label}:</strong>
-                    {m.heading && <span className="font-bold"> {m.heading}</span>}
-                  </span>
-                  <span className="text-xs font-bold shrink-0">({marksWord(m.total, m.english)})</span>
-                </div>
-                {m.passage && <p dir="auto" className="text-xs text-slate-800 bg-white rounded-xl border border-slate-200 p-3 leading-relaxed whitespace-pre-wrap">{m.passage}</p>}
-              </div>
+            <MainQuestionBox key={m.items[0].q.key} main={viewOf(m)}>
           {m.items.map(({ q, branch }) => (
             <div key={q.key} className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="bg-[#1E3A5F] text-white text-xs font-black px-2.5 py-0.5 rounded-lg">
-                    {m.items.length > 1 ? `البند ${branch}` : m.label} ({marksWord(q.maxScore)})
+                    {itemLabel(m, branch)} ({marksWord(q.maxScore)})
                   </span>
                   {q.origin === 'ai' ? (
                     <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs px-2.5 py-0.5 rounded-full font-bold inline-flex items-center gap-1">
@@ -808,7 +799,7 @@ export const GenerateExamTool: React.FC<GenerateExamToolProps> = ({ onNavigate, 
               </div>
             </div>
           ))}
-            </div>
+            </MainQuestionBox>
           ))}
           <p className="text-[11px] text-slate-500 text-center">
             إذا حذفت سؤالاً أو غيّرت علامة {word}، تتوزع العلامة على الأسئلة الباقية تلقائياً. يمكنك تعديل أي سؤال أو درجة في الخطوة التالية قبل الحفظ.
