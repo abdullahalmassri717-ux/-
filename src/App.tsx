@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import BackBar from './components/common/BackBar';
 import { SCREEN_PATHS, pathForScreen, roleForPath, screenForPath } from './routes';
 import { UserRole, ScreenId, Entity } from './types';
 import { DataProvider } from './data/DataContext';
@@ -500,7 +501,8 @@ export default function App() {
       dir={isEnglish ? 'ltr' : 'rtl'}
       className="min-h-screen bg-[#F7F8FA] text-[#1F2937] flex flex-col font-sans"
     >
-      {/* 1. Top Header / Navbar (Sticky at Top) */}
+      {/* 1. Top Header / Navbar + the «رجوع» button of inner pages (Sticky at Top) */}
+      <div className="sticky top-0 z-40">
       <Navbar
         currentRole={currentRole}
         currentScreen={currentScreen}
@@ -522,6 +524,8 @@ export default function App() {
           if (isReal) void auth.signOut();
         }}
       />
+      <BackBar />
+      </div>
 
       {/* 2. Main Workspace Layout with Right Sidebar for Desktop & Mobile Drawer */}
       <div className={`flex-1 flex w-full mx-auto ${currentScreen === 'A1' ? '' : 'max-w-7xl'}`}>

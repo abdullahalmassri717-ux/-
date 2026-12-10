@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ScreenId } from '../../types';
-import { ArrowRight, BookOpen, Plus, Search, Trash2, FilePlus2, Loader2, Sparkles, X } from 'lucide-react';
+import { BookOpen, Plus, Search, Trash2, FilePlus2, Loader2, Sparkles, X } from 'lucide-react';
 import { useData, useLoad, errorMessage } from '../../data/DataContext';
 import type { BankQuestion, NewBankQuestion } from '../../data/ai';
 import { setExamDraft } from '../../data/examDraft';
@@ -97,13 +97,6 @@ export const QuestionBankTool: React.FC<QuestionBankToolProps> = ({ onNavigate }
     <div className="space-y-6 text-right max-w-6xl mx-auto pb-12">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
-          <button
-            onClick={() => onNavigate('C_HUB')}
-            className="text-xs text-slate-500 hover:text-[#1E3A5F] flex items-center gap-1 cursor-pointer font-medium mb-1"
-          >
-            <ArrowRight className="w-4 h-4" />
-            <span>العودة للأدوات الذكية</span>
-          </button>
           <h1 className="text-2xl font-black text-[#1E3A5F] flex items-center gap-2">
             <BookOpen className="w-6 h-6 text-indigo-700" />
             <span>بنك الأسئلة</span>

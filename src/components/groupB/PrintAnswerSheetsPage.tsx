@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 're
 import { createPortal } from 'react-dom';
 import QRCode from 'qrcode';
 import { ScreenId } from '../../types';
-import { Printer, QrCode, ArrowRight, Minus, Plus, RotateCcw, Loader2, FileDown, Share2 } from 'lucide-react';
+import { Printer, QrCode, Minus, Plus, RotateCcw, Loader2, FileDown, Share2 } from 'lucide-react';
 import { notify } from '../../lib/notify';
 import { useActiveOrg, useData, useLoad } from '../../data/DataContext';
 import { useSelected } from '../../data/selection';
@@ -543,13 +543,6 @@ export const PrintAnswerSheetsPage: React.FC<PrintAnswerSheetsPageProps> = ({ on
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
-          <button
-            onClick={() => onNavigate('B5')}
-            className="text-xs text-slate-500 hover:text-[#1E3A5F] flex items-center gap-1 cursor-pointer font-medium mb-1"
-          >
-            <ArrowRight className="w-4 h-4" />
-            <span>العودة لإعدادات الامتحان</span>
-          </button>
           <h1 className="text-xl font-extrabold text-[#1E3A5F]">طباعة أوراق الإجابة مع رموز QR الذكية</h1>
           <p className="text-xs text-slate-500">
             حدّد مساحة الإجابة لكل سؤال وعدد صفحات الورقة، ثم اطبع ورقة A4 لكل طالب.

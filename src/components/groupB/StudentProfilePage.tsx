@@ -2,7 +2,6 @@ import React from 'react';
 import { ScreenId } from '../../types';
 import { useLoad } from '../../data/DataContext';
 import {
-  ArrowRight,
   TrendingUp,
   FileCheck2,
   Sparkles,
@@ -60,17 +59,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
 
   return (
     <div className="space-y-6 text-right">
-      {/* Back button + Student Header */}
-      <div className="flex items-center gap-2">
-        <button
-          onClick={() => onNavigate('B2')}
-          className="text-xs text-slate-500 hover:text-[#1E3A5F] flex items-center gap-1 cursor-pointer font-medium"
-        >
-          <ArrowRight className="w-4 h-4" />
-          <span>العودة لقائمة الطلاب</span>
-        </button>
-      </div>
-
+      {/* Student Header */}
       <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div className="space-y-1">

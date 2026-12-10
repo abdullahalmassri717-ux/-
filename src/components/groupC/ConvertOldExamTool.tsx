@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ScreenId } from '../../types';
-import { Camera, ArrowRight, FileCheck2, Sparkles, Check, Loader2, Database, FilePlus2, Trash2, Layers, Eye } from 'lucide-react';
+import { Camera, FileCheck2, Sparkles, Check, Loader2, Database, FilePlus2, Trash2, Layers, Eye } from 'lucide-react';
 import { useData, useLoad, errorMessage } from '../../data/DataContext';
 import type { DraftQuestion } from '../../data/ai';
 import type { QuestionGradeRow, SubmissionRow } from '../../data/types';
@@ -104,10 +104,6 @@ export const ConvertOldExamTool: React.FC<ConvertOldExamToolProps> = ({ onNaviga
   return (
     <div className="space-y-6 text-right max-w-5xl mx-auto pb-16">
       <div className="border-b border-slate-200 pb-4">
-        <button onClick={() => onNavigate('C_HUB')} className="text-xs text-slate-500 hover:text-[#1E3A5F] flex items-center gap-1 cursor-pointer font-medium mb-1">
-          <ArrowRight className="w-4 h-4" />
-          <span>العودة للأدوات الذكية</span>
-        </button>
         <h1 className="text-xl font-extrabold text-[#1E3A5F]">تحويل امتحان ورقي قديم إلى أسئلة جاهزة</h1>
         <p className="text-xs text-slate-500">صوّر امتحاناً قديماً، فيقرأ الذكاء الاصطناعي الأسئلة ويقترح الدرس والدرجة ومعايير التصحيح. راجعها ثم احفظها في البنك أو أنشئ منها امتحاناً.</p>
       </div>
@@ -286,10 +282,6 @@ export const ClusterGradingTool: React.FC<{ onNavigate: (screen: ScreenId) => vo
   return (
     <div className="space-y-6 text-right max-w-5xl mx-auto pb-16">
       <div className="border-b border-slate-200 pb-4 space-y-3">
-        <button onClick={() => onNavigate('B8')} className="text-xs text-slate-500 hover:text-[#1E3A5F] flex items-center gap-1 cursor-pointer font-medium">
-          <ArrowRight className="w-4 h-4" />
-          <span>العودة لمراجعة التصحيح</span>
-        </button>
         <h1 className="text-xl font-extrabold text-[#1E3A5F] flex items-center gap-2">
           <Layers className="w-5 h-5" />
           <span>مراجعة سؤالاً سؤالاً: الإجابات المتشابهة معاً</span>

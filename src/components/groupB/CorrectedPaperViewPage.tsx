@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ScreenId } from '../../types';
 import {
   Download,
-  ArrowRight,
   Edit3,
   MessageCircle,
   ZoomIn,
@@ -113,13 +112,6 @@ export const CorrectedPaperViewPage: React.FC<CorrectedPaperViewPageProps> = ({ 
     <div className="space-y-5 text-right max-w-5xl mx-auto pb-16">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
-          <button
-            onClick={() => onNavigate('B8')}
-            className="text-xs text-slate-500 hover:text-[#1E3A5F] flex items-center gap-1 cursor-pointer font-medium mb-1"
-          >
-            <ArrowRight className="w-4 h-4" />
-            <span>العودة لشاشة المراجعة</span>
-          </button>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-xl font-extrabold text-[#1E3A5F]">الورقة المصححة</h1>
             <span className="text-xs bg-blue-100 text-[#1E3A5F] px-2.5 py-0.5 rounded-full font-bold font-mono">

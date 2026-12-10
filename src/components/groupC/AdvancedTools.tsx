@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ScreenId } from '../../types';
-import { Calendar, Sparkles, Send, ArrowRight, AlertTriangle, TrendingDown, MessageCircle, Bot, Check, Clock, BookOpen, Loader2, Printer, Copy } from 'lucide-react';
+import { Calendar, Sparkles, Send, AlertTriangle, TrendingDown, MessageCircle, Bot, Check, Clock, BookOpen, Loader2, Printer, Copy } from 'lucide-react';
 import { useData, useLoad, errorMessage } from '../../data/DataContext';
 import type { StudyPlan } from '../../data/ai';
 import type { DiagnosticRow, StudentHistory, StudentRow, TaughtLessons } from '../../data/types';
@@ -49,12 +49,8 @@ function useStudentPicker() {
   return { group: groups.find((g) => g.id === groupId), student: students.find((s) => s.id === studentId), picker };
 }
 
-const Header: React.FC<{ title: string; subtitle: string; onBack: () => void }> = ({ title, subtitle, onBack }) => (
+const Header: React.FC<{ title: string; subtitle: string }> = ({ title, subtitle }) => (
   <div className="border-b border-slate-200 pb-4 print:hidden">
-    <button onClick={onBack} className="text-xs text-slate-500 hover:text-[#1E3A5F] flex items-center gap-1 cursor-pointer font-medium mb-1">
-      <ArrowRight className="w-4 h-4" />
-      <span>العودة للأدوات الذكية</span>
-    </button>
     <h1 className="text-xl font-extrabold text-[#1E3A5F]">{title}</h1>
     <p className="text-xs text-slate-500">{subtitle}</p>
   </div>
@@ -120,7 +116,6 @@ export const StudyPlanTool: React.FC<{ onNavigate: (screen: ScreenId) => void }>
       <Header
         title="خطة مذاكرة وبطاقات مراجعة"
         subtitle="خطة يومية للطالب حتى موعد الامتحان، تبدأ بأضعف دروسه حسب الأوراق المصحّحة، مع بطاقات مراجعة سريعة."
-        onBack={() => onNavigate('C_HUB')}
       />
       <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3 text-xs print:hidden">
         {picker}
@@ -295,7 +290,6 @@ export const AtRiskStudentsTool: React.FC<{ onNavigate: (screen: ScreenId) => vo
       <Header
         title="الطلاب المعرّضون للتراجع"
         subtitle="تنبيهات من الأوراق المعتمدة: علامة أخيرة تحت 50%، أو تراجع 15 نقطة فأكثر في آخر الأوراق."
-        onBack={() => onNavigate('C_HUB')}
       />
       {rowsQ.loading ? (
         <div className="flex justify-center py-10 text-slate-400">
@@ -427,7 +421,6 @@ export const ParentAutoReplyTool: React.FC<{ onNavigate: (screen: ScreenId) => v
       <Header
         title="مساعد الرد على أولياء الأمور"
         subtitle="الصق رسالة ولي الأمر من واتساب، فيكتب الذكاء الاصطناعي مسودة رد مهذبة من بيانات الطالب التي تسمح بها فقط. أنت تراجعها وترسلها."
-        onBack={() => onNavigate('C_HUB')}
       />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
         <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
