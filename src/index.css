@@ -64,3 +64,6 @@
 /* One-page sheets (invoice, receipt voucher, statement) drawn into a PDF. */
 .pdf-sheet { width: 680px !important; max-width: none !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; border: none !important; }
 .pdf-sheet .print\:hidden { display: none !important; }
+/* Inner pages have the top bar and the «رجوع» bar stuck at the top: anything
+   brought into view (a field, a picked row) lands below them, not under them. */
+html:has(.back-bar) { scroll-padding-top: 8rem; }

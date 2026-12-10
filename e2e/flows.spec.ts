@@ -89,8 +89,12 @@ test.describe('teacher', () => {
     await page.getByRole('button', { name: 'تحديد عدة طلاب' }).click();
     // On phones a tap on the student's card picks it; on computers the row's box.
     const pick = page.getByRole('checkbox', { name: /^تحديد (?!الكل)/ }).filter({ visible: true });
-    await pick.nth(1).click({ force: true });
-    await pick.nth(2).click({ force: true });
+    // Bring each row to the middle first, so the bars stuck to the top and bottom
+    // of the phone screen (back button, selection bar, menu) don't cover it.
+    for (const i of [1, 2]) {
+      await pick.nth(i).evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await pick.nth(i).click({ force: true });
+    }
     await expect(page.getByText('2 محدد')).toBeVisible();
     await page.getByRole('button', { name: 'حذف', exact: true }).last().click();
     await page.getByRole('button', { name: 'نعم، احذف نهائياً' }).click();

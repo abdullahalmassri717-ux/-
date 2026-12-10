@@ -30,7 +30,7 @@ const BackBar: React.FC = () => {
   };
 
   return (
-    <div className="bg-white/95 backdrop-blur-sm border-b border-slate-200 print:hidden">
+    <div className="back-bar bg-white/95 backdrop-blur-sm border-b border-slate-200 print:hidden">
       <div className="px-3 sm:px-6 py-1.5 flex items-center">
         <button
           type="button"
