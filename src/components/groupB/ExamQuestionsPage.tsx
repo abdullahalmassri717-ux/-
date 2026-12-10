@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { paperPositions } from '../../../supabase/functions/_shared/examSections.ts';
+import { groupSections, paperPositions } from '../../../supabase/functions/_shared/examSections.ts';
+import { MainQuestionBox, itemLabel, viewOf } from '../common/MainQuestionBox';
+import { detachItem, insertItemAfter, moveBlock, setSectionAt } from '../../lib/sectionEdit';
 import { ArrowRight, Pencil, Plus, Trash2, Save, X, FileText, AlertTriangle, ChevronUp, ChevronDown } from 'lucide-react';
 import { ScreenId, QuestionRubric } from '../../types';
 import type { AssessmentDetail, QuestionInput } from '../../data/types';
@@ -58,7 +60,11 @@ export const ExamQuestionsPage: React.FC<ExamQuestionsPageProps> = ({ onNavigate
   );
   const [applyAll, setApplyAll] = useState(true);
   const [draft, setDraft] = useState<EditQuestion[] | null>(null);
-  const positions = useMemo(() => paperPositions((draft ?? []).map((q) => ({ section: q.section, maxScore: Number(q.maxScore) || 0 }))), [draft]);
+  const forPaper = useMemo(() => (draft ?? []).map((q) => ({ section: q.section, maxScore: Number(q.maxScore) || 0 })), [draft]);
+  const positions = useMemo(() => paperPositions(forPaper), [forPaper]);
+  // Grouped as printed: «السؤال الأول» + its items.
+  const mains = useMemo(() => groupSections(forPaper), [forPaper]);
+  const viewMains = useMemo(() => groupSections(exam?.questions ?? []), [exam]);
   const [saving, setSaving] = useState(false);
   const [confirmLeave, setConfirmLeave] = useState(false);
   const editing = draft !== null;
@@ -76,11 +82,12 @@ export const ExamQuestionsPage: React.FC<ExamQuestionsPageProps> = ({ onNavigate
 
   const update = (key: string, patch: Partial<EditQuestion>) =>
     setDraft((d) => (d ? d.map((q) => (q.key === key ? { ...q, ...patch } : q)) : d));
-  const move = (idx: number, dir: -1 | 1) =>
+  /** Moves an item inside its main question (lo..hi are the group's first and last positions). */
+  const move = (idx: number, dir: -1 | 1, lo: number, hi: number) =>
     setDraft((d) => {
       if (!d) return d;
       const j = idx + dir;
-      if (j < 0 || j >= d.length) return d;
+      if (j < lo || j > hi) return d;
       const next = [...d];
       [next[idx], next[j]] = [next[j], next[idx]];
       return next;
@@ -90,7 +97,7 @@ export const ExamQuestionsPage: React.FC<ExamQuestionsPageProps> = ({ onNavigate
     if (!exam || !draft) return;
     const bad = draft.findIndex((q) => !(Number(q.maxScore) > 0));
     if (bad >= 0) {
-      notify(`درجة السؤال ${bad + 1} لازم تكون أكبر من صفر.`, 'warning');
+      notify(`درجة ${positions[bad] || `السؤال ${bad + 1}`} لازم تكون أكبر من صفر.`, 'warning');
       return;
     }
     setSaving(true);
@@ -192,14 +199,18 @@ export const ExamQuestionsPage: React.FC<ExamQuestionsPageProps> = ({ onNavigate
               </button>
             </div>
           ) : (
-            <div className="space-y-3">
-              {exam.questions.map((q) => (
-                <div key={q.id} className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3">
+            <div className="space-y-4">
+              {viewMains.map((m) => (
+                <MainQuestionBox key={m.items[0].q.id} main={viewOf(m)}>
+              {m.items.map(({ q, branch }) => (
+                <div key={q.id} data-item className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-2xs space-y-3">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-start gap-2 min-w-0">
-                      <span className="w-6 h-6 rounded-full bg-[#1E3A5F] text-white flex items-center justify-center font-bold text-xs font-mono shrink-0">
-                        {q.questionNumber}
-                      </span>
+                    <div className="flex flex-col items-start gap-1.5 min-w-0">
+                      {m.items.length > 1 && (
+                        <span className="bg-[#1E3A5F] text-white text-xs font-black px-2.5 py-0.5 rounded-lg shrink-0">
+                          {itemLabel(m, branch)}
+                        </span>
+                      )}
                       <p dir="auto" className="text-sm font-bold text-slate-900 whitespace-pre-wrap break-words min-w-0">{q.text}</p>
                     </div>
                     <span className="text-xs bg-blue-50 text-[#1E3A5F] font-bold px-2 py-0.5 rounded-full shrink-0 font-mono tabular-nums">
@@ -229,6 +240,8 @@ export const ExamQuestionsPage: React.FC<ExamQuestionsPageProps> = ({ onNavigate
                   )}
                 </div>
               ))}
+                </MainQuestionBox>
+              ))}
             </div>
           )}
         </>
@@ -247,24 +260,55 @@ export const ExamQuestionsPage: React.FC<ExamQuestionsPageProps> = ({ onNavigate
             </div>
           )}
 
-          {draft.map((q, idx) => {
+          {mains.map((m, mi) => {
+            const lo = m.items[0].at;
+            const hi = m.items[m.items.length - 1].at;
+            const blocks = () => mains.map((x) => x.items.map((it) => it.at));
+            return (
+            <MainQuestionBox
+              key={draft[lo].key}
+              main={viewOf(m)}
+              sectionValue={draft[lo].section ?? ''}
+              onSectionChange={(text) => setDraft((d) => (d ? setSectionAt(d, m.items.map((it) => it.at), text) : d))}
+              onAddItem={() => setDraft((d) => (d ? insertItemAfter(d, hi, blank()) : d))}
+              actions={
+                <>
+                  <button type="button" onClick={() => setDraft((d) => (d ? moveBlock(d, blocks(), mi, -1) : d))} disabled={mi === 0} className="p-1 text-[#1E3A5F] disabled:opacity-30 cursor-pointer" title="تحريك السؤال كله لأعلى">
+                    <ChevronUp className="w-4 h-4" />
+                  </button>
+                  <button type="button" onClick={() => setDraft((d) => (d ? moveBlock(d, blocks(), mi, 1) : d))} disabled={mi === mains.length - 1} className="p-1 text-[#1E3A5F] disabled:opacity-30 cursor-pointer" title="تحريك السؤال كله لأسفل">
+                    <ChevronDown className="w-4 h-4" />
+                  </button>
+                </>
+              }
+            >
+          {m.items.map(({ at: idx, branch }) => {
+            const q = draft[idx];
             const critSum = q.criteria.reduce((n, c) => n + (Number(c.points) || 0), 0);
             return (
-              <div key={q.key} className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3">
+              <div key={q.key} className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-2xs space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                   <div className="flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-[#1E3A5F] text-white flex items-center justify-center font-bold text-xs font-mono">
-                      {idx + 1}
-                    </span>
-                    <span className="font-bold text-slate-900 text-sm">{positions[idx] || `السؤال ${idx + 1}`}</span>
+                    {m.items.length > 1 && (
+                      <span className="bg-[#1E3A5F] text-white text-xs font-black px-2.5 py-0.5 rounded-lg">
+                        {itemLabel(m, branch)}
+                      </span>
+                    )}
                   </div>
                   <div className="flex items-center gap-1">
-                    <button type="button" onClick={() => move(idx, -1)} disabled={idx === 0} className="p-1.5 text-slate-500 disabled:opacity-30 cursor-pointer" title="تحريك لأعلى">
-                      <ChevronUp className="w-4 h-4" />
-                    </button>
-                    <button type="button" onClick={() => move(idx, 1)} disabled={idx === draft.length - 1} className="p-1.5 text-slate-500 disabled:opacity-30 cursor-pointer" title="تحريك لأسفل">
-                      <ChevronDown className="w-4 h-4" />
-                    </button>
+                    {m.items.length > 1 && (
+                      <>
+                        <button type="button" onClick={() => setDraft((d) => (d ? detachItem(d, idx, hi) : d))} className="text-[11px] text-slate-500 hover:text-[#1E3A5F] font-bold px-1.5 py-1 cursor-pointer" title="اجعل هذا البند سؤالاً رئيسياً وحده">
+                          فصله كسؤال مستقل
+                        </button>
+                        <button type="button" onClick={() => move(idx, -1, lo, hi)} disabled={idx === lo} className="p-1.5 text-slate-500 disabled:opacity-30 cursor-pointer" title="تحريك البند لأعلى">
+                          <ChevronUp className="w-4 h-4" />
+                        </button>
+                        <button type="button" onClick={() => move(idx, 1, lo, hi)} disabled={idx === hi} className="p-1.5 text-slate-500 disabled:opacity-30 cursor-pointer" title="تحريك البند لأسفل">
+                          <ChevronDown className="w-4 h-4" />
+                        </button>
+                      </>
+                    )}
                     <button
                       type="button"
                       onClick={() => setDraft(draft.filter((x) => x.key !== q.key))}
@@ -274,20 +318,6 @@ export const ExamQuestionsPage: React.FC<ExamQuestionsPageProps> = ({ onNavigate
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
-                </div>
-
-                <div className="text-xs">
-                  <label className="block text-slate-700 font-bold mb-1">تعليمات السؤال الرئيسي (اختياري)</label>
-                  <textarea
-                    rows={(q.section ?? '').includes('\n') ? 4 : 1}
-                    dir="auto"
-                    value={q.section ?? ''}
-                    maxLength={4000}
-                    onChange={(e) => update(q.key, { section: e.target.value })}
-                    placeholder="مثلاً: اختر رمز الإجابة الصحيحة فيما يأتي:"
-                    className="w-full p-2 bg-[#F7F8FA] border border-slate-300 rounded-lg"
-                  />
-                  <span className="text-[11px] text-slate-500">الأسئلة المتتالية بنفس التعليمات تُطبع كسؤال رئيسي واحد بفروع مرقّمة.</span>
                 </div>
 
                 <div className="text-xs">
@@ -401,6 +431,9 @@ export const ExamQuestionsPage: React.FC<ExamQuestionsPageProps> = ({ onNavigate
               </div>
             );
           })}
+            </MainQuestionBox>
+            );
+          })}
 
           <button
             type="button"
@@ -408,7 +441,7 @@ export const ExamQuestionsPage: React.FC<ExamQuestionsPageProps> = ({ onNavigate
             className="w-full bg-[#E8F0F8] hover:bg-[#d8e6f4] text-[#1E3A5F] py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
-            <span>إضافة سؤال</span>
+            <span>إضافة سؤال رئيسي جديد</span>
           </button>
 
           {siblings.length > 0 && (
