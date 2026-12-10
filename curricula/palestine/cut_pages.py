@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from extract_content import CAP, S, key_of, nz, page_text, sk  # noqa: E402
 
-MAX_PAGES = 14
+MAX_PAGES = 20
 
 
 def items_of(lines):

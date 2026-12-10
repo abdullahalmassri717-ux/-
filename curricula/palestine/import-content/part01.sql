@@ -42090,6 +42090,9 @@ What is it?');
 update public.lessons l set content = i.content
 from imp i join public.grades g on g.name = i.grade and g.curriculum_id = (select id from public.curricula where slug = 'palestinian') join public.subjects s on s.grade_id = g.id and s.name = i.subject
   join public.units u on u.subject_id = s.id and u.title = i.unit
-where l.unit_id = u.id and l.title = i.lesson and coalesce(l.content, '') = '';
+where l.unit_id = u.id and l.title = i.lesson
+  and (coalesce(l.content, '') = ''
+    -- text cut at 8000 characters by the first import: take the longer text (2026-12-10)
+    or (length(l.content) between 7000 and 8000 and length(i.content) > length(l.content) + 300));
 commit;
 select count(*) as lessons_with_content from public.lessons where coalesce(content, '') <> '';

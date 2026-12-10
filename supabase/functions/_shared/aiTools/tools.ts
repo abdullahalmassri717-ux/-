@@ -209,7 +209,7 @@ export const LESSONS_BUDGET = 60000;
  * first, in book order, so the AI sees the part the teacher asked for.
  */
 export function fitLessonContent(lessons: LessonContext[], note = '', budget = LESSONS_BUDGET): LessonContext[] {
-  const per = Math.max(1500, Math.min(20000, Math.floor(budget / Math.max(1, lessons.length))));
+  const per = Math.max(1500, Math.min(24000, Math.floor(budget / Math.max(1, lessons.length))));
   const wanted = new Set(matchWords(note));
   return lessons.map((l) => {
     if (l.content.length <= per) return l;

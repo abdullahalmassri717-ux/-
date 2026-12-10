@@ -7,7 +7,7 @@ from clean import clean
 from parse import toc_pages
 
 S = Path(__file__).resolve().parent.parent
-CAP = 8000
+CAP = 24000  # a whole unit (English) can be 20 pages; was 8000 until 2026-12-10
 
 def nz(s):
     s = clean(s)
@@ -160,8 +160,8 @@ def run(raw, bad=frozenset()):
         later = [t for _, t in known if t > s]
         nxt = min(later) if later else min(len(pages), s + 8)
         end = max(nxt, s + 1)
-        if end - s > 12:
-            end = s + 12
+        if end - s > 20:
+            end = s + 20
         txt = '\n'.join(page_text(pages[p]) for p in range(s, end)).strip()
         if len(txt) > CAP:
             txt = txt[:CAP].rsplit('\n', 1)[0]

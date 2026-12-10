@@ -19903,52 +19903,73 @@ Pair no.
 Names
 Centimetres
 12th'),
-('الصف الخامس','اللغة الإنجليزية','Unit 4: Holidays in Palestine','Holidays in Palestine','U
-N
-I
-T
-Period 1
+('الصف الخامس','اللغة الإنجليزية','Unit 4: Holidays in Palestine','Holidays in Palestine','Period 1
+U NI T
 Holidays in Palestine
 Listen and repeat.
-January February March April May June July August
-September October November December month year
+January
+February
+March
+April
+September
+October
+November
 Listen and answer the questions.
-Listen and say.
+June, July and August are very
+hot. I want to go to the beach.
+Oh good! It’s the summer
+holiday. I want to go to Haifa.
 Amy and Ben want to go on holiday. The long
 summer holiday is in the months of June, July
 and August.
+May
+June
+July
+December
+month
+Look Ben! We can fly our
+kites in October. It’s windy.
+August
+year
+December and January
+are very cold. What are we
+going to do in February?
+It’s a holiday. We’re going to Aunt
+Amina’s farm. We can ride the horses.
 Omar and Rania look at the winter months
 of December, January and February. In
 February we have a holiday too.
+I like spring. Spring is March, April and May?
+Great! I like to fly my kite. What
+are you doing in that photo?
+Rania and I are collecting olives.
+Yes, sometimes it’s rainy in
+spring and we play indoors.
 The season of autumn is windy. The months
 of September, October and November are in
 autumn.
 Amy and Rania look at the internet. They look
 at the spring flowers. Spring is in the months
 of March, April and May.
-December and January
-are very cold. What are we
-going to do in February?
-Rania and I are collecting olives.
-I like spring. Spring is March, April and May?
-It’s a holiday. We’re going to Aunt
-Amina’s farm. We can ride the horses.
-June, July and August are very
-hot. I want to go to the beach.
-Look Ben! We can fly our
-kites in October. It’s windy.
-Oh good! It’s the summer
-holiday. I want to go to Haifa.
-Great! I like to fly my kite. What
-are you doing in that photo?
-Oh good!
-Great!
+Listen and say.
 Everyday
 English
-Yes, sometimes it’s rainy in
-spring and we play indoors.
+Oh good!
+Great!
 Unit 4 Period 2
 Listen and circle the words you hear.
+September
+December
+August
+October
+May
+November
+July
+January
+March
+April
+June
+February
 Listen and repeat the passage on page 28.
 Work in groups of four or five. Read the passage on
 page 28 aloud.
@@ -19960,18 +19981,7 @@ Read. Then work in pairs and circle the correct words.
 5 We see flowers on the trees in April / January.
 6 It is rainy in March / June.
 7 October and November are winter / autumn months.
-August
-November
-March
-February
-December
-May
-January
-June
-September
-October
-July
-April
+Unit 4 Period 3
 Listen. Clap or stamp.
 Read. Then tick ✔
 the correct sentences.
@@ -19982,13 +19992,18 @@ the correct sentences.
 5 October is the tenth month of the year.
 6 February has 28 and sometimes 29 days in the month.
 Read and complete the sentences.
-1 Omar can collect olives in , and .
-2 Ben can swim in , and .
-3 Amy and Rania like spring. It is in the months of ,
-and .
-4 Omar likes flying his kite in the month of .
-5 Omar and Rania go to their Aunt Amina’s farm in .
-6 It is sometimes rainy in .
+1 Omar can collect olives in
+2 Ben can swim in
+,
+,
+and
+and
+3 Amy and Rania like spring. It is in the months of
+and
+4 Omar likes flying his kite in the month of
+,
+5 Omar and Rania go to their Aunt Amina’s farm in
+6 It is sometimes rainy in
 Read page 28 and write answers to the questions.
 1 When is the summer holiday?
 2 Where does Ben want to go in summer?
@@ -19996,19 +20011,37 @@ Read page 28 and write answers to the questions.
 4 Is it windy in October?
 5 When do Omar and Rania pick olives?
 6 Why does Rania play indoors in March, April and May?
-Unit 4 Period 3
+Unit 4 Period 4
 Look at the pictures and complete the sentences.
-January April March May August June July
-September November October December February
-1 The three months of winter are ,
-and . It is very cold.
-2 Spring is in ,
-and . It is rainy and you stay indoors.
-3 The months of ,
-and are in the summer.
-4 The season of autumn is windy. ,
-and are months
+January
+April
+March
+May
+September
+November
+October
+August
+June
+July
+December
+February
+1 The three months of winter are
+and
+,
+. It is very cold.
+2 Spring is in
+and
+,
+. It is rainy and you stay indoors.
+3 The months of
+and
+,
+are in the summer.
+4 The season of autumn is windy.
+and
 in autumn.
+,
+are months
 Work in pairs. Read the sentences in activity 1 aloud.
 Read and circle the correct words.
 Likes:
@@ -20032,7 +20065,7 @@ Today ... look at page 28. What can you see?
 Omar and Rania talk about the holiday and what they can do. The holiday is in February.
 Ben and Amy are talking about the summer holiday. It is from June to August.
 Omar and Amy pick olives in autumn. Autumn is in September to November.
-Unit 4 Period 4
+Unit 4 Period 5
 Read. Then circle the correct words.
 Look at page 28. What do they do?
 1 In the summer holiday Ben and Amy go / are going to the beach.
@@ -20042,40 +20075,51 @@ Look at page 28. What do they do?
 5 Amy and Rania are liking / like looking at flowers.
 Think and complete the sentences.
 What do you do every day?
-1 I (wash) my hands.
-2 I (make) my bed.
-3 I (go) to school.
+What does he/she do every day?
+1 I
+(wash) my hands.
+4 He/she
+(wash) his/her hands.
+2 I
+(make) my bed.
+5 He/she
+(clean) his/her bedroom.
+3 I
+(go) to school.
+6 He/she
+(go) to school.
 What do we do every day?
-7 We (wash) our faces
+What do they do every day?
+7 We
 and hands .
-8 We (eat) breakfast.
+(wash) our faces
+9 They
+and hands .
+(wash) their faces
+8 We
+(eat) breakfast.
+10 They
+(eat) breakfast.
 Read. Then complete the sentences.
 What do you do every day?
-Unit 4 Period 5
 They
 (clean) the house.
-He
-(brush) his teeth.
-I (do)
-my homework.
-He
-(drive) his car.
 We
 (walk) to school.
 He
+(brush) his teeth.
+He
 (go) to the mosque.
+I
+my homework.
+(do)
 She
 (buy) food.
+He
+(drive) his car.
 She
 (ride) her bike.
-What does he/she do every day?
-4 He/she (wash) his/her hands.
-5 He/she (clean) his/her bedroom.
-6 He/she (go) to school.
-What do they do every day?
-9 They (wash) their faces
-and hands .
-10 They (eat) breakfast.
+Unit 4 Period 6
 Listen and answer the questions.
 Read. Then listen and circle the correct words.
 1 In March and April you can see oranges / flowers on the trees.
@@ -20090,220 +20134,143 @@ All the rest have thirty one,
 Except February which has 28 alone
 And 29 in a leap year!
 Work in pairs. Ask and answer questions.
-Unit 4 Period 6
 What can you see?
 When can you pick it?
+Unit 4 Period 7
 Write the correct words. Find them in the wordsearch.
-R
-T
-R
-N
-T
-V
-J
-Z
-V
-F
-J
-O K
-S
-E
-S
-E
-Z
-J
-U
-L
-Y
-O
-A
-J
-S
-R C
-B
-A
-B
-Q
+petermebs
+lyju
+ebfraryu
 I
-R
-J
-X
-N O R
-E
-R
-E
-U
-N
-U
-V
-Y
-B
-E
+gusaut
+B E
+chamr
 I
-U
-E
-G
-E
-O N
-J
-A
-C H
-O B
-B
+O B B
 I
 I
-T
-U
-C
-E
-U
-R
-T
-R
-T M K
-L
-Y
-Z
-P
-S
-E
-D
-Y
-N R
-C
-E
-G
-F
-D
-F
-G
-E
-T
-O V
-A
-P
-R
+aujnyar
+January
+yam
+I O L
 I
-L
-L
-S
+unje
 I
+L L S
+I
+ovbrenem
 O M Q
+ralip
+reotboc
 I
-O
-L
-I
-F
-A
-S
-N
-X
-A
-N
-A
-R
-F
-N M A
-Y
-S
-D
-Z
-O D
-T
-R
-A
-K
-H
-Y
-R
-A
-U
-R
-B
-E
-F
-H
-C
-E
-K Q
-K
-X
-S
-I
-S
-T
-U
-B
-K
-H
-Y
+cedrebem
 Think and write words. Then make a wordsearch.
 Write correct sentences.
+Remember, use the word and to
+join words together. Don’t forget
+the capital letter and full stop!
 We collect oranges in December. We collect
 lemons in December.
 We collect oranges and lemons in December.
+This is how you
+use the word and.
+Ben
 1 In July we collect grapes. In July we collect figs.
 2 The summer holidays are in June and July. The summer holidays are in August.
 3 In August you can collect apples. In August you can go swimming.
 Think and write sentences about the seasons in Palestine.
 Write the words. Practise your handwriting.
-January March May June September December February
-July August April October November month year
-Unit 4 Period 7
-petermebs
-ebfraryu
-chamr
-aujnyar
-yam
-reotboc
-lyju
-gusaut
-unje
-ovbrenem
-ralip
-cedrebem
 January
-Ben
-This is how you
-use the word and.
-Remember, use the word and to
-join words together. Don’t forget
-the capital letter and full stop!
+July
+March
+August
+May
+April
+June
+September
+December
+October
+November
+month
+February
+year
 Unit 4 Period 8
 Complete the sentences. Check your spelling.
-1 The winter months are ,
-and .
+1 The winter months are
+and
 They are very cold.
+,
 2 In spring it can be rainy and sunny. These months
-are ,
-and .
-3 It is very hot in ,
-and .
+are
+,
+and
+3 It is very hot in
+,
+and
 This is summer.
 4 In autumn, it is windy. The months of
-, and
+,
+and
 are in this season.
-5 There are twelve in a
+5 There are twelve
+in a
 Work in pairs.
 Make a booklet
 about things to
 see and do in
 each season.
-In spring it can
-In ...
-be rainy. I play
-indoors.
-In summertime it
-can be very hot
-I play outdoors.
-U
-N
-I
-T
+s
+In
+g
+prin
+an
+it c
+y. I
+ain
+r
+be rs.
+oo
+ind
+y
+pla
+In
+su
+m
+ca mer
+n
+ti
+t
+lay ery
+ho
+ou
+t
+td
+oo
+rs.
+In
 Period 1
-Listen and read.
-The tortoise and the rabbit
+U NI T
 Revision
+Listen and read.
+Everyday
+The tortoise and the rabbit
+English
+I’m coming first!
+The rabbit and the tortoise are running in a
+race. It starts at 12:00 and the rabbit is running
+fast. The tortoise is slow. The animals do not
+think the tortoise can come first.
+I’m tired.
+The rabbit needs to take a rest. He sits down
+and goes to sleep.
+I’m first!
+He’s sleeping!
+The tortoise does not need a rest. She is
+walking next to the rabbit and she is slow.
+The rabbit is running very fast now. The tortoise
+finishes the race at 12:15. She is first. The
+animals are clapping. The rabbit finishes at 12:16.
+He is second and sad.
 Listen and answer the questions.
 Listen and repeat activity 1.
 Listen and circle the correct words.
@@ -20312,13 +20279,112 @@ Listen and circle the correct words.
 2 The tortoise is very slow / fast.
 4 The tortoise is second / first.
 Work in groups of four. Read each part aloud.
-The rabbit and the tortoise are running in a
-race. It starts at 12:00 and the rabbit is running
-fast. The tortoise is slow. The animals do not
-think the tortoise can come first.
-The rabbit needs to take a rest. He sits down
-and goes to sleep.
-The tortoise does not need a rest. She is'),
+Unit 5 Period 2
+Listen. Clap or stamp.
+Read. Number in the correct order 1–5.
+a The rabbit is sleeping.
+b The animals clap the tortoise.
+c The rabbit and the tortoise are in a race.
+d The animals do not think the tortoise can come first in the race.
+e The tortoise is first in the race.
+Write the numbers in the correct order.
+stirf
+rofuth
+condes
+ffiht
+ditrh
+thisx
+Look at the pictures on page 36 and complete the sentences.
+Pictures 1 and 2
+1 The rabbit and the tortoise are in a
+2 The rabbit is very
+3 The tortoise is very
+4 The rabbit needs to
+5 He goes to
+Pictures 3 and 4
+6 The rabbit is
+7 The tortoise walks
+8 The tortoise walks the race in
+minutes.
+9 The rabbit runs the race in
+10 The animals are
+minutes.
+Unit 5 Period 3
+Look at the pictures and complete the sentences.
+1 Rania and Omar are
+years old.
+. They are
+2 These are Ben and Amy’s
+They are on a
+in Jericho.
+3 This is a football
+. It is very
+. It is in England.
+4 Omar’s mother and
+in a valley.
+are
+5 Rania, Omar and Ben are in Class 5. This is their
+class
+. These
+are pupils in their class.
+6 Amy likes
+. Ben likes to write
+Work in pairs. Read your answers to activity 1 aloud.
+Read and circle the correct words.
+1 Ben’s parents is / are on a cable car in Jericho.
+4 Omar doesn’t / don’t like to draw.
+2 The football stadium is / am very famous.
+5 Rania’s parents likes / like hiking.
+3 Omar, Rania and Ben is / are in a class photo.
+6 Amy are / is good at art.
+Read aloud. Then look at the pictures on page 36.
+What are they doing?
+The rabbit and the tortoise are having a race. The rabbit wants to come first.
+He is running very fast. The tortoise does not run fast. She is walking.
+The rabbit needs to take a rest. He sleeps.
+The tortoise does not need to take a rest. She walks next to rabbit. Rabbit is sleeping.
+The tortoise finishes the race. She is first. The animals are clapping.
+The rabbit is not sleeping. He is running very, very fast. He finishes the race. He is second.
+The tortoise is very happy. Rabbit is very sad.
+What do you think this story tells us?
+Unit 5 Period 4
+Complete the sentences with the correct words.
+Look at page 38. What are they doing?
+1 Omar and Rania are
+(eat) a birthday cake.
+2 Ben and Amy’s parents are
+3 Ben is
+(ride) in a cable car.
+(stand) in front of the football stadium.
+4 Omar’s parents are
+(hike) in the valley.
+5 Ben, Omar and Rania’s class are
+(have) their class photo.
+6 Amy is
+(draw) a picture.
+7 Ben is
+(write) an email.
+Listen and answer the questions.
+Work in pairs. Ask and answer questions about the pictures
+in activity 1.
+What can you see?
+What are they doing?
+Read and complete the sentences.
+1 The first month of the year is
+2 March is the
+month of the year.
+3 The first day of the week is
+4 Wednesday is the
+day of the week.
+5 The summer holiday is in
+6 Winter is in
+,
+,
+and
+and
+Work in pairs. Choose a unit task from Units 1–4. Then talk
+about it to another pair.
+Sing one of the songs in Unit 2 or 4.'),
 ('الصف الخامس','اللغة الإنجليزية','Unit 6: Basketball','Basketball','U
 N
 I
@@ -21853,22 +21919,24 @@ Eat your meat and
 some .
 I can’t fast.
 I’m in the race.'),
-('الصف الخامس','اللغة الإنجليزية','Unit 13: Ben''s blog','Ben''s blog','U
-N
-I
-T
-Period 1
+('الصف الخامس','اللغة الإنجليزية','Unit 13: Ben''s blog','Ben''s blog','Period 1
+U NI T
 Ben’s blog
 Listen and repeat.
-tell blog him break hospital busy nice moon
-mirror too place after
+tell
+blog
+him break
+hospital
+mirror
+too
+place
+busy
+after
+nice
+moon
 Listen and answer the questions.
-Ben told Omar about his hobby. He enjoys
-taking photos. He took this photo of the sea
-and the moon.
-Ben tells Omar about his blog. The blog is on the internet. Ben writes his ideas every day and
-he puts photos in the blog. Omar reads about Ben in his blog. Last summer Ben broke his leg
-at the football game.
+How’s your leg?
+Better, thanks.
 This is me at the Manchester
 United football game last
 summer. It was a very
@@ -21878,24 +21946,55 @@ I broke my leg at the football
 game. I couldn’t move. My
 dad took me to the hospital.
 It was very busy.
-How’s your leg?
-Listen and say.
-Listen and answer the questions.
-Amy and Rania looked at the blog, too.
-Better, thanks.
+Ben tells Omar about his blog. The blog is on the internet. Ben writes his ideas every day and
+he puts photos in the blog. Omar reads about Ben in his blog. Last summer Ben broke his leg
+at the football game.
 Look at the moon on the water. The
 sea looked like a mirror that day!
-Better, thanks.
-It’s beautiful.
-Wow!
-Everyday
-English
-Wow! It’s beautiful!
 Look at this photo. Our families were in
 a restaurant. It was a nice place. We ate
 rice and chicken. We went to the park
 after the restaurant. We had a great time.
+Wow! It’s beautiful!
+Ben told Omar about his hobby. He enjoys
+taking photos. He took this photo of the sea
+and the moon.
+Amy and Rania looked at the blog, too.
+Listen and say.
+Everyday
+Listen and answer the questions.
+English
+Better, thanks.
+It’s beautiful.
+Wow!
 Unit 13 Period 2
+Listen and circle the words you hear. Then match them
+with the pictures.
+1 after
+a
+2 busy
+3 blog
+b
+5 hospital
+e
+6 break
+f
+9 nice
+i
+c
+Go home!
+d
+7 tell
+g
+8 moon
+h
+10 place
+j
+4 him
+11 mirror
+k
+12 too
+l
 Listen and repeat the passage on page 28.
 Work in groups of four or five. Read the passage on
 page 28 aloud.
@@ -21906,12 +22005,6 @@ Read and circle the correct words.
 4 The restaurant / hospital was a nice place.
 5 The family went to the park after / about the restaurant.
 6 Omar’s family didn’t like / liked rice and chicken.
-Listen and circle the words you hear. Then match them
-with the pictures.
-1 after 2 busy 3 blog 4 him
-5 hospital 6 break 7 tell 8 moon
-9 nice 10 place 11 mirror 12 too
-Go home!
 Unit 13 Period 3
 Listen. Thumbs up or thumbs down.
 Read. Then tick ✔ the correct sentences.
@@ -21922,12 +22015,14 @@ Read. Then tick ✔ the correct sentences.
 5 Omar’s family did not see Ben’s family at the restaurant.
 6 Omar and Ben played in the park after dinner.
 Read and complete the sentences.
-1 Ben showed Omar his .
-2 Both Ben and Omar were . They looked at the photos and laughed.
-3 Amy and Rania looked at the photos Ben and Omar.
-4 Omar’s family went to the restaurant .
-5 Ben broke his leg. His dad helped .
-6 Amy liked the restaurant. It was .
+1 Ben showed Omar his
+2 Both Ben and Omar were
+. They looked at the photos and laughed.
+3 Amy and Rania looked at the photos
+Ben and Omar.
+4 Omar’s family went to the restaurant
+5 Ben broke his leg. His dad helped
+6 Amy liked the restaurant. It was
 Read page 28 and write answers to the questions.
 1 What are the children doing?
 2 Who can see the blog?
@@ -21937,13 +22032,21 @@ Read page 28 and write answers to the questions.
 6 When did the families go to the park?
 Unit 13 Period 4
 Read and complete the sentences.
-him nice after too place busy
-1 The hospital was very .
-2 Rania said ‘Amy is a girl.’
-3 Qalqilya is a beautiful .
-4 Omar and Ben went to swim. Amy wanted to go .
-5 Let’s go and eat we finish school.
-6 Let’s ask to come too.
+him
+nice
+after
+1 The hospital was very
+2 Rania said ‘Amy is a
+girl.’
+3 Qalqilya is a beautiful
+too
+place
+4 Omar and Ben went to swim. Amy wanted to go
+5 Let’s go and eat
+6 Let’s ask
+busy
+we finish school.
+to come too.
 Work in pairs. Read the sentences in activity 1 aloud.
 Read and circle the correct words.
 1 Omar look / looked at the photos on Ben’s blog.
@@ -21962,30 +22065,41 @@ Amy saw a photo of the two families at a restaurant. Amy liked it. It was a nice
 Unit 13 Period 5
 Complete the sentences with the correct words.
 More about the blog ... look at page 28. What did they do?
-1 Ben (tell) Omar about his blog.
-2 Ben (put) up photos and (write) on his blog.
-3 Omar (ask) about Ben’s leg.
-4 Manchester United (win) the football game.
+1 Ben
+(tell) Omar about his blog.
+2 Ben
+(put) up photos and
+3 Omar
+(ask) about Ben’s leg.
+4 Manchester United
+(write) on his blog.
+(win) the football game.
 Look and complete the sentences.
-them her him me
+them
+her
+him
+me
 Listen to
 That’s a nice song.
-Mum’s cooking. Let’s
-help
 Look at
 They’re happy.
+Mum’s cooking. Let’s
+help
 This is
 when I was a baby.
-What do you think?
 Think and complete the sentences.
-beautiful nice not busy busy
-1 I think flower A is .
-2 I think flower B is .
-3 I think boy C is .
-4 I think boy D is .
+What do you think?
+beautiful
+nice
+1 I think flower A is
+2 I think flower B is
+3 I think boy C is
+4 I think boy D is
+not busy
+busy
 A
-C
 B
+C
 D
 Unit 13 Period 6
 Listen and answer the questions.
@@ -21996,18 +22110,6 @@ Last weekend we went to Qalqilya zoo. It’s a nice place.
 We saw a beautiful giraffe at the zoo. I gave it an
 apple. After that we went to Wadi al Badan.
 Read. Then listen and circle the correct words.
-What can you see?
-What did Ben tell Omar?
-What did Omar do on the blog?
-What did Omar like?
-What did they do after that?
-What did they do in the restaurant?
-Listen and repeat.
-We’re all going to see the moon tomorrow,
-Moon tomorrow, moon tomorrow.
-We’re all going to see the moon tomorrow.
-To see it all night long!
-Work in pairs. Ask and answer questions.
 1 The market was very busy / quiet.
 There were many people and animals.
 2 The girls played and the small boy
@@ -22020,6 +22122,18 @@ nice story.
 place.
 6 The small girl saw her new sister in
 hospital / home.
+Listen and repeat.
+We’re all going to see the moon tomorrow,
+Moon tomorrow, moon tomorrow.
+We’re all going to see the moon tomorrow.
+To see it all night long!
+Work in pairs. Ask and answer questions.
+What can you see?
+What did Ben tell Omar?
+What did Omar do on the blog?
+What did they do in the restaurant?
+What did Omar like?
+What did they do after that?
 Unit 13 Period 7
 Read the clues and complete the crossword.
 Down
@@ -22033,7 +22147,14 @@ What is it?
 5 I can be a boy, a father or a grandfather. Who am I?
 Think and write words. Then make
 a crossword.
+Remember, (a) to use the correct
+word; (b) to check the use a
+CAPITAL letter at the start of a
+sentence; and (c) to use a full
+stop at the end of a sentence.
 Write correct sentences.
+her went to the zoo.
+She went to the zoo.
 1 omar made a blog and ben helped her
 2 rania is him sister
 3 omar wrote about a giraffe, he fed he
@@ -22043,39 +22164,52 @@ Write correct sentences.
 Think and write sentences about your pictures and photos
 of Palestine.
 Write the words. Practise your handwriting.
-after busy blog him hospital break tell
-moon nice place mirror too
-Remember, (a) to use the correct
-word; (b) to check the use a
-CAPITAL letter at the start of a
-sentence; and (c) to use a full
-stop at the end of a sentence.
-her went to the zoo.
-She went to the zoo.
+after
+busy
+moon
+blog
+nice
+him
+place
+hospital
+mirror
+break
+too
+tell
 Unit 13 Period 8
 Read and complete the sentences. Check your spelling.
-Come 5 o’clock!
-2 The girl is writing an email.
-3 This is Omar’s .
-Give an ice-cream please!
-5 He was hurt. He went to .
-6 She the chair.
-Omar, can you me the time please ?
-8 The is very big.
-This restaurant is a very nice .
-10 The is very small.
-I have Amy’s hand and I have Rania’s hand .
+Come
+2 The girl is
+5 o’clock!
+writing an email.
+3 This is Omar’s
+Give
+an ice-cream please!
+5 He was hurt. He went to
+6 She
+me the time please ?
+is very big.
+This restaurant is a very nice
+10 The
+the chair.
+Omar, can you
+8 The
+is very small.
+I have Amy’s hand and I have Rania’s hand
 Work in groups of four. Make a blog about people and places.
-U
-N
-I
-T
 Period 1
+U NI T
 Revision
 Listen and read.
 Three friends liked a princess. They wanted to marry her. She asked them for a present.
+She’s lovely.
 Hassan found a mirror. He
 could see all things in it.
+Basim found a rug. He could
+fly on it and see all things.
+Murad found an apple. It
+helped people when they did
+not feel well.
 They looked in the mirror and
 saw the princess. She was
 not well. They flew very fast
@@ -22083,24 +22217,108 @@ to her palace on the rug.
 Murad gave her the apple.
 She ate it. She got better.
 Who did the princess marry?
-Basim found a rug. He could
-fly on it and see all things.
-Murad found an apple. It
-helped people when they did
-not feel well.
+She’s gorgeous.
+Murad gave me all he had.
+I am going to marry Murad.
 Listen and answer the questions.
 Listen and say.
 Work in groups of four. Read the passage aloud.
-Murad gave me all he had.
-I am going to marry Murad.
-She’s gorgeous.
-She’s lovely.
-She’s lovely.
-She’s gorgeous.
 Everyday
 English
+She’s lovely.
+She’s gorgeous.
 Unit 14 Period 2
-Listen. Clap or stamp.'),
+Listen. Clap or stamp.
+Read and match.
+1 Three friends liked a princess
+a
+and saw the princess. She was not well.
+2 They looked in the mirror
+b
+and flew to her palace.
+3 They jumped on the rug
+c
+but now you don’t have the apple.
+4 Your mirror helped me
+d
+and you have your mirror.
+5 Your rug helped me
+e
+and wanted to marry her.
+6 Your apple helped me
+f
+and you have your rug.
+Look at the pictures on page 36 and write sentences to
+describe them.
+1 Three friends liked a princess and wanted to marry her.
+Look and complete the sentences.
+1 Three friends
+She asked for a
+2 Hassan found
+4 Murad found
+5 The princess got
+3 Basim found
+6 The princess
+Murad.
+Unit 14 Period 3
+Look at the pictures and complete the sentences.
+by
+the family
+went to the
+for
+all
+wedding
+2 The family went to
+Scotland
+Dad drove
+six hours.
+about
+car.
+3 Mum told us a story
+a princess
+and three friends.
+Work in pairs. Read the sentences in activity 1 aloud.
+Read and circle the correct words.
+1 All the family went / go to the wedding.
+2 They were not / was not in the car for eight hours.
+3 The dad wanted / didn’t want to drive for six hours again.
+Read aloud. Look at page 36.
+There were three friends. They all wanted to marry a princess. The first friend was Hassan. He
+looked and found a mirror. The second friend was Basim. He looked and found a clever rug.
+The third friend was Murad. He looked and found an apple. It was the cleverest present.
+One day they all looked in the mirror and they saw the princess was not feeling well. They
+jumped on the rug and flew to her palace.
+Murad gave her his apple. She ate it. She got better. The princess married Murad.
+Complete the sentences.
+1 The friends looked
+in the
+2 They jumped on
+the
+3 The princess ate
+the
+4 Murad and the princess
+got
+Unit 14 Period 4
+Listen and answer the questions.
+Work in pairs. Ask and answer the questions.
+What did Rania and her parents do last night?
+How did Rania break her arm?
+Why did they do that?
+Why did she jump on her bed?
+Read and complete the sentences.
+out
+some
+those
+[a/w 14.30]
+These are the vegetables,
+are the fruit plants.
+Omar, come
+of the pool now!
+Would you like
+lemonade?
+Work in pairs. Choose a unit task from Units 10–13.
+Then talk about it to another pair.
+Sing or chant one of the songs in Unit 11 or 13.'),
 ('الصف الخامس','اللغة الإنجليزية','Unit 15: The ''Best of Palestine'' tour','The ''Best of Palestine'' tour','U
 N
 I
@@ -26089,179 +26307,230 @@ They will help you in clothes and shoe shops.'),
 :السؤال الخامس أكمل الفراغات الآتية بالإ جابة الصحيحة
 ...................................... -1 : من أضرار الغضب-أ
 .................................... . -1 : من طرق معالجة الغضب-ب'),
-('الصف الخامس','التربية الإسلامية','الوحدة التاسعة: الحديث الشريف','بر الوالدين (مسرحية)','الدرس
+('الصف الخامس','التربية الإسلامية','الوحدة التاسعة: الحديث الشريف','بر الوالدين (مسرحية)','ا
+لد
+ر
+س
 بر الوالدين
-)(شرح، وحفظ
-1 مسرحية في خمسة فصول
-:الأهداف
-:يتوقع من الطلبة بعد نهاية هذا الدرس أن يكونوا قادرين على
-.توضيح المعاني المستفادة من الحديث
-.تعريف بر الوالدين
-.تعداد صور لبر الوالدين
-.بيان فضل بر الوالدين
-.استنتاج واجباتهم تجاه والديهم
-.الحرص على بر الوالدين
-.حفظ الحديث النبوي الشريف غيبا
-أي العمل أفضل؟ : قال: سألت رسول الله عن عبد الله بن مسعود
-قال: "الصلاة لوقتها"، قلت: ثم أي؟ قال:"بر الوالدين"، قلت: ثم
-)(متفق عليه ."أي؟ قال: "الجهاد في سبيل الله
-. يدرب المعلم الطلبة على أدوار المسرحية، ويعرضها في مسرح المدرسة في المناسبات والفعاليات التربوية كاليوم المفتوح، وغيره-1
-مسرحية عن بر الوالدين
-.الأم، أحمد، صالح، خلف، خالد :شخصيات المسرحية
+مسرحية في خمسة فصول
+(شرح ،وحفظ)
+الأهداف:
+يتوقع من الطلبة بعد نهاية هذا الدرس أن يكونوا قادرين على:
+5 -5استنتاج واجباتهم تجاه والديهم.
+6 -6الحرص على بر الوالدين.
+7 -7حفظ الحديث النبوي الشريف غيبا.
+1 -1توضيح المعاني المستفادة من الحديث.
+2 -2تعريف بر الوالدين.
+3 -3تعداد صور لبر الوالدين.
+4-4بيان فضل بر الوالدين.
+لت رسول الله :أي العمل أفضل؟
+عن عبد الله بن مسعود قال :سأ
+قال" :الصلاة لوقتها" ،قلت :ثم أي؟ قال ":بر الوالدين" ،قلت :ثم
+ي؟ قال" :الجهاد في سبيل الله"( .متفق عليه)
+أ
+-1يدرب المعلم الطلبة على أدوار المسرحية ،ويعرضها في مسرح المدرسة في المناسبات والفعاليات التربوية كاليوم المفتوح ،وغيره.
+مسرحية عنبر الوالدين
+شخصيات المسرحية :الأم ،أحمد ،صالح ،خلف ،خالد.
 الفصل الأول
-(تفتح الستارة على أم وأبنائها الثلاثة موزعين على خشبة المسرح، إلى جانبهم بعض الإ كسسوارات
-والأدوات البيتية، والأم تخيط بعض الملابس، وأحد الأبناء يلعب في الهاتف النقال، وآخر
-.)يشاهد مباراة، وثالث يقرأ كتبه المدرسية
-خلف خلف، حفظك الله يا بني، أريدك أن تذهب، وتشتري لنا بعض الخضار من: الأم-
-.البقالة
-. انتظري قليلا يا أمي؛ حتى أنهي اللعبة التي بين يدي: خلف-
-.)(تنتظر الأم قليلا، ثم تعيد السؤال عليه
-يا بني، رضي الله عنك، اذهب بسرعة؛ حتى أتمكن من تجهيز طعام الغداء لك: الأم-
-.ولإ خوانك
-.: قولي لأخي خالد؛ ليذهب، ويحضر لك ما تطلبين)(منسجم جدا في اللعب خلف-
-: ماذا تقول ألا ترى أني منشغل في متابعة المباراة؟ ثم إن أمي لم)(وهو يشاهد المباراة خالد-
-.تطلب مني أن أذهب، بل طلبت منك أنت
-. أمي، قولي لصالح أن يحضر لك الأغراض: خلف-
-: بني)(بصوت فيه حنان تتوجه الأم نحو ابنها صالح المنشغل في دراسته، وتقول له : الأم-
-....صالح، يا حبيبي
-. لا تكملي يا أمي، سأذهب أنا، وأحضر لك كل ما تطلبين: صالح-
-.)(ينهض صالح، ويضع كتابه جانبا، ويخرج لإ حضار الحاجيات
-، اذهب، فعين الله ترعاك، وقلبي عنك راض، وأسال الله أن يوفقك، ويعلي مقامك: الأم-
-.وتكون من المتفوقين في دراستك
-أمي، أين كأس الشاي الذي طلبته قبل قليل، ألم يجهز بعد؟ : خلف-
-. بل هو جاهز يا أمي، لحظات، ويكون عندكم: الأم-
-أكواب... تصب له كوبا من3 (تدخل الأم إلى الداخل، وتأتي بإبريق الشاي، وصينية عليها
-.)الشاي، وتعطيه إياه
-،... يأخذ خلف الكوب، ويرشف منه، ويصرخ: أف، ما هذا؟ أعوذ بالله من الشيطان: خلف-
-.لقد وضعت الملح بدل السكر، ألم تفرقي بين الملح والسكر
-: لا تؤاخذني يا بني، فما عدت أرى بعيني جيدا؛ لأنهما قد تعبتا، وضعفتا من)(بحزن الأم-
-.خياطة الملابس للناس طوال السنوات الماضية؛ لأوفر لكم المصروف البيتي
-: انتبهي، انتبهي مرة أخرى... ما هذه الحياة؟! حتى كوب الشاي لم نعد)(بعصبية خالد-
-.نشربه بهناء
-.تجلس الأم بحزن، وتبكي بصمت
-وأنت يا خلف، هل ستظل هكذا قاعدا في البيت بلا عمل؟: الأم-
-: وهل وجدت عملا، ولم أعمل؟)(بعصبية خلف-
-وهل تظن أن العمل سيأتيك، وأنت تجلس في البيت على التلفاز، ودون أن تبحث عن : الأم-
-العمل؟ اذهب، وابحث عن أي عمل، لعلك تساعدنا في مصاريف البيت؛ لأني لم أعد قادرة
-.على العمل؛ بسبب ضعف بصري
-: أف، اسمعي يا أمي، لقد سئمت، وضجرت، ومللت من الجلوس معكم في)(بعصبية خلف-
-،) (ينهض، ويلملم أغراضه، ويضعها في حقيبته.البيت، وسأخرج لأرتاح من كلامكم وعيشتكم
-. ماذا تقول يا بني:الأم
-.سأخرج من البيت، وسأسافر إلى خارج القرية، ولن أعود : خلف-
-لا يا بني، أسالك بالله ألا تفعلها، لا تسافر، ولا تحرمني منك، ولا تحرق قلبي ابق هنا: الأم-
-وسأظل أخدمكم بحبات عيوني، ولا تجعلني أذوق حسرة أخرى، ألا يكفيني الحسرة التي ذقتها
-.بوفاة أبيك، وأنتم أطفال صغار
-يحمل حقيبته، ويخرج دون وداعها، وتلحق به أمه إلى الباب، وهي تبكي بحرارة، محاولة
-.)الإ مساك به: لا تذهب يا بني، لا تحرق قلبي، لا لا (مع بكاء حار، وتسقط أرضا
-.ينتهي الفصل، وتغلق الستارة
-: الفصل الثاني
-.الوقت ليلا، تفتح الستارة على الأم، وابنيها خالد، وصالح، وهما نائمان
-تتفقد الأم ولديها وهما نيام، وتتكلم مع نفسها: لماذا تعاملونني هكذا يا أولادي؟! هل أستحق
-منكم هذه القسوة، وأنا التي حرمت زهرة شبابها من أجلكم، وذقت حسرة فراق والدكم، وأنا
-صغيرة، وربيتكم، وعلمتكم، وسهرت الليالي الطوال، كنت لا أنام؛ حتى أغطيكم من برد
-الشتاء، ولا آكل؛ حتى أطعمكم، هداكم الله، ورضي عنكم جميعا، ورد أخاكم الغائب سالما
-.يا رب
-:الفصل الثالث
-.يجلس خالد مع صديقه أحمد على طاولة يشربان الشاي
-ما لي أراك يا صديقي سارحا عابسا؟: أحمد-
-. تكرهني-يا أحمد- حياتي كلها هم، وغم، ونكد.. أمي: خالد-
-. وهل يعقل أن تكره أم ابنها، وخصوصا، إن كانت كأمك الحنون: أحمد-
-.نعم، هي تكرهني أصلا، وما تحب إلا أخي صالحا : خالد-
-. اسمع، لا يمكن لأم أن تفرق بين أولادها، وإذا أحبت واحدا منهم، فهناك سبب لذلك: أحمد-
-. نعم صحيح، لكنها تميز أخي صالحا بالمعاملة: خالد-
-أو لا يمكن لأم أن تميز بين أبنائها، وأعتقد أن أخاك صالح بار ومطيع لأمه أكثر: أحمد-
-أليس كذلك؟- ،منك
-...نعم، لكن : خالد-
-.: من كلامك، أشعر أنك مقصر مع أمك)(يقاطعه أحمد-
-.أقولها بكل صراحة، عندي بعض التقصير : خالد-
-. الله المستعان، الله المستعان: أحمد-
-. حياتي كلها هموم، وغير موفق فيها: خالد-
-، إن أردت أن تكون حياتك كلها هناء وسعادة، أنصحك أن تعود لأمك، وتصالحها: أحمد-
-.وتطلب رضاها
-وهل ستقبل مني، وتسامحني؟: خالد-
-الأم قلبها كبير كبير، يا خالد، ألا يكفي أنها ذاقت حسرة سفر أخيك خلف، اذهب: أحمد-
-.واكسب رضاها قبل فوات الأوان
-.)(يخرج خالد ذاهبا لأمه
-.تغلق الستارة
+الستارة على أم وأبنائها الثلاثة موزعين على خشبة المسرح ،إلى جانبهم بعض الإ كسسوارات
+(تفتح
+والأدوات البيتية ،وال أم تخيط بعض الملابس ،وأحد الأبناء يلعب في الهاتف النقال ،وآخر
+يشاهد مباراة ،وثالث يقرأ كتبه المدرسية).
+وتشتري لنا بعض الخضار من
+تذهب،
+الأم :خلفخلف ،حفظك الله يابني ،أريدك أن
+البقالة.
+خلف :انتظري قليلا يا أمي؛ حتى أنهي اللعبة التي بينيدي.السؤال عليه).
+(تنتظر الأم قليلا ،ثم تعيد
+اذهب بسرعة؛ حتى أتمكن من تجهيز طعام الغداء لك
+ال أم :يابني ،رضي الله عنك،
+ولإ خوانك.
+ويحضر لك ما تطلبين.
+ليذهب،
+خلف (منسجم جدا في اللعب) :قولي لأخي خالد؛
+خالد (وهو يشاهد المباراة) :ماذا تقول ألا ترى أني منشغل في متابعة المباراة؟ ثم إن أمي لمذهب ،بل طلبت منك أنت.
+تطلب مني أن أ
+لصالح أنيحضر لك الأغراض.
+خلف :أمي ،قولي
+تتوجه ال أم نحو ابنها صالح المنشغل في دراسته ،وتقول له (بصوت فيه حنان) :بني
+الأم :صالح ،يا حبيبي....
+ذهب أنا ،وأحضر لك كل ما تطلبين.
+صالح :لا تكملي يا أمي ،سأ(ينهض صالح ،ويضع كتابه جانبا ،ويخرج لإ حضار الحاجيات).
+اذهب ،فعين الله ترعاك ،وقلبي عنك راض ،وأسال الله أن يوفقك ،ويعلي مقامك،
+ال أم:
+وتكون من المتفوقين في دراستك.
+خلف :أمي ،أين كأس الش اي الذي طلبته قبل قليل ،ألم يجهز بعد؟ ال أم :بل هو جاهز يا أمي ،لحظات ،ويكون عندكم.(تدخل الأم إلى الداخل ،وتأتي ب إبريق الش اي ،وصينية عليها 3أكواب ...تصب له كوبامن
+الش اي ،وتعطيه إياه).
+خلف :يأخذخلف الكوب ،ويرشف منه ،ويصرخ :أف ،ما هذا؟ أعوذ بالله من الش يطان،...
+السكر ،ألم تفرقي بين الملح والسكر.
+لقد
+وضعت الملح بدل
+ال أم (بحزن) :لا تؤاخذني يابني ،فما عدت أرى بعيني جيدا؛ لأنهما قد تعبتا ،وضعفتا منالبيتي.
+خياطة الملابس للناس طوال السنوات الماضية؛ لأوفر لكم المصروف
+خالد (بعصبية) :انتبهي ،انتبهي مرة أخرى ...ما هذه الحياة؟! حتى كوب الش اي لم نعدنشربه بهناء.
+تجلس ال أم بحزن ،وتبكي بصمت.
+ال أم :وأنت ياخلف ،هل ستظل هكذا قاعدا في البيت بلا عمل؟وجدت عملا ،ولم أعمل؟
+خلف (بعصبية) :وهل
+ال أم :وهل تظن أن العمل سيأتيك ،وأنت تجلس في البيت على التلفاز ،ودون أن تبحث عن
+وابحث عن أي عمل ،لعلك تساعدنا في مصاريف البيت؛ لأني لم أعد قادرة
+اذهب،
+العمل؟
+على العمل؛ بسبب ضعف بصري.
+ومللت من الجلوس معكم في
+وضجرت،
+سئمت،
+خلف (بعصبية) :أف ،اسمعي يا أمي ،لقد
+البيت ،وسأخرج لأرتاح من كلامكم وعيشتكم( .ينهض ،ويلملم أغراضه ،ويضعها في حقيبته)،
+الأم :ماذا تقول يا بني.
+خرج من البيت ،وسأسافر إلى خارج القرية ،ولن أعود.
+خلف :سأ
+تحرق قلبي ابق هنا
+ال أم :لا يابني ،أسالك بالله ألا تفعلها ،لا تسافر ،ولا تحرمني منك ،ولاوسأظل أخدمكم بحبات عيوني ،ولا تجعلني أذوق حسرة أخرى ،ألا يكفيني الحسرة التي ذقتها
+بوفاة أبيك ،وأنتم أطفال صغار.
+يحمل حقيبته ،ويخرج دون وداعها ،وتلحق به أمه إلى الباب ،وهي تبكي بحرارة ،محاولة
+تحرق قلبي ،لا لا (مع بكاء حار ،وتسقط أرضا).
+تذهب يابني ،لا
+الإ مساك به :لا
+الستارة.
+ينتهي الفصل ،وتغلق
+الفصل الثاني:
+وصالح ،وهما نائمان.
+الستارة على الأم ،وابنيها خالد،
+الوقت ليلا ،تفتح
+تتفقد الأم ولديها وهما نيام ،وتتكلم مع نفسها :لماذا تعاملونني هكذا يا أولادي؟! هل أستحق
+منكم هذه القسوة ،وأنا التيحرمت زهرة شبابها من أجلكم ،وذقت حسرة فراق والدكم ،وأنا
+كنت لا أنام؛ حتى أغطيكم من برد
+صغيرة ،وربيتكم ،وعلمتكم ،وسهرت الليالي الطوال ،
+الش تاء ،ولا آكل؛ حتى أطعمكم ،هداكم الله ،ورضي عنكم جميعا ،ورد أخاكم الغائب سالما
+رب.
+يا
+الفصل الثالث:
+يجلس خالد مع صديقه أحمد على طاولة يشربان الش اي.
+أحمد :ما لي أراك يا صديقي سارحا عابسا؟ خالد :حياتي كلها هم ،وغم ،ونكد ..أمي -يا أحمد -تكرهني. أحمد :وهليعقل أن تكره أم ابنها ،وخصوصا ،إن كانت كأمك الحنون.تحب إلا أخي صالحا.
+خالد :نعم ،هي تكرهني أصلا ،وما أحمد :اسمع ،لا يمكن لأم أن تفرق بين أولادها ،وإذا أحبت واحدا منهم ،فهناك سبب لذلك.57
+خالد :نعم صحيح ،لكنها تميز أخي صالحا بالمعاملة.صالح بار ومطيع ل أمه أكثر
+أحمد :أو لا يمكن ل أم أن تميز بين أبنائها ،وأعتقد أن أخاك
+منك - ،أليس كذلك؟
+خالد :نعم ،لكن...مقصر مع أمك.
+أحمد (يقاطعه) :من كلامك ،أشعر أنك خالد :أقولها بكل صراحة ،عندي بعض التقصير. أحمد :الله المستعان ،الله المستعان. خالد :حياتي كلها هموم ،وغير موفق فيها.هناء وسعادة ،أنصحك أن تعود ل أمك ،وتصالحها،
+أحمد :إن أردت أن تكون حياتك كلها
+وتطلب رضاها.
+خالد :وهل ستقبل مني ،وتسامحني؟ أحمد :الأم قلبها كبير كبير ،يا خالد ،ألا يكفي أنها ذاقت حسرة سفر أخيك خلف ،اذهبواكسب رضاها قبل فوات الأوان.
+(يخرج خالد ذاهبا ل أمه).
+الستارة.
+تغلق
 الفصل الرابع
-)(يتكلم راو من خلف الستارة بصوت جهوري
-،عشر سنوات مضت وخلف غائب خارج البلاد دون أن يتصل، أو يسأل، أو يطمئن على أمه
-والأم فقدت بصرها، وأصيبت بشلل نصفي أقعدها عن الحركة؛ حزنا، وشوقا لأولادها، ولم يبق
-عندها إلا ولدها صالح، الابن المطيع الذي نجح في دراسته، وتجارته، وبقي يخدم أمه، ويقدم
-لها كل شيء: من طعام، وشراب، ودواء، دون كلل، أو ملل، وأما خالد فقد تدارك نفسه وعاد
-.لأمه وكسب رضاها قبل فوات الأوان
+الستارة بصوتجهوري)
+(يتكلم راو من خلف
+وخلف غائب خارج البلاد دون أن يتصل ،أو يسأل ،أو يطمئن على أمه،
+عشر سنوات مضت
+نصفي أقعدها عن الحركة؛ حزنا ،وشوقا لأولادها ،ولم يبق
+وال أم فقدت بصرها ،وأصيبت بشلل
+عندها إلا ولدها صالح ،الابن المطيع الذي نجح في دراسته ،وتجارته ،وبقي يخدم أمه ،ويقدم
+لها كل شيء :من طعام ،وشراب ،ودواء ،دون كلل ،أو ملل ،وأما خالد فقد تدارك نفسه وعاد
+لأمه وكسب رضاها قبل فوات الأوان.
 الفصل الخامس
-(تفتح الستارة على الأم، وهي على كرسي متحرك، يقودها صالح، وقد فقدت بصرها، وأثناء
-.)ذلك يدخل ابنها خلف عائدا من الغربة، حاملا حقيبته
-: أمي.. أمي.. أمي، سامحيني يا أمي)(يدخل مسرعا، ويجلس إلى جانبها خلف-
-.أعدك يا أمي أن أكون ولدا مطيعا بارا، لن أغيب عنك لحظة بعد اليوم
-: من أنت؟)(بصوت ضعيف الأم-
-ألا تعرفين من أنا؟ ألا ترين وجهي؟: خلف-
-. أمك فقدت بصرها منذ سبع سنوات مضت: صالح-
-. أمي، أنا قد رجعت، قد رجعت: خلف-
-لماذا غبت عنا كل هذه المدة؟: صالح-
-ألم يرق قلبك، وتحن لأمك التي حملتك، وولدتك، وسهرت الليالي عليك، حتى: الأم-
-صرت كبيرا؟
-.ا الغربة كانت صعبة، صعبة جد: خلف-
-: عشر سنوات مضت، ولم تتذكرني برسالة، أو اتصال عشر سنوات ولم)(وهي تبكي الأم-
-،تسأل عن حالتي الصحية، وأنا أحمل همك، وكنت في كل صلاة أدعو الله أن تكون بخير
-...وأقول: يا ترى، هل ولدي جائع أم شبعان؟ عطشان، أم ريان؟ مرتاح أم تعبان؟ دافئ أم بردان
-.حي.. أم ميت
-. ظروفي كانت قاسية يا أمي: خلف-
-لكنك يا أخي كنت أقسى من الغربة! لكن ما الذي ذكرك بنا بعد هذه السنين؟: صالح-
-.ا رضي الله عنك يا صالح رضا ربي، ورضا قلبي، فأنت ما قصرت معي أبد: الأم-
-!: وأنت، ما الذي ذكرك بنا في هذا الوقت؟)(مخاطبا أخاه صالح-
-كابوس، كابوس صعب، كنت كل ليلة أرى أمي في منامي، وهي تسير بطريق، وأنا: خلف-
-أجري خلفها، أصرخ وأصرخ: أمي أمي، وهي لا تسمعني...، عدة شهور، وأنا كل يوم أرى
-،) يمين العبارة غير الصحيحة( ) يمين العبارة الصحيحة، وإشارة( السؤال الأول أضع إشارة
-:فيما يأتي
-.) بر الوالدين من أفضل الأعمال
-( -أ
-.) تميز صالح ببره لأمه، وحرصه على طاعتها
-( -ب
-. بارين بآبائهم، وأمهاتهم-رضي الله عنهم- ) كان الصحابة
-( -ج
-.) جميع أبناء الأم في المسرحية كانوا بارين بأمهم
-( -د
-:السؤال الثاني أضع دائرة حول رمز الإ جابة الصحيحة فيما يأتي
-: راوي حديث بر الوالدين هو-أ
-. عبد الله بن عمر-2
-. عمر بن الخطاب-1
-. علي بن أبي طالب-4
-. عبد الله بن مسعود-3
+كرسي متحرك ،يقودها صالح ،وقد فقدت بصرها ،وأثناء
+الستارة على الأم ،وهي على
+(تفتح
+ذلك يدخل ابنهاخلف عائدا من الغربة ،حاملا حقيبته).
+ويجلس إلى جانبها) :أمي ..أمي ..أمي ،سامحيني يا أمي
+خلف (يدخل مسرعا،
+غيب
+عنك لحظة بعد اليوم.
+أعدك يا أمي أن أكون ولدا مطيعا بارا ،لن أ
+ال أم (بصوت ضعيف) :من أنت؟ترين وجهي؟
+خلف :ألا تعرفين من أنا؟ ألا صالح :أمك فقدت بصرها منذ سبع سنوات مضت.خلف :أمي ،أنا قد رجعت ،قد رجعت. صالح :لماذاغبت عنا كل هذه المدة؟ ال أم :ألميرق قلبك ،وتحن ل أمك التي حملتك ،وولدتك ،وسهرت الليالي عليك ،حتىصرت كبيرا؟
+خلف :الغربة كانت صعبة ،صعبة جدا. الأم (وهي تبكي) :عشر سنوات مضت ،ولم تتذكرني برسالة ،أو اتصال عشر سنوات ولموكنت في كل صلاة أدعو الله أن تكون بخير،
+الصحية ،وأنا أحمل همك،
+تسأل عن حالتي
+مرتاح أم تعبان؟ دافئ أم بردان...
+وأقول :يا ترى ،هل ولدي جائع أم شبعان؟ عطشان ،أم ريان؟
+حي ..أمميت.
+خلف :ظروفي كانت قاسية يا أمي.السنين؟
+صالح :لكنك يا أخي كنت أقسى من الغربة! لكن ما الذي ذكرك بنا بعد هذهرت معي أبدا.
+قص
+ال أم :رضي الله عنك يا صالح رضا ربي ،ورضا قلبي ،فأنت ما صالح (مخاطبا أخاه) :وأنت ،ما الذي ذكرك بنا في هذا الوقت؟!كنت كل ليلة أرى أمي في منامي ،وهي تسير بطريق ،وأنا
+خلف :كابوس ،كابوس صعب ،أجري خلفها ،أصرخ وأصرخ :أمي أمي ،وهي لا تسمعني ،...عدة شهور ،وأنا كل يوم أرى
+الكابوس نفسه ..تعبت ،ولم أ
+ذق للحياة طعما.
+صالح :يا لطيف يا لطيف.خلف :قلت يجب أن أعود إليك يا أمي وأقبل يديك ورجليك وأكسب رضاك :سامحيني يأمي سامحيني يا أمي.
+صالح :آه انتظرناك طويلا ياخلف.بني ،تأخرت كثيرا.
+الأم :تأخرت يايتركانه وحيدا في المسرح ويخرجان خلف الكواليس
+يظهر وجه الأم في برواز على زاويته شارة سوداء ،كأنها صورة ميت وتنتهي المسرحية.
+الستارة على صوت تلاوة آية ﴿ڳڳڳڱڱڱ ڱںں( ﴾...الإ سراء)23 :
+تغلق
 التقويم
-.الكابوس نفسه.. تعبت، ولم أذق للحياة طعما
-. يا لطيف يا لطيف: صالح-
-قلت يجب أن أعود إليك يا أمي وأقبل يديك ورجليك وأكسب رضاك: سامحيني يا: خلف-
-.أمي سامحيني يا أمي
-. آه انتظرناك طويلا يا خلف: صالح-
-.ا تأخرت يا بني، تأخرت كثير: الأم-
-يتركانه وحيدا في المسرح ويخرجان خلف الكواليس
-. يظهر وجه الأم في برواز على زاويته شارة سوداء، كأنها صورة ميت وتنتهي المسرحية
-)23 :الإسراء( ﴾... ڳ ڳ ڳ ڱ ڱ ڱ ڱ ںں﴿ تغلق الستارة على صوت تلاوة آية
 النهاية
-: كلمة (أف) من مظاهر-ب
-. بر الوالدين-2
-. عقوق الوالدين-1
-. الإ حسان للوالدين-4
-. التودد للوالدين-3
-: المقصود ببر الوالدين هو-ج
-. طاعة الوالدين دائما-2
-. طاعة الوالدين في الكبر-1
-. كل ما ذكر صحيح-4
-. طاعة الوالدين ما لم يأمرا بمعصية-3
-."........ : أي العمل أفضل؟ السؤال الثالث أكمل الحديث الشريف: سألت رسول الله
-:السؤال الرابع أبين سبب ما يأتي
-. وضع الأم الملح بدل السكر-أ
-. سقوط الأم أرضا في المشهد الأول-ب
-قول الأم لابنها في المشهد الأخير: من أنت؟-ج
-السؤال الخامس أكتب آية كريمة تحث على بر الوالدين
-: ما رأيك في المواقف السلوكية الآتية السؤال السادس
-. صراخ خلف في وجه أمه؛ بسبب وجود الملح بدل السكر-1
-. بقاء خلف في البيت أمام التلفاز دون البحث عن عمل-2
-. طاعة صالح لأمه بشراء الحاجيات رغم انشغاله بالدراسة-3
-. غياب خلف عن أمه دون اتصال، أو زيارة، مدة عشر سنوات-4
-. دعاء الأم لصالح: رضي الله عنك رضا ربي، ورضا قلبي-5'),
+الصحيحة،
+يمين العبارة غير
+يمين العبارة
+الصحيحة ،وإشارة ( )
+السؤال الأول أضع إشارة ( )
+فيما يأتي:
+) بر الوالدينمن أفضل الأعمال.
+أ( -
+)تميز صالح ببره ل أمه ،وحرصه على طاعتها.
+ب( -
+الصحابة -رضي الله عنهم -بارين بآبائهم ،وأمهاتهم.
+ج( -
+) كان
+) جميع أبناء الأم في المسرحية كانوا بارين بأمهم.
+د( -
+الصحيحة فيما يأتي:
+السؤال الثاني أضع دائرة حول رمز الإ جابة
+أ -راوي حديث بر الوالدين هو:
+-2عبد الله بن عمر.
+-1عمر بن الخطاب.
+علي بن أبي طالب.
+-3عبد الله بن مسعود.
+ف) من مظاهر:
+ب -كلمة (أ
+-1عقوق الوالدين.
+-3التودد للوالدين.
+ج -المقصود ببر الوالدين هو:
+-1طاعة الوالدين في
+الكبر .
+-3طاعة الوالدين ما لم يأمرا بمعصية.
+-2بر الوالدين.
+-4الإ حسان للوالدين.
+-2طاعة الوالدين دائما.
+-4كل ما ذكر صحيح.
+السؤال الثالث أكمل الحديث الش ريف :سألت رسول الله :أي العمل أفضل؟ ."........
+السؤال الرابع أبين سبب ما يأتي:
+السكر.
+أ -وضع الأم
+الملح بدل
+ب -سقوط الأم أرضا في المشهد الأول.
+ج -قول الأم لابنها في المشهد الأخير :من أنت؟
+تحث على بر الوالدين
+كتب آية كريمة
+السؤال الخامس أ
+السلوكية الآتية:
+السؤال السادس ما رأيك في المواقف
+السكر.
+-1صراخخلف في وجه أمه؛ بسبب وجود الملح بدل
+-2بقاءخلف في البيت أمام التلفاز دون البحث عن عمل.
+-3طاعة صالح لأمه بشراء الحاجيات رغم انشغاله بالدراسة.
+-4غيابخلف عن أمه دون اتصال ،أو زيارة ،مدة عشر سنوات.
+-5دعاء الأم لصالح :رضي الله عنك رضا ربي ،ورضا قلبي.
+السؤال السابع ماذا تتوقع أن يكون موقف الأم من ابنهاخلف.
+السؤال الثامن أي شخصيات المسرحية أعجبتك ،ولماذا ؟
+الوحدة الرابعة:
+وحدة السيرة النبوية
+الدرس الثاني عشر :مواقف من معاناة الرسول 
+في سبيل الله.
+الصحابة .
+الدرس الثالث عشر :من مواقف
+الدرس الرابع عشر :من صحابيات الرسول .
+بالصبر والفداء نرضي الرحمن
+ونحرر الأوطان
+السيرة النبوية:
+الأهداف العامة لوحدة
+يتوقع من الطلبة في نهاية الوحدة أن يكونوا قادرين على:
+التعرف إلى صبر الرسول وثباته في سبيل الله تعالى.
+تقدير مواقف الصحابة والصحابيات وتضحياتهم في سبيل
+نشر الإ سلام.'),
 ('الصف الخامس','التربية الإسلامية','الوحدة العاشرة: السيرة النبوية','معاناة الرسول صلى الله عليه وسلم في سبيل الله','الدرس
  مواقف من معاناة الرسول
 في سبيل الله
@@ -30996,80 +31265,13 @@ https://sites.google.com/site/jihujihb/116/4254255
 :أولا: اختيار المشروع: يشترط في اختيار المشروع ما يأتي
 1. أن يتماشى مع ميول الطلبة ويشبع حاجاتهم.
 2. أن يوفر فرصة للطلبة للمرور بخبرات متنوعة.
-المشروع'),
-('الصف الخامس','البرمجة','الوحدة الأولى: البرمجة في ماين كرافت','الوصول إلى الخروف','الدرس الأول
-:نشاط: الوصول إلى الخروف
-:في هذا النشاط، أقوم بإيصال الشخص إلى الخروف
-أركب برنامجا من اللبنات المتوفرة؛ لإ نجاز المهمة المطلوبة:
-أختار أكثر من لبنة، وأركبها واحدة تلو الأخرى وفق الهدف. -
-أضغط على اللبنة المناسبة من منطقة مربعات برمجية، وأسحبها إلى مساحة العمل، وأقربها من اللبنة الأساسية-
-.واسمها عند التشغيل، وإفلاتها حتى تلتصق بها
-مسموح لي أن أستخدم اللبنة أكثر من مرة. -
-، إذا أردت الاستغناء عن لبنة، أستطيع التخلص منها بالسحب والإ فلات في منطقة مربعات برمجية-
-.حيث تظهر سلة مهملات عند إرجاع اللبنات
-.البرنامج: هو مجموعة من اللبنات، مرتبة بشكل معين؛ لإ نجاز مهمة معينة
-بعد تركيب اللبنات، أشغل البرنامج، بالضغط على المفتاح (زر التشغيل).
-إذا وصلت الهدف، يظهر الشكل الآتي على الشاشة؛ ليخبرني أن اللغز قد اكتمل، وأنني أنهيت المهمة
-بنجاح، ويخيرني بين الاستمرار؛ أي الانتقال للنشاط الآتي، أو إعادة تشغيل النشاط من جديد، أو إظهار البرنامج:
-إظهار الكود البرمجي: تظهر اللوحة الآتية التي تترجم لبناتك البرمجية (برنامجك) بإحدى لغات البرمجة
-(جافا سكربت):
-أتعلم
-اللبنة: هي أمر؛ لإ نجاز مهمة معينة.
-وبعد الانتهاء من النشاط، أنتقل إلى النشاط الآتي، من خلال اختيار الاستمرار، وهنا تظهر الشاشة
-الآتية، التي تمهد للنشاط الذي يليها، وهنا يجب أن أختار: موافق؛ للانتقالإلى النشاط:'),
-('الصف الخامس','البرمجة','الوحدة الأولى: البرمجة في ماين كرافت','تكسير الحطب','الدرس الثاني
-:نشاط: تكسير الحطب
-في هذا النشاط، سأعطي الكائن أوامر عدة: ليتحرك حتى يصل كتلة الخشب، ويكسرها، ويحولها إلى
-حطب، باستخدام الأوامر والأدوات، علما أن:
-.) اللبنات (الأوامر): حركة للأمام، واتجاه لليمين، واتجاه لليسار، وكتلة تدمير (مثل الفأس أو المطرقة أو المهدة الثقيلة-
-. أستطيع أن أستخدم اللبنة، أو الأمر أكثر من مرة-
-.) أستطيع التراجع عن الأمر، أو اللبنة وإعادتها إلى منطقة الأوامر بسحبها بالفأرة إلى منطقة الأدوات (مربعات برمجية-
-.أركب اللبنات
-أشغل البرنامج.
-هل حققت الهدف، وحللت اللغز؟
-إذا كان الجواب نعم، فما الشاشة التي ظهرت؟ ........................................
-إذا كان الجواب لا، فما الشاشة التي ظهرت؟ .........................................
-هل وصلت إلى مرحلة الانتقال للنشاط الثالث؟ إذا كان الجواب نعم، فما المطلوب من النشاط؟'),
-('الصف الخامس','البرمجة','الوحدة الأولى: البرمجة في ماين كرافت','قص صوف الخروفين','الدرس الثالث
-:نشاط: قص صوف الخروفين
-في هذه اللعبة، يوجد خروفان: خروف 1، وخروف 2، ويوجد شخص. المطلوب برمجة الشخص ليصل
-إلى كل خروف، وحين يصله يقوم بقص الصوف بوساطة الأمر: قص.
-أكتب برنامجي:
-سأصل للخروف رقم ..... أولا.-
-. أحدد خط سيري باستخدام اللبنات (الأوامر) المتاحة-
-........................................ : أسير لأصل إلى ذلك الخروف بالخطوات الآتية-
-............................................ حين أصل الخروف، أقوم بقص الصوف بالأمر-
-.................................................. أحدد خط سيري لأصل الخروف الآخر-
-................ حين أصل الخروف الآخر، أقص صوفه بالأمر-
-................... عدد اللبنات التي أستخدمتها في البرنامج-
-.أمامي طرق عدة لحل هذا اللغز، وإنهاء المهمة على سبيل المثال
-خطوات الحل الجديدة ......................................... عدد خطواتها .......'),
-('الصف الخامس','البرمجة','الوحدة الأولى: البرمجة في ماين كرافت','تحضير الأشجار لبناء منزل','الدرس الرابع
-.نشاط: تحضير الاشجار لبناء منزل
-يتطلب هذا النشاط أن أصل إلى كتل الخشب الثلاثة، وأحضر منها الحطب؛ لبناء منزل في نشاط قادم، وحين أصل
-الحطب، أحطمه بالفأس أو المهدة (كتلة التدمير)، باستخدام اللبنات (الأوامر)، والأدوات المتوفرة في قائمة مربعات برمجية.
-اللبنات (الأوامر): حركة للأمام، واتجاه لليمين، واتجاه لليسار، وكتلة التدمير. -
-. أستطيع أن أستخدم اللبنة أو الأمر أكثر من مرة-
-.) أستطيع التراجع عن الأمر، أو اللبنة وإعادتها إلى منطقة الأوامر بسحبها بالفأرة إلى منطقة الأدوات (مربعات برمجية-
-حدد سامر موقع الشخص واتجاهه بالسهم الظاهر على ورقة المربعات، ثم أدخل لبنات البرنامج الآتية ليصل
-إلى موقع قطعة الخشب، أتتبع مخطط برنامج سامر، ثم أضع إشارة (×) مكان كتلة الخشب التي سيحطمها سامر بكتلة
-التدمير.
-أحدد مسارا آخرا للوصول إلى موقع قطعة الخشب، ثم أكتب البرنامج.-
-ما عدد الخطوات الجديدة التي قمت بها؛ لتنفيذ البرنامج، وحل اللغز؟-
-سؤالان
-. أعيد تعيين مواقع جديدة لقطعة الخشب على ورقة المربعات-
-. أعيد كتابة البرنامج لأصل قطعة الخشب مبتدئا من موقع الشخص-
-تمرين
-البرنامج الآتي هو أحد الحلول، وهو صحيح، ولكنه طويل، أقوم بتعديله كما يأتي:
-أقوم أولا بإدخال البرنامج الظاهر في ساحة العمل، ثم أقوم بإدخاله، وتشغيله؛ لأتأكد من صحة برنامجي. -
-. أحاول أن أحل السؤال بخمس عشرة خطوة، وربما أقل-
-. أكتب البرنامج الجديد، ثم أختبر صحة إجابتي-
-......... هل وصلت إلى مرحلة الانتقال للنشاط الخامس؟ إذا كان الجواب نعم، فما المطلوب في النشاط؟
-ألاحظ أن الحاسوب يخبرني أن الإ جابة صائبة، لكنه أيضا يخبرني أنه بإمكاني حل السؤال بخمسة عشر خطوة.
-أسئلة');
+المشروع');
 update public.lessons l set content = i.content
 from imp i join public.grades g on g.name = i.grade and g.curriculum_id = (select id from public.curricula where slug = 'palestinian') join public.subjects s on s.grade_id = g.id and s.name = i.subject
   join public.units u on u.subject_id = s.id and u.title = i.unit
-where l.unit_id = u.id and l.title = i.lesson and coalesce(l.content, '') = '';
+where l.unit_id = u.id and l.title = i.lesson
+  and (coalesce(l.content, '') = ''
+    -- text cut at 8000 characters by the first import: take the longer text (2026-12-10)
+    or (length(l.content) between 7000 and 8000 and length(i.content) > length(l.content) + 300));
 commit;
 select count(*) as lessons_with_content from public.lessons where coalesce(content, '') <> '';
