@@ -189,16 +189,20 @@ test.describe('student submission link', () => {
     await open(page, '/s/demo');
     await page.getByPlaceholder('••••').fill('9999');
     await expect(page.getByText('رمز الطالب غير صحيح').first()).toBeVisible({ timeout: 10_000 });
-    // No exam questions for a wrong code.
-    await expect(page.getByText('السؤال الأول')).toHaveCount(0);
+    // Nothing can be sent with a wrong code.
+    await expect(page.getByRole('button', { name: 'تأكد من رمزك' }).first()).toBeDisabled();
   });
 
   test('a student solves the exam inside the link and sends the answers', async ({ page }) => {
     const errors = watchErrors(page);
     await open(page, '/s/demo');
-    await page.getByPlaceholder('••••').fill('1042');
+    // The exam shows right away; the code is needed to send.
     await expect(page.getByText('السؤال الأول').first()).toBeVisible({ timeout: 10_000 });
     await page.getByRole('radio').first().click();
+    await page.getByPlaceholder('••••').fill('1042');
+    await expect(page.getByText(/^أهلاً/).first()).toBeVisible({ timeout: 10_000 });
+    // What was typed before the code is kept.
+    await expect(page.getByRole('radio', { checked: true })).toHaveCount(1);
     await page.getByPlaceholder('اكتب إجابتك هنا').first().fill('5');
     await expectNoHorizontalScroll(page);
     const send = page.getByRole('button', { name: 'إرسال للمدرّس' }).first();

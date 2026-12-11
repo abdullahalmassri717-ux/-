@@ -86,15 +86,18 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
   const maxPages = info?.maxPages ?? 6;
   const ready = !!exam || photosOnly;
   const what = info?.kind === 'homework' ? 'الواجب' : 'الامتحان';
-  const draftKey = `daqa.linkDraft.${linkCode}.${studentCodeInput}`;
+  const draftKey = `daqa.linkDraft.${linkCode}.${codeComplete ? studentCodeInput : 'nocode'}`;
+  // The exam shows as soon as the link opens; after the code, the student's own copy of it.
+  const shownQuestions = exam?.questions ?? info?.questions ?? [];
   const answerList = useMemo(
     () =>
-      (exam?.questions ?? [])
+      shownQuestions
         .map((q) => ({ number: q.number, answer: (answers[q.number] ?? '').trim() }))
         .filter((a) => a.answer),
-    [exam, answers],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [exam, info, answers],
   );
-  const total = exam?.questions.length ?? 0;
+  const total = shownQuestions.length;
   const missing = total - answerList.length;
 
   // Open the exam as soon as the 4 digits are typed.
@@ -115,10 +118,14 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
         } catch {
           restored = {};
         }
-        if (!Object.keys(restored).length && r.previousAnswers) {
-          for (const a of r.previousAnswers) restored[a.number] = a.answer;
-        }
-        setAnswers(restored);
+        setAnswers((typedBefore) => {
+          if (Object.keys(restored).length) return restored;
+          // Answers typed before the code count too.
+          if (Object.values(typedBefore).some((v) => v.trim())) return typedBefore;
+          const prev: Record<number, string> = {};
+          for (const a of r.previousAnswers ?? []) prev[a.number] = a.answer;
+          return prev;
+        });
       })
       .catch((e) => {
         if (cancelled) return;
@@ -136,6 +143,17 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [codeComplete, studentCodeInput, linkCode, info?.open]);
+
+  // Answers typed before the code (kept on the phone) come back after a refresh.
+  useEffect(() => {
+    if (!info?.questions?.length) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem(`daqa.linkDraft.${linkCode}.nocode`) ?? '{}') ?? {};
+      if (Object.keys(saved).length) setAnswers((prev) => (Object.keys(prev).length ? prev : saved));
+    } catch {
+      /* ignore */
+    }
+  }, [info, linkCode]);
 
   // Answers are kept on the phone while typing, so a refresh or a closed tab loses nothing.
   const setAnswer = (n: number, v: string) => {
@@ -260,6 +278,7 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
     const clearDraft = () => {
       try {
         localStorage.removeItem(draftKey);
+        localStorage.removeItem(`daqa.linkDraft.${linkCode}.nocode`);
       } catch {
         /* ignore */
       }
@@ -420,7 +439,7 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
         {/* Step 1: Student enters their private 4-digit code */}
         <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs space-y-3">
           <label htmlFor="student-code" className="block text-xs font-bold text-slate-800">
-            اكتب رمزك الخاص (4 أرقام):
+            {total > 0 && !ready ? 'اكتب رمزك الخاص (4 أرقام) حتى تُرسل إجاباتك:' : 'اكتب رمزك الخاص (4 أرقام):'}
           </label>
           <p className="text-[11px] text-slate-500 -mt-1">
             الرمز مكتوب على بطاقة رمزك أو على ورقة الإجابة، أو أرسله المدرّس لأهلك على واتساب.
@@ -515,9 +534,9 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
         )}
 
         {/* Step 2: the exam itself, answered right here */}
-        {exam && exam.sent !== 'approved' && total > 0 && (
+        {exam?.sent !== 'approved' && total > 0 && (
           <>
-            {exam.sent === 'sent' && (
+            {exam?.sent === 'sent' && (
               <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 leading-relaxed">
                 سلّمت هذا {what} من قبل. إذا أرسلت من جديد يُستبدل تسليمك السابق.
               </div>
@@ -528,7 +547,7 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
                 أجب هنا مباشرة. إذا كان سؤال يحتاج حلاً بخطوات أو رسماً، حلّه على ورقة وصوّرها بالأسفل. إجاباتك تُحفظ على جهازك أولاً بأول.
               </span>
             </div>
-            <LinkExamQuestions questions={exam.questions} language={exam.language} answers={answers} onAnswer={setAnswer} />
+            <LinkExamQuestions questions={shownQuestions} language={exam?.language ?? info.language ?? 'ar'} answers={answers} onAnswer={setAnswer} />
             <p className="text-xs font-bold text-slate-600 text-center">
               أجبت عن {answerList.length} من {total}
             </p>
@@ -536,11 +555,11 @@ export const StudentSubmissionPage: React.FC<StudentSubmissionPageProps> = () =>
         )}
 
         {/* Step 3: Camera / Upload Pages (the whole paper, or the questions solved on paper) */}
-        {ready && exam?.sent !== 'approved' && (
+        {(ready || total > 0) && exam?.sent !== 'approved' && (
         <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs space-y-4">
           <div className="flex items-center justify-between gap-2">
             <label className="text-xs font-bold text-slate-800">
-              {exam && total > 0 ? 'حلّيت على ورقة؟ صوّرها (اختياري)' : 'صفحات الورقة المحلولة'} ({pages.length} من {maxPages}):
+              {total > 0 ? 'حلّيت على ورقة؟ صوّرها (اختياري)' : 'صفحات الورقة المحلولة'} ({pages.length} من {maxPages}):
             </label>
             <span className="text-[10px] text-slate-500 shrink-0">صور واضحة</span>
           </div>
