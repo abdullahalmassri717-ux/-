@@ -1,6 +1,7 @@
 // Student submission link /s/<code>. No account needed.
 //
-// GET  ?code=<link code>            -> exam title and organization name only.
+// GET  ?code=<link code>            -> exam title, organization name and, while the
+//                                      link is open, the exam's questions (no answers).
 //                                      Never returns the list of students (minors).
 // POST { code, studentCode, pages } -> checks the student's private 4-digit code,
 //                                      stores the photos privately, starts grading.
@@ -96,7 +97,24 @@ Deno.serve(async (req) => {
     const org = Array.isArray(a.organizations) ? a.organizations[0] : a.organizations;
     const w = windowOf(a);
     const state = linkState(w);
+    // While the link is open, the exam itself shows right away (questions only:
+    // never the model answers or the rubric). The code is needed to send.
+    let preview: { questions: unknown[]; language: string } | null = null;
+    if (state === 'open') {
+      const [{ data: qs }, { data: subj }] = await Promise.all([
+        admin.from('questions').select('number, section, text, type, max_score').eq('assessment_id', a.id).order('number'),
+        a.subject_id ? admin.from('subjects').select('language').eq('id', a.subject_id).maybeSingle() : Promise.resolve({ data: null }),
+      ]);
+      preview = {
+        questions: ((qs ?? []) as { number: number; section: string | null; text: string; type: string; max_score: number }[]).map((q) => ({
+          number: q.number, section: q.section, text: q.text, type: q.type, maxScore: Number(q.max_score),
+        })),
+        language: (subj as { language?: string } | null)?.language ? String((subj as { language: string }).language) : 'ar',
+      };
+    }
     return json({
+      questions: preview?.questions ?? [],
+      language: preview?.language ?? 'ar',
       title: a.title,
       kind: a.kind,
       organizationName: org?.name ?? '',

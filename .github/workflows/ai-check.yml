@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'full = try every tool; diag = only print recent AI runs and errors; gen = time a big exam generation; sources = teacher sources (AI training) end to end'
+        description: 'full = try every tool; link = student links (exam inside the link) health; diag = only print recent AI runs and errors; gen = time a big exam generation; sources = teacher sources (AI training) end to end'
         required: false
         default: full
       prepare_run_id:
@@ -122,8 +122,26 @@ jobs:
           echo "== Last 15 server errors =="
           db "select created_at, left(message, 160) as message, left(coalesce(detail,''), 200) as detail from public.app_errors where source = 'function' order by created_at desc limit 15"
 
+      - name: Student links health (link)
+        if: inputs.mode == 'link'
+        run: |
+          db() { docker run --rm -e PGPASSWORD postgres:17 psql "host=$DB_HOST port=5432 user=postgres.$PROJECT_REF dbname=postgres sslmode=require" -c "$1"; }
+          echo "== online_answers column =="
+          db "select column_name from information_schema.columns where table_schema='public' and table_name='submissions' and column_name='online_answers'"
+          echo "== Link exams, last 7 days (no names) =="
+          db "select a.created_at, a.kind, a.submission_mode, a.submission_open, a.submission_opens_at, a.submission_closes_at, (select count(*) from public.questions q where q.assessment_id=a.id) as questions, (select count(*) from public.submissions s where s.assessment_id=a.id) as papers, (select count(*) from public.submissions s where s.assessment_id=a.id and s.online_answers is not null) as online, o.status as org_status from public.assessments a left join public.organizations o on o.id=a.organization_id where a.created_at > now() - interval '7 days' order by a.created_at desc limit 25"
+          echo "== Link attempts, last 2 days =="
+          db "select date_trunc('hour', created_at) as hour, succeeded, count(*) from public.submission_link_attempts where created_at > now() - interval '2 days' group by 1,2 order by 1 desc limit 30"
+          echo "== Errors on student links, last 3 days =="
+          db "select created_at, source, left(message,200), left(coalesce(detail,''),300), page from public.app_errors where created_at > now() - interval '3 days' and (page like '/s/%' or message ilike '%student-submit%') order by created_at desc limit 20"
+          code=$(docker run --rm -e PGPASSWORD postgres:17 psql "host=$DB_HOST port=5432 user=postgres.$PROJECT_REF dbname=postgres sslmode=require" -Atc "select submission_code from public.assessments where submission_mode='link' and submission_code is not null order by created_at desc limit 1")
+          echo "== GET latest link (title hidden) =="
+          curl -sS "$SUPA/functions/v1/student-submit?code=$code" | jq '{kind, open, state, closesAt, maxPages, hasTitle: (.title != null), error}'
+          echo "== open with a wrong code (must be refused, proves the new action is live) =="
+          curl -sS -X POST "$SUPA/functions/v1/student-submit" -H 'content-type: application/json' -d "{\"code\":\"$code\",\"action\":\"open\",\"studentCode\":\"0000\"}" | jq .
+
       - name: Sign in as demo tutor 0599990001
-        if: inputs.mode != 'diag' && !startsWith(inputs.mode, 'logs')
+        if: inputs.mode != 'diag' && inputs.mode != 'link' && !startsWith(inputs.mode, 'logs')
         run: |
           set -euo pipefail
           curl -fsS "$SITE/" -o /tmp/index.html
@@ -148,7 +166,7 @@ jobs:
           { echo "ANON=$anon"; echo "USER_TOKEN=$tok"; echo "DEMO_UID=$uid"; } >> "$GITHUB_ENV"
 
       - name: Pick a class, subject, lesson and student in the demo org
-        if: inputs.mode != 'diag' && !startsWith(inputs.mode, 'logs')
+        if: inputs.mode != 'diag' && inputs.mode != 'link' && !startsWith(inputs.mode, 'logs')
         run: |
           set -euo pipefail
           db() { docker run --rm -e PGPASSWORD postgres:17 psql "host=$DB_HOST port=5432 user=postgres.$PROJECT_REF dbname=postgres sslmode=require" -Atc "$1"; }
@@ -297,7 +315,7 @@ jobs:
             "select status, model, escalated, cost_usd, left(coalesce(error,''), 300) as error from public.grading_runs where submission_id = '$sub'"
 
       - name: Remove the test exam
-        if: always() && inputs.mode != 'diag' && !startsWith(inputs.mode, 'logs')
+        if: always() && inputs.mode != 'diag' && inputs.mode != 'link' && !startsWith(inputs.mode, 'logs')
         run: |
           db() { docker run --rm -e PGPASSWORD postgres:17 psql "host=$DB_HOST port=5432 user=postgres.$PROJECT_REF dbname=postgres sslmode=require" -Atc "$1"; }
           if [ -n "${PAGE_PATH:-}" ]; then

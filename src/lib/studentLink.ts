@@ -17,6 +17,9 @@ export interface LinkInfo {
   /** Ready-to-show Arabic message when the link is closed. */
   closedMessage: string | null;
   maxPages: number;
+  /** The exam's questions, shown before the code is typed (empty when the link is closed). */
+  questions: LinkQuestion[];
+  language: string;
 }
 
 /** One question of the exam as the student sees it in the link (no answers, no rubric). */
@@ -80,7 +83,7 @@ export async function getLinkInfo(code: string): Promise<LinkInfo> {
   if (!isSupabaseConfigured) {
     // Demo mode: any link shows the first demo homework.
     const exam = MOCK_EXAMS.find((e) => e.submissionMode === 'link') ?? MOCK_EXAMS[0];
-    return { title: exam.title, kind: exam.type, organizationName: MOCK_ENTITIES[0].name, open: true, state: 'open', opensAt: null, closesAt: null, closedMessage: null, maxPages: 6 };
+    return { title: exam.title, kind: exam.type, organizationName: MOCK_ENTITIES[0].name, open: true, state: 'open', opensAt: null, closesAt: null, closedMessage: null, maxPages: 6, questions: MOCK_LINK_EXAM_QUESTIONS, language: 'ar' };
   }
   return call<LinkInfo>(`${endpoint()}?code=${encodeURIComponent(code)}`, { headers: headers() });
 }
