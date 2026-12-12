@@ -691,7 +691,7 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({ onNavigate, 
                           <strong className="font-mono">{trialQuota.papersLimit}</strong> ورقة، وأدوات الذكاء الاصطناعي{' '}
                           <strong className="font-mono">{trialQuota.aiUsed}</strong> من <strong className="font-mono">{trialQuota.aiLimit}</strong>.
                         </p>
-                        <p className="text-slate-500">يُفتح الاستخدام بلا حدود بعد أول دفعة.</p>
+                        <p className="text-slate-500">يُفتح الاستخدام بلا حدود بعد أول دفعة، وتبدأ معها تقارير أولياء الأمور التلقائية (SMS وواتساب).</p>
                         {billing.subscriptionStatus === 'trial' && !openInvoice && (
                           <button
                             disabled={subscribing}

@@ -3,7 +3,7 @@
 // ../_shared/whatsapp.ts. Without them the reports stay "queued" and the screen
 // says WhatsApp is not connected yet.
 import { adminClient, corsHeaders, json, userClient } from '../_shared/http.ts';
-import { messagingReady, reportsPaused, sendQueuedReports } from '../_shared/whatsapp.ts';
+import { messagingReady, reportsPaused, sendQueuedReports, TRIAL_REPORTS_MESSAGE, trialOrgs } from '../_shared/whatsapp.ts';
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
@@ -18,9 +18,10 @@ Deno.serve(async (req) => {
   if (!ids.length) return json({ sent: 0 });
 
   // Only reports the caller can see (Row Level Security).
-  const { data: visible, error } = await userClient(req).from('reports').select('id').in('id', ids);
+  const { data: visible, error } = await userClient(req).from('reports').select('id, organization_id').in('id', ids);
   if (error) return json({ error: 'ليس لديك صلاحية.' }, 403);
   const allowed = (visible ?? []).map((r) => r.id as string);
+  if (!allowed.length) return json({ sent: 0 });
 
   if (!messagingReady()) {
     return json({ sent: 0, error: 'التقارير محفوظة في قائمة الانتظار. الإرسال الآلي (واتساب أو رسائل SMS) لم يُفعَّل بعد على الخادم.' });
@@ -29,5 +30,8 @@ Deno.serve(async (req) => {
   if (await reportsPaused(admin)) {
     return json({ sent: 0, error: 'التقارير محفوظة في قائمة الانتظار. إرسال التقارير متوقف مؤقتاً من إدارة المنصة.' });
   }
+  // Free trial: no parent messages until the first payment (they stay queued).
+  const orgs = [...new Set((visible ?? []).map((r) => String(r.organization_id)))];
+  if ((await trialOrgs(admin, orgs)).size) return json({ sent: 0, error: TRIAL_REPORTS_MESSAGE });
   return json({ sent: await sendQueuedReports(admin, allowed) });
 });

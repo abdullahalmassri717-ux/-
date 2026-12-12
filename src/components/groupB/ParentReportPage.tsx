@@ -5,6 +5,7 @@ import { notify } from '../../lib/notify';
 import { useActiveOrg, useData, useLoad, errorMessage } from '../../data/DataContext';
 import type { WeeklyReportRow } from '../../data/types';
 import { toInternationalPhone } from '../../lib/phone';
+import { orgInTrial } from '../../data/billingHold';
 
 interface ParentReportPageProps {
   onNavigate: (screen: ScreenId) => void;
@@ -26,6 +27,16 @@ export const ParentReportPage: React.FC<ParentReportPageProps> = ({ onNavigate }
   const isOwner = org.role === 'owner';
   const [selected, setSelected] = useState('');
   const [saving, setSaving] = useState(false);
+  // Free trial: the platform sends no parent messages until the first payment.
+  const [inTrial, setInTrial] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    setInTrial(false);
+    void orgInTrial(org.id).then((t) => alive && setInTrial(t));
+    return () => {
+      alive = false;
+    };
+  }, [org.id]);
 
   const rowsQ = useLoad((st) => st.weeklyReportPreview(org.type), [org.type]);
   const enabledQ = useLoad((st) => st.getWeeklyReportsEnabled());
@@ -88,11 +99,28 @@ export const ParentReportPage: React.FC<ParentReportPageProps> = ({ onNavigate }
         )}
       </div>
 
+      {inTrial && (
+        <div className="p-3 bg-amber-50 border border-amber-300 rounded-xl text-xs text-amber-900 space-y-2">
+          <p className="font-bold">في الفترة التجريبية لا تُرسل المنصة تقارير لأولياء الأمور.</p>
+          <p>
+            الإرسال التلقائي كل خميس يبدأ بعد الاشتراك، ويبدأ بتقرير الأسبوع الجديد فقط (لا تُرسل تقارير الأسابيع السابقة). حتى ذلك الوقت
+            تقدر ترسل أي تقرير يدوياً من واتساب هاتفك بزر «أرسل يدوياً من واتساب».
+          </p>
+          {isOwner && (
+            <button onClick={() => onNavigate('B11')} className="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg font-bold cursor-pointer">
+              صفحة الاشتراك
+            </button>
+          )}
+        </div>
+      )}
+
       <div className="p-3 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-900 space-y-1">
         <p>
-          {enabled
+          {enabled && !inTrial
             ? 'يُرسل التقرير تلقائياً كل خميس مساءً، ويضم الأوراق التي اعتمدتها في آخر 7 أيام فقط.'
-            : 'الإرسال التلقائي متوقف لهذه الجهة. ما زال بإمكانك إرسال التقرير يدوياً من واتساب.'}{' '}
+            : inTrial
+              ? 'بعد الاشتراك يُرسل التقرير تلقائياً كل خميس مساءً، ويضم الأوراق التي اعتمدتها في آخر 7 أيام فقط.'
+              : 'الإرسال التلقائي متوقف لهذه الجهة. ما زال بإمكانك إرسال التقرير يدوياً من واتساب.'}{' '}
           الطالب الذي لا ورقة معتمدة له هذا الأسبوع لا تصله رسالة.
         </p>
         {!isTeacherOrg && !isOwner && <p>تظهر لك هنا مواد صفوفك فقط. التقرير الذي يصل ولي الأمر يجمع كل المواد.</p>}
@@ -138,7 +166,9 @@ export const ParentReportPage: React.FC<ParentReportPageProps> = ({ onNavigate }
                     {chip ? (
                       <span className={`text-[10px] px-1.5 py-0.5 rounded font-bold shrink-0 ${chip.cls}`}>{chip.text}</span>
                     ) : (
-                      <span className="text-[10px] text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded shrink-0">يُرسل الخميس</span>
+                      <span className="text-[10px] text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded shrink-0">
+                        {inTrial ? 'بعد الاشتراك' : enabled ? 'يُرسل الخميس' : 'يدوي'}
+                      </span>
                     )}
                   </div>
                 );
@@ -181,7 +211,9 @@ export const ParentReportPage: React.FC<ParentReportPageProps> = ({ onNavigate }
                   {current.body}
                 </div>
                 <p className="text-[10px] text-emerald-900/80">
-                  هذا تقرير الأسبوع حتى الآن. أي ورقة تعتمدها قبل موعد الإرسال تُضاف إليه تلقائياً.
+                  {inTrial
+                    ? 'هذا تقرير الأسبوع حتى الآن. في الفترة التجريبية يصل ولي الأمر فقط إذا أرسلته أنت يدوياً من واتساب.'
+                    : 'هذا تقرير الأسبوع حتى الآن. أي ورقة تعتمدها قبل موعد الإرسال تُضاف إليه تلقائياً.'}
                 </p>
               </div>
             </div>

@@ -48,6 +48,17 @@ export async function getBillingState(orgId: string): Promise<BillingState | nul
   };
 }
 
+/**
+ * True while the organization is in its free trial (no paid invoice yet). Any member may ask.
+ * During the trial no parent report goes out by SMS or WhatsApp from the platform.
+ */
+export async function orgInTrial(orgId: string): Promise<boolean> {
+  if (!supabase) return false;
+  const { data, error } = await supabase.rpc('org_trial_quota', { p_org: orgId });
+  if (error || !data) return false;
+  return Boolean((data as { in_trial?: boolean }).in_trial);
+}
+
 export type BillingHoldMode = 'auto' | 'lock' | 'grace';
 
 export interface OrgBillingRow {
