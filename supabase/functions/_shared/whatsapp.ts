@@ -17,6 +17,10 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { sendSms, smsReady } from './sms.ts';
 
+/** Shown to the teacher when a send is held because the organization is still in its free trial. */
+export const TRIAL_REPORTS_MESSAGE =
+  'التقارير محفوظة. رسائل أولياء الأمور (SMS وواتساب) تبدأ بعد الاشتراك، وفي الفترة التجريبية تقدر ترسل التقرير يدوياً من واتساب هاتفك.';
+
 const SITE_URL = (Deno.env.get('SITE_URL') ?? 'https://dequa.study').replace(/\/+$/, '');
 
 const GRAPH = 'https://graph.facebook.com/v21.0';
@@ -131,9 +135,25 @@ export async function reportsPaused(admin: SupabaseClient): Promise<boolean> {
   return Boolean((data?.value as { paused?: boolean } | null)?.paused);
 }
 
+/**
+ * Free trial (owner's rule 2026-12-12): parent messages cost the platform's SMS/WhatsApp
+ * balance, so an organization that has not paid its first invoice gets none. Its
+ * reports stay queued. Same "in trial" rule as the trial quotas (private.trial_quota).
+ */
+export async function trialOrgs(admin: SupabaseClient, orgIds: string[]): Promise<Set<string>> {
+  const out = new Set<string>();
+  for (const id of orgIds) {
+    const { data, error } = await admin.rpc('org_trial_quota', { p_org: id });
+    // When the check itself fails, hold the message: a lost SMS is cheaper than a wrong one.
+    if (error || (data as { in_trial?: boolean } | null)?.in_trial) out.add(id);
+  }
+  return out;
+}
+
 export async function sendQueuedReports(admin: SupabaseClient, ids: string[]): Promise<number> {
   if (!messagingReady() || !ids.length) return 0;
   if (await reportsPaused(admin)) return 0;
+  const inTrial = new Map<string, boolean>();
   const bySms = !whatsappReady();
   const send = twilioReady() ? sendTwilio : sendMeta;
 
@@ -144,6 +164,9 @@ export async function sendQueuedReports(admin: SupabaseClient, ids: string[]): P
       .select('id, recipient_phone, body, status, share_code, student_id, organization_id')
       .in('id', ids.slice(i, i + 200))
       .eq('status', 'queued');
+    const unknown = [...new Set((reports ?? []).map((r) => String(r.organization_id)))].filter((o) => !inTrial.has(o));
+    const held = await trialOrgs(admin, unknown);
+    for (const o of unknown) inTrial.set(o, held.has(o));
     const names = new Map<string, string>();
     const codes = new Map<string, string>();
     const orgNames = new Map<string, string>();
@@ -163,7 +186,7 @@ export async function sendQueuedReports(admin: SupabaseClient, ids: string[]): P
       for (const o of orgs ?? []) orgNames.set(String(o.id), String(o.name ?? ''));
     }
     for (const r of reports ?? []) {
-      if (!r.recipient_phone) continue;
+      if (!r.recipient_phone || inTrial.get(String(r.organization_id))) continue;
       const error = bySms
         ? await sendSms(String(r.recipient_phone), reportSmsText(
             names.get(String(r.student_id)) ?? '',
