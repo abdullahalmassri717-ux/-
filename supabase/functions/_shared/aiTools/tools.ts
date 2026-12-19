@@ -8,6 +8,7 @@ import { fitCriteria, fitToTotal } from './scores.ts';
 import { fullAnswerCriterion, languageInstruction, type SubjectLanguage } from '../subjectLanguage.ts';
 import { KIND_GUIDE, SECTION_KINDS, isSectionKind, kindOrder, sectionText, type SectionKind } from '../examSections.ts';
 import { assistantSystemPrompt, type GuideArea } from '../platformGuide.ts';
+import { MAX_GAME_QUESTIONS, normalizeGameContent, type GameContent } from '../gameContent.ts';
 
 export interface LessonContext {
   id: string;
@@ -1063,4 +1064,75 @@ export async function readSource(
     usage.push(res.usage);
   }
   return { data: { text: res.data.text.trim(), readable: res.data.readable && !!res.data.text.trim() }, usage };
+}
+
+const GameSchema = z.object({
+  questions: z.array(
+    z.object({
+      lesson_id: z.string(),
+      text: z.string(),
+      options: z.array(z.string()),
+      correct: z.number().int(),
+      difficulty: z.number().int(),
+      explain: z.string(),
+    }),
+  ),
+  words: z.array(z.object({ lesson_id: z.string(), word: z.string(), clue: z.string() })),
+});
+
+/** Characters of lesson text sent for one game (games are short, so less than an exam). */
+export const GAME_LESSONS_BUDGET = 24000;
+
+/**
+ * Content for the educational games: short multiple-choice questions and
+ * lesson terms with a clue, all from the chosen lessons only. One cheap call.
+ */
+export async function gameContent(
+  model: ToolModel,
+  config: ToolModelConfig,
+  o: { lessons: LessonContext[]; count: number; note?: string; subjectName: string; gradeName: string; numerals: Numerals; language: SubjectLanguage },
+): Promise<ToolResult<GameContent>> {
+  const count = Math.min(Math.max(Math.round(o.count) || 15, 6), MAX_GAME_QUESTIONS);
+  const lessons = fitLessonContent(o.lessons, o.note ?? '', GAME_LESSONS_BUDGET);
+  const res = await model.json({
+    model: config.mainModel,
+    effort: 'low',
+    system: `أنت تكتب محتوى ألعاب تعليمية سريعة لطلاب مدرسة في فلسطين، من الدروس المعطاة فقط.
+اللعبة تُلعب على شاشة جوال صغيرة وبسرعة، لذلك:
+- السؤال قصير جداً (سطر واحد، أقل من 90 حرفاً)، واضح، وله جواب واحد صحيح لا خلاف عليه.
+- 4 خيارات (options) قصيرة جداً (كلمة إلى 4 كلمات، أقل من 30 حرفاً)، والخيارات الخاطئة معقولة ومن جو الدرس وليست سخيفة. correct = رقم الخيار الصحيح من 0.
+- الخيار الصحيح ليس دائماً في نفس المكان، ولا تستخدم «كل ما سبق» أو «لا شيء مما سبق».
+- difficulty: 1 سهل (تذكّر)، 2 متوسط (فهم)، 3 صعب (تطبيق أو تفكير). نوّع بينها بالتساوي تقريباً.
+- explain: جملة قصيرة جداً تشرح الجواب الصحيح ليتعلّم الطالب من خطئه.
+- lesson_id: معرّف الدرس الذي يقيسه السؤال، ووزّع الأسئلة على كل الدروس.
+- كل سؤال يقيس ناتج تعلّم أو معلومة من نص الدرس، لا معلومات عامة من خارجه.
+المصطلحات (words) للعبة الحروف: 6 إلى 10 مصطلحات مهمة من الدروس، كل واحد كلمة واحدة فقط من 3 إلى 7 أحرف، بلا مسافات ولا تشكيل ولا «ال» التعريف إن أمكن، و clue تلميح قصير (تعريف أو جملة ناقصة) يدلّ عليها دون أن يذكرها.
+إذا كانت المادة رياضيات أو فيها رموز ولا توجد مصطلحات مناسبة، فاكتب أقل عدد مناسب أو لا شيء.
+${languageInstruction(o.language)}
+${numeralsInstruction(o.numerals, o.language)}
+${scopeInstruction(o.note)}`,
+    content: [
+      {
+        type: 'text',
+        text: `المادة: ${o.subjectName} — ${o.gradeName}\n\n${renderLessons(lessons)}\n\nاكتب ${count} سؤالاً والمصطلحات.`,
+      },
+    ],
+    schema: GameSchema,
+  });
+  const ids = new Set(o.lessons.map((l) => l.id));
+  const content = normalizeGameContent(
+    {
+      questions: res.data.questions.map((q) => ({
+        ...q,
+        lessonId: q.lesson_id,
+        text: applyNumerals(q.text, o.numerals),
+        options: q.options.map((x) => applyNumerals(x, o.numerals)),
+        explain: applyNumerals(q.explain, o.numerals),
+      })),
+      words: res.data.words.map((w) => ({ ...w, lessonId: w.lesson_id, clue: applyNumerals(w.clue, o.numerals) })),
+      language: o.language,
+    },
+    ids,
+  );
+  return { data: content, usage: [res.usage] };
 }

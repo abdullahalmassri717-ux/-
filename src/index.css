@@ -67,3 +67,40 @@
 /* Inner pages have the top bar and the «رجوع» bar stuck at the top: anything
    brought into view (a field, a picked row) lands below them, not under them. */
 html:has(.back-bar) { scroll-padding-top: 8rem; }
+
+/* ---- Educational games (src/components/games) ---- */
+@keyframes gameShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+@keyframes gameBob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+@keyframes gameRoad {
+  from { background-position: 0 0; }
+  to { background-position: 0 80px; }
+}
+.game-stage {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(251, 191, 36, 0.18), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.2), transparent 45%),
+    linear-gradient(160deg, #1E3A5F 0%, #152A45 60%, #0f1f33 100%);
+}
+.game-road {
+  background-color: #374151;
+  background-image: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0 40px, transparent 40px 80px);
+  animation-name: gameRoad;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.game-checker {
+  background-image:
+    linear-gradient(45deg, #fff 25%, transparent 25%, transparent 75%, #fff 75%),
+    linear-gradient(45deg, #fff 25%, #111 25%, #111 75%, #fff 75%);
+  background-size: 10px 10px;
+  background-position: 0 0, 5px 5px;
+}

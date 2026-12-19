@@ -36,7 +36,7 @@ export interface NavItem {
 }
 
 import { Entity } from '../types';
-import { BookOpen, Target, Headphones, UserCog, HeartHandshake } from 'lucide-react';
+import { BookOpen, Target, Headphones, UserCog, HeartHandshake, Gamepad2 } from 'lucide-react';
 
 interface SidebarProps {
   currentRole: UserRole;
@@ -63,6 +63,7 @@ export const getRoleNavItems = (currentRole: UserRole, activeEntity?: Entity, ad
       { id: 'B9' as ScreenId, label: 'نتائج الامتحان والتحليل', icon: BarChart3 },
       { id: 'B10' as ScreenId, label: 'تقارير واتساب للأهالي', icon: Send },
       { id: 'B12' as ScreenId, label: 'معاينة الورقة المصححة', icon: FileCheck2 },
+      { id: 'C10' as ScreenId, label: 'الألعاب التعليمية', icon: Gamepad2, badge: 'جديد' },
       { id: 'C_HUB' as ScreenId, label: 'أدوات الذكاء الاصطناعي', icon: Sparkles },
       { id: 'C_FILES' as ScreenId, label: 'إدارة المصادر', icon: Library },
     ];

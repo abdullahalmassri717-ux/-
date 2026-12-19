@@ -20,12 +20,15 @@ interface WhereWeReachedPageProps {
   groupId?: string;
   onNavigate?: (screenId: ScreenId) => void;
   onOpenExamGen?: (scope: ExamScope) => void;
+  /** «لعبة لهذا الدرس»: opens the games screen with a new game for this lesson. */
+  onOpenGame?: (scope: ExamScope) => void;
 }
 
 export default function WhereWeReachedPage({
   groupId,
   onNavigate,
-  onOpenExamGen
+  onOpenExamGen,
+  onOpenGame,
 }: WhereWeReachedPageProps) {
   const store = useData();
   const [savedGroupId, setSavedGroupId] = useSelected('group');
@@ -440,6 +443,16 @@ export default function WhereWeReachedPage({
                               >
                                 <Sparkles className="w-3.5 h-3.5" />
                                 واجب لهذا الدرس
+                              </button>
+                            )}
+                            {onOpenGame && subject && (
+                              <button
+                                type="button"
+                                onClick={() => onOpenGame({ groupId: selectedGroupId, subjectId: subject.id, lessonIds: [lesson.id] })}
+                                className="text-xs px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 font-bold flex items-center gap-1 transition-colors"
+                              >
+                                <span aria-hidden>🎮</span>
+                                لعبة لهذا الدرس
                               </button>
                             )}
                           </div>

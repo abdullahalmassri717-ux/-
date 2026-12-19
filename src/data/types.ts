@@ -1,6 +1,7 @@
 import type { PrintLayout } from '../lib/printLayout';
 import type { BillingStore } from './billing';
 import type { AiStore } from './ai';
+import type { GamesStore } from './games';
 import type { SchoolStore } from './school';
 // Shapes the screens work with. Both the demo store (mock data) and the real
 // Supabase store return these, so a screen does not care which one is active.
@@ -206,7 +207,7 @@ export interface DashboardSummary {
 /** One lesson's state in «وين وصلنا» for a group. */
 export type TaughtLessons = Record<string, string>; // lessonId -> taught_at ISO
 
-export interface DataStore extends BillingStore, SchoolStore, AiStore {
+export interface DataStore extends BillingStore, SchoolStore, AiStore, GamesStore {
   readonly mode: 'demo' | 'real';
   getDashboard(): Promise<DashboardSummary>;
   listDiagnosticRows(groupId: string | null): Promise<DiagnosticRow[]>;
