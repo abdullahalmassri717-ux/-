@@ -14,6 +14,7 @@ import type { Group } from '../types';
 import { requestGrading } from '../lib/gradingApi';
 import { createDemoBilling } from './billing';
 import { createDemoAi } from './ai';
+import { createDemoGames } from './games';
 import { createDemoSchool, type SchoolStore } from './school';
 import type {
   AssessmentDetail,
@@ -152,6 +153,7 @@ export function createDemoStore(): DataStore {
   const base: Omit<DataStore, keyof SchoolStore> = {
     ...createDemoBilling(),
     ...createDemoAi(),
+    ...createDemoGames(),
     mode: 'demo',
     listCurricula: () => wait(CURRICULA_DATA),
     listDiagnosticRows: (groupId) => {

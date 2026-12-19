@@ -16,7 +16,7 @@ import { LandingPage } from './components/groupA/LandingPage';
 
 // Group B Components
 import { getSelected, setSelected } from './data/selection';
-import { getExamScope, setExamScope } from './data/examScope';
+import { getExamScope, setExamScope, setGameScope } from './data/examScope';
 
 // Common Components
 import { Toaster } from './components/common/Toaster';
@@ -66,6 +66,8 @@ const ClusterGradingTool = lazy(() => import('./components/groupC/ConvertOldExam
 const StudyPlanTool = lazy(() => import('./components/groupC/AdvancedTools').then((m) => ({ default: m.StudyPlanTool })));
 const AtRiskStudentsTool = lazy(() => import('./components/groupC/AdvancedTools').then((m) => ({ default: m.AtRiskStudentsTool })));
 const ParentAutoReplyTool = lazy(() => import('./components/groupC/AdvancedTools').then((m) => ({ default: m.ParentAutoReplyTool })));
+const GamesPage = lazy(() => import('./components/groupC/GamesPage').then((m) => ({ default: m.GamesPage })));
+const StudentGamePage = lazy(() => import('./components/groupA/StudentGamePage').then((m) => ({ default: m.StudentGamePage })));
 const TeacherFilesSection = lazy(() => import('./components/groupC/TeacherFilesSection').then((m) => ({ default: m.TeacherFilesSection })));
 const SchoolDashboard = lazy(() => import('./components/groupD/SchoolViews').then((m) => ({ default: m.SchoolDashboard })));
 const TeachersClassesPage = lazy(() => import('./components/groupD/SchoolViews').then((m) => ({ default: m.TeachersClassesPage })));
@@ -111,6 +113,7 @@ function prefetchScreens() {
     () => import('./components/groupC/QuestionBankTool'),
     () => import('./components/groupC/RemedialExercisesTool'),
     () => import('./components/groupC/TeacherFilesSection'),
+    () => import('./components/groupC/GamesPage'),
     () => import('./components/groupD/SchoolViews'),
     () => import('./components/groupE/CurriculumManagementPage'),
     () => import('./components/groupE/PlatformAdminViews'),
@@ -377,6 +380,8 @@ export default function App() {
         return <LoginPage onNavigate={handleNavigate} onRoleChange={handleRoleChange} />;
       case 'A5':
         return <StudentSubmissionPage onNavigate={handleNavigate} />;
+      case 'A6':
+        return <StudentGamePage />;
 
       // Group B
       case 'B1':
@@ -421,6 +426,10 @@ export default function App() {
               setExamScope(scope);
               setCurrentScreen('C1');
             }}
+            onOpenGame={(scope) => {
+              setGameScope(scope);
+              setCurrentScreen('C10');
+            }}
           />
         );
       case 'B15':
@@ -447,6 +456,8 @@ export default function App() {
         return <AtRiskStudentsTool onNavigate={handleNavigate} />;
       case 'C9':
         return <ParentAutoReplyTool onNavigate={handleNavigate} />;
+      case 'C10':
+        return <GamesPage onNavigate={handleNavigate} />;
       case 'C_FILES':
         return (
           <TeacherFilesSection

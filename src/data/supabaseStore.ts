@@ -7,6 +7,7 @@ import { toInternationalPhone } from '../lib/phone';
 import { PLATFORM_CONFIG } from '../mockData';
 import { createSupabaseBilling } from './billing';
 import { createSupabaseAi } from './ai';
+import { createSupabaseGames } from './games';
 import { createSupabaseSchool, type SchoolStore } from './school';
 import { fetchAll } from './fetchAll';
 import { layoutFromQuestions, normalizePrintLayout } from '../lib/printLayout';
@@ -346,6 +347,7 @@ export function createSupabaseStore(db: SupabaseClient, orgId: string): DataStor
   const base: Omit<DataStore, keyof SchoolStore> = {
     ...createSupabaseBilling(db, orgId),
     ...createSupabaseAi(db, orgId),
+    ...createSupabaseGames(db, orgId),
     mode: 'real',
     listCurricula,
 

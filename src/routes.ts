@@ -10,6 +10,7 @@ export const SCREEN_PATHS: Record<ScreenId, string> = {
   A3: '/register',
   A4: '/login',
   A5: '/s/demo',
+  A6: '/g/demo',
 
   // Teacher
   B1: '/app',
@@ -41,6 +42,7 @@ export const SCREEN_PATHS: Record<ScreenId, string> = {
   C8: '/app/ai-tools/at-risk',
   C9: '/app/ai-tools/parent-replies',
   C_FILES: '/app/sources',
+  C10: '/app/games',
 
   // School management
   D1: '/school',
@@ -105,6 +107,8 @@ export function screenForPath(pathname: string): ScreenId {
   const path = normalize(pathname);
   // Student submission links look like /s/<link-code>
   if (path.startsWith('/s/')) return 'A5';
+  // Student game links look like /g/<game-code>
+  if (path.startsWith('/g/')) return 'A6';
   const direct = PATH_TO_SCREEN.get(path);
   if (direct) return direct;
   // A teacher screen opened from inside the school area (see pathForScreen).
@@ -116,7 +120,7 @@ export function screenForPath(pathname: string): ScreenId {
 // sign-in, App.tsx also checks the signed-in account may open that area.
 export function roleForPath(pathname: string): UserRole {
   const path = normalize(pathname);
-  if (path.startsWith('/s/')) return 'student';
+  if (path.startsWith('/s/') || path.startsWith('/g/')) return 'student';
   if (path === '/app' || path.startsWith('/app/')) return 'teacher';
   if (path === '/school' || path.startsWith('/school/')) return 'school_principal';
   if (path === '/admin' || path.startsWith('/admin/')) return 'platform_admin';

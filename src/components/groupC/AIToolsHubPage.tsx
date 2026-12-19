@@ -31,6 +31,14 @@ export const AIToolsHubPage: React.FC<AIToolsHubPageProps> = ({ onNavigate, onOp
       icon: FileText,
     },
     {
+      id: 'C10' as ScreenId,
+      title: 'الألعاب التعليمية',
+      desc: 'من أي درس شرحته: سلّم الأسئلة، لعبة الحروف، سباق السيارات، لعبة الركض، لعبة الحلوى. العبها بالصف بفرق أو ابعت رابطها للبيت، وشوف وين ضعف الطلاب.',
+      phase: 'available',
+      badge: 'جديد',
+      icon: Sparkles,
+    },
+    {
       id: 'C1' as ScreenId,
       title: 'توليد امتحان أو واجب من المنهاج',
       desc: 'امتحان أو واجب منزلي من الدروس التي شرحتها فقط، مع نموذج الإجابة ومعايير التصحيح، وفحص ثانٍ أن كل سؤال داخل الدروس.',

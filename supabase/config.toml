@@ -56,3 +56,8 @@ verify_jwt = false
 [functions.push]
 verify_jwt = false
 import_map = "./functions/deno.json"
+
+# رابط الألعاب التعليمية للطالب /g/<code>: بلا حساب، رمز الطالب يُفحص في الخادم.
+[functions.student-game]
+verify_jwt = false
+import_map = "./functions/deno.json"

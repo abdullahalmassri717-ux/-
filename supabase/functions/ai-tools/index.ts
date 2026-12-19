@@ -12,6 +12,7 @@ import { asLanguage } from '../_shared/subjectLanguage.ts';
 import {
   assistantChat,
   extractExam,
+  gameContent,
   generateQuestions,
   mapStudentColumns,
   parentReply,
@@ -166,7 +167,8 @@ Deno.serve(async (req) => {
       case 'generate_questions':
       case 'extract_exam':
       case 'study_plan':
-      case 'suggest_rubric': {
+      case 'suggest_rubric':
+      case 'game_content': {
         const subjectId = str(body.subjectId, 40);
         if (!UUID.test(subjectId)) return json({ error: 'اختر المادة أولاً.' }, 400);
         const info = await subjectInfo(db, subjectId);
@@ -223,6 +225,24 @@ Deno.serve(async (req) => {
             })(),
           );
           return json({ jobId: job.id });
+        }
+
+        if (task === 'game_content') {
+          // «الألعاب التعليمية»: short questions + lesson terms for the games.
+          const groupId = str(body.groupId, 40);
+          if (groupId) {
+            const { data: g } = await db.from('groups').select('id').eq('id', groupId).maybeSingle();
+            if (!g) return json({ error: 'ليس لديك صلاحية على هذه المجموعة.' }, 403);
+          }
+          const lessons = await loadLessons(db, ids(body.lessonIds, 12), subjectId);
+          if (!lessons.length) return json({ error: 'اختر درساً واحداً على الأقل من المادة.' }, 400);
+          const result = await gameContent(model, config, { lessons, count: Number(body.count) || 15, note: str(body.note, 600), ...info });
+          if (result.data.questions.length < 5) {
+            await log(result.usage, false);
+            return json({ error: 'لم يكتمل محتوى اللعبة. حاول مرة أخرى أو اختر درساً آخر.' }, 502);
+          }
+          await log(result.usage);
+          return json(result.data);
         }
 
         if (task === 'suggest_rubric') {
