@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Height of the phone bottom bar (MobileBottomNav), including the iPhone
+   home-indicator gap, so floating buttons and page ends sit above it. */
+:root {
+  --nav-safe: max(env(safe-area-inset-bottom), 0.5rem);
+  --mobile-nav-h: calc(4.5rem + var(--nav-safe));
+}
+
 @layer base {
   * {
     font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
