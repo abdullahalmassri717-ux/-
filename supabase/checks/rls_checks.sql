@@ -845,8 +845,9 @@ update public.subscriptions set trial_ends_on = (now() at time zone 'Asia/Gaza')
 select tests.eq((select inactive_due from private.crm_people() where phone = '+970590000777'), true, 'CRM: الغائب طويلاً يظهر للتذكير');
 select tests.eq((select trial_state || ':' || trial_days || ':' || trial_due from private.crm_people() where phone = '+970590000777'), 'trial:1:true', 'CRM: التجربة تنتهي غداً');
 select tests.eq((select birthday_in || ':' || birthday_due from private.crm_people() where phone = '+970590000777'), '0:true', 'CRM: عيد الميلاد اليوم');
+-- طلب صاحب المنصة: لا ملخص صباحي يومي للمتابعة.
 select private.crm_daily_digest();
-select tests.eq((select count(*) from public.notifications where kind = 'crm_digest' and user_id = tests.uid('+970590000012')), 1::bigint, 'CRM: ملخص الصباح لموظف المتابعة');
+select tests.eq((select count(*) from public.notifications where kind = 'crm_digest' and user_id = tests.uid('+970590000012')), 0::bigint, 'CRM: لا ملخص صباحي يومي');
 rollback;
 
 \echo 'كل الفحوص نجحت ✓'
