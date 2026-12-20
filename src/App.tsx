@@ -544,7 +544,7 @@ export default function App() {
         <main
           className={`${currentScreen === 'A1' ? 'flex-1 min-w-0' : 'flex-1 p-3 sm:p-6 lg:p-8 min-w-0'} ${
             // Room for the fixed bottom bar on phones, so the end of the page is not hidden behind it.
-            currentRole !== 'visitor' && currentRole !== 'student' ? 'pb-24 sm:pb-24 lg:pb-8' : ''
+            currentRole !== 'visitor' && currentRole !== 'student' ? 'pb-[calc(var(--mobile-nav-h)+1.5rem)] lg:pb-8' : ''
           }`}
         >
           {isReal && roleForPath(location.pathname) !== 'visitor' && roleForPath(location.pathname) !== 'student' && auth.status !== 'signed_in' ? (
@@ -593,7 +593,7 @@ export default function App() {
       {currentRole !== 'visitor' && currentRole !== 'student' && (
       <button
         onClick={() => setIsAIOpen(true)}
-        className="fixed bottom-20 lg:bottom-6 left-5 z-40 bg-[#1E3A5F] hover:bg-[#152a45] text-white p-3 sm:p-3.5 rounded-full shadow-2xl flex items-center gap-2 cursor-pointer transition-all active:scale-95 group border-2 border-emerald-400"
+        className="fixed bottom-[calc(var(--mobile-nav-h)+0.75rem)] lg:bottom-6 left-5 z-40 bg-[#1E3A5F] hover:bg-[#152a45] text-white p-3 sm:p-3.5 rounded-full shadow-2xl flex items-center gap-2 cursor-pointer transition-all active:scale-95 group border-2 border-emerald-400"
         title="افتح المساعد الذكي"
       >
         <Sparkles className="w-5 h-5 text-emerald-400 animate-pulse" />

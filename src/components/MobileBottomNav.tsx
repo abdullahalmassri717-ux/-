@@ -78,8 +78,12 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   const tabs = getTabs();
 
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 z-40 px-2 py-1 shadow-lg">
-      <div className="flex items-center justify-around max-w-md mx-auto">
+    <nav
+      className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 z-40 px-2 pt-1.5 shadow-lg"
+      // Lift the buttons above the iPhone home-indicator line.
+      style={{ paddingBottom: 'var(--nav-safe)' }}
+    >
+      <div className="flex items-stretch justify-around max-w-md mx-auto h-[4.25rem]">
         {tabs.map((tab, idx) => {
           const Icon = tab.icon;
           const isActive = tab.id && currentScreen === tab.id;
@@ -89,10 +93,10 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
               <button
                 key={idx}
                 onClick={() => onNavigate(tab.id!)}
-                className="flex flex-col items-center justify-center -mt-5 bg-[#1E3A5F] hover:bg-[#152a45] text-white w-12 h-12 rounded-full shadow-lg transition-transform active:scale-95 cursor-pointer border-4 border-white"
+                className="flex flex-col items-center justify-center self-center -mt-6 bg-[#1E3A5F] hover:bg-[#152a45] text-white w-14 h-14 rounded-full shadow-lg transition-transform active:scale-95 cursor-pointer border-4 border-white"
                 title={tab.label}
               >
-                <Icon className="w-5 h-5 text-emerald-400" />
+                <Icon className="w-6 h-6 text-emerald-400" />
               </button>
             );
           }
@@ -102,11 +106,11 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
               <button
                 key={idx}
                 onClick={onOpenDrawer}
-                className="flex flex-col items-center justify-center py-1.5 px-3 rounded-lg text-slate-600 hover:text-[#1E3A5F] cursor-pointer transition-colors"
+                className="flex-1 flex flex-col items-center justify-center gap-1 px-1 rounded-xl active:bg-slate-100 text-slate-600 hover:text-[#1E3A5F] cursor-pointer transition-colors"
                 title="فتح كامل السايد بار"
               >
-                <Icon className="w-5 h-5 text-slate-700" />
-                <span className="text-[10px] font-bold mt-0.5">{tab.label}</span>
+                <Icon className="w-7 h-7 text-slate-700" />
+                <span className="text-xs font-bold">{tab.label}</span>
               </button>
             );
           }
@@ -115,19 +119,19 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             <button
               key={idx}
               onClick={() => tab.id && onNavigate(tab.id)}
-              className={`flex flex-col items-center justify-center py-1.5 px-3 rounded-lg relative cursor-pointer transition-colors ${
+              className={`flex-1 flex flex-col items-center justify-center gap-1 px-1 rounded-xl active:bg-slate-100 relative cursor-pointer transition-colors ${
                 isActive ? 'text-[#1E3A5F] font-bold' : 'text-slate-500 hover:text-slate-800'
               }`}
             >
               <div className="relative">
-                <Icon className={`w-5 h-5 ${isActive ? 'text-[#1E3A5F]' : 'text-slate-400'}`} />
+                <Icon className={`w-7 h-7 ${isActive ? 'text-[#1E3A5F]' : 'text-slate-400'}`} />
                 {tab.badge && (
                   <span className="absolute -top-1 -right-2 bg-amber-500 text-white text-[9px] font-bold px-1 rounded-full">
                     {tab.badge}
                   </span>
                 )}
               </div>
-              <span className="text-[10px] mt-0.5">{tab.label}</span>
+              <span className="text-xs">{tab.label}</span>
             </button>
           );
         })}

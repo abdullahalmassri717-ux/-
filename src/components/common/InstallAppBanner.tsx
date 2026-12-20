@@ -42,8 +42,8 @@ export function InstallAppBanner({ aboveBottomNav }: { aboveBottomNav: boolean }
     <div
       role="dialog"
       aria-label="ثبّت تطبيق دقة"
-      className={`fixed inset-x-3 sm:inset-x-auto sm:right-6 sm:w-96 z-50 ${aboveBottomNav ? 'bottom-20 lg:bottom-6' : 'bottom-4'}`}
-      style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
+      className={`fixed inset-x-3 sm:inset-x-auto sm:right-6 sm:w-96 z-50 ${aboveBottomNav ? 'bottom-[calc(var(--mobile-nav-h)+0.75rem)] lg:bottom-6' : 'bottom-4'}`}
+      style={aboveBottomNav ? undefined : { marginBottom: 'env(safe-area-inset-bottom)' }}
     >
       <div className="bg-white border border-slate-200 rounded-2xl shadow-xl p-4 flex items-start gap-3">
         <img src="/icons/icon-192.png" alt="" className="w-11 h-11 rounded-xl border border-slate-100 shrink-0" />

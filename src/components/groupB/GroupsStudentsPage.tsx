@@ -996,7 +996,7 @@ export const GroupsStudentsPage: React.FC<GroupsStudentsPageProps> = ({
       {selectMode && selectedIds.length > 0 && (
         <>
           <div className="h-16" aria-hidden />
-          <div className="fixed inset-x-3 bottom-[4.5rem] lg:bottom-6 lg:inset-x-auto lg:left-1/2 lg:-translate-x-1/2 lg:w-[30rem] z-50 bg-[#1E3A5F] text-white rounded-2xl shadow-2xl p-2.5 flex items-center gap-2 text-xs">
+          <div className="fixed inset-x-3 bottom-[calc(var(--mobile-nav-h)+0.5rem)] lg:bottom-6 lg:inset-x-auto lg:left-1/2 lg:-translate-x-1/2 lg:w-[30rem] z-50 bg-[#1E3A5F] text-white rounded-2xl shadow-2xl p-2.5 flex items-center gap-2 text-xs">
             <span className="font-bold px-1.5 whitespace-nowrap">{selectedIds.length} محدد</span>
             <button
               onClick={() => setConfirming({ kind: 'disable', students: selectedStudents })}

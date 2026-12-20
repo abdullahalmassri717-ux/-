@@ -1003,7 +1003,7 @@ export const LandingPageCMS: React.FC<LandingPageCMSProps> = ({ onNavigate }) =>
       )}
 
       {/* Sticky save bar: always reachable on the phone */}
-      <div className="fixed bottom-[4.5rem] lg:bottom-0 inset-x-0 z-50 pointer-events-none">
+      <div className="fixed bottom-[var(--mobile-nav-h)] lg:bottom-0 inset-x-0 z-50 pointer-events-none">
         <div className="max-w-5xl mx-auto px-4 pb-4 flex justify-center">
           <button
             onClick={handleSave}
