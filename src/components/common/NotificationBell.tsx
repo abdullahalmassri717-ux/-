@@ -72,9 +72,26 @@ export const NotificationBell: React.FC = () => {
     };
   }, [enabled]);
 
+  // Seeing the list counts as reading it: everything is marked read on the server
+  // as soon as the panel opens, so nothing comes back as new. The blue highlight stays
+  // while the panel is open (to show what was new) and clears when it closes.
+  const hadOpen = useRef(false);
+  useEffect(() => {
+    if (open) {
+      hadOpen.current = true;
+      return;
+    }
+    if (hadOpen.current) {
+      setItems((list) => list.map((x) => (x.readAt ? x : { ...x, readAt: new Date().toISOString() })));
+    }
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
-    void load();
+    void fetchNotifications().then((list) => {
+      setItems(list);
+      if (list.some((n) => !n.readAt)) void markAllNotificationsRead();
+    });
     void getPushState().then(setPushState);
     const onDown = (e: MouseEvent) => {
       if (boxRef.current && !boxRef.current.contains(e.target as Node)) setOpen(false);
