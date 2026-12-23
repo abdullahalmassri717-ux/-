@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { WhatsAppOtherCode } from '../common/WhatsAppOtherCode';
 import { ScreenId } from '../../types';
 import { AlertTriangle, BookOpen, Sparkles, Loader2, Printer, MessageCircle, Users, User, FilePlus2 } from 'lucide-react';
 import { useData, useLoad, errorMessage } from '../../data/DataContext';
@@ -325,10 +326,13 @@ export const RemedialExercisesTool: React.FC<RemedialExercisesToolProps> = ({ on
               <span>طباعة / حفظ PDF</span>
             </button>
             {scope === 'single_student' && student && (
-              <button onClick={sendWhatsApp} className="bg-emerald-600 text-white px-4 py-2 rounded-xl font-bold flex items-center gap-1 cursor-pointer">
-                <MessageCircle className="w-4 h-4" />
-                <span>أرسل لولي الأمر على واتساب</span>
-              </button>
+              <>
+                <button onClick={sendWhatsApp} className="bg-emerald-600 text-white px-4 py-2 rounded-xl font-bold flex items-center gap-1 cursor-pointer">
+                  <MessageCircle className="w-4 h-4" />
+                  <span>أرسل لولي الأمر على واتساب</span>
+                </button>
+                <WhatsAppOtherCode phone={student.parentPhone} text={sheetText()} className="!py-2" />
+              </>
             )}
           </div>
         </>
