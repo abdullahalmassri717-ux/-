@@ -3,6 +3,7 @@
 import React, { useRef } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { SheetPdfButton } from './SheetPdfButton';
+import { WhatsAppOtherCode } from './WhatsAppOtherCode';
 import { whatsappLink, type PaymentAccount } from '../../data/billing';
 
 export interface InvoiceSheetData {
@@ -184,6 +185,7 @@ export const InvoiceSheet: React.FC<{
               <MessageCircle className="w-4 h-4" /> إرسال على واتساب
             </a>
           )}
+          {wa && <WhatsAppOtherCode phone={phone} text={invoiceMessage(inv, sym, accounts)} />}
           <SheetPdfButton target={ref} fileName={`daqa-invoice-${inv.number}.pdf`} version={`${inv.number}:${inv.paidAmount}`} className={wa ? '' : 'flex-1'} />
         </div>
       </div>

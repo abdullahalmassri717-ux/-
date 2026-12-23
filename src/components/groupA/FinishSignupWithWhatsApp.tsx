@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ShieldCheck, Sparkles, RotateCcw } from 'lucide-react';
 import { useAuth } from '../../lib/auth';
-import { toInternationalPhone } from '../../lib/phone';
+import { localPhone, toInternationalPhone } from '../../lib/phone';
 import { EntityType } from '../../types';
 import WhatsAppCodeButton from '../WhatsAppCodeButton';
 import { codeChannelWords, useCodeChannel } from '../../lib/settings';
@@ -113,7 +113,7 @@ export const FinishSignupWithWhatsApp: React.FC<Props> = ({ phone, fullName, bir
             <ShieldCheck className="w-4 h-4 text-[#1E3A5F] shrink-0" />
             <span>
               أرسلنا رمز التحقق {words.by} إلى{' '}
-              <span dir="ltr" className="font-bold tabular-nums">{toInternationalPhone(phone)}</span>
+              <span dir="ltr" className="font-bold tabular-nums">{localPhone(toInternationalPhone(phone))}</span>
             </span>
           </div>
           <WhatsAppCodeButton />

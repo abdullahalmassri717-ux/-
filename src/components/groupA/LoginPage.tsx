@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../../lib/auth';
-import { toInternationalPhone } from '../../lib/phone';
+import { localPhone, toInternationalPhone } from '../../lib/phone';
 import { ScreenId, UserRole } from '../../types';
 import { ArrowRight, MessageCircle, ShieldCheck, Check, Sparkles, Phone, RotateCcw } from 'lucide-react';
 import WhatsAppCodeButton from '../WhatsAppCodeButton';
@@ -221,6 +221,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onRoleChange }
                 />
                 <Phone className="w-4 h-4 text-slate-400 absolute top-3.5 left-3" />
               </div>
+              <span className="block text-[11px] text-slate-500 mt-1">اكتب رقمك كما هو، يبدأ بـ 059 أو 056، بدون 970 أو 972.</span>
             </label>
 
             <button
@@ -244,7 +245,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onRoleChange }
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-[#1E3A5F]" />
                 <span>
-                  أُرسل الرمز إلى <span dir="ltr" className="font-bold tabular-nums">{isReal ? toInternationalPhone(phone) : normalizePhone(phone)}</span>
+                  أُرسل الرمز إلى <span dir="ltr" className="font-bold tabular-nums">{isReal ? localPhone(toInternationalPhone(phone)) : normalizePhone(phone)}</span>
                 </span>
               </span>
               <button

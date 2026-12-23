@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ScreenId, UserRole, EntityType, Entity } from '../../types';
+import { localPhone } from '../../lib/phone';
 import {
   Check,
   ArrowRight,
@@ -476,7 +477,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
               {isReal && auth.status === 'signed_in' ? (
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-700">
                   أنت مسجّل الدخول برقم{' '}
-                  <span dir="ltr" className="font-bold tabular-nums">{auth.profile?.phone}</span>، وسيُضاف الحساب الجديد إلى حساباتك.
+                  <span dir="ltr" className="font-bold tabular-nums">{localPhone(auth.profile?.phone)}</span>، وسيُضاف الحساب الجديد إلى حساباتك.
                 </div>
               ) : (
               <div>
@@ -491,7 +492,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                   className="w-full p-2.5 bg-[#F7F8FA] border border-slate-300 rounded-xl text-left tabular-nums text-slate-900"
                 />
                 <p className="text-[10px] text-slate-500 mt-1">
-                  تدخل لاحقاً بهذا الرقم ورمز تحقق يصلك {words.by}، بدون كلمة مرور.
+                  يبدأ بـ 059 أو 056، بدون 970 أو 972. تدخل لاحقاً بهذا الرقم ورمز تحقق يصلك {words.by}، بدون كلمة مرور.
                 </p>
               </div>
               )}
@@ -708,7 +709,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                 {auth.status === 'signed_in' ? (
                   <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-700">
                     أنت مسجّل الدخول برقم{' '}
-                    <span dir="ltr" className="font-bold tabular-nums">{auth.profile?.phone}</span>، وسيُضاف الحساب الجديد إلى حساباتك.
+                    <span dir="ltr" className="font-bold tabular-nums">{localPhone(auth.profile?.phone)}</span>، وسيُضاف الحساب الجديد إلى حساباتك.
                   </div>
                 ) : (
                   <div>
@@ -723,7 +724,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                       className="w-full p-2.5 bg-[#F7F8FA] border border-slate-300 rounded-xl text-left tabular-nums text-slate-900"
                     />
                     <p className="text-[10px] text-slate-500 mt-1">
-                      تدخل لاحقاً بهذا الرقم ورمز تحقق يصلك {words.by}، بدون كلمة مرور.
+                      يبدأ بـ 059 أو 056، بدون 970 أو 972. تدخل لاحقاً بهذا الرقم ورمز تحقق يصلك {words.by}، بدون كلمة مرور.
                     </p>
                   </div>
                 )}
