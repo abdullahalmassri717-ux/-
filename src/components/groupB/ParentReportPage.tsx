@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { WhatsAppOtherCode } from '../common/WhatsAppOtherCode';
 import { ScreenId } from '../../types';
 import { MessageCircle, Copy, ExternalLink, CalendarClock } from 'lucide-react';
 import { notify } from '../../lib/notify';
@@ -205,6 +206,7 @@ export const ParentReportPage: React.FC<ParentReportPageProps> = ({ onNavigate }
                         <span>أرسل يدوياً من واتساب</span>
                       </a>
                     )}
+                    {manualLink && current && <WhatsAppOtherCode small phone={current.parentPhone} text={current.body} />}
                   </div>
                 </div>
                 <div className="bg-white p-3 rounded-xl border border-slate-200 text-slate-700 font-sans leading-relaxed text-[12px] whitespace-pre-wrap break-words">

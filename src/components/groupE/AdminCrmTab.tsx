@@ -4,7 +4,7 @@
 // Each person has a ready message: one tap opens the admin's own WhatsApp with
 // the text typed in (the platform's WhatsApp number is blocked), or it can go by
 // SMS from the platform balance. Every contact and note is saved in the log.
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   MessageCircle,
   MessageSquareText,
@@ -25,7 +25,7 @@ import {
   crmApi,
   fillTemplate,
   smsParts,
-  whatsappLink,
+  whatsappLinks,
   SMS_ONE,
   TEMPLATE_LABEL,
   type CrmEvent,
@@ -38,6 +38,7 @@ import {
 import { useAsync, Spinner, ErrorBox, Modal, dateLabel, errText } from './adminUi';
 import { notify } from '../../lib/notify';
 import { timeAgo } from '../../lib/timeAgo';
+import { localPhone as toLocalPhone } from '../../lib/phone';
 
 const api = crmApi();
 
@@ -339,11 +340,12 @@ const PersonCard: React.FC<{
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [confirmSms, setConfirmSms] = useState(false);
+  const waTried = useRef<string | null>(null);
 
   const kind = kindOfTemplate(tpl);
   const org = p.orgs.find((o) => o.id === p.trialOrg) ?? p.orgs.find((o) => o.role === 'owner') ?? p.orgs[0];
-  const wa = whatsappLink(p.phone, text);
-  const localPhone = (p.phone ?? '').replace(/^\+97[02]/, '0');
+  const wa = whatsappLinks(p.phone, text);
+  const localPhone = toLocalPhone(p.phone);
 
   const log = async (channel: CrmEvent['channel'], body: string | null, k: CrmKind = kind) => {
     setBusy(true);
@@ -386,7 +388,13 @@ const PersonCard: React.FC<{
 
   const quickTpl = suggested;
   const quickText = quickTpl ? textFor(quickTpl) : '';
-  const quickWa = quickTpl ? whatsappLink(p.phone, quickText) : null;
+  const quickWa = quickTpl ? whatsappLinks(p.phone, quickText) : [];
+  // Trying the second code after the first one must not log the same message twice.
+  const logQuick = () => {
+    if (waTried.current === quickText) return;
+    waTried.current = quickText;
+    void log('whatsapp', quickText, kindOfTemplate(quickTpl!)).then((ev) => ev && notify('فُتح واتساب، وسُجّلت الرسالة كمُرسلة.', 'success'));
+  };
 
   return (
     <div className="bg-white border border-slate-200 rounded-2xl shadow-2xs overflow-hidden">
@@ -413,19 +421,31 @@ const PersonCard: React.FC<{
           )}
         </button>
         {/* One tap: open WhatsApp with the ready message, and mark it sent. */}
-        {quickWa && !expanded && (
-          <a
-            href={quickWa}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => {
-              void log('whatsapp', quickText, kindOfTemplate(quickTpl!)).then((ev) => ev && notify('فُتح واتساب، وسُجّلت الرسالة كمُرسلة.', 'success'));
-            }}
-            className="shrink-0 flex flex-col items-center gap-0.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl px-3 py-2 font-bold"
-          >
-            <MessageCircle className="w-5 h-5" />
-            <span className="text-[10px]">واتساب</span>
-          </a>
+        {quickWa.length > 0 && !expanded && (
+          <div className="shrink-0 flex flex-col items-stretch gap-1">
+            <a
+              href={quickWa[0].href}
+              target="_blank"
+              rel="noreferrer"
+              onClick={logQuick}
+              className="flex flex-col items-center gap-0.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl px-3 py-2 font-bold"
+            >
+              <MessageCircle className="w-5 h-5" />
+              <span className="text-[10px]">واتساب <span dir="ltr">{quickWa[0].code}</span></span>
+            </a>
+            {quickWa[1] && (
+              <a
+                href={quickWa[1].href}
+                target="_blank"
+                rel="noreferrer"
+                onClick={logQuick}
+                title="إذا كان واتساب الشخص على المقدمة الأخرى"
+                className="text-center border border-emerald-600 text-emerald-700 bg-white rounded-lg px-2 py-1 text-[10px] font-bold"
+              >
+                أو <span dir="ltr">{quickWa[1].code}</span>
+              </a>
+            )}
+          </div>
         )}
       </div>
 
@@ -474,16 +494,27 @@ const PersonCard: React.FC<{
               className="w-full p-2.5 border border-slate-300 rounded-xl bg-white leading-relaxed text-base sm:text-xs"
             />
             <div className="flex flex-wrap gap-2">
-              {wa && text.trim() ? (
-                <a
-                  href={wa}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => void log('whatsapp', text)}
-                  className="flex-1 min-w-[8rem] flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl px-3 py-2.5 font-bold"
-                >
-                  <MessageCircle className="w-4 h-4" /> أرسل على واتساب
-                </a>
+              {wa.length > 0 && text.trim() ? (
+                wa.map((w, i) => (
+                  <a
+                    key={w.code}
+                    href={w.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => {
+                      if (waTried.current === text) return;
+                      waTried.current = text;
+                      void log('whatsapp', text);
+                    }}
+                    className={
+                      i === 0
+                        ? 'flex-1 min-w-[8rem] flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl px-3 py-2.5 font-bold'
+                        : 'flex items-center justify-center gap-1.5 border border-emerald-600 text-emerald-700 bg-white rounded-xl px-3 py-2.5 font-bold'
+                    }
+                  >
+                    <MessageCircle className="w-4 h-4" /> {i === 0 ? 'واتساب' : 'أو واتساب'} <span dir="ltr">{w.code}</span>
+                  </a>
+                ))
               ) : (
                 <span className="flex-1 text-slate-500 p-2">{p.phone ? 'اكتب الرسالة أولاً.' : 'لا يوجد رقم لهذا الشخص.'}</span>
               )}

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { WhatsAppOtherCode } from '../common/WhatsAppOtherCode';
 import { ScreenId } from '../../types';
 import {
   Download,
@@ -82,21 +83,25 @@ export const CorrectedPaperViewPage: React.FC<CorrectedPaperViewPageProps> = ({ 
     setSelectedSubmission(next.id);
   };
 
-  const sendWhatsApp = () => {
-    if (!paper) return;
-    if (paper.status !== 'approved') {
-      notify('اعتمد الورقة أولاً من شاشة المراجعة. لا تُرسل أي درجة قبل اعتمادك.', 'warning');
-      return;
-    }
-    const phone = toInternationalPhone(studentQ.data?.studentPhone || studentQ.data?.parentPhone || '');
-    if (!phone) return notify('لا يوجد رقم واتساب صحيح لهذا الطالب.', 'warning');
+  const waPhone = studentQ.data?.studentPhone || studentQ.data?.parentPhone || '';
+  const waText = () => {
     const lines = [
       `${exam?.title ?? ''}`,
       `الدرجة: ${totalCurrentScore} من ${totalMaxScore}`,
       ...questions.map((q) => `س${q.questionNumber}: ${q.finalScore ?? 0}/${q.maxScore}${q.teacherNote ? ` — ${q.teacherNote}` : ''}`),
     ];
     if (workOn.length) lines.push('', 'ما تحتاج أن تعمل عليه:', ...workOn.map((w) => `• ${w}`));
-    window.open(`https://wa.me/${phone.slice(1)}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+    return lines.join('\n');
+  };
+  const sendWhatsApp = () => {
+    if (!paper) return;
+    if (paper.status !== 'approved') {
+      notify('اعتمد الورقة أولاً من شاشة المراجعة. لا تُرسل أي درجة قبل اعتمادك.', 'warning');
+      return;
+    }
+    const phone = toInternationalPhone(waPhone);
+    if (!phone) return notify('لا يوجد رقم واتساب صحيح لهذا الطالب.', 'warning');
+    window.open(`https://wa.me/${phone.slice(1)}?text=${encodeURIComponent(waText())}`, '_blank', 'noopener');
   };
 
   if (!paper) {
@@ -146,6 +151,7 @@ export const CorrectedPaperViewPage: React.FC<CorrectedPaperViewPageProps> = ({ 
             <MessageCircle className="w-4 h-4" />
             <span>إرسال للطالب على واتساب</span>
           </button>
+          {paper?.status === 'approved' && <WhatsAppOtherCode phone={waPhone} text={waText()} className="!py-2" />}
         </div>
       </div>
 

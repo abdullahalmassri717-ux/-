@@ -3,6 +3,7 @@
 // Messages leave from the admin's own WhatsApp (wa.me link) or by SMS from the
 // platform balance (crm-sms function). The database checks the «crm» section.
 import { supabase } from '../lib/supabase';
+import { countryCodeOf, whatsappNumbers } from '../lib/phone';
 
 export type CrmKind = 'welcome' | 'birthday' | 'inactive' | 'trial' | 'note' | 'other';
 export type CrmChannel = 'whatsapp' | 'sms' | 'call' | 'skip' | 'note';
@@ -103,11 +104,13 @@ export function fillTemplate(text: string, p: CrmPerson, settings: CrmSettings, 
     .trim();
 }
 
-/** WhatsApp link that opens the admin's own WhatsApp with the message typed in. */
-export function whatsappLink(phone: string | null, text: string): string | null {
-  const digits = String(phone ?? '').replace(/\D/g, '');
-  if (digits.length < 8) return null;
-  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+/**
+ * WhatsApp links that open the admin's own WhatsApp with the message typed in: the
+ * number as saved first, then (for Palestinian mobiles) the same number on the other
+ * code, because a WhatsApp account may be on +970 or on +972.
+ */
+export function whatsappLinks(phone: string | null, text: string): { code: string; href: string }[] {
+  return whatsappNumbers(phone).map((n) => ({ code: countryCodeOf(n), href: `https://wa.me/${n}?text=${encodeURIComponent(text)}` }));
 }
 
 /** SMS parts: Arabic text uses 70 letters per message (67 when split). */

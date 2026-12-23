@@ -3,6 +3,7 @@
 // left after each line. Opened by the platform admin and by the org's owner.
 import React, { useEffect, useRef, useState } from 'react';
 import { Loader2, MessageCircle } from 'lucide-react';
+import { WhatsAppOtherCode } from './WhatsAppOtherCode';
 import { whatsappLink, type AccountStatement } from '../../data/billing';
 import { SheetPdfButton } from './SheetPdfButton';
 import { voucherNumber, type Currency } from './PaymentVoucherSheet';
@@ -148,6 +149,7 @@ export const AccountStatementSheet: React.FC<{
               <MessageCircle className="w-4 h-4" /> إرسال على واتساب
             </a>
           )}
+          {wa && <WhatsAppOtherCode phone={phone} text={statementMessage(data!, cur)} />}
           {data && <SheetPdfButton target={ref} fileName="daqa-account-statement.pdf" version={String(data.entries.length)} className={wa ? '' : 'flex-1'} />}
         </div>
       </div>

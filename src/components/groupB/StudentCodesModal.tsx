@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
+import { WhatsAppOtherCode } from '../common/WhatsAppOtherCode';
 import { createPortal } from 'react-dom';
 import { KeyRound, Loader2, MessageCircle, Printer, Share2, X } from 'lucide-react';
 import type { StudentRow } from '../../data/types';
@@ -199,6 +200,7 @@ export const StudentCodesModal: React.FC<{
                     )}
                   </div>
                   {link ? (
+                    <div className="shrink-0 flex items-center gap-1">
                     <a
                       href={link}
                       target="_blank"
@@ -211,6 +213,8 @@ export const StudentCodesModal: React.FC<{
                       <MessageCircle className="w-3.5 h-3.5" />
                       {sent.includes(st.id) ? 'أُرسل ✓' : 'أرسل'}
                     </a>
+                    <WhatsAppOtherCode small phone={st.parentPhone} text={codeMessage(st.name, st.studentCode)} />
+                    </div>
                   ) : (
                     <span className="shrink-0 text-[10px] text-slate-400">لا يوجد رقم ولي أمر</span>
                   )}

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { WhatsAppOtherCode } from '../common/WhatsAppOtherCode';
 import { ScreenId } from '../../types';
 import {
   Camera,
@@ -214,13 +215,13 @@ export const UploadPapersPage: React.FC<UploadPapersPageProps> = ({ onNavigate }
 
   const submittedIds = new Set(submissions.map((s) => s.studentId).filter(Boolean));
   const notSubmitted = groupStudents.filter((s) => !submittedIds.has(s.id));
+  // The student's own code goes in this private message, so they can hand in right away.
+  const reminderText = (name: string, studentCode: string) =>
+    `السلام عليكم، نذكّركم بتسليم ورقة «${selectedExam?.title ?? ''}» للطالب ${name.split(' ')[0]} من هذا الرابط: ${window.location.origin}/s/${selectedExam?.submissionCode ?? ''}\nرمز الطالب الخاص: ${studentCode}`;
   const reminderLink = (phone: string, name: string, studentCode: string) => {
     const intl = toInternationalPhone(phone);
     if (!intl || !selectedExam) return null;
-    const link = `${window.location.origin}/s/${selectedExam.submissionCode}`;
-    // The student's own code goes in this private message, so they can hand in right away.
-    const text = `السلام عليكم، نذكّركم بتسليم ورقة «${selectedExam.title}» للطالب ${name.split(' ')[0]} من هذا الرابط: ${link}\nرمز الطالب الخاص: ${studentCode}`;
-    return `https://wa.me/${intl.slice(1)}?text=${encodeURIComponent(text)}`;
+    return `https://wa.me/${intl.slice(1)}?text=${encodeURIComponent(reminderText(name, studentCode))}`;
   };
 
   const needsReview = submissions.filter((s) => s.status === 'needs_review').length;
@@ -494,9 +495,12 @@ export const UploadPapersPage: React.FC<UploadPapersPageProps> = ({ onNavigate }
                         <CheckCircle2 className="w-3 h-3" /> سلّم ({sub.onlineAnswerCount ? (sub.pageCount ? `أونلاين + ${sub.pageCount} ص` : 'أونلاين') : `${sub.pageCount} ص`})
                       </span>
                     ) : link ? (
-                      <a href={link} target="_blank" rel="noreferrer" className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded text-[11px] shrink-0 flex items-center gap-1">
-                        <MessageCircle className="w-3 h-3" /> ذكّر على واتساب
-                      </a>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <a href={link} target="_blank" rel="noreferrer" className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded text-[11px] shrink-0 flex items-center gap-1">
+                          <MessageCircle className="w-3 h-3" /> ذكّر على واتساب
+                        </a>
+                        <WhatsAppOtherCode small phone={st.parentPhone || st.studentPhone || ''} text={reminderText(st.name, st.studentCode)} className="!py-0.5" />
+                      </div>
                     ) : (
                       <span className="text-red-700 font-bold bg-red-100 px-2 py-0.5 rounded text-[11px] shrink-0 flex items-center gap-1">
                         <XCircle className="w-3 h-3" /> لم يسلّم
